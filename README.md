@@ -48,7 +48,7 @@ npm run preview
 
 ### Production deployment
 
-Cloudflare Workers Builds watches the `main` branch of [dianprata/galaicons](https://github.com/dianprata/galaicons). Each push runs `npm run verify`. If the checks pass, `npx wrangler deploy` publishes only `dist/` to [galaicons.dianprata.workers.dev](https://galaicons.dianprata.workers.dev/) using [wrangler.jsonc](wrangler.jsonc). Other branches do not trigger deployments.
+Cloudflare Workers Builds watches the `main` branch of [dianprata/galaicons](https://github.com/dianprata/galaicons). Each push runs `npm run verify`. If the checks pass, `npx wrangler deploy` publishes only `dist/` to [galaicons.dev](https://galaicons.dev/) using [wrangler.jsonc](wrangler.jsonc). Other branches do not trigger deployments.
 
 ## Use an icon
 
