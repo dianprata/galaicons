@@ -1,0 +1,45 @@
+@layer components {
+  ui-segmented-control {
+    @apply relative isolate;
+  }
+  ui-segmented-control-indicator {
+    @apply pointer-events-none absolute top-0 left-0 -z-1 rounded-field bg-choice shadow-choice;
+    width: var(--segmented-control-indicator-width);
+    height: var(--segmented-control-indicator-height);
+    transform: translate(
+      var(--segmented-control-indicator-left),
+      var(--segmented-control-indicator-top)
+    );
+  }
+  ui-segmented-control-indicator:not([data-visible]) {
+    visibility: hidden;
+  }
+}
+
+/* Retain the checked item's own background until the SDK has measured the indicator. */
+ui-segmented-control-indicator[data-visible] ~ ui-segmented-control-item[data-checked] {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+@keyframes slide-marker {
+  from {
+    transform: var(--marker-from);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-keyboard]) {
+    ui-segmented-control-indicator[data-slide] {
+      transition: transform var(--motion-normal) var(--motion-in-out);
+    }
+    .library-link[data-slide]::after,
+    #filters ui-radio[data-slide]::before {
+      transform-origin: left center;
+      animation: slide-marker var(--motion-normal) var(--motion-out);
+    }
+    #filters ui-radio[data-slide]::before {
+      animation-duration: var(--motion-detail);
+    }
+  }
+}

@@ -1,0 +1,142 @@
+/* Both views share the same controls and icon grid on the home page. */
+@custom-variant featured (&:where([data-featured] *));
+@custom-variant all-icons (&:where(html:not([data-featured]) *));
+
+/* Semantic tokens generate Tailwind utilities for both pages and all dialogs. */
+@custom-variant dark {
+  &:where([data-color-scheme='dark'], [data-color-scheme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-color-scheme='system'], [data-color-scheme='system'] *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --font-sans: Figtree, system-ui, sans-serif;
+  --font-display: Bricolage, Figtree, system-ui, sans-serif;
+
+  --color-ink: #152b25;
+  --color-muted: #52645e;
+  --color-placeholder: #61716b;
+  --color-paper: #fff;
+  --color-surface: #fff;
+  --color-choice: #fff;
+  --color-quiet: #f3f6f5;
+  --color-subtle: #eff3f1;
+  --color-hover: #e9efeb;
+  --color-line: #dee6e2;
+  --color-border: #cdd9d4;
+  --color-hero: #dff8eb;
+  --color-hero-copy: #37594f;
+  --color-dots: #8fc8b4;
+  --color-mint: #20d58c;
+  --color-success-icon: #20d58c;
+  --color-brand: #00764f;
+  --color-accent: #006b47;
+  --color-danger: #ad2938;
+  --color-selected: #dcf8e9;
+  --color-tint: #eefff5;
+  --color-tint-border: #72c5a6;
+  --color-action: #152b25;
+  --color-action-hover: #195142;
+  --color-focus: #007449;
+  --color-focus-ring: #bbf3d9;
+  --color-preview: #f3f8f6;
+  --color-preview-dark: #384740;
+  --color-picker-edge: #fff;
+  --color-veil: #0b231e77;
+
+  --radius-field: calc(0.625rem * var(--ui-scale));
+  --radius-button: calc(0.75rem * var(--ui-scale));
+  --radius-control: calc(0.875rem * var(--ui-scale));
+  --radius-panel: calc(1.375rem * var(--ui-scale));
+  --radius-hero: calc(1.625rem * var(--ui-scale));
+  --shadow-choice: 0 1px 4px #142b251c, 0 0 0 1px #142b2509;
+  --shadow-panel: 0 20px 80px #071c1840;
+  --spacing: calc(0.25rem * var(--ui-scale));
+  --spacing-nav: 4.25rem;
+  --spacing-target: 2.75rem;
+  --spacing-toolbar: 3rem;
+  --spacing-gutter: calc(0.75rem * var(--ui-scale));
+  --spacing-glyph: calc(1.9375rem * var(--ui-scale));
+  --container-page: 87.5rem;
+  --container-dialog: calc(28.125rem * var(--ui-scale));
+  --container-guide: calc(30rem * var(--ui-scale));
+  --breakpoint-catalog: 53.8125rem;
+  --breakpoint-wide: 65.0625rem;
+
+  --text-sm: max(0.8125rem, calc(0.875rem * var(--ui-scale)));
+  --text-base: 0.95rem;
+  --text-lg: calc(1.125rem * var(--ui-scale));
+  --text-section: calc(clamp(2rem, 2.9vw, 2.725rem) * var(--ui-scale));
+  --text-section--line-height: 1.2;
+  --text-section--letter-spacing: -0.044em;
+  --text-section--font-weight: 760;
+  --text-dialog: calc(1.6rem * var(--ui-scale));
+  --text-dialog--line-height: 1.2;
+  --text-dialog--letter-spacing: -0.025em;
+  --text-dialog--font-weight: 720;
+  --text-label: max(0.875rem, calc(0.95rem * var(--ui-scale)));
+  --text-caption: max(0.78125rem, calc(0.84rem * var(--ui-scale)));
+}
+
+@layer base {
+  html {
+    /* Scale interface tokens only. Keep the browser root size and SVG exports intact. */
+    --ui-scale: 0.95;
+    @variant sm {
+      --spacing-nav: 5.25rem;
+    }
+    @variant catalog {
+      --spacing-toolbar: 3.25rem;
+    }
+    @variant wide {
+      --ui-scale: 0.9;
+      --text-base: 0.875rem;
+      --spacing-nav: 4.5rem;
+      --spacing-target: 2.5rem;
+      --spacing-toolbar: 3rem;
+      --spacing-gutter: 0.625rem;
+      --spacing-glyph: 1.75rem;
+    }
+
+    color-scheme: light;
+    @variant dark {
+      color-scheme: dark;
+      --color-ink: #f5f5f5;
+      --color-muted: #a3a3a3;
+      --color-placeholder: var(--color-muted);
+      --color-paper: #101010;
+      --color-surface: #191919;
+      --color-choice: #303030;
+      --color-quiet: #202020;
+      --color-subtle: var(--color-surface);
+      --color-hover: #242424;
+      --color-line: #303030;
+      --color-border: var(--color-line);
+      --color-hero: var(--color-surface);
+      --color-hero-copy: var(--color-muted);
+      --color-dots: #555;
+      --color-success-icon: #00764f;
+      --color-brand: var(--color-mint);
+      --color-accent: var(--color-mint);
+      --color-danger: #ff96a1;
+      --color-selected: #282828;
+      --color-tint: var(--color-hover);
+      --color-tint-border: var(--color-mint);
+      --color-action: var(--color-mint);
+      --color-action-hover: #4be3a6;
+      --color-focus: var(--color-mint);
+      --color-focus-ring: #20d58c33;
+      /* Keep the canvas light for dark artwork, independent of the exported color. */
+      --color-preview: #e5e5e5;
+      --color-preview-dark: var(--color-paper);
+      --color-veil: #000c;
+      --shadow-choice: 0 1px 4px #0004, 0 0 0 1px #ffffff14;
+      --shadow-panel: 0 20px 80px #0009, 0 0 0 1px var(--color-line);
+    }
+  }
+}

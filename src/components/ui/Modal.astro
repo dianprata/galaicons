@@ -1,0 +1,36 @@
+---
+import IconButton from './IconButton.astro';
+import Tooltip from './Tooltip.astro';
+interface Props {
+  id: string;
+  titleId: string;
+  title?: string;
+  closeLabel: string;
+  wide?: boolean;
+}
+const { id, titleId, title, closeLabel, wide = false } = Astro.props;
+---
+
+<ui-dialog id={id}>
+  <ui-dialog-content
+    hidden
+    keep-mounted
+    class:list={[
+      'fixed inset-0 m-auto h-fit max-h-[calc(100dvh-2.25rem)] w-[calc(100%-1.625rem)] overflow-y-auto overscroll-contain rounded-panel bg-surface p-4 text-ink shadow-panel backdrop:bg-veil sm:p-6',
+      wide ? 'max-w-guide' : 'max-w-dialog',
+    ]}
+  >
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <ui-dialog-title id={titleId} class="me-auto font-display text-dialog wrap-anywhere"
+        >{title}</ui-dialog-title
+      >
+      <slot name="actions" />
+      <Tooltip text={closeLabel}>
+        <ui-dialog-close>
+          <IconButton class="dismiss bg-quiet" label={closeLabel} icon="close" />
+        </ui-dialog-close>
+      </Tooltip>
+    </div>
+    <slot />
+  </ui-dialog-content>
+</ui-dialog>

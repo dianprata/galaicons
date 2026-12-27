@@ -1,0 +1,23 @@
+---
+import ColorPicker from '../ui/ColorPicker.astro';
+import Field from '../ui/Field.astro';
+import Select from '../ui/Select.astro';
+import Slider from '../ui/Slider.astro';
+import { strokeRange } from '../../index.mjs';
+import { defaults, sizes } from '../../lib/icon-settings.mjs';
+
+interface Props {
+  prefix?: string;
+}
+const { prefix = '' } = Astro.props;
+const options = sizes.map((size) => ({ value: String(size), label: size + ' px' }));
+---
+
+<Field label="Size">
+  <Select id={prefix + 'size'} value={String(defaults.size)} options={options} />
+</Field>
+<Field label="Color">
+  <ColorPicker id={prefix + 'color'} automatic={prefix === 'global-'} />
+</Field>
+<Slider id={prefix + 'stroke'} label="Stroke width" {...strokeRange} />
+<Slider id={prefix + 'opacity'} label="Opacity" min={0} max={100} step={1} initial={100} />

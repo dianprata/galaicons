@@ -1,0 +1,22 @@
+# galaicons changelog
+
+## Unreleased
+
+- Browse and search all icons on the home page. Replace bookmarks to `/catalog/` and `/katalog/` with `/#search`. For offline use, open `offline/index.html`.
+
+## 0.1.0-beta.1 - 2026-12-28
+
+400 icons · 20 categories · 1,200 SVGs
+
+### Icon library
+
+- Choose Outline, Solid, or Two-tone for every icon. Use individual SVG files or generate markup with `getIcon()`.
+- Adjust size, color, stroke width, and opacity globally or for a single preview.
+- Copy SVG, HTML, JSX, Vue, or Astro code. Download a single SVG, a selection, or the full collection.
+
+### Gallery
+
+- Search in English and Indonesian, including mixed queries. Press `⌘ K` on macOS or `Ctrl K` on Windows to focus search.
+- Save favorites and named collections in the browser. Select icons across filters and export them together.
+- Choose Light, Dark, or System. The responsive gallery supports keyboard navigation and reduced motion.
+- Run the static site or open the portable gallery offline. Existing links to `/katalog/` still work.

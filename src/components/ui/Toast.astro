@@ -1,0 +1,32 @@
+---
+import Glyph from './Glyph.astro';
+import IconButton from './IconButton.astro';
+import Tooltip from './Tooltip.astro';
+---
+
+<ui-toast-region
+  aria-label="Notifications"
+  side="top"
+  align="start"
+  max-visible="1"
+  class="pointer-events-none ms-4 mt-4 w-max max-w-[min(21rem,calc(100vw-6rem))] sm:ms-6 sm:mt-6"
+>
+  <template>
+    <ui-toast
+      class="group pointer-events-auto flex items-center gap-2 rounded-control bg-ink py-1 ps-4 pe-1 text-paper shadow-panel select-none"
+    >
+      <Glyph name="check-circle" class="size-5 text-success-icon group-not-data-[type=success]:hidden" />
+      <ui-toast-title class="py-2 text-label leading-snug font-semibold wrap-anywhere"></ui-toast-title>
+      <Tooltip text="Dismiss notification"
+        ><ui-toast-close>
+          <IconButton
+            icon="close"
+            label="Dismiss notification"
+            class="hover:bg-paper/15"
+            iconClass="size-4.5"
+          />
+        </ui-toast-close></Tooltip
+      >
+    </ui-toast>
+  </template>
+</ui-toast-region>

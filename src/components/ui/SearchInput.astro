@@ -1,0 +1,50 @@
+---
+import Field from './Field.astro';
+import Glyph from './Glyph.astro';
+import IconButton from './IconButton.astro';
+import Input from './Input.astro';
+import Tooltip from './Tooltip.astro';
+
+interface Props {
+  id: string;
+  label: string;
+  placeholder: string;
+  controls: string;
+}
+
+const { id, label, placeholder, controls } = Astro.props;
+---
+
+<Field label={label} hideLabel role="search" class="search flex-1 featured:hidden">
+  <ui-input-group
+    class="field group h-full min-h-toolbar gap-1.75 rounded-control px-3.25 py-0 min-[391px]:gap-2.5 sm:ps-4.25 sm:pe-3.5 wide:gap-3"
+  >
+    <Glyph name="search" class="size-5.75" />
+    <Input
+      id={id}
+      type="search"
+      class="flex-1 font-[470] placeholder:text-sm min-[391px]:placeholder:text-label sm:placeholder:text-base"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      placeholder={placeholder}
+      aria-controls={controls}
+    />
+    <kbd
+      data-search-shortcut
+      class="hidden shrink-0 px-2 whitespace-nowrap empty:invisible sm:inline-grid group-data-filled:hidden"
+      aria-hidden="true"></kbd>
+    <Tooltip text="Clear search">
+      <ui-input-clear>
+        <IconButton
+          id="clear"
+          label="Clear search"
+          icon="close"
+          iconClass="size-4.5"
+          class="-me-2"
+          hidden
+        />
+      </ui-input-clear>
+    </Tooltip>
+  </ui-input-group>
+</Field>

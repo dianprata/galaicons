@@ -1,0 +1,64 @@
+---
+import Glyph from './Glyph.astro';
+
+interface Props {
+  id: string;
+  value: string;
+  options: { value: string; label: string; count?: number; icon?: string }[];
+  icon?: string;
+  class?: string;
+}
+
+const { id, value, options, icon, class: className } = Astro.props;
+const selected = options.find((option) => option.value === value);
+const customTrigger = Astro.slots.has('trigger');
+---
+
+<ui-select id={id} default-value={value}>
+  <ui-select-trigger>
+    <slot name="trigger">
+      <button
+        type="button"
+        class:list={['field w-full text-left aria-expanded:[&>span:last-child]:rotate-180', className]}
+      >
+        {icon && <Glyph name={icon} />}
+        <ui-select-value class="truncate"></ui-select-value>
+        {selected?.count !== undefined && <span data-selected-count>({selected.count})</span>}
+        <Glyph name="chevron-down" class="ms-auto size-4.5" />
+      </button>
+    </slot>
+  </ui-select-trigger>
+  <ui-select-content
+    hidden
+    keep-mounted
+    align={customTrigger ? 'end' : 'start'}
+    align-item-with-trigger="false"
+    side-offset="6"
+    collision-padding="10"
+    class:list={[
+      'm-0 max-h-[min(23rem,var(--available-height))] overflow-y-auto overscroll-contain rounded-control border border-line bg-surface p-1 text-base font-medium text-ink shadow-lg outline-none',
+      customTrigger ? 'min-w-40' : 'w-[var(--anchor-width)]',
+    ]}
+  >
+    {
+      options.map((option) => (
+        <ui-select-item
+          value={option.value}
+          label={option.label}
+          class="flex min-h-target cursor-pointer items-center gap-2 rounded-field px-2.5 text-label select-none data-highlighted:bg-hover data-selected:bg-selected data-selected:font-bold data-selected:text-accent data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:outline-focus"
+        >
+          {option.icon && <Glyph name={option.icon} class="size-4.75" />}
+          {option.label}
+          {option.count !== undefined && (
+            <small data-option-count={id + '-' + option.value} class="text-sm tabular-nums">
+              {option.count}
+            </small>
+          )}
+          <ui-select-item-indicator class="ms-auto flex">
+            <Glyph name="check" class="size-4" />
+          </ui-select-item-indicator>
+        </ui-select-item>
+      ))
+    }
+  </ui-select-content>
+</ui-select>

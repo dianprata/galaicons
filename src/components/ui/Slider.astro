@@ -1,0 +1,56 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  initial: number;
+}
+const { id, label, min, max, step, initial } = Astro.props;
+---
+
+<ui-field class="block min-w-0">
+  <ui-slider
+    id={id}
+    min={min}
+    max={max}
+    step={step}
+    default-value={initial}
+    class="group block select-none"
+  >
+    <div class="flex flex-wrap items-baseline justify-between gap-x-1 text-sm font-[620]">
+      <ui-field-label
+        class="cursor-pointer group-data-disabled:cursor-default group-data-disabled:text-muted"
+        >{label}</ui-field-label
+      >
+      <ui-slider-value class="text-accent tabular-nums group-data-disabled:hidden"></ui-slider-value>
+      <span aria-hidden="true" class="hidden group-data-disabled:inline">–</span>
+    </div>
+    <ui-slider-control
+      class="flex h-target cursor-pointer items-center px-2.5 data-disabled:cursor-default data-disabled:opacity-40"
+    >
+      <ui-slider-track class="relative block h-1.5 w-full rounded-full bg-muted/70">
+        <ui-slider-indicator class="rounded-full bg-brand"></ui-slider-indicator>
+        <ui-slider-thumb
+          class="size-5 rounded-full border-[2.5px] border-brand bg-paper shadow-choice has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus data-dragging:ring-4 data-dragging:ring-focus-ring"
+        ></ui-slider-thumb>
+      </ui-slider-track>
+    </ui-slider-control>
+  </ui-slider>
+</ui-field>
+
+<style>
+  @media (forced-colors: active) {
+    ui-slider-track {
+      background: GrayText;
+    }
+    ui-slider-indicator {
+      background: Highlight;
+    }
+    ui-slider-thumb {
+      border-color: ButtonText;
+      background: Canvas;
+    }
+  }
+</style>

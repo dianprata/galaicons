@@ -1,0 +1,30 @@
+---
+import Field from '../ui/Field.astro';
+import Select from '../ui/Select.astro';
+import Glyph from '../ui/Glyph.astro';
+import { theme } from '../../lib/theme';
+
+const choices = [
+  { value: 'light', label: 'Light', icon: 'sun' },
+  { value: 'dark', label: 'Dark', icon: 'moon' },
+  { value: 'system', label: 'System', icon: 'monitor' },
+];
+---
+
+<ui-preferences>
+  <Field label="Theme" hideLabel>
+    <Select id="theme" value={theme.defaultValue} options={choices}>
+      <button
+        slot="trigger"
+        type="button"
+        title="Theme"
+        class="action action-icon w-8.5 gap-1.5 aria-expanded:bg-hover min-[391px]:w-[2.5rem] sm:w-auto sm:bg-quiet sm:px-2.5 sm:hover:bg-hover aria-expanded:[&>span:last-child]:rotate-180"
+      >
+        <Glyph name="sun" class="size-5 dark:hidden" />
+        <span class="hidden dark:flex"><Glyph name="moon" /></span>
+        <ui-select-value class="sr-only"></ui-select-value>
+        <Glyph name="chevron-down" class="size-4 max-sm:hidden" />
+      </button>
+    </Select>
+  </Field>
+</ui-preferences>

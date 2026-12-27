@@ -1,0 +1,53 @@
+<svg class="hero-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 450" aria-hidden="true" focusable="false">
+  <g stroke="#102d26" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.8" fill="none">
+    <path d="M7 183C-1 127 121 90 132 147C138 182 52 187 86 144C119 100 201 162 216 178M441 265C481 294 582 297 572 260C563 226 498 264 528 291C557 316 598 285 614 268" stroke-width="2.3" stroke-dasharray="6 8"/>
+    <path fill="#ffcf48" d="M102 40Q105 67 132 70Q106 73 102 102Q99 73 72 70Q99 67 102 40Z"/>
+    <path fill="#51e8ad" transform="translate(12 0)" d="M507 328Q510 352 534 355Q511 358 507 383Q504 358 481 355Q504 352 507 328Z"/>
+    <path fill="#fff" transform="translate(0 15)" d="M238 376Q240 391 256 394Q241 396 238 412Q235 396 219 394Q235 392 238 376Z"/>
+    <path d="M168 26v16m-8-8h16M588 193v17m-8.5-8.5h17M71 393v-18m-9 9h18" stroke-width="3.6"/>
+    <g transform="translate(296 210) rotate(-7)">
+      <rect x="-155" y="-133" width="331" height="289" rx="27" fill="#102d26"/>
+      <rect x="-164" y="-144" width="331" height="289" rx="27" fill="#fff"/>
+      <path d="M-164 -97h331"/>
+      <circle cx="-134" cy="-120" r="7" fill="#ffce54" stroke-width="2.8"/>
+      <circle cx="-111" cy="-120" r="7" fill="#c2adff" stroke-width="2.8"/>
+      <circle cx="-88" cy="-120" r="7" fill="#2ade94" stroke-width="2.8"/>
+      <path d="M103-120h32" stroke-width="4.4"/>
+      <g transform="translate(0 24)">
+        <rect x="-91" y="-91" width="182" height="182" stroke-width="2.5" stroke="#15966d" fill="#ecfcf4" stroke-dasharray="6 6"/>
+        <g fill="#fff" stroke-width="3.3">
+          <path d="M-99-99h16v16h-16zM83-99h16v16h-16zM-99 83h16v16h-16zM83 83h16v16H83z"/>
+        </g>
+        <g transform="scale(1.72)" stroke-width="2.35">
+          <path d="M-14.54 -35.11 C-16.74 -50.29 16.67 -50.31 14.54 -35.11 C23.72 -47.4 47.36 -23.79 35.11 -14.54 C50.29 -16.74 50.31 16.67 35.11 14.54 C47.4 23.72 23.79 47.36 14.54 35.11 C16.74 50.29 -16.67 50.31 -14.54 35.11 C-23.72 47.4 -47.36 23.79 -35.11 14.54 C-50.29 16.74 -50.31 -16.67 -35.11 -14.54 C-47.4 -23.72 -23.79 -47.36 -14.54 -35.11Z" fill="#2ade94"/>
+          <g fill="#102d26" stroke="none">
+            <g class="mascot-eyes">
+              <ellipse cx="-10.5" cy="-6.3" rx="3.7" ry="7.2"/>
+              <ellipse cx="10.5" cy="-6.3" rx="3.7" ry="7.2"/>
+            </g>
+            <path d="M-15 8Q-1 25 15 8" fill="none" stroke="#102d26" stroke-width="4.6" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g stroke-width="2.8">
+    <g class="star-sticker" transform="translate(115,272) rotate(-15) scale(1.37)">
+      <rect x="-51" y="-46" width="110" height="108" rx="22" fill="#102d26"/>
+      <rect x="-54" y="-52" width="110" height="108" rx="22" fill="#ffde71"/>
+      <path fill="#ffad34" d="M-5-29Q0-39 5-29L13-13L31-10Q41-9 34-1L21 12L24 29Q26 39 16 34L0 26L-16 34Q-26 39-24 29L-21 12L-34-1Q-41-9-31-10L-13-13Z"/>
+      <path stroke="#fff6c8" stroke-width="4" d="M-25-3L-15-5"/>
+    </g>
+    <g class="heart-sticker" transform="translate(493,134) rotate(17) scale(1.3)">
+      <rect x="-51" y="-52" width="113" height="111" rx="23" fill="#102d26"/>
+      <rect x="-57" y="-57" width="113" height="111" rx="23" fill="#bcacff"/>
+      <path d="M0 31C-7 26-35 7-35-12C-35-32-13-39 0-22C13-39 35-32 35-12C35 7 7 26 0 31Z" fill="#8f74fa"/>
+      <path stroke="#ede6ff" stroke-width="4.2" d="M-24-11Q-24-18-18-20"/>
+    </g>
+    <g transform="translate(391,300) rotate(-4) scale(1.68)">
+      <path fill="#122f28" stroke-width="3.5" d="M1 4L13 56L23 43L36 61L49 51L36 34L53 30Z"/>
+      <path fill="#fff" d="M-1 0L10 50L20 37L33 55L46 46L33 29L49 26Z"/>
+    </g>
+    </g>
+    <path d="M367 33l4-22M382 37l13-17M394 46l18-9M120 376l-5 16M137 375l3 21M154 371l10 14M582 87l15-12M590 103l18-4" stroke-width="4.4"/>
+  </g>
+</svg>

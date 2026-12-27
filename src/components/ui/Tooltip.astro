@@ -1,0 +1,19 @@
+---
+interface Props {
+  text: string;
+  side?: 'top' | 'bottom' | 'left' | 'right';
+}
+const { text, side = 'top' } = Astro.props;
+---
+
+<ui-tooltip delay="420">
+  <ui-tooltip-trigger><slot /></ui-tooltip-trigger>
+  <ui-tooltip-content
+    hidden
+    side={side}
+    side-offset="7"
+    class="max-w-[calc(100vw-2rem)] rounded-field bg-ink px-3 py-2 text-sm font-medium text-paper shadow-choice"
+  >
+    {text}
+  </ui-tooltip-content>
+</ui-tooltip>

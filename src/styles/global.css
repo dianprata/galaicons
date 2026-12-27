@@ -1,0 +1,58 @@
+/* SDK display defaults must come before our component and utility classes. */
+@layer theme, base, ui-sdk, components, utilities;
+@import 'tailwindcss' source('../');
+@import './theme.css';
+@import './components.css';
+@import './motion.css';
+@import './overlays.css';
+@import './indicators.css';
+
+@font-face {
+  font-family: Figtree;
+  src: url(/fonts/figtree.woff2) format('woff2');
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Bricolage;
+  src: url(/fonts/bricolage.woff2) format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink font-sans antialiased tabular-nums scroll-pt-5;
+  }
+  body {
+    @apply text-base;
+  }
+  :where(button, a, ui-select-item, ui-radio, ui-segmented-control-item) {
+    @apply cursor-pointer touch-manipulation;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-focus;
+  }
+  :where(input[type='search'])::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  ::selection {
+    @apply bg-selected text-ink;
+  }
+  kbd {
+    @apply inline-grid min-h-7 min-w-7 place-items-center rounded-md border border-line bg-quiet
+           font-sans text-sm leading-none font-medium text-muted;
+  }
+  @media (forced-colors: active) {
+    [role='radio'][aria-checked='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -3px;
+    }
+    button,
+    .action {
+      border: 1px solid ButtonText;
+    }
+  }
+}

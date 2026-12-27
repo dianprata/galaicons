@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'button'> {
+  variant?: 'primary' | 'secondary' | 'plain';
+  pendingLabel?: string;
+}
+const {
+  variant = 'primary',
+  pendingLabel,
+  class: className,
+  type = 'button',
+  ...attributes
+} = Astro.props;
+const variants = { primary: 'action-primary', secondary: 'action-secondary', plain: 'action-plain' };
+---
+
+<ui-button pending-announcement={pendingLabel}>
+  <button
+    type={type}
+    class:list={[
+      'action data-pending:cursor-progress data-pending:opacity-70',
+      variants[variant],
+      className,
+    ]}
+    {...attributes}><slot /></button
+  >
+</ui-button>

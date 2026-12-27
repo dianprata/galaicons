@@ -1,0 +1,329 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { runInNewContext } from 'node:vm';
+import { icons } from '../src/index.mjs';
+import { featured, ordered } from '../src/lib/catalog.mjs';
+
+for (const dir of ['dist', 'offline']) {
+  const file = dir + '/index.html';
+  const source = readFileSync(file, 'utf8');
+  const html = source.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+
+  test('All icon links stay on the home page in ' + file, () => {
+    for (const route of ['catalog', 'katalog']) {
+      assert.equal(existsSync(resolve(dir, route, 'index.html')), false, route);
+    }
+    assert.doesNotMatch(html, /\shref="[^"]*\b(?:catalog|katalog)(?:[/?#"])/i);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+    assert.equal(new Set(ids).size, ids.length, 'Element IDs must be unique');
+    assert.ok(ids.includes('search') && ids.includes('tiles') && ids.includes('picks-title'));
+    const links = [...html.matchAll(/<a\b[^>]*\shref="#search"[^>]*>([\s\S]*?)<\/a>/g)];
+    assert.ok(links.some(([, body]) => body.includes('Browse icons')));
+    assert.ok(links.some(([, body]) => body.includes('View all ' + icons.length + ' icons')));
+  });
+
+  test('Featured icons use the same cards as the full library in ' + file, () => {
+    const picks = [...html.matchAll(
+      /<div\b[^>]*\sdata-pick="(\d+)"[^>]*>\s*<ui-dialog-trigger\b[^>]*\spayload="([^"]+)"/g,
+    )];
+    assert.deepEqual(
+      picks.map(([, rank, id]) => [Number(rank), id]).sort(([a], [b]) => a - b),
+      featured.map(({ id }, index) => [index + 1, id]),
+    );
+  });
+
+  test('Theme choices and first paint in ' + file, () => {
+    const head = source.slice(0, source.indexOf('</head>'));
+    assert.match(head, /<html[^>]+data-color-scheme="system"/);
+    const boot = [...head.matchAll(/<script>([\s\S]*?)<\/script>/g)].find((match) =>
+      match[1].includes('galaicons.theme'),
+    );
+    assert.ok(boot, 'Theme initialization must run before the page body');
+    const menu = html.match(/<ui-select [^>]*id="theme"[^>]*>([\s\S]*?)<\/ui-select>/);
+    assert.ok(menu);
+    assert.deepEqual(
+      [...menu[1].matchAll(/<ui-select-item [^>]*value="([^"]+)"[^>]*label="([^"]+)"/g)].map(
+        ([, value, label]) => [value, label],
+      ),
+      [
+        ['light', 'Light'],
+        ['dark', 'Dark'],
+        ['system', 'System'],
+      ],
+    );
+
+    for (const saved of ['dark', 'light', 'system', null, 'unknown', 'blocked']) {
+      const attrs = {};
+      runInNewContext(boot[1], {
+        document: { documentElement: { setAttribute: (key, value) => (attrs[key] = value) } },
+        window: {},
+        localStorage: {
+          getItem(key) {
+            if (saved === 'blocked') throw new Error('Storage unavailable');
+            return key === 'galaicons.theme' ? saved : null;
+          },
+        },
+      });
+      const expected = saved === 'light' || saved === 'dark' ? saved : 'system';
+      assert.equal(attrs['data-color-scheme'], expected);
+    }
+  });
+
+  test('English controls and bilingual search guidance in ' + file, () => {
+    assert.ok(/<html\s+lang="en"/.test(html));
+    assert.ok(html.includes('aria-label="Main navigation"'));
+    assert.ok(html.includes('aria-label="Close preview"'));
+    assert.ok(html.includes('aria-label="SVG code"'));
+    assert.ok(html.includes('English or Indonesian'));
+    assert.ok(html.includes('lang="id">rumah</span>'));
+    assert.ok(html.includes('id="search"'));
+    assert.ok(html.includes('placeholder="Search in English or Indonesian"'));
+    assert.ok(html.includes('No icons found'));
+    assert.ok(
+      !/\b(?:ikon|unduh|salin|panduan|pratinjau|ukuran|warna|ketebalan|opasitas|tutup|pencarian|kategori)\b/i.test(
+        html,
+      ),
+    );
+  });
+
+  test('Static icon order and available variants in ' + file, () => {
+    const keys = [...html.matchAll(/\sdata-id="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(
+      keys,
+      ordered.map((i) => i.id),
+    );
+    assert.equal(new Set(keys).size, ordered.length);
+    assert.ok(keys.every((key) => icons.some((i) => i.id === key)));
+    assert.equal(keys.length, icons.length);
+    assert.equal((html.match(/data-style="(outline|solid|two-tone)"/g) || []).length, 6);
+    assert.match(html, /id="detail"/);
+    assert.match(html, /id="copy"/);
+    assert.equal((html.match(/<ui-segmented-control\s/g) || []).length, 3);
+    assert.equal((html.match(/<ui-dialog\s/g) || []).length, 3);
+    assert.match(html, /<ui-collapsible\s/);
+    assert.match(html, /<ui-radio-group\s/);
+  });
+
+  test('SDK triggers open exactly the displayed icons in ' + file, () => {
+    const triggers = [
+      ...html.matchAll(
+        /<ui-dialog-trigger\b[^>]*for="detail"[^>]*payload="([^"]+)"[^>]*>\s*<button\b[^>]*data-id="([^"]+)"/g,
+      ),
+    ];
+    assert.deepEqual(
+      triggers.map(([, payload, id]) => [payload, id]),
+      ordered.map(({ id }) => [id, id]),
+    );
+  });
+
+  test('Navigation and icon feedback are present in ' + file, () => {
+    const header = html.match(/<header\b[^>]*data-astro-transition-scope="([^"]+)"/);
+    assert.ok(header, 'The navigation remains separate from the moving content');
+    const navRule = source.split(`[data-astro-transition-scope="${header[1]}"]`)[1]?.split('}')[0];
+    assert.match(navRule, /view-transition-name:\s*gala-nav\b/);
+    const segments = [
+      ...html.matchAll(/<ui-segmented-control\s[^>]*>([\s\S]*?)<\/ui-segmented-control>/g),
+    ];
+    assert.equal(segments.length, 3);
+    for (const [, group] of segments) {
+      assert.equal((group.match(/<ui-segmented-control-indicator\b/g) ?? []).length, 1);
+    }
+    const copy = html.match(/<button\b[^>]*\sid="copy"[^>]*>[\s\S]*?<\/button>/)?.[0];
+    assert.match(copy, /data-icon="copy"/);
+    assert.match(copy, /data-icon="check"/);
+    assert.doesNotMatch(copy, /data-copied/);
+  });
+
+  test('Shared controls use SDK components and native export links in ' + file, () => {
+    const count = (tag) => (html.match(new RegExp('<' + tag + '(?=[\\s>])', 'g')) ?? []).length;
+    for (const tag of ['ui-textarea', 'ui-toast-region', 'ui-toast']) {
+      assert.equal(count(tag), 1, tag);
+    }
+    for (const tag of [
+      'ui-collapsible',
+      'ui-color-picker',
+      'ui-color-picker-input',
+      'ui-popover',
+    ]) {
+      assert.equal(count(tag), 2, tag);
+    }
+    for (const tag of [
+      'ui-slider',
+      'ui-slider-value',
+      'ui-slider-control',
+      'ui-slider-track',
+      'ui-slider-indicator',
+      'ui-slider-thumb',
+    ]) {
+      assert.equal(count(tag), 4, tag);
+    }
+    assert.match(html, /<ui-slider [^>]*id="stroke"[^>]*default-value="1.8"/);
+    assert.match(html, /<ui-slider [^>]*id="opacity"[^>]*default-value="100"/);
+    const format = html.match(
+      /<ui-segmented-control [^>]*id="format"[^>]*>([\s\S]*?)<\/ui-segmented-control>/,
+    );
+    assert.match(format[0], /aria-labelledby="formatLabel"/);
+    assert.match(format[0], /default-value="svg"/);
+    assert.deepEqual(
+      [...format[1].matchAll(/<ui-segmented-control-item [^>]*value="([^"]+)"/g)].map((m) => m[1]),
+      ['svg', 'jsx', 'vue', 'astro', 'html'],
+    );
+    assert.equal(count('ui-field'), count('ui-field-label'));
+    assert.equal(count('ui-tooltip'), 10);
+    assert.equal(count('ui-preferences'), 1);
+    assert.equal(count('ui-select'), 4);
+    assert.equal(count('select'), 0);
+    assert.match(
+      html,
+      /<ui-button[^>]*>\s*<button[^>]*id="resetIcon"[^>]*aria-label="Reset icon settings"/,
+    );
+    assert.equal((html.match(/id="resetIcon"/g) ?? []).length, 1);
+    assert.ok(/<ui-button[^>]*>\s*<button[^>]*id="copy"/.test(html));
+    assert.ok(/<a [^>]*id="download"[^>]*\bdownload\b/.test(html));
+    assert.ok(/<ui-textarea>\s*<textarea [^>]*\breadonly\b/.test(html));
+    assert.equal(count('ui-input'), 2);
+    for (const tag of ['ui-input-group', 'ui-input-clear']) assert.equal(count(tag), 1, tag);
+    assert.ok(/<ui-button[^>]*>\s*<button[^>]*id="reset"/.test(html));
+  });
+
+  test('Global and individual icon controls have separate IDs in ' + file, () => {
+    const panel = html.match(
+      /<ui-collapsible\b[^>]*id="customizer"[^>]*>([\s\S]*?)<\/ui-collapsible>/,
+    );
+    assert.ok(panel);
+    assert.match(
+      panel[1],
+      /<ui-collapsible-trigger\b[^>]*>\s*<button[^>]*aria-label="Customize all icons"/,
+    );
+    assert.match(panel[1], /<ui-collapsible-panel[^>]*keep-mounted[^>]*hidden/);
+    assert.match(panel[1], /id="resetGlobal"/);
+    for (const id of ['size', 'color', 'stroke', 'opacity']) {
+      assert.ok(panel[1].includes('id="global-' + id + '"'));
+      for (const prefix of ['', 'global-']) {
+        assert.equal(html.split('id="' + prefix + id + '"').length, 2);
+      }
+    }
+  });
+
+  test('Navigation and content share a centered page width in ' + file, () => {
+    const containers = [...html.matchAll(/<(header|main)\b[^>]*>\s*<div class="([^"]+)"/g)];
+    assert.deepEqual(containers.map((match) => match[1]), ['header', 'main']);
+    for (const [, tag, classes] of containers) {
+      const tokens = classes.split(/\s+/);
+      for (const token of ['w-full', 'mx-auto', 'max-w-page']) {
+        assert.ok(tokens.includes(token), `${dir} ${tag} should use ${token}`);
+      }
+    }
+  });
+
+  test('Sticky controls follow the home page banner in ' + file, () => {
+    assert.doesNotMatch(html, /<html\b[^>]*class="catalog-page"/);
+    assert.ok(html.includes('id="catalogControls"'));
+    // The banner scrolls away. The selection bar and sidebar stay outside the top controls.
+    const start = html.indexOf('id="catalogControls"');
+    const end = html.indexOf('id="selectionBar"');
+    const controls = html.slice(start, end);
+    assert.match(html.slice(0, start), /<header\b[\s\S]*<h1\b/);
+    for (const id of [
+      'search',
+      'mainstyles',
+      'customize',
+      'browse',
+      'favorites',
+      'openCollections',
+    ])
+      assert.ok(controls.includes(`id="${id}"`), id);
+    assert.match(
+      html.slice(end),
+      /<aside\b[\s\S]*id="filters"[\s\S]*<\/aside>\s*<section id="results"/,
+    );
+  });
+
+  test('Library controls are available in ' + file, () => {
+    for (const id of [
+      'previewFavorite',
+      'collections',
+      'collectionName',
+      'newCollection',
+      'collectionError',
+    ]) {
+      assert.ok(html.includes(`id="${id}"`), id);
+    }
+    const labels = [...html.matchAll(/aria-label="Favorite ([a-z0-9-]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(
+      labels,
+      ordered.map((item) => item.id),
+    );
+    for (const id of [
+      'favorites',
+      'openCollections',
+      'selectionMode',
+      'selectionBar',
+      'selectAll',
+      'saveSelection',
+      'exportSelection',
+    ]) {
+      assert.equal(html.includes(`id="${id}"`), true, id);
+    }
+  });
+}
+
+test('Offline page has portable links and embedded assets', () => {
+  const page = resolve('offline', 'index.html');
+  const html = readFileSync(page, 'utf8');
+  assert.match(html, /id="resetIcon"/);
+  assert.doesNotMatch(html, /<script[^>]+\bsrc=|<link[^>]+rel="stylesheet"/i);
+  assert.match(html, /<script type="module">[\s\S]+<\/script>/);
+  assert.doesNotMatch(html, /\bimport\s*\(|\bfrom\s*["'`][./]/);
+  assert.match(html, /data:font\/woff2;base64,/);
+  const links = [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(links.includes('index.html') && links.includes('galaicons-svg.zip'));
+  for (const href of links.filter((x) => !x.startsWith('#'))) {
+    assert.doesNotMatch(href, /^(\/|\w+:)/);
+    assert.ok(statSync(resolve(dirname(page), href.split(/[?#]/)[0])).isFile());
+  }
+  assert.deepEqual(
+    readFileSync('offline/galaicons-svg.zip'),
+    readFileSync('dist/galaicons-svg.zip'),
+  );
+});
+
+test('Only featured cards wait for visibility, and only if motion is available', () => {
+  const html = readFileSync('dist/index.html', 'utf8');
+  const reveal = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(([, code]) => code.includes('IntersectionObserver'))?.[1];
+  assert.ok(reveal);
+  for (const motion of [true, false]) {
+    const observed = [];
+    class Observer {
+      observe(card) { observed.push(card); }
+    }
+    const cards = featured.map(() => ({
+      setAttribute(key) { this[key] = true; },
+    }));
+    runInNewContext(reveal, {
+      window: { IntersectionObserver: Observer },
+      IntersectionObserver: Observer,
+      document: {
+        querySelectorAll(selector) {
+          assert.match(selector, /\[data-pick\]/);
+          return cards;
+        },
+      },
+      matchMedia: (query) => ({ matches: query.includes('no-preference') === motion }),
+    });
+    assert.equal(observed.length, motion ? cards.length : 0);
+    assert.ok(cards.every((card) => Boolean(card['data-waiting']) === motion));
+  }
+  runInNewContext(reveal, { window: {} });
+});
+
+test('Offline and hosted pages include the same component and stylesheet licenses', () => {
+  for (const id of ['ui-sdk', 'tailwindcss']) {
+    const path = 'licenses/LICENSE-' + id + '.txt';
+    assert.deepEqual(readFileSync('offline/' + path), readFileSync('dist/' + path));
+    assert.deepEqual(readFileSync('dist/' + path), readFileSync('public/' + path));
+  }
+});

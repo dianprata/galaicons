@@ -1,0 +1,178 @@
+---
+import ButtonLink from '../ui/ButtonLink.astro';
+import Glyph from '../ui/Glyph.astro';
+import hero from '../../assets/hero.svg?raw';
+import { icons } from '../../index.mjs';
+---
+
+<section
+  aria-labelledby="title"
+  class="hero banner grid items-center gap-4.25 rounded-[1.1875rem] min-[701px]:grid-cols-[48fr_52fr] min-[701px]:gap-0 min-[701px]:rounded-hero"
+>
+  <div
+    class="pitch relative z-1 text-center min-[701px]:pt-1.5 min-[701px]:pb-2.75 min-[701px]:text-left"
+  >
+    <h1
+      id="title"
+      class="font-display text-[clamp(2.5rem,13vw,4.42rem)] leading-[.98] font-[790] tracking-[-.045em] text-balance text-ink
+             min-[701px]:text-[clamp(3rem,6.75vw,3.66rem)] min-[701px]:leading-[.95] min-[851px]:text-[calc(clamp(3.75rem,6.95vw,6.125rem)*var(--ui-scale))]"
+    >
+      <span class="block">One icon,</span>
+      <span class="block text-brand"
+        >three <span class="relative"
+          >styles<svg
+            class="absolute -bottom-[.135em] left-[2%] -z-1 w-[103%] -rotate-1 text-mint dark:opacity-50"
+            viewBox="0 0 222 23"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M3 16C51 0 166 -7 218 11Q226 14 217 15C133 6 62 11 6 22Q-1 24 3 16Z"></path>
+          </svg></span
+        >.</span
+      >
+    </h1>
+    <p
+      class="mx-auto mt-5.75 mb-5 max-w-[35ch] text-[clamp(.95rem,3.42vw,1.04rem)] leading-normal font-[475] text-balance text-hero-copy
+             min-[701px]:mx-0 min-[701px]:mt-[clamp(25px,2.3vw,34px)] min-[701px]:mb-[clamp(22px,1.8vw,29px)] min-[701px]:max-w-[34ch] min-[701px]:text-[.96rem]
+             min-[851px]:text-[calc(clamp(1.06rem,1.42vw,1.28rem)*var(--ui-scale))] min-[1041px]:max-w-[39ch]"
+    >
+      Choose from {icons.length} icons for websites and apps. Customize the size and color, then copy the
+      code or download the SVG.
+    </p>
+    <ButtonLink
+      href="#search"
+      class="explore min-h-12.25 gap-4.5 rounded-control px-4.75 py-3 text-[.95rem] font-[670]
+             min-[851px]:min-h-13.75 min-[851px]:px-5.75 min-[851px]:py-3.75 min-[851px]:text-[1rem]"
+    >
+      Browse icons <Glyph name="arrow-right" class="size-5.75" />
+    </ButtonLink>
+  </div>
+  <Fragment set:html={hero} />
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(27px, 3.15vw, 49px);
+    padding-inline: clamp(36px, 4.65vw, 69px) clamp(27px, 2.8vw, 47px);
+  }
+
+  .hero::before {
+    mask-image: linear-gradient(106deg, transparent 26%, #000b 85%);
+  }
+
+  .hero > :global(.hero-art) {
+    display: block;
+    width: 100%;
+    max-width: min(42vw, 35rem);
+    justify-self: center;
+  }
+
+  @media (max-width: 1040px) {
+    .hero {
+      padding: 32px 22px 32px 38px;
+    }
+  }
+
+  @media (max-width: 850px) {
+    .hero {
+      padding-inline: 28px 14px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .hero {
+      padding: clamp(26px, 5.7vw, 36px) 17px 13px;
+    }
+    .hero::before {
+      mask-image: linear-gradient(transparent 33%, #000b 88%);
+    }
+    .hero > :global(.hero-art) {
+      max-width: min(95%, 347px);
+      margin-inline: auto;
+    }
+  }
+
+  @keyframes title-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.15em);
+    }
+  }
+
+  @keyframes draw-stroke {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes art-in {
+    0% {
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(-3px) scale(1.01);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes blink {
+    0%, 96%, 100% {
+      transform: scaleY(1);
+    }
+    98% {
+      transform: scaleY(0.1);
+    }
+  }
+
+  @keyframes float-sticker {
+    50% {
+      translate: 0 var(--lift);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #title > span {
+      animation: title-in 450ms var(--motion-out) backwards;
+    }
+    #title > span + span {
+      animation-delay: var(--motion-instant);
+    }
+    #title svg {
+      animation: draw-stroke var(--motion-expressive) var(--motion-in-out) var(--motion-smooth) backwards;
+    }
+    .hero > :global(.hero-art) {
+      animation: art-in 550ms ease-out backwards;
+    }
+    .hero :global(.mascot-eyes) {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 5s ease-in-out -3s infinite;
+    }
+    /* Independent translate keeps each sticker's SVG rotation and scale intact. */
+    .hero :global(.star-sticker) {
+      --lift: -7px;
+      animation: float-sticker 5s ease-in-out infinite;
+    }
+    .hero :global(.heart-sticker) {
+      --lift: 6px;
+      animation: float-sticker 6s ease-in-out infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .explore > :global([data-icon]) {
+      transition: transform var(--motion-detail) var(--motion-out);
+    }
+    .explore:hover > :global([data-icon]) {
+      transform: translateX(4px);
+    }
+  }
+</style>

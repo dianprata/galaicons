@@ -1,0 +1,27 @@
+---
+interface Props {
+  label: string;
+  align?: 'start' | 'center' | 'end';
+  class?: string;
+}
+
+const { label, align = 'center', class: panelClass } = Astro.props;
+---
+
+<ui-popover>
+  <ui-popover-trigger><slot name="trigger" /></ui-popover-trigger>
+  <ui-popover-content
+    hidden
+    keep-mounted
+    align={align}
+    side-offset="8"
+    collision-padding="12"
+    class:list={[
+      'max-h-[var(--available-height)] max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-control border border-line bg-surface p-4 text-ink shadow-panel',
+      panelClass,
+    ]}
+  >
+    <ui-popover-title class="sr-only">{label}</ui-popover-title>
+    <slot />
+  </ui-popover-content>
+</ui-popover>

@@ -1,0 +1,110 @@
+/* The SDK keeps each surface mounted through data-ending-style, then hides it. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(html:not([data-keyboard])) {
+      :is(ui-dialog-content, ui-select-content, ui-popover-content) {
+        transition-property: opacity, scale;
+        transition-duration: var(--motion-detail);
+        transition-timing-function: var(--motion-out);
+
+        &:is([data-starting-style], [data-ending-style]) {
+          opacity: 0;
+          scale: 0.96;
+        }
+        &[data-ending-style] {
+          transition-duration: var(--motion-hover);
+        }
+      }
+
+      :is(ui-select-content, ui-popover-content) {
+        transform-origin: var(--transform-origin, center);
+      }
+      ui-select-content {
+        transition-duration: var(--motion-menu);
+      }
+      ui-dialog-content {
+        transition-duration: var(--motion-panel);
+
+        &[data-ending-style] {
+          transition-duration: var(--motion-fast);
+        }
+        &::backdrop {
+          transition: opacity var(--motion-detail) ease;
+        }
+        &:is([data-starting-style], [data-ending-style])::backdrop {
+          opacity: 0;
+        }
+        &[data-ending-style]::backdrop {
+          transition-duration: var(--motion-fast);
+        }
+      }
+
+      /* Follow the actual placement after collision detection. Neighbouring
+         tooltips opened by the SDK's instant group need no entrance delay. */
+      ui-tooltip-content:not([data-instant]) {
+        transition: opacity var(--motion-hover) ease, translate var(--motion-hover) var(--motion-out);
+
+        &:is([data-starting-style], [data-ending-style]) {
+          opacity: 0;
+          &[data-side='top'] { translate: 0 3px; }
+          &[data-side='bottom'] { translate: 0 -3px; }
+          &[data-side='left'] { translate: 3px 0; }
+          &[data-side='right'] { translate: -3px 0; }
+        }
+      }
+
+      ui-toast {
+        transition: opacity var(--motion-normal) ease, translate var(--motion-normal) var(--motion-out);
+
+        &:is([data-starting-style], [data-ending-style]) {
+          opacity: 0;
+          translate: 0 -0.625rem;
+        }
+        &[data-ending-style] {
+          transition-duration: var(--motion-fast);
+        }
+        /* A swipe already positions the toast. Fade from the release point. */
+        &:is([data-swiping], [data-swipe-direction]) {
+          translate: var(--toast-swipe-x, 0px) var(--toast-swipe-y, 0px);
+        }
+        &[data-swiping] {
+          transition: none;
+        }
+      }
+
+      /* Animate the measured height, not a fixed maximum. The SDK restores
+         auto afterwards, so the controls can wrap and the textarea can resize. */
+      ui-collapsible-panel:not([hidden]) {
+        display: flow-root;
+        overflow: clip;
+        height: var(--collapsible-panel-height, auto);
+        transition: height var(--motion-normal) var(--motion-out), opacity var(--motion-fast) ease;
+
+        &:is([data-starting-style], [data-ending-style]) {
+          height: 0;
+          opacity: 0;
+        }
+        &:focus-within {
+          overflow: visible;
+        }
+      }
+      #customizer > ui-collapsible-panel {
+        transition-duration: var(--motion-panel), var(--motion-detail);
+      }
+      /* On short screens the preview shrinks to make room for Show code. */
+      #preview {
+        transition: height var(--motion-normal) var(--motion-out);
+      }
+      #preview > svg {
+        transition: width var(--motion-normal) var(--motion-out);
+      }
+      /* Reset the last icon's code view before revealing a new one. */
+      ui-dialog-content[data-starting-style] :is(ui-collapsible-panel, #preview, #preview > svg) {
+        transition: none;
+      }
+      :is(ui-collapsible-trigger, ui-select-trigger) :is([data-icon='chevron-down'], [data-icon='chevron-right']) {
+        transition: rotate var(--motion-detail) var(--motion-out);
+      }
+    }
+  }
+}

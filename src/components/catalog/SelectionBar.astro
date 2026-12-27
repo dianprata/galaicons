@@ -1,0 +1,68 @@
+---
+import Button from '../ui/Button.astro';
+import IconButton from '../ui/IconButton.astro';
+import Glyph from '../ui/Glyph.astro';
+---
+
+<div
+  id="selectionBar"
+  hidden
+  role="group"
+  aria-label="Selected icons"
+  class="fixed z-10 inset-x-0 bottom-[max(.75rem,env(safe-area-inset-bottom))] mx-auto flex w-[calc(100%-1.5rem)] max-w-lg flex-col items-stretch
+         rounded-[1.25rem] border border-line bg-surface p-2.5 shadow-panel min-[780px]:w-fit min-[780px]:max-w-[calc(100%-2rem)] min-[780px]:flex-row min-[780px]:items-center min-[780px]:gap-4"
+>
+  <div class="flex flex-1 items-center gap-2 ps-1.5 sm:gap-3">
+    <div class="me-auto whitespace-nowrap sm:me-1.5" role="status" aria-atomic="true">
+      <strong id="selectionCount" class="block text-sm leading-tight sm:text-base"></strong>
+      <span id="selectionStyle" class="block text-xs text-muted sm:text-sm"></span>
+    </div>
+    <Button variant="plain" id="selectAll" class="px-1.5 text-sm text-accent sm:px-2">Select all</Button
+    >
+    <Button variant="plain" id="clearSelection" class="px-1.5 text-sm text-muted sm:px-2">Clear</Button>
+    <ui-button>
+      <IconButton
+        label="Exit selection"
+        id="exitSelection"
+        icon="close"
+        class="hover:bg-quiet min-[780px]:hidden"
+      />
+    </ui-button>
+  </div>
+  <div class="flex items-stretch gap-2 max-[780px]:mt-2">
+    <ui-dialog-trigger for="collections" payload="selection">
+      <button
+        type="button"
+        id="saveSelection"
+        class="action action-secondary flex-auto gap-1.5 px-2 text-sm sm:px-3.5"
+      >
+        <Glyph name="folder-plus" class="size-4.5 max-[370px]:hidden" /> Save to collection
+      </button>
+    </ui-dialog-trigger>
+    <Button id="exportSelection" class="flex-auto gap-1.5 px-2 text-sm sm:px-4">
+      <Glyph name="download" class="size-4.5 max-[370px]:hidden" /> Export ZIP
+    </Button>
+    <ui-button>
+      <IconButton
+        label="Exit selection"
+        id="exitDesktop"
+        icon="close"
+        class="hover:bg-quiet max-[780px]:hidden"
+      />
+    </ui-button>
+  </div>
+</div>
+
+<style>
+  @reference "../../styles/global.css";
+  #selectionBar :global(button:disabled) {
+    @apply cursor-default opacity-55;
+  }
+  :global(html[data-selection]) {
+    --catalog-bottom: var(--selection-space);
+    scroll-padding-bottom: var(--selection-space);
+  }
+  :global(html[data-selection] #results) {
+    padding-bottom: calc(12.5 * var(--spacing) + var(--selection-space));
+  }
+</style>

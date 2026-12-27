@@ -1,0 +1,177 @@
+# galaicons
+
+[v0.1.0-beta.1](CHANGELOG.md) · 400 icons · 20 categories · 1,200 SVGs
+
+<img src="src/assets/hero.svg" width="176" align="right" alt="">
+
+Every icon comes in **Outline**, **Solid**, and **Two-tone**. Find one by name in English or Indonesian, customize it in the browser, and copy the code or download the SVG.
+
+[Quick start](#quick-start) · [Use an icon](#use-an-icon) · [Gallery](#gallery) · [Versioning](#versioning) · [Add icons](#add-icons)
+
+## Quick start
+
+Use Node.js 22.23.4 or later and npm 9.6.5 or later. Run these commands from the project root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL Astro prints. The home page is at `/`. Link directly to the full icon library with `/#search`.
+
+**Have the SVG files already?** Pick a file from [outline](icons/outline/), [solid](icons/solid/), or [two-tone](icons/two-tone/). You can use it directly without running Astro.
+
+### Build and preview
+
+```sh
+npm run verify
+npm run preview
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Regenerates the SVGs and starts Astro in development mode. |
+| `npm run build:icons` | Regenerates all three icon folders and the SVG archive. Run this after editing artwork while the dev server is running. |
+| `npm run check` | Checks the version records and runs Astro diagnostics. |
+| `npm run build` | Generates the icons, static site, and offline gallery. |
+| `npm test` | Tests the library, search, exports, and generated pages. Build first so the tests read current files. |
+| `npm run verify` | Runs the checks, build, and tests in that order. |
+| `npm run preview` | Serves the current static build locally. |
+
+### Build outputs
+
+- **Static site** · Serve the contents of `dist/` at the domain root. The host only needs to serve files.
+- **Offline gallery** · After building, open `offline/index.html` directly in a browser. Keep the entire `offline/` folder together for downloads and license files.
+- **SVG archive** · `galaicons-svg.zip` contains the SVG files grouped by style. The gallery is distributed separately.
+
+## Use an icon
+
+### SVG file
+
+Copy [download.svg](icons/outline/download.svg) to your site's assets folder. Use an empty `alt` when the adjacent text already names the action.
+
+```html
+<button type="button">
+  <img src="/assets/download.svg" width="24" height="24" alt="">
+  Download
+</button>
+```
+
+For an icon-only button, give the button an accessible name. Inline SVGs can inherit text color through `currentColor`. For an external image, pick a specific color before downloading.
+
+### JavaScript
+
+Import the local ES module from a file in the project root. `getIcon()` returns an SVG string. Use `names` and `styles` to discover valid inputs.
+
+```js
+import { getIcon, names, styles } from './src/index.mjs';
+
+const svg = getIcon('heart', 'two-tone', {
+  size: 32,
+  color: '#00734f',
+  strokeWidth: 2.1,
+  opacity: 0.8,
+});
+
+console.log(names.length, styles, svg);
+```
+
+| Argument | Default | Accepted values |
+| --- | --- | --- |
+| `id` | Required | An exact icon ID such as `heart` or `user-plus` |
+| `style` | `'outline'` | `'outline'`, `'solid'`, `'two-tone'` |
+| `options.size` | `24` | Integer from 1 through 4,096 px |
+| `options.color` | `'currentColor'` | `currentColor`, `#RGB`, or `#RRGGBB` |
+| `options.strokeWidth` | `1.8` | 0.5 to 3 on the 24 × 24 grid. Solid has no stroke. |
+| `options.opacity` | `1` | 0 to 1 for the entire icon, preserving Two-tone shading |
+
+Unknown IDs, unsupported styles, and out-of-range option values throw a `RangeError`.
+
+## Gallery
+
+### Find an icon
+
+Choose **Browse icons** or **View all** to expand the featured grid on the home page. Your chosen style stays active. Use a category to narrow the results. Try `home` or `rumah`, `coffee` or `kopi`, or mix languages with `pengguna invite` to find `user-plus`.
+
+| Shortcut | Action |
+| --- | --- |
+| `⌘ K` on macOS or `Ctrl K` on Windows | Expand the grid, focus search, and select any existing query. |
+| `Enter` in search | Open the first result or toggle it in selection mode. |
+| `Esc` | Close the active preview or exit selection mode. |
+
+Choose **Light**, **Dark**, or **System** in the header. The theme affects the interface. Exported files keep the chosen icon colors. Motion follows the device's reduced-motion setting. Search, keyboard navigation, and slider changes take effect immediately.
+
+### Customize and export
+
+**Customize** sets defaults for the grid, favorites, collections, new previews, and ZIP exports. The size presets are 16, 20, 24, 32, 48, 64, and 96 px. The grid scales previews to fit. Exports use the selected size.
+
+- **Auto** follows the interface color in the grid, preserves `currentColor` in ZIPs, and starts individual previews at `#172B26`.
+- **Reset** in the global panel restores 24 px, Auto, a 1.8 stroke width, and 100% opacity. The current style stays selected.
+- **Reset** inside a preview restores the global settings and catalog style. The chosen code format stays selected. Opening a different icon starts fresh.
+
+| To get | Choose |
+| --- | --- |
+| Code for one icon | Pick SVG, JSX, Vue, Astro, or HTML, then **Copy**. Use **Show code** for manual copying if clipboard access is blocked. |
+| One customized file | **Download SVG** in the preview, regardless of the code format. |
+| A set in one style | **Select** → pick icons → **Export ZIP**. Current global settings apply. |
+| All three styles | **Download all**. Reset global settings first for the original collection. |
+
+### Favorites and collections
+
+Use the heart on a card or preview to save a favorite. Use the folder button in a preview to add or remove an icon. Open **Collections** to browse, rename, or delete a collection. Deleting one leaves favorites and other collections intact.
+
+Selections persist across searches and filters, including picks outside the current results. **Select all** adds all matching icons. **Save to collection** stores the selection. **Clear** empties it and **Done** exits selection mode. To export just one collection, clear the selection, open the collection, and choose **Select all** → **Export ZIP**.
+
+The browser stores favorites, collections, theme, and global settings locally. No account is required. Clearing site data removes saved preferences. If storage is blocked, changes may last only for the current page. Browsers can isolate files opened from disk. Use the same local server address to keep access to your saved library.
+
+## Versioning
+
+The gallery and icon library share one [semantic version](package.json). Read it with `npm pkg get version`. See [CHANGELOG.md](CHANGELOG.md) for the release history.
+
+**During beta**, use `npm run version:beta` for both fixes and new features. It increments the last number, for example from `0.1.0-beta.1` to `0.1.0-beta.2`. The `0.1.0` part identifies the target release.
+
+1. Add user-facing changes under **Unreleased** in the changelog. Include migration instructions for breaking changes.
+2. Run `npm run verify`, then choose one version command for the intended release.
+3. Review the new entry, then run `npm run verify` again to build and test the new version.
+
+| Command | Use it for | Example |
+| --- | --- | --- |
+| `npm run version:beta` | Continue the current beta series | `0.1.0-beta.1` → `0.1.0-beta.2` |
+| `npm run version:patch` | Finish a beta series | `0.1.0-beta.2` → `0.1.0` |
+| `npm run version:patch` | Fix a released version | `0.1.0` → `0.1.1` |
+| `npm run version:minor` | Add icons or compatible features after beta | `0.1.0` → `0.2.0` |
+| `npm run version:major` | Declare the first stable API or introduce a later breaking change | `0.2.0` → `1.0.0` |
+
+npm updates `package.json` and `package-lock.json`. [The version script](tools/version.mjs) refreshes the README summary and moves pending notes under a dated heading with the new catalog counts. The commands leave Git history and tags untouched. Publishing and deployment are separate steps.
+
+The next build embeds the version in the `galaicons-version` meta tag on every hosted and offline page. You can check it in the page source without opening the project files.
+
+## Add icons
+
+1. Add a record in [src/sets/](src/sets/). Use a unique lowercase ID starting with a letter. Digits and hyphens are allowed after the first letter. Include English and Indonesian keywords.
+2. Draw on a 24 × 24 grid with about two units of padding. [The drawing helpers](src/draw.mjs) accept SVG path data. Outline uses round joins and caps, Solid uses filled paths with even-odd cutouts, and Two-tone adds a 22% fill beneath the outline.
+3. Register any new set in [src/index.mjs](src/index.mjs) by importing it and adding it to the `icons` array. Register new categories in `categories` with a label and a valid icon ID.
+4. Update the collection and per-category counts in [the icon tests](tests/icons.test.mjs). Run `npm run verify` and inspect the icon in all three styles, both themes, and a downloaded SVG.
+
+## Project map
+
+Astro renders a single static page. Tailwind CSS 4 supplies the design tokens and utilities. UI SDK Web Components from Vercel Labs handle interactive controls without a React runtime.
+
+| Path | Responsibility |
+| --- | --- |
+| [src/pages/](src/pages/) and [Layout.astro](src/layouts/Layout.astro) | Routes, shared navigation, page metadata, and initial theme |
+| [src/components/](src/components/) | UI components, site sections, and catalog controls |
+| [src/styles/](src/styles/) | Tokens in `theme.css`, base styles in `global.css`, shared controls in `components.css`, and transitions in `motion.css`, `overlays.css`, and `indicators.css` |
+| [src/assets/](src/assets/) | Logo and illustrations |
+| [src/lib/](src/lib/) | Search, favorites, collections, settings, code generation, and ZIP exports |
+| [src/scripts/](src/scripts/) | UI SDK registration, keyboard input, previews, and browser interactions |
+| [tools/](tools/) | SVG generation, archive creation, offline bundling, and version updates |
+
+Primary buttons use `bg-action`, `hover:bg-action-hover`, and `text-paper`. Change the shared tokens in `theme.css` for site-wide changes or `.action-primary` in `components.css` for buttons alone.
+
+Keep `@ui-sdk/web` and `@ui-sdk/core` on matching versions. After an upgrade, run `npm run verify` and check keyboard navigation, dialog dismissal, and offline downloads in a browser.
+
+## Third-party licenses
+
+- [Figtree](public/fonts/figtree-OFL.txt) and [Bricolage Grotesque](public/fonts/bricolage-OFL.txt) use the SIL Open Font License 1.1.
+- [UI SDK](public/licenses/LICENSE-ui-sdk.txt) uses Apache 2.0. [Tailwind CSS](public/licenses/LICENSE-tailwindcss.txt) uses MIT.

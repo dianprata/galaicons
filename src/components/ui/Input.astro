@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'input'>;
+const { class: className, ...attributes } = Astro.props;
+---
+
+<ui-input>
+  <input
+    {...attributes}
+    class:list={[
+      'w-full min-w-0 appearance-none bg-transparent py-2 placeholder:text-placeholder focus:outline-none',
+      className,
+    ]}
+  />
+</ui-input>

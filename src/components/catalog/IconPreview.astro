@@ -1,0 +1,151 @@
+---
+import Button from '../ui/Button.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
+import Collapsible from '../ui/Collapsible.astro';
+import IconSettings from './IconSettings.astro';
+import Glyph from '../ui/Glyph.astro';
+import IconButton from '../ui/IconButton.astro';
+import Tooltip from '../ui/Tooltip.astro';
+import Modal from '../ui/Modal.astro';
+import { formats } from '../../lib/icon-code.mjs';
+import StyleSwitch from '../ui/StyleSwitch.astro';
+import Textarea from '../ui/Textarea.astro';
+---
+
+<Modal id="detail" titleId="iconTitle" closeLabel="Close preview">
+  <Button
+    slot="actions"
+    id="resetIcon"
+    variant="plain"
+    aria-label="Reset icon settings"
+    class="min-h-[2.5rem] gap-1.5 px-2 py-2 text-sm text-accent disabled:cursor-default disabled:text-muted disabled:hover:bg-transparent"
+  >
+    <Glyph name="rotate-left" class="size-4" />Reset
+  </Button>
+  <div class="relative">
+    <div
+      id="preview"
+      aria-hidden="true"
+      class="mb-4 grid place-items-center rounded-control bg-preview data-light:bg-preview-dark"
+    >
+    </div>
+    <div class="absolute inset-x-2 top-2 flex justify-between">
+      <Tooltip text="Favorite">
+        <ui-toggle id="previewFavorite">
+          <IconButton
+            label="Favorite"
+            icon="heart"
+            class="bg-paper text-muted shadow-choice hover:text-accent aria-pressed:text-brand aria-pressed:[&_path]:fill-current"
+          />
+        </ui-toggle>
+      </Tooltip>
+      <Tooltip text="Save to collection">
+        <ui-dialog-trigger for="collections" payload="icon">
+          <IconButton
+            label="Save to collection"
+            icon="folder-plus"
+            class="bg-paper text-muted shadow-choice hover:text-accent"
+          />
+        </ui-dialog-trigger>
+      </Tooltip>
+    </div>
+  </div>
+  <StyleSwitch compact id="detailstyles" label="Preview style" />
+  <div class="settings mt-4 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-5">
+    <IconSettings />
+  </div>
+  <Collapsible id="code" label="Show code" expandedLabel="Hide code">
+    <span slot="heading" id="formatLabel" class="text-sm font-[620]">Code format</span>
+    <ui-segmented-control
+      slot="controls"
+      id="format"
+      aria-labelledby="formatLabel"
+      default-value="svg"
+      class="flex gap-0.5 rounded-control bg-subtle p-1"
+    >
+      <ui-segmented-control-indicator></ui-segmented-control-indicator>
+      {
+        Object.entries(formats).map(([value, label]) => (
+          <ui-segmented-control-item
+            value={value}
+            lang="en"
+            class="flex min-h-[2.5rem] min-w-0 flex-1 items-center justify-center rounded-field text-[.81rem] font-semibold text-muted select-none min-[391px]:text-sm data-unchecked:hover:bg-hover data-checked:bg-choice data-checked:font-[720] data-checked:text-accent data-checked:shadow-choice"
+          >
+            {label}
+          </ui-segmented-control-item>
+        ))
+      }
+    </ui-segmented-control>
+    <Textarea
+      id="source"
+      rows={4}
+      class="mt-2.5 scroll-mb-24"
+      aria-label="SVG code"
+      spellcheck="false"
+      readonly
+    />
+  </Collapsible>
+  <div
+    class="actions mt-4 flex flex-wrap gap-2 min-[391px]:gap-gutter [&_.action]:min-h-12 [&_.action]:flex-auto
+           max-[391px]:[&_.action]:text-sm min-[391px]:max-sm:[&_.action]:text-label
+           max-[351px]:[&_.action]:px-1.25 max-[351px]:[&_.action]:gap-1 max-[351px]:[&_[data-icon]]:size-4
+           min-[351px]:max-sm:[&_.action]:px-2 min-[351px]:max-[391px]:[&_.action]:gap-1.5"
+  >
+    <Button id="copy" pendingLabel="Copying code">
+      <span class="copy-mark grid">
+        <Glyph name="copy" class="col-start-1 row-start-1 size-5" />
+        <Glyph name="check" class="col-start-1 row-start-1 size-5" />
+      </span>
+      <span data-copy-label>Copy SVG</span>
+    </Button>
+    <ButtonLink variant="secondary" id="download" download
+      ><Glyph name="download" />Download SVG</ButtonLink
+    >
+  </div>
+</Modal>
+<style>
+  #copy:not([data-copied]) .copy-mark :global([data-icon="check"]),
+  #copy[data-copied] .copy-mark :global([data-icon="copy"]) {
+    opacity: 0;
+    scale: .8;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .copy-mark :global([data-icon]) {
+      transition: scale var(--motion-detail) var(--motion-out), opacity var(--motion-detail) ease;
+    }
+  }
+  #preview {
+    --preview-size: calc(min(20dvh, 170px) * var(--ui-scale));
+    --panel-height: var(--preview-size);
+    height: var(--panel-height);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-dots) 45%, transparent) 1px,
+      transparent 1.1px
+    );
+    background-size: calc(1rem * var(--ui-scale)) calc(1rem * var(--ui-scale));
+    background-position: center;
+  }
+  #preview :global(svg) {
+    width: calc(var(--panel-height) * var(--icon-scale));
+    height: auto;
+  }
+  div:has(~ #code[data-open]) > #preview {
+    --panel-height: clamp(76px, 100dvh - 40rem * var(--ui-scale), var(--preview-size));
+  }
+  @media (max-height: 42rem) {
+    #preview {
+      --panel-height: clamp(76px, 100dvh - 515px * var(--ui-scale), 125px * var(--ui-scale));
+      margin-bottom: 0.625rem;
+    }
+    .settings,
+    .actions {
+      margin-top: 0.625rem;
+      row-gap: 0.625rem;
+    }
+  }
+  @media (forced-colors: active) {
+    #preview {
+      background: Canvas;
+    }
+  }
+</style>

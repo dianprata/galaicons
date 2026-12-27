@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Glyph from './Glyph.astro';
+interface Props extends HTMLAttributes<'button'> {
+  icon: string;
+  label: string;
+  iconClass?: string;
+}
+const { icon, label, iconClass, class: className, ...attributes } = Astro.props;
+---
+
+<!-- The surrounding SDK trigger, close or clear part binds to this button directly. -->
+<button type="button" aria-label={label} class:list={['action action-icon', className]} {...attributes}>
+  <Glyph name={icon} class={iconClass} /><slot />
+</button>

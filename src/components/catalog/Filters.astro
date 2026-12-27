@@ -1,0 +1,58 @@
+---
+import Field from '../ui/Field.astro';
+import Glyph from '../ui/Glyph.astro';
+import Select from '../ui/Select.astro';
+import { groups, searchCatalog } from '../../lib/catalog.mjs';
+const { counts } = searchCatalog();
+const options = Object.entries(groups);
+---
+
+<aside
+  aria-label="Icon filters"
+  class="mb-3.5 featured:hidden catalog:mb-0 catalog:sticky catalog:top-(--catalog-top) catalog:overflow-y-auto catalog:[scrollbar-width:thin]"
+>
+  <ui-radio-group
+    id="filters"
+    aria-label="Category"
+    default-value="all"
+    class="isolate hidden gap-1.25 catalog:grid"
+  >
+    {
+      options.map(([key, [label, symbol]]) => (
+        <ui-radio
+          value={key}
+          data-group={key}
+          class="relative flex min-h-12 items-center gap-2.5 rounded-button px-2.5 py-2.5 text-base font-[550] text-muted select-none wide:gap-3 wide:px-3.5 focus-visible:-outline-offset-3 data-checked:font-[730] data-checked:text-accent data-unchecked:hover:bg-hover"
+        >
+          <>
+            <Glyph name={symbol} />
+            <span>{label}</span>
+          </>
+          <small class="ms-auto text-sm tabular-nums">{counts[key]}</small>
+        </ui-radio>
+      ))
+    }
+  </ui-radio-group>
+  <Field label="Category" hideLabel class="catalog:hidden">
+    <Select
+      id="mobilecategory"
+      value="all"
+      icon="filter"
+      class="min-h-target px-3.5 font-[620]"
+      options={options.map(([key, [label]]) => ({ value: key, label, count: counts[key] }))}
+    />
+  </Field>
+</aside>
+
+<style>
+  @reference "../../styles/global.css";
+  ui-radio[data-checked]::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -z-1 rounded-[inherit] bg-selected;
+  }
+  aside {
+    @variant catalog {
+      max-height: calc(100dvh - var(--catalog-top) - var(--catalog-bottom) - 1rem);
+    }
+  }
+</style>

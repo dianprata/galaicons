@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'div'> {
+  label: string;
+  hideLabel?: boolean;
+}
+const { label, hideLabel = false, class: className, ...attributes } = Astro.props;
+---
+
+<ui-field class:list={['flex min-w-0 flex-col gap-1.5', className]} {...attributes}>
+  <ui-field-label class:list={[hideLabel ? 'sr-only' : 'w-fit cursor-pointer text-sm font-[620]']}
+    >{label}</ui-field-label
+  >
+  <slot />
+</ui-field>

@@ -1,0 +1,28 @@
+---
+import Glyph from './Glyph.astro';
+interface Props {
+  id: string;
+  label: string;
+  expandedLabel?: string;
+}
+const { id, label, expandedLabel = label } = Astro.props;
+---
+
+<ui-collapsible id={id}>
+  <div class="mb-1 flex items-center justify-between gap-2">
+    <slot name="heading" />
+    <ui-collapsible-trigger>
+      <button
+        type="button"
+        aria-expanded="false"
+        class="group flex min-h-[2rem] items-center gap-1 text-sm font-[620] text-accent hover:underline aria-expanded:[&>[data-icon]]:rotate-90"
+      >
+        <Glyph name="chevron-right" class="size-4" />
+        <span class="group-aria-expanded:hidden">{label}</span>
+        <span class="hidden group-aria-expanded:inline">{expandedLabel}</span>
+      </button>
+    </ui-collapsible-trigger>
+  </div>
+  <slot name="controls" />
+  <ui-collapsible-panel keep-mounted hidden><slot /></ui-collapsible-panel>
+</ui-collapsible>

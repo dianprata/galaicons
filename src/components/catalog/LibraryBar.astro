@@ -1,0 +1,75 @@
+---
+import Button from '../ui/Button.astro';
+import Glyph from '../ui/Glyph.astro';
+import IconButton from '../ui/IconButton.astro';
+import Tooltip from '../ui/Tooltip.astro';
+---
+
+<div class="library pb-4 sm:pb-5 catalog:pb-3.5 featured:hidden">
+  <div class="flex flex-wrap items-center justify-between gap-1 border-b border-line">
+    <div role="group" aria-label="Icon library" class="library-tabs flex gap-2 min-[370px]:gap-4 sm:gap-7">
+      <Button id="browse" variant="plain" class="library-link" aria-pressed="true">
+        <Glyph name="grid" class="size-4.5 max-[460px]:hidden" /> Browse
+      </Button>
+      <Button id="favorites" variant="plain" class="library-link" aria-pressed="false">
+        <Glyph name="heart" class="size-4.5 max-[460px]:hidden" /> Favorites
+        <span
+          id="favoriteCount"
+          hidden
+          class="rounded-full bg-subtle px-1.5 text-xs text-ink max-[540px]:hidden"></span>
+      </Button>
+      <ui-dialog-trigger for="collections" payload="browse">
+        <button type="button" class="action action-plain library-link" id="openCollections">
+          <Glyph name="folder" class="size-4.5 max-[460px]:hidden" /> Collections
+          <Glyph name="chevron-down" class="size-4 max-[460px]:hidden" />
+        </button>
+      </ui-dialog-trigger>
+    </div>
+    <ui-toggle id="selectionMode">
+      <button
+        type="button"
+        class="action action-secondary min-h-[2.5rem] gap-1.5 px-2 py-1.5 text-sm font-bold
+        aria-pressed:border-brand aria-pressed:bg-selected aria-pressed:text-accent sm:px-3.5"
+      >
+        <Glyph name="check-circle" class="size-4.5 max-[370px]:hidden" />
+        <span id="selectLabel">Select</span>
+      </button>
+    </ui-toggle>
+  </div>
+  <div
+    id="collectionInfo"
+    hidden
+    class="mt-3 flex items-center gap-2 rounded-control bg-subtle p-2 ps-3.5"
+  >
+    <Glyph name="folder-open" class="size-5 text-brand" />
+    <h2 id="collectionTitle" dir="auto" class="me-auto min-w-0 text-start font-semibold wrap-anywhere">
+    </h2>
+    <Tooltip text="Rename collection">
+      <ui-dialog-trigger for="collections" payload="rename">
+        <IconButton label="Rename collection" icon="edit" class="bg-paper hover:bg-hover" />
+      </ui-dialog-trigger>
+    </Tooltip>
+    <Tooltip text="Delete collection">
+      <ui-dialog-trigger for="collections" payload="delete">
+        <IconButton
+          label="Delete collection"
+          icon="trash"
+          class="bg-paper text-danger hover:bg-hover"
+        />
+      </ui-dialog-trigger>
+    </Tooltip>
+  </div>
+</div>
+
+<style>
+  @reference "../../styles/global.css";
+  .library :global(.library-link) {
+    @apply relative min-h-13 gap-1.5 rounded-none px-0 text-[.82rem] font-semibold text-muted
+      hover:bg-transparent hover:text-ink aria-pressed:text-accent data-active:text-accent
+      min-[370px]:text-sm sm:min-h-14 sm:gap-2 sm:text-base;
+  }
+  .library :global(.library-link:is([aria-pressed='true'], [data-active]))::after {
+    content: '';
+    @apply absolute -bottom-px inset-x-0 h-[3px] rounded-full bg-brand;
+  }
+</style>

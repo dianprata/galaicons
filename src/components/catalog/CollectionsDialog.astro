@@ -1,0 +1,64 @@
+---
+import Button from '../ui/Button.astro';
+import Modal from '../ui/Modal.astro';
+import Glyph from '../ui/Glyph.astro';
+import Field from '../ui/Field.astro';
+import Input from '../ui/Input.astro';
+---
+
+<Modal id="collections" title="Collections" titleId="collectionsTitle" closeLabel="Close collections">
+  <div id="collectionPicker">
+    <p id="collectionNote" class="mb-4 text-sm text-muted">Saved in this browser on this device.</p>
+    <Button
+      id="newCollection"
+      variant="secondary"
+      class="w-full border-dashed border-brand bg-tint text-accent hover:bg-selected"
+    >
+      <Glyph name="plus" />New collection
+    </Button>
+    <div id="collectionList" class="mt-3 grid gap-1.5 empty:mt-0"></div>
+    <template id="collectionRow">
+      <Button variant="plain" class="w-full min-w-0 gap-3 px-2 text-left whitespace-normal">
+        <span class="grid size-10 shrink-0 place-items-center rounded-field bg-subtle text-accent"
+          ><Glyph name="folder" /></span
+        >
+        <span class="me-auto min-w-0">
+          <bdi data-title class="block wrap-anywhere"></bdi>
+          <small data-total class="block text-sm font-medium text-muted"></small>
+        </span>
+        <span data-operation class="shrink-0 text-sm font-bold text-accent"></span>
+        <Glyph name="chevron-right" class="size-4 text-muted" />
+      </Button>
+    </template>
+  </div>
+  <form id="collectionEditor" hidden novalidate>
+    <Field label="Collection name">
+      <div class="field py-0">
+        <Input
+          id="collectionName"
+          type="text"
+          autocomplete="off"
+          maxlength="48"
+          required
+          placeholder="E-commerce"
+          aria-describedby="collectionError"
+        />
+      </div>
+    </Field>
+    <div class="mt-5 flex flex-wrap justify-end gap-2">
+      <Button id="cancelEditor" variant="plain">Cancel</Button>
+      <Button id="commitCollection" type="submit">Create</Button>
+    </div>
+  </form>
+  <div id="deletePrompt" hidden>
+    <p class="text-muted wrap-anywhere">
+      Delete “<bdi id="deleteName" class="font-semibold text-ink"></bdi>” from this browser? The icons
+      will stay in the library and other collections.
+    </p>
+    <div class="mt-5 flex flex-wrap justify-end gap-2">
+      <Button variant="secondary" id="cancelDelete">Cancel</Button>
+      <Button id="confirmDelete" class="bg-danger hover:bg-danger/90">Delete collection</Button>
+    </div>
+  </div>
+  <p id="collectionError" role="alert" class="mt-3 text-sm font-semibold text-danger empty:mt-0"></p>
+</Modal>

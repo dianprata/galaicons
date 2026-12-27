@@ -1,0 +1,129 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { getIcon, icons, names, styles, categories } from '../src/index.mjs';
+import { pack } from '../tools/pack.mjs';
+
+test('Catalog IDs, categories and search keywords', () => {
+  assert.equal(icons.length, 400);
+  assert.equal(new Set(names).size, icons.length);
+  assert.deepEqual(styles, ['outline', 'solid', 'two-tone']);
+  assert.equal(Object.keys(categories).length, 20);
+  for (const [group, [label, symbol]] of Object.entries(categories)) {
+    assert.ok(label && names.includes(symbol));
+    assert.equal(icons.filter((record) => record.group === group).length, 20, group);
+  }
+  for (const record of icons) {
+    assert.match(record.id, /^[a-z][a-z0-9-]*$/);
+    assert.ok(record.keywords.trim() && categories[record.group]);
+    for (const field of ['outline', 'solid', 'tone', 'ink']) {
+      const paths = [record[field]].flat().filter(Boolean);
+      if (field !== 'ink') assert.ok(paths.length, record.id + ' ' + field);
+      for (const d of paths) {
+        assert.match(d, /^[Mm][MmLlVvHhCcSsTtQqAaZz0-9, .+-]+$/, record.id + ' ' + field);
+      }
+    }
+  }
+  assert.match(icons.find((i) => i.id === 'home').keywords, /rumah/);
+  assert.match(icons.find((i) => i.id === 'cart').keywords, /keranjang/);
+});
+
+test('All SVGs correspond to the source and have distinct variants', () => {
+  const variants = new Set();
+  for (const style of styles) {
+    const dir = join('icons', style);
+    const files = readdirSync(dir)
+      .filter((file) => file.endsWith('.svg'))
+      .sort();
+    assert.deepEqual(files, names.map((id) => id + '.svg').sort());
+    for (const name of names) {
+      const path = join(dir, name + '.svg');
+      const xml = getIcon(name, style);
+      assert.equal(readFileSync(path, 'utf8'), xml + '\n', path);
+      assert.match(xml, /viewBox="0 0 24 24"/);
+      assert.ok(xml.includes('currentColor'));
+      assert.equal(xml.includes('stroke-width="1.8"'), style !== 'solid');
+      assert.equal(xml.includes('fill-opacity=".22"'), style === 'two-tone');
+      variants.add(xml);
+    }
+  }
+  assert.equal(variants.size, icons.length * styles.length);
+});
+
+test('The standalone archive contains all SVGs from the source', () => {
+  const expected = new Map();
+  for (const style of styles) {
+    for (const name of names) {
+      expected.set(style + '/' + name + '.svg', getIcon(name, style) + '\n');
+    }
+  }
+  const zip = readFileSync('galaicons-svg.zip');
+  assert.equal(zip.readUInt32LE(zip.length - 22), 0x06054b50);
+  assert.equal(zip.readUInt16LE(zip.length - 12), expected.size);
+  assert.ok(zip.equals(pack(expected)), 'The root archive differs from the SVG sources');
+});
+
+test('The Astro download matches the standalone archive byte for byte', () => {
+  const zip = readFileSync('galaicons-svg.zip');
+  assert.ok(zip.equals(readFileSync('dist/galaicons-svg.zip')), 'The Astro download is stale');
+});
+
+test('SVG generation accepts sizes and safe colors', () => {
+  const mark = getIcon('home', 'two-tone', { size: 48, color: '#007a4e' });
+  assert.match(mark, /width="48" height="48"/);
+  assert.ok(mark.includes('#007a4e') && !mark.includes('currentColor'));
+  assert.throws(() => getIcon('missing'));
+  assert.throws(() => getIcon('star', 'flat'));
+  assert.throws(() => getIcon('star', 'solid', { size: -1 }));
+  assert.throws(() => getIcon('star', 'solid', { color: '" onclick="foo' }));
+});
+
+// Resolve links as a static host would, including relative links and CSS font URLs.
+const site = 'https://galaicons.test';
+function checkAsset(ref, base) {
+  if (!ref || ref.startsWith('#')) return;
+  const url = new URL(ref.replaceAll('&amp;', '&'), base);
+  if (url.origin !== site) return;
+  const pathname = decodeURIComponent(url.pathname);
+  let file = join('dist', pathname);
+  if (statSync(file, { throwIfNoEntry: false })?.isDirectory()) file = join(file, 'index.html');
+  const info = statSync(file, { throwIfNoEntry: false });
+  assert.ok(info?.isFile() && info.size, base.pathname + ' points to missing or empty ' + file);
+  if (file.endsWith('.css')) checkCss(readFileSync(file, 'utf8'), url);
+  return pathname;
+}
+
+function checkCss(css, base) {
+  assert.doesNotMatch(css, /FIGTREE_DATA|BRICOLAGE_DATA/);
+  for (const [, ref] of css.matchAll(/url\(\s*["']?([^"'()\s]+)["']?\s*\)/gi)) {
+    checkAsset(ref, base);
+  }
+}
+
+test('Astro renders static content and valid local links on the home page', () => {
+  const base = new URL('/', site);
+  const html = readFileSync('dist/index.html', 'utf8');
+  const markup = html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  for (const [, css] of markup.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) checkCss(css, base);
+  const page = markup.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+  assert.doesNotMatch(page, /\{\{\s*[\w.-]+\s*\}\}|FIGTREE_DATA|BRICOLAGE_DATA/);
+  assert.match(page, /<title\b[^>]*>\s*[^\s<]+/i);
+  assert.equal([...page.matchAll(/<h1\b/gi)].length, 1);
+  const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  assert.ok(main, 'The page must include main content');
+  const text = (value) =>
+    value
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  assert.ok(text(main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? ''), 'Empty heading');
+  assert.ok(text(main.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/i, '')), 'Only a heading was rendered');
+  const paths = new Set();
+  for (const [, ref] of markup.matchAll(/\s(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
+    paths.add(checkAsset(ref, base));
+  }
+  assert.ok(paths.has('/galaicons-svg.zip'), 'The home page must link to the ZIP download');
+  for (const [, ref] of html.matchAll(/<script\b[^>]*?\ssrc=["']([^"']+)["']/gi))
+    checkAsset(ref, base);
+});

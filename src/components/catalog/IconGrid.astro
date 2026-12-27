@@ -1,0 +1,182 @@
+---
+import Glyph from '../ui/Glyph.astro';
+import { featured, ordered } from '../../lib/catalog.mjs';
+
+const picks = new Map(featured.map(({ id }, position) => [id, position + 1]));
+---
+
+<div id="tiles" class="grid grid-cols-2 gap-2.25">
+  {
+    ordered.map(({ id }) => (
+      <div class="icon-card" data-pick={picks.get(id)}>
+        <ui-dialog-trigger for="detail" payload={id} class="contents">
+          <button
+            type="button"
+            class="tile"
+            data-id={id}
+            aria-haspopup="dialog"
+            aria-label={`Preview ${id} (Outline)`}
+          >
+            <Glyph name={id} />
+            <span lang="en" class="name">
+              {id}
+            </span>
+          </button>
+        </ui-dialog-trigger>
+        <ui-toggle>
+          <button type="button" class="card-tool" aria-label={`Favorite ${id}`}>
+            <Glyph name="heart" class="size-4" />
+            <span class="check" aria-hidden="true" />
+          </button>
+        </ui-toggle>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  @reference "../../styles/global.css";
+
+  /* Keep repeated utility lists out of the static HTML for every icon. */
+  .icon-card {
+    @apply relative grid min-w-0;
+  }
+  .card-tool {
+    @apply absolute top-0 end-0 grid size-[2rem] place-items-center rounded-field text-muted
+           hover:text-accent focus-visible:-outline-offset-2 aria-pressed:text-brand;
+  }
+  .card-tool[aria-pressed='true'] :global(path) {
+    fill: currentColor;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #tiles:not([data-selecting])
+      .icon-card:not(:hover, :focus-within)
+      .card-tool:not([aria-pressed='true']) {
+      opacity: 0;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .icon-card:is(:hover, :focus-within) .card-tool {
+      transition: opacity var(--motion-instant) ease;
+    }
+    .tile > :global([data-icon]) {
+      transition: scale var(--motion-fast) var(--motion-out);
+    }
+    .tile:hover > :global([data-icon]) {
+      scale: 1.085;
+    }
+  }
+  .check,
+  [data-selecting] .card-tool :global([data-icon]) {
+    display: none;
+  }
+  [data-selecting] .card-tool {
+    @apply inset-0 size-full rounded-control hover:bg-brand/5;
+  }
+  [data-selecting] .check {
+    @apply absolute top-2 end-2 grid size-4 place-items-center rounded-[5px] border-[1.5px] border-muted bg-paper;
+  }
+  [data-selecting] .card-tool[aria-pressed='true'] {
+    @apply border-2 border-brand bg-brand/5;
+  }
+  [data-selecting] .card-tool[aria-pressed='true'] .check {
+    @apply top-1.5 end-1.5 border-brand bg-brand text-paper;
+  }
+  [data-selecting] .card-tool[aria-pressed='true'] .check::after {
+    content: '';
+    @apply mb-0.5 h-2.5 w-1.5 rotate-45 border-e-2 border-b-2;
+  }
+  [data-selecting] .icon-card:has([aria-pressed='true']) .tile {
+    @apply bg-tint text-accent;
+  }
+  .tile {
+    @apply inline-flex min-w-0 flex-col items-center rounded-control border border-line bg-surface px-[3px] text-ink
+           hover:border-tint-border hover:bg-tint hover:text-accent focus-visible:bg-tint focus-visible:text-accent
+           motion-safe:transition-[scale] motion-safe:duration-(--motion-hover) motion-safe:active:scale-[.97];
+  }
+  /* Selection changes affect the entire grid. Animate the hovered tile only. */
+  .tile:is(:hover, :focus-visible) {
+    @apply motion-safe:transition-[scale,background-color,border-color];
+  }
+  /* Scale just the artwork. Names, favorites and selection controls keep their own colors. */
+  .tile > :global([data-icon]) {
+    position: relative;
+    color: var(--glyph-color, currentColor);
+    width: calc(var(--glyph-base, var(--spacing-glyph)) * var(--glyph-zoom, 1));
+    height: auto;
+    aspect-ratio: 1;
+    max-width: 78%;
+    line-height: 0;
+  }
+  :global([data-featured]) #tiles {
+    @apply @[321px]:grid-cols-3 @[461px]:grid-cols-4 @[461px]:gap-gutter @[920px]:grid-cols-8;
+    --glyph-base: calc(30px * var(--ui-scale));
+  }
+  @container (min-width: 626px) {
+    :global([data-featured]) #tiles {
+      --glyph-base: calc(36px * var(--ui-scale));
+    }
+  }
+  .tile :global(svg) {
+    position: relative;
+    opacity: var(--glyph-opacity, 1);
+  }
+  .tile :global(path[stroke-width]) {
+    stroke-width: var(--glyph-stroke, 1.8);
+  }
+  /* Preserve the chosen ink even if it matches the current theme. */
+  #tiles[data-light-ink] .tile > :global([data-icon])::before,
+  #tiles[data-dark-ink] .tile > :global([data-icon])::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: var(--radius-field);
+  }
+  #tiles[data-light-ink] .tile > :global([data-icon])::before {
+    background-color: light-dark(var(--color-ink), transparent);
+  }
+  #tiles[data-dark-ink] .tile > :global([data-icon])::before {
+    background-color: light-dark(transparent, var(--color-ink));
+  }
+  .name {
+    @apply leading-[1.27] font-[510] wrap-anywhere text-muted;
+  }
+  .tile:hover .name {
+    @apply text-inherit;
+  }
+
+  :global(html:not([data-featured])) #tiles {
+    @apply @[300px]:grid-cols-3 @[427px]:grid-cols-4 @[427px]:gap-gutter @[566px]:grid-cols-5
+           @[680px]:grid-cols-6 @[797px]:grid-cols-7 @[900px]:grid-cols-8 @[1010px]:grid-cols-9 @[1120px]:grid-cols-10;
+  }
+  :global(html:not([data-featured])) .tile > :global([data-icon]) {
+    @apply mt-1 @[427px]:mt-[clamp(4px,.9cqw,10px)];
+  }
+  :global(html:not([data-featured])) .tile {
+    @apply min-h-24.5 gap-2.75 pt-4 pb-3
+           @[427px]:min-h-[clamp(98px,10.9cqw,118px)] @[427px]:gap-3.25 @[427px]:pt-4.25 @[427px]:pb-3.25;
+    @variant wide {
+      min-height: 6.25rem;
+    }
+  }
+  :global(html:not([data-featured])) .name {
+    @apply text-[.76rem] @[427px]:text-caption;
+  }
+
+  :global([data-featured]) .tile {
+    @apply min-h-27 justify-center gap-3 pt-4 pb-3.25
+           @[626px]:min-h-30 @[626px]:gap-3.75 @[626px]:pt-5 @[626px]:pb-3.75;
+  }
+  :global([data-featured]) .name {
+    @apply text-[.76rem] @[626px]:text-label;
+  }
+  :global([data-featured]) .icon-card:not([data-pick]) {
+    display: none;
+  }
+  :global([data-featured]) .icon-card:nth-child(n + 9) {
+    @apply @max-[321px]:hidden;
+  }
+  :global([data-featured]) .icon-card:nth-child(n + 10) {
+    @apply @max-[461px]:hidden;
+  }
+</style>

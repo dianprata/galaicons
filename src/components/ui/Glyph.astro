@@ -1,0 +1,16 @@
+---
+import { getIcon } from '../../index.mjs';
+interface Props {
+  name: string;
+  variant?: string;
+  class?: string;
+}
+const { name, variant = 'outline', class: size = 'size-5' } = Astro.props;
+---
+
+<span
+  class:list={['inline-block shrink-0 [&>svg]:size-full', size]}
+  data-icon={name}
+  aria-hidden="true"
+  set:html={getIcon(name, variant)}
+/>

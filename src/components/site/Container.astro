@@ -1,0 +1,16 @@
+---
+interface Props {
+  as?: 'header' | 'main' | 'div';
+  id?: string;
+  contentClass?: string;
+}
+
+// Keep gutters outside the content limit and independent of the compact UI scale.
+const { as: Tag = 'div', id, contentClass, ...attributes } = Astro.props;
+---
+
+<Tag id={id} class="px-[1rem] sm:px-[1.5rem] wide:px-[2rem]" {...attributes}>
+  <div class:list={['mx-auto w-full max-w-page', contentClass]}>
+    <slot />
+  </div>
+</Tag>

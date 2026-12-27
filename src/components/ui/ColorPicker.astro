@@ -1,0 +1,109 @@
+---
+import Popover from './Popover.astro';
+import { defaultColor as initialColor } from '../../lib/icon-settings.mjs';
+
+interface Props {
+  id: string;
+  automatic?: boolean;
+}
+
+const { id, automatic = false } = Astro.props;
+---
+
+<ui-color-picker
+  id={id}
+  default-value={initialColor}
+  format="hex"
+  space="hsv"
+  class="block w-full min-w-0"
+>
+  <Popover label="Choose icon color" align="end" class="w-68">
+    <button
+      slot="trigger"
+      type="button"
+      class="field w-full gap-1.25 px-1.75 hover:border-focus min-[391px]:gap-2.25 min-[391px]:px-2.75"
+    >
+      <ui-color-picker-swatch
+        aria-hidden="true"
+        class="block size-6.5 shrink-0 rounded-md border border-line"></ui-color-picker-swatch>
+      <span class="sr-only">Icon color</span>
+      <span data-color-value class="font-mono text-sm"
+        >{automatic ? 'Auto' : initialColor.toUpperCase()}</span
+      >
+    </button>
+
+    <ui-color-picker-area class="block h-[clamp(6rem,20dvh,9rem)] cursor-crosshair rounded-field">
+      <ui-color-picker-area-thumb aria-label="Saturation and brightness"></ui-color-picker-area-thumb>
+    </ui-color-picker-area>
+    <ui-color-picker-slider channel="hue" class="my-1 block h-target cursor-pointer">
+      <ui-color-picker-slider-thumb aria-label="Hue" class="top-1/2"></ui-color-picker-slider-thumb>
+    </ui-color-picker-slider>
+    <div class="flex gap-2">
+      <label class="field flex-1 text-sm text-muted">
+        HEX
+        <ui-color-picker-input>
+          <input
+            type="text"
+            aria-label="Hex color code"
+            class="min-w-0 flex-1 font-mono text-ink uppercase"
+          />
+        </ui-color-picker-input>
+      </label>
+      {
+        automatic && (
+          <ui-toggle data-auto-color>
+            <button
+              type="button"
+              aria-label="Automatic color"
+              class="action action-secondary px-3 text-sm aria-pressed:border-brand aria-pressed:bg-selected aria-pressed:text-accent"
+            >
+              Auto
+            </button>
+          </ui-toggle>
+        )
+      }
+    </div>
+  </Popover>
+</ui-color-picker>
+
+<style>
+  ui-color-picker-swatch {
+    background-color: var(--color-picker-color, #172b26);
+  }
+  ui-color-picker[data-auto] ui-color-picker-swatch {
+    background-color: var(--color-ink);
+  }
+  ui-color-picker-area {
+    background: var(--color-area-background);
+  }
+  ui-color-picker-slider::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    translate: 0 -50%;
+    height: calc(0.875rem * var(--ui-scale));
+    border-radius: 1rem;
+    background: var(--color-slider-spectrum);
+  }
+  ui-color-picker-area-thumb,
+  ui-color-picker-slider-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    translate: -50% -50%;
+    border: 2px solid var(--color-picker-edge);
+    border-radius: 50%;
+    background-color: var(--color-picker-color);
+    box-shadow:
+      0 0 0 1px var(--color-veil),
+      var(--shadow-choice);
+  }
+  @media (forced-colors: active) {
+    ui-color-picker-swatch,
+    ui-color-picker-area,
+    ui-color-picker-slider,
+    ui-color-picker-area-thumb,
+    ui-color-picker-slider-thumb {
+      forced-color-adjust: none;
+    }
+  }
+</style>

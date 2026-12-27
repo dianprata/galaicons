@@ -1,0 +1,42 @@
+{
+  "name": "galaicons",
+  "private": true,
+  "version": "0.1.0-beta.1",
+  "type": "module",
+  "description": "SVG icons for websites and apps in Outline, Solid, and Two-tone styles.",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./icons/*": "./icons/*"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "build:icons": "node tools/build.mjs",
+    "dev": "npm run build:icons && astro dev",
+    "build": "npm run build:icons && astro build && node tools/offline.mjs",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs",
+    "version:beta": "npm version prerelease --preid=beta --no-git-tag-version",
+    "version:patch": "npm version patch --no-git-tag-version",
+    "version:minor": "npm version minor --no-git-tag-version",
+    "version:major": "npm version major --no-git-tag-version",
+    "preversion": "node tools/version.mjs",
+    "version": "node tools/version.mjs --sync",
+    "check": "node tools/version.mjs && astro check",
+    "verify": "npm run check && npm run build && npm test"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26",
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.5",
+    "rolldown": "1.5.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
+}
