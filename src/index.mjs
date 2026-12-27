@@ -14,6 +14,10 @@ import property from './sets/property.mjs';
 import sports from './sets/sports.mjs';
 import nature from './sets/nature.mjs';
 import design from './sets/design.mjs';
+import controls from './sets/controls.mjs';
+import studio from './sets/studio.mjs';
+import world from './sets/world.mjs';
+import life from './sets/life.mjs';
 
 export const styles = ['outline', 'solid', 'two-tone'];
 export const categories = {
@@ -42,6 +46,7 @@ const groupOrder = Object.keys(categories);
 export const icons = [
   core, move, people, media, transport, food, education, weather,
   developer, ai, health, finance, property, sports, nature, design,
+  controls, studio, world, life,
 ]
   .flat()
   .sort((a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group));

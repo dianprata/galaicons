@@ -64,7 +64,7 @@ export function bindCollections(catalog: CatalogActions) {
       const operation = ids.length ? (included ? 'Remove' : 'Add') : '';
       required('[data-title]', button).textContent = name;
       required('[data-total]', button).textContent =
-        icons.length === 1 ? '1 icon' : `${icons.length} icons`;
+        icons.length === 1 ? '1 icon' : `${icons.length.toLocaleString('en-US')} icons`;
       required('[data-operation]', button).textContent = operation;
       required('[data-icon="chevron-right"]', button).hidden = !!operation;
       required('button', button).setAttribute(
@@ -91,7 +91,7 @@ export function bindCollections(catalog: CatalogActions) {
 
   function showPicker() {
     panel(picker, ids.length ? 'Save to collection' : 'Collections');
-    const subject = ids.length === 1 ? `“${ids[0]}”` : `${ids.length} selected icons`;
+    const subject = ids.length === 1 ? `“${ids[0]}”` : `${ids.length.toLocaleString('en-US')} selected icons`;
     note.textContent = ids.length
       ? `Choose a collection for ${subject}.`
       : 'Collections are saved in this browser on this device.';

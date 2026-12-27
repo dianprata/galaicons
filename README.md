@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.1.0-beta.1](CHANGELOG.md) · 400 icons · 20 categories · 1,200 SVGs
+[v0.1.0-beta.1](CHANGELOG.md) · 1,000 icons · 20 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 

@@ -2,7 +2,78 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { featured, ordered } from '../src/lib/catalog.mjs';
+import { featured, ordered, searchCatalog } from '../src/lib/catalog.mjs';
+import { arrangeCards } from '../src/lib/grid.mjs';
+
+test('Filtering keeps controls connected and restores keyboard order with minimal moves', () => {
+  const children = [];
+  let moves = 0;
+  const grid = {
+    children,
+    get firstElementChild() {
+      return children[0] ?? null;
+    },
+    get lastElementChild() {
+      return children.at(-1) ?? null;
+    },
+    insertBefore(card, anchor) {
+      if (children.includes(card)) moves++;
+      card.remove();
+      assert.ok(anchor === null || children.includes(anchor));
+      children.splice(anchor ? children.indexOf(anchor) : children.length, 0, card);
+    },
+  };
+  const cards = new Map(
+    ordered.map(({ id }) => [
+      id,
+      {
+        id,
+        hidden: false,
+        get nextElementSibling() {
+          return children[children.indexOf(this) + 1] ?? null;
+        },
+        get previousElementSibling() {
+          return children[children.indexOf(this) - 1] ?? null;
+        },
+        hasAttribute(key) {
+          return key === 'hidden' && this.hidden;
+        },
+        setAttribute(key) {
+          assert.equal(key, 'hidden');
+          this.hidden = true;
+        },
+        remove() {
+          const index = children.indexOf(this);
+          if (index !== -1) children.splice(index, 1);
+        },
+      },
+    ]),
+  );
+  function display(items, order) {
+    moves = 0;
+    const visible = () => children.filter((card) => !card.hidden);
+    const matches = items.map(({ id }) => cards.get(id));
+    arrangeCards(grid, visible(), matches, order);
+    assert.deepEqual(
+      visible().map((card) => card.id),
+      items.map((item) => item.id),
+    );
+    assert.equal(children.length, order === 'featured' ? featured.length : ordered.length);
+  }
+  display(featured, 'featured');
+  display(ordered, 'catalog');
+  for (const term of ['mail', 'cat', 'opacity', 'user', 'not-a-real-icon']) {
+    const { items } = searchCatalog(term);
+    display(items, 'ranked');
+    display(ordered, 'catalog');
+    assert.ok(moves <= items.length, term + ' reconnected unrelated controls');
+  }
+  for (const term of ['c', 'ca', 'cat', 'kucing', 'kucing pet', '']) {
+    display(searchCatalog(term, 'nature').items, term ? 'ranked' : 'catalog');
+  }
+  display(featured, 'featured');
+  display(ordered, 'catalog');
+});
 
 for (const dir of ['dist', 'offline']) {
   const html = readFileSync(dir + '/index.html', 'utf8');

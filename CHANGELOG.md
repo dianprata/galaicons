@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add 600 icons across 20 categories. Each category now has 50 icons in three styles.
+- Keep icon controls connected during filtering so clearing a search restores the grid faster.
+- Include the visible version label in the accessible name of the home link.
 - Add link previews, browser and home screen icons, and search metadata for galaicons.dev.
 - Load featured icon controls first and reuse matching cards when filtering the gallery.
 - Update the CSS selector dependencies used by the SVG optimizer.

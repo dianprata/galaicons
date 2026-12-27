@@ -6,7 +6,7 @@ export const groups = { all: ['All icons', 'grid'], ...categories };
 const lead = (
   'home search user heart star bell bookmark settings calendar clock location chat mail camera image folder ' +
   'shopping-bag wallet coffee briefcase gift globe cloud layers grid compass navigation plane shield lock music headphones sun moon ' +
-  'graduation-cap smile sparkles filter eye cloud-sun download upload copy edit'
+  'graduation-cap smile sparkles filter eye cloud-sun download upload copy edit cat dog'
 ).split(' ');
 const byName = new Map(icons.map((i) => [i.id, i]));
 function lookup(name) {

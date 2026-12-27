@@ -31,7 +31,7 @@ if (next) {
 if (sync) {
   assert.equal(next, version, 'Run the version change through npm');
   const total = (icons.length * styles.length).toLocaleString('en-US');
-  const counts = `${icons.length} icons · ${Object.keys(categories).length} categories · ${total} SVGs`;
+  const counts = `${icons.length.toLocaleString('en-US')} icons · ${Object.keys(categories).length} categories · ${total} SVGs`;
   const today = new Date();
   const date = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   // Insert the heading above the pending notes. Previous entries stay byte-for-byte intact.

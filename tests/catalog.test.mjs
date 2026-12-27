@@ -48,9 +48,15 @@ test('A blank search preserves the gallery order and includes every category', (
 });
 
 test('Search prioritizes exact names, prefixes, whole words, then partial matches', () => {
-  assert.deepEqual(ids('MAIL'), ['mail', 'mail-open', 'paperclip', 'at-sign']);
+  assert.deepEqual(ids('MAIL'), [
+    'mail', 'mail-open', 'mail-check', 'mail-plus', 'mail-x', 'mail-heart',
+    'mail-more', 'mail-unread', 'mailbox', 'paperclip', 'at-sign',
+  ]);
   assert.deepEqual(ids('  mail_OPEN '), ids('mail-open'));
   assert.equal(ids('rumah')[0], 'home');
+  assert.equal(ids('kucing')[0], 'cat');
+  assert.equal(ids('anjing')[0], 'dog');
+  assert.ok(ids('kucing').includes('paw-print'));
 });
 
 test('All search terms must match regardless of order or language', () => {
@@ -66,9 +72,11 @@ test('Changing category filters the results without changing the search counts',
     ['upload', 'share'],
   );
   assert.deepEqual(counts, searchCatalog('kirim').counts);
-  assert.equal(counts.social, 1);
+  assert.equal(counts.social, 3);
   assert.equal(counts.actions, 2);
-  assert.equal(counts.all, 4);
+  assert.equal(counts.commerce, 5);
+  assert.equal(counts.finance, 3);
+  assert.equal(counts.all, 13);
   assert.deepEqual(ids('kirim', 'unknown'), ids('kirim'));
   assert.deepEqual(ids('kirim', 'constructor'), ids('kirim'));
 });
@@ -139,6 +147,36 @@ test('Expanded sets are searchable in Indonesian and English, including on the h
       ids('', group),
       ordered.filter((item) => item.group === group).map((item) => item.id),
     );
+  }
+});
+
+test('The expanded library supports mixed-language searches in all categories', () => {
+  const examples = [
+    ['general', 'calendar-plus', 'jadwal add'],
+    ['actions', 'plus-circle', 'tambah circle'],
+    ['navigation', 'arrow-down-left', 'panah left'],
+    ['social', 'user-minus', 'hapus member'],
+    ['files', 'file-check', 'berkas approved'],
+    ['media', 'play-circle', 'putar audio'],
+    ['commerce', 'shopping-bag-add', 'pesanan add'],
+    ['system', 'shield-check', 'keamanan verified'],
+    ['transport', 'helicopter', 'udara flight'],
+    ['food', 'banana', 'buah yellow'],
+    ['education', 'library-books', 'perpustakaan reading'],
+    ['weather', 'full-moon', 'purnama moon'],
+    ['developer', 'browser-code', 'peramban source'],
+    ['ai', 'scan-barcode', 'batang scanner'],
+    ['health', 'medical-cross', 'apotek emergency'],
+    ['finance', 'pound', 'inggris currency'],
+    ['property', 'skyscraper', 'pencakar tower'],
+    ['sports', 'chess-king', 'catur king'],
+    ['nature', 'cat', 'kucing pet'],
+    ['design', 'text-bold', 'tebal font'],
+  ];
+  assert.deepEqual(examples.map(([group]) => group), Object.keys(categories));
+  for (const [group, id, query] of examples) {
+    assert.equal(ids(id)[0], id);
+    assert.ok(ids(query, group).includes(id), query);
   }
 });
 

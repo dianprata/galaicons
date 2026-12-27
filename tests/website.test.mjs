@@ -28,7 +28,7 @@ for (const dir of ['dist', 'offline']) {
     assert.ok(ids.includes('search') && ids.includes('tiles') && ids.includes('picks-title'));
     const links = [...html.matchAll(/<a\b[^>]*\shref="#search"[^>]*>([\s\S]*?)<\/a>/g)];
     assert.ok(links.some(([, body]) => body.includes('Browse icons')));
-    assert.ok(links.some(([, body]) => body.includes('View all ' + icons.length + ' icons')));
+    assert.ok(links.some(([, body]) => body.includes('View all ' + icons.length.toLocaleString('en-US') + ' icons')));
   });
 
   test('Featured icons use the same cards as the full library in ' + file, () => {
@@ -206,10 +206,12 @@ for (const dir of ['dist', 'offline']) {
     );
     assert.match(panel[1], /<ui-collapsible-panel[^>]*keep-mounted[^>]*hidden/);
     assert.match(panel[1], /id="resetGlobal"/);
+    // A gallery tile's data-id (e.g. "opacity") is not an HTML id.
+    const controlIds = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
     for (const id of ['size', 'color', 'stroke', 'opacity']) {
-      assert.ok(panel[1].includes('id="global-' + id + '"'));
+      assert.ok(panel[1].includes(' id="global-' + id + '"'));
       for (const prefix of ['', 'global-']) {
-        assert.equal(html.split('id="' + prefix + id + '"').length, 2);
+        assert.equal(controlIds.filter((value) => value === prefix + id).length, 1, prefix + id);
       }
     }
   });

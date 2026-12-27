@@ -13,7 +13,7 @@ import { icons } from '../index.mjs';
 ---
 
 <Layout
-  title={`${icons.length} customizable SVG icons in three styles`}
+  title={`${icons.length.toLocaleString('en-US')} customizable SVG icons in three styles`}
   description="Search in English or Indonesian. Customize Outline, Solid, and Two-tone icons for websites and apps, then copy the code or download SVG files."
 >
   <Hero />
@@ -62,7 +62,7 @@ import { icons } from '../index.mjs';
       </script>
       <div class="mt-5.5 flex justify-center @min-[461px]:mt-8 all-icons:hidden">
         <ButtonLink variant="secondary" class="min-h-12.5 px-5.25" href="#search">
-          <Glyph name="grid" />View all {icons.length} icons
+          <Glyph name="grid" />View all {icons.length.toLocaleString('en-US')} icons
         </ButtonLink>
       </div>
       <div id="empty" hidden class="px-3.5 py-14 text-center">

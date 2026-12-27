@@ -74,7 +74,7 @@ export function bindCards(
     // Keep Select all and ZIP order independent of the search ranking.
     for (const { id } of ordered) {
       const card = tiles.get(id);
-      if (card?.parentElement !== gallery) continue;
+      if (card?.parentElement !== gallery || card.hidden) continue;
       let control = bound.get(id);
       if (!control) {
         control = bindCard(id, card);
@@ -166,13 +166,13 @@ export function bindCards(
 
     updateBar = () => {
       if (!selecting) return;
-      count.textContent = `${selection.size} selected`;
+      count.textContent = `${selection.size.toLocaleString('en-US')} selected`;
       style.textContent = `${variants[getStyle()]} SVG`;
       all.disabled = shown.every(({ id }) => selection.has(id));
       clear.disabled = download.disabled = add.disabled = selection.size === 0;
       required('#selectAll').setAttribute(
         'aria-label',
-        `Select all ${shown.length} visible icons`,
+        `Select all ${shown.length.toLocaleString('en-US')} visible icons`,
       );
     };
     // Reserving space can resize the sticky controls, which have their own observer.
@@ -196,6 +196,9 @@ export function bindCards(
     refresh,
     endSelection,
     selected: () => [...selection],
-    first: () => gallery.querySelector<HTMLButtonElement>(selecting ? '.card-tool' : '.tile'),
+    first: () =>
+      gallery.querySelector<HTMLButtonElement>(
+        '.icon-card:not([hidden]) ' + (selecting ? '.card-tool' : '.tile'),
+      ),
   };
 }

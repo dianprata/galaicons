@@ -28,7 +28,7 @@ const options = Object.entries(groups);
             <Glyph name={symbol} />
             <span>{label}</span>
           </>
-          <small class="ms-auto text-sm tabular-nums">{counts[key]}</small>
+          <small class="ms-auto text-sm tabular-nums">{counts[key].toLocaleString('en-US')}</small>
         </ui-radio>
       ))
     }

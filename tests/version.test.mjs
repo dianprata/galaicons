@@ -18,6 +18,8 @@ test('The hosted and offline pages identify the same project version', () => {
     const label = brand?.match(/<small\b[^>]*\sid="site-version"[^>]*>([^<]+)<\/small>/)?.[1];
     const expected = version.includes('-beta.') ? 'beta' : 'v' + version;
     assert.equal(label?.trim(), expected, file);
+    assert.equal(brand?.replace(/<[^>]+>/g, '').trim(), 'galaicons ' + expected, file);
+    assert.ok(html.includes(`aria-label="galaicons ${expected} home"`), file);
   }
 });
 

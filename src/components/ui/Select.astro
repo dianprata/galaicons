@@ -23,7 +23,7 @@ const customTrigger = Astro.slots.has('trigger');
       >
         {icon && <Glyph name={icon} />}
         <ui-select-value class="truncate"></ui-select-value>
-        {selected?.count !== undefined && <span data-selected-count>({selected.count})</span>}
+        {selected?.count !== undefined && <span data-selected-count>({selected.count.toLocaleString('en-US')})</span>}
         <Glyph name="chevron-down" class="ms-auto size-4.5" />
       </button>
     </slot>
@@ -51,7 +51,7 @@ const customTrigger = Astro.slots.has('trigger');
           {option.label}
           {option.count !== undefined && (
             <small data-option-count={id + '-' + option.value} class="text-sm tabular-nums">
-              {option.count}
+              {option.count.toLocaleString('en-US')}
             </small>
           )}
           <ui-select-item-indicator class="ms-auto flex">

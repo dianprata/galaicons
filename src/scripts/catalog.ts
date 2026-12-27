@@ -3,6 +3,7 @@ import type { UiInputElement } from '@ui-sdk/web/input';
 import type { UiSelectElement } from '@ui-sdk/web/select';
 import type { UiRadioGroupElement } from '@ui-sdk/web/radio';
 import { groups, searchCatalog, searchShortcut, variants } from '../lib/catalog.mjs';
+import { arrangeCards } from '../lib/grid.mjs';
 import { required, action } from './dom';
 import { library, onLibraryChange } from './library-store';
 import type { bindCards } from './cards';
@@ -113,8 +114,9 @@ export function bindCatalog(
   const showStart = bindCatalogScroll(toolbar);
   const input = required<UiInputElement>('ui-input', toolbar);
   const gallery = required('#tiles');
-  const picks = Array.from(gallery.querySelectorAll<HTMLElement>('[data-pick]'))
-    .sort((a, b) => Number(a.dataset.pick) - Number(b.dataset.pick));
+  const picks = Array.from(gallery.querySelectorAll<HTMLElement>('[data-pick]')).sort(
+    (a, b) => Number(a.dataset.pick) - Number(b.dataset.pick),
+  );
   const status = required('#status');
   const empty = required('#empty');
   const emptyTitle = required('h2', empty);
@@ -137,37 +139,26 @@ export function bindCatalog(
   const currentCollection = () => library.collections.find((item) => item.id === collectionId);
   const scopeName = () => (onlyFavorites ? 'Favorites' : currentCollection()?.name);
 
+  const formatCount = new Intl.NumberFormat('en-US').format;
   const plurals = new Intl.PluralRules('en');
+  let visible = Array.from(gallery.children);
   function updateStatus() {
     if (document.documentElement.hasAttribute('data-featured')) {
       status.textContent = '';
       return;
     }
-    const count = gallery.childElementCount;
+    const count = visible.length;
     const noun = plurals.select(count) === 'one' ? 'icon' : 'icons';
     const filters = [scopeName(), category.label, variants[getStyle()]].filter(Boolean);
-    status.textContent = `${count} ${noun}. ${filters.join(', ')}.`;
-  }
-
-  // Keep matching controls mounted as the query narrows. Moving every result
-  // would reconnect two SDK elements per card on each keystroke.
-  function showCards(matches: HTMLElement[]) {
-    const keep = new Set<Element>(matches);
-    for (const card of Array.from(gallery.children)) {
-      if (!keep.has(card)) card.remove();
-    }
-    let cursor = gallery.firstElementChild;
-    for (const card of matches) {
-      if (card === cursor) cursor = card.nextElementSibling;
-      else gallery.insertBefore(card, cursor);
-    }
-    cards.syncGrid();
+    status.textContent = `${formatCount(count)} ${noun}. ${filters.join(', ')}.`;
   }
 
   function render() {
     if (document.documentElement.hasAttribute('data-featured')) {
       cards.endSelection();
-      showCards(picks);
+      arrangeCards(gallery, visible, picks, 'featured');
+      visible = picks;
+      cards.syncGrid();
       empty.hidden = true;
       updateStatus();
       return;
@@ -179,9 +170,9 @@ export function bindCatalog(
       category.key,
       saved ? new Set(saved) : null,
     );
-    selectedCount.textContent = `(${counts[category.key]})`;
+    selectedCount.textContent = `(${formatCount(counts[category.key])})`;
     for (const { key, count, optionCount } of categories) {
-      count.textContent = optionCount.textContent = String(counts[key]);
+      count.textContent = optionCount.textContent = formatCount(counts[key]);
     }
     const matches = items.map((item) => {
       const tile = item && tiles.get(item.id);
@@ -190,8 +181,10 @@ export function bindCatalog(
     });
     const active = document.activeElement;
     const previous = active?.closest('.icon-card');
-    const position = previous ? Array.from(gallery.children).indexOf(previous) : -1;
-    showCards(matches);
+    const position = previous ? visible.indexOf(previous) : -1;
+    arrangeCards(gallery, visible, matches, search.value ? 'ranked' : 'catalog');
+    visible = matches;
+    cards.syncGrid();
     empty.hidden = items.length !== 0;
     if (!empty.hidden) {
       const query = search.value.trim();
@@ -212,12 +205,17 @@ export function bindCatalog(
               : 'Try another word in English or Indonesian.';
       }
     }
-    if (position !== -1 && active instanceof HTMLElement && active !== document.activeElement) {
+    const removed = previous?.hasAttribute('hidden');
+    if (
+      position !== -1 &&
+      active instanceof HTMLElement &&
+      (removed || active !== document.activeElement)
+    ) {
       const next = matches[Math.min(position, matches.length - 1)];
       const fallback = next?.querySelector<HTMLElement>(
         active.matches('.card-tool') ? '.card-tool' : '.tile',
       );
-      (active.isConnected ? active : (fallback ?? required('#reset'))).focus({
+      (removed ? (fallback ?? required('#reset')) : active).focus({
         preventScroll: true,
       });
     }
@@ -235,7 +233,7 @@ export function bindCatalog(
     browse.setAttribute('aria-pressed', String(!onlyFavorites && !collection));
     favorites.setAttribute('aria-pressed', String(onlyFavorites));
     favoriteCount.hidden = !library.favorites.length;
-    favoriteCount.textContent = String(library.favorites.length);
+    favoriteCount.textContent = formatCount(library.favorites.length);
     required('#openCollections').toggleAttribute('data-active', !!collection);
     collectionInfo.hidden = !collection;
     required('#collectionTitle').textContent = collection?.name ?? '';

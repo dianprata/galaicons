@@ -6,13 +6,13 @@ import { getIcon, icons, names, styles, categories } from '../src/index.mjs';
 import { pack } from '../tools/pack.mjs';
 
 test('Catalog IDs, categories and search keywords', () => {
-  assert.equal(icons.length, 400);
+  assert.equal(icons.length, 1000);
   assert.equal(new Set(names).size, icons.length);
   assert.deepEqual(styles, ['outline', 'solid', 'two-tone']);
   assert.equal(Object.keys(categories).length, 20);
   for (const [group, [label, symbol]] of Object.entries(categories)) {
     assert.ok(label && names.includes(symbol));
-    assert.equal(icons.filter((record) => record.group === group).length, 20, group);
+    assert.equal(icons.filter((record) => record.group === group).length, 50, group);
   }
   for (const record of icons) {
     assert.match(record.id, /^[a-z][a-z0-9-]*$/);

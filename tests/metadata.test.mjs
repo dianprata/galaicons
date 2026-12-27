@@ -51,7 +51,7 @@ test('Structured data identifies the gallery and its current build', () => {
 
 test('Link previews match the gallery and the published image dimensions', () => {
   const title = head.match(/<title>([^<]+)<\/title>/)[1];
-  assert.ok(title.includes(String(icons.length)));
+  assert.ok(title.includes(icons.length.toLocaleString('en-US')));
   assert.equal(meta.get('og:url'), home);
   assert.equal(meta.get('twitter:card'), 'summary_large_image');
   for (const prefix of ['og:', 'twitter:']) {
