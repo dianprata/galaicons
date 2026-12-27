@@ -64,16 +64,15 @@ const normalize = (value) =>
     .toLowerCase()
     .replace(/[-_\s]+/g, ' ')
     .trim();
-const index = ordered.map((item) => ({
-  item,
-  name: normalize(item.id),
-  terms: normalize(item.id + ' ' + item.keywords),
-}));
+const index = ordered.map((item) => {
+  const terms = normalize(item.id + ' ' + item.keywords);
+  return { item, name: normalize(item.id), terms, words: terms.split(' ') };
+});
 
-function rank({ name, terms }, query) {
+function rank({ name, words }, query) {
   if (name === query) return 0;
   if (name.startsWith(query)) return 1;
-  return terms.split(' ').includes(query) ? 2 : 3;
+  return words.includes(query) ? 2 : 3;
 }
 
 /** @param {string} query @param {string} group @param {ReadonlySet<string> | null} visible */

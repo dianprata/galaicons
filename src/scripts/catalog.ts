@@ -149,10 +149,25 @@ export function bindCatalog(
     status.textContent = `${count} ${noun}. ${filters.join(', ')}.`;
   }
 
+  // Keep matching controls mounted as the query narrows. Moving every result
+  // would reconnect two SDK elements per card on each keystroke.
+  function showCards(matches: HTMLElement[]) {
+    const keep = new Set<Element>(matches);
+    for (const card of Array.from(gallery.children)) {
+      if (!keep.has(card)) card.remove();
+    }
+    let cursor = gallery.firstElementChild;
+    for (const card of matches) {
+      if (card === cursor) cursor = card.nextElementSibling;
+      else gallery.insertBefore(card, cursor);
+    }
+    cards.syncGrid();
+  }
+
   function render() {
     if (document.documentElement.hasAttribute('data-featured')) {
       cards.endSelection();
-      gallery.replaceChildren(...picks);
+      showCards(picks);
       empty.hidden = true;
       updateStatus();
       return;
@@ -176,13 +191,7 @@ export function bindCatalog(
     const active = document.activeElement;
     const previous = active?.closest('.icon-card');
     const position = previous ? Array.from(gallery.children).indexOf(previous) : -1;
-    if (
-      gallery.childElementCount !== matches.length ||
-      matches.some((tile, i) => gallery.children[i] !== tile)
-    ) {
-      gallery.replaceChildren(...matches);
-      cards.refresh();
-    }
+    showCards(matches);
     empty.hidden = items.length !== 0;
     if (!empty.hidden) {
       const query = search.value.trim();

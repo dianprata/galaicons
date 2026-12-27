@@ -16,7 +16,6 @@ import '@ui-sdk/web/preferences';
 import { toast, type UiToastRegionElement } from '@ui-sdk/web/toast';
 import type { UiDialogElement } from '@ui-sdk/web/dialog';
 import type { UiSegmentedControlElement } from '@ui-sdk/web/segmented-control';
-import { getIcon } from '../index.mjs';
 import { parseStyle, variants } from '../lib/catalog.mjs';
 import { bindCatalog, bindGalleryNavigation } from './catalog';
 import { required } from './dom';
@@ -34,12 +33,15 @@ const guide = required<UiDialogElement>('#guide');
 
 const styleControl = required<UiSegmentedControlElement>('#mainstyles');
 const gallery = required('#tiles');
+const deferred = required<HTMLTemplateElement>('#deferred-icons');
 const tiles = new Map<string, HTMLElement>();
 let style: keyof typeof variants = 'outline';
 
-for (const trigger of gallery.querySelectorAll<HTMLElement>('ui-dialog-trigger[for="detail"]')) {
-  const id = trigger.getAttribute('payload');
-  if (id) tiles.set(id, trigger.parentElement!);
+for (const grid of [gallery, deferred.content]) {
+  for (const trigger of grid.querySelectorAll<HTMLElement>('ui-dialog-trigger[for="detail"]')) {
+    const id = trigger.getAttribute('payload');
+    if (id) tiles.set(id, trigger.parentElement!);
+  }
 }
 required<UiToastRegionElement>('ui-toast-region').toaster = toast;
 const customizer = bindCustomizer();
@@ -54,11 +56,6 @@ function changeStyle(next: keyof typeof variants) {
   if (style === next) return;
   style = next;
   customizer.setSolid(next === 'solid');
-  for (const [id, trigger] of tiles) {
-    const button = required('button', trigger);
-    required('[data-icon]', button).innerHTML = getIcon(id, next);
-    button.setAttribute('aria-label', `Preview ${id} (${variants[next]})`);
-  }
   cards.refresh();
   catalog.updateStatus();
 }

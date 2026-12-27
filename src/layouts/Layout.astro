@@ -14,6 +14,28 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+const pageTitle = 'galaicons · ' + title;
+const canonical = new URL('/', Astro.site).href;
+const image = new URL('/galaicons.png', canonical).href;
+const imageAlt = 'The galaicons mascot beside a heart in Outline, Solid, and Two-tone styles.';
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'galaicons',
+  url: canonical,
+  inLanguage: 'en',
+  description,
+  image,
+  mainEntity: {
+    '@type': 'WebApplication',
+    name: 'galaicons',
+    url: canonical,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    softwareVersion: version,
+  },
+};
 ---
 
 <!doctype html>
@@ -24,6 +46,11 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      import '../scripts/main';
+    </script>
     <script is:inline set:html={preferencesScript([theme])}></script>
     <script is:inline>
       // Without JavaScript the complete grid and the SVG download remain available.
@@ -35,10 +62,27 @@ const { title, description } = Astro.props;
       }
     </script>
     <meta name="description" content={description} />
-    <title>galaicons · {title}</title>
-    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="galaicons" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(website).replaceAll('<', '\\u003c')} />
   </head>
   <body>
     <a
@@ -52,8 +96,5 @@ const { title, description } = Astro.props;
     <IconPreview />
     <CollectionsDialog />
     <Toast />
-    <script>
-      import '../scripts/main';
-    </script>
   </body>
 </html>

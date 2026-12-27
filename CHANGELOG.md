@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add link previews, browser and home screen icons, and search metadata for galaicons.dev.
+- Load featured icon controls first and reuse matching cards when filtering the gallery.
+- Update the CSS selector dependencies used by the SVG optimizer.
 - License the code and documentation under MIT. Allow commercial use of the icons in products while prohibiting icon pack resale. Include the icon license in every ZIP export.
 - Browse and search all icons on the home page. Replace bookmarks to `/catalog/` and `/katalog/` with `/#search`. For offline use, open `offline/index.html`.
 
