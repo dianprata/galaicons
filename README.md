@@ -46,6 +46,10 @@ npm run preview
 - **Offline gallery** · After building, open `offline/index.html` directly in a browser. Keep the entire `offline/` folder together for downloads and license files.
 - **SVG archive** · `galaicons-svg.zip` contains the SVG files grouped by style and the icon license. The gallery is distributed separately.
 
+### Production deployment
+
+Cloudflare Workers Builds watches the `main` branch of [dianprata/galaicons](https://github.com/dianprata/galaicons). Each push runs `npm run verify`. If the checks pass, `npx wrangler deploy` publishes only `dist/` to [galaicons.dianprata.workers.dev](https://galaicons.dianprata.workers.dev/) using [wrangler.jsonc](wrangler.jsonc). Other branches do not trigger deployments.
+
 ## Use an icon
 
 ### SVG file

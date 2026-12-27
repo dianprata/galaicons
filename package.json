@@ -38,6 +38,7 @@
     "@types/node": "24.19.5",
     "rolldown": "1.5.1",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "wrangler": "4.177.0"
   }
 }
