@@ -1,13 +1,16 @@
 import type { UiToggleElement } from '@ui-sdk/web/toggle';
 import { toast } from '@ui-sdk/web/toast';
 import { variants } from '../lib/catalog.mjs';
-import { catalogZip, selectionZip } from '../lib/selection-zip.mjs';
+import iconLicense from '../../icons/LICENSE.txt?raw';
+import { createIconZips } from '../lib/selection-zip.mjs';
 import { defaults, sameSettings, type IconSettings } from '../lib/icon-settings.mjs';
 import { action, required } from './dom';
 import { library, onLibraryChange, save } from './library-store';
 import { popMark } from './motion';
 
 type Style = keyof typeof variants;
+
+const { catalogZip, selectionZip } = createIconZips(iconLicense);
 
 function downloadZip(archive: ArrayBuffer, filename: string) {
   const file = new Blob([archive], { type: 'application/zip' });

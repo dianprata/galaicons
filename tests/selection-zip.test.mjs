@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { crc32 } from 'node:zlib';
 import { getIcon, names, styles } from '../src/index.mjs';
-import { catalogZip, selectionZip } from '../src/lib/selection-zip.mjs';
+import { createIconZips } from '../src/lib/selection-zip.mjs';
 
+const license = readFileSync('icons/LICENSE.txt', 'utf8');
+const { catalogZip, selectionZip } = createIconZips(license);
 const custom = Object.freeze({ size: 48, color: '#805bee', strokeWidth: 2.3, opacity: 0.68 });
 
 function selectedFiles(ids, style, options) {
@@ -11,7 +14,8 @@ function selectedFiles(ids, style, options) {
 }
 
 // Walk the directory as an extractor would. Verify each offset against the local file record.
-function verifyZip(archive, files) {
+function verifyZip(archive, icons) {
+  const files = [...icons, ['LICENSE.txt', license]];
   const zip = Buffer.from(archive);
   const footer = zip.length - 22;
   assert.equal(zip.readUInt32LE(footer), 0x06054b50);
@@ -21,7 +25,7 @@ function verifyZip(archive, files) {
   assert.equal(directory + zip.readUInt32LE(footer + 12), footer);
   let entry = directory;
   let local = 0;
-  for (const [name, svg] of files) {
+  for (const [name, content] of files) {
     assert.equal(zip.readUInt32LE(entry), 0x02014b50);
     assert.equal(zip.readUInt32LE(entry + 42), local);
     assert.equal(zip.readUInt32LE(local), 0x04034b50);
@@ -35,7 +39,7 @@ function verifyZip(archive, files) {
     const start = local + 30 + nameLength;
     const data = zip.subarray(start, start + size);
     assert.equal(zip.readUInt32LE(entry + 16), crc32(data));
-    assert.equal(data.toString('utf8'), svg, name);
+    assert.equal(data.toString('utf8'), content, name);
     local = start + size;
     entry += 46 + nameLength;
   }
@@ -43,7 +47,11 @@ function verifyZip(archive, files) {
   assert.equal(entry, footer);
 }
 
-test('Selection ZIP includes only the chosen icons, once each, in selection order and style', () => {
+test('ZIP exports require a nonempty icon license', () => {
+  assert.throws(() => createIconZips('   '), /Missing icon license/);
+});
+
+test('Selection ZIP includes the license and each chosen icon once in selection order and style', () => {
   const ids = Object.freeze(['cloud-sun', 'home', 'coffee', 'home']);
   for (const style of styles) {
     const archive = selectionZip(ids, style);

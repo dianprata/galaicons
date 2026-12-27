@@ -1,0 +1,19 @@
+galaicons Icon License
+Copyright (c) 2026 Dian Pratama
+
+This license covers the galaicons artwork in all styles and formats,
+including source path data, SVG files, and artwork embedded in code.
+
+You may use, copy, modify, and display the icons in personal and commercial
+projects. You may distribute and sell products that use the icons, including
+websites, apps, templates, and client work. No visible credit is required.
+
+You may share the icons for free under these same terms. Include this
+license when sharing them as a standalone icon collection.
+
+You may not sell the icons as an icon pack or charge for access to a
+collection of reusable icons. This applies to the full set and subsets,
+including modified, renamed, or converted versions and packs that combine
+these icons with other icons.
+
+The icons are provided "as is", without warranty of any kind.

@@ -16,9 +16,15 @@ for (const style of styles) {
     fs.writeFileSync('icons/' + file, art);
   }
 }
+const svgCount = all.size;
+const license = fs.readFileSync('icons/LICENSE.txt', 'utf8');
+if (!license.trim()) throw new Error('Missing icon license');
+all.set('LICENSE.txt', license);
 const zip = pack(all);
 fs.writeFileSync('galaicons-svg.zip', zip);
-fs.mkdirSync('public', { recursive: true });
+fs.mkdirSync('public/icons', { recursive: true });
+fs.copyFileSync('LICENSE', 'public/LICENSE.txt');
+fs.writeFileSync('public/icons/LICENSE.txt', license);
 fs.copyFileSync('src/assets/mark.svg', 'public/mark.svg');
 fs.writeFileSync('public/galaicons-svg.zip', zip);
-console.log(icons.length + ' icons, ' + all.size + ' SVG files and ZIP ready.');
+console.log(icons.length + ' icons, ' + svgCount + ' SVG files and ZIP ready.');

@@ -11,6 +11,13 @@ for (const dir of ['dist', 'offline']) {
   const source = readFileSync(file, 'utf8');
   const html = source.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
 
+  test('The guide links to the original icon and code licenses in ' + file, () => {
+    for (const [link, original] of [['icons/LICENSE.txt', 'icons/LICENSE.txt'], ['LICENSE.txt', 'LICENSE']]) {
+      assert.ok(html.includes(`href="${link}"`), link);
+      assert.deepEqual(readFileSync(resolve(dir, link)), readFileSync(original));
+    }
+  });
+
   test('All icon links stay on the home page in ' + file, () => {
     for (const route of ['catalog', 'katalog']) {
       assert.equal(existsSync(resolve(dir, route, 'index.html')), false, route);

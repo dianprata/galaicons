@@ -51,13 +51,14 @@ test('All SVGs correspond to the source and have distinct variants', () => {
   assert.equal(variants.size, icons.length * styles.length);
 });
 
-test('The standalone archive contains all SVGs from the source', () => {
+test('The standalone archive contains all SVGs and the icon license', () => {
   const expected = new Map();
   for (const style of styles) {
     for (const name of names) {
       expected.set(style + '/' + name + '.svg', getIcon(name, style) + '\n');
     }
   }
+  expected.set('LICENSE.txt', readFileSync('icons/LICENSE.txt', 'utf8'));
   const zip = readFileSync('galaicons-svg.zip');
   assert.equal(zip.readUInt32LE(zip.length - 22), 0x06054b50);
   assert.equal(zip.readUInt16LE(zip.length - 12), expected.size);

@@ -14,34 +14,41 @@ function crc32(bytes) {
 
 /** @typedef {Parameters<typeof getIcon>[2]} IconOptions */
 
+function entry(name, text) {
+  const data = encoder.encode(text);
+  return { name: encoder.encode(name), data, crc: crc32(data), offset: 0 };
+}
+
 function svgEntry(id, style, options, folder = '') {
-  // Validate the icon, style and options before constructing the file path.
-  const data = encoder.encode(getIcon(id, style, options) + '\n');
-  return { name: encoder.encode(folder + id + '.svg'), data, crc: crc32(data), offset: 0 };
+  const svg = getIcon(id, style, options);
+  return entry(folder + id + '.svg', svg + '\n');
 }
 
-/**
- * Store one copy of each selected SVG in a flat ZIP, including when the catalog runs offline.
- * @param {readonly string[]} ids
- * @param {string} style
- * @param {IconOptions} [options]
- * @returns {ArrayBuffer}
- */
-export function selectionZip(ids, style, options) {
-  if (!Array.isArray(ids) || !ids.length) throw new RangeError('Select at least one icon.');
-  if (!styles.includes(style)) throw new RangeError('Unknown icon style.');
-  return writeZip([...new Set(ids)].map((id) => svgEntry(id, style, options)));
-}
+/** @param {string} license Icon license bundled with the gallery for offline use. */
+export function createIconZips(license) {
+  if (!license.trim()) throw new Error('Missing icon license');
 
-/**
- * Match the folder layout and icon order of the original Download all archive.
- * @param {IconOptions} [options]
- * @returns {ArrayBuffer}
- */
-export function catalogZip(options) {
-  return writeZip(
-    styles.flatMap((style) => names.map((id) => svgEntry(id, style, options, style + '/'))),
-  );
+  /**
+   * @param {readonly string[]} ids
+   * @param {string} style
+   * @param {IconOptions} [options]
+   */
+  function selectionZip(ids, style, options) {
+    if (!Array.isArray(ids) || !ids.length) throw new RangeError('Select at least one icon.');
+    if (!styles.includes(style)) throw new RangeError('Unknown icon style.');
+    const files = [...new Set(ids)].map((id) => svgEntry(id, style, options));
+    return writeZip([...files, entry('LICENSE.txt', license)]);
+  }
+
+  /** @param {IconOptions} [options] */
+  function catalogZip(options) {
+    const files = styles.flatMap((style) =>
+      names.map((id) => svgEntry(id, style, options, style + '/')),
+    );
+    return writeZip([...files, entry('LICENSE.txt', license)]);
+  }
+
+  return { selectionZip, catalogZip };
 }
 
 function writeZip(files) {

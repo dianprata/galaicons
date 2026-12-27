@@ -2,6 +2,7 @@
   "name": "galaicons",
   "private": true,
   "version": "0.1.0-beta.1",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "description": "SVG icons for websites and apps in Outline, Solid, and Two-tone styles.",
   "exports": {

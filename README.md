@@ -6,7 +6,9 @@
 
 Every icon comes in **Outline**, **Solid**, and **Two-tone**. Find one by name in English or Indonesian, customize it in the browser, and copy the code or download the SVG.
 
-[Quick start](#quick-start) · [Use an icon](#use-an-icon) · [Gallery](#gallery) · [Versioning](#versioning) · [Add icons](#add-icons)
+[Quick start](#quick-start) · [Use an icon](#use-an-icon) · [Gallery](#gallery) · [Versioning](#versioning) · [Add icons](#add-icons) · [Licenses](#licenses)
+
+You can use the icons in commercial products. You cannot sell them as an icon pack.
 
 ## Quick start
 
@@ -42,7 +44,7 @@ npm run preview
 
 - **Static site** · Serve the contents of `dist/` at the domain root. The host only needs to serve files.
 - **Offline gallery** · After building, open `offline/index.html` directly in a browser. Keep the entire `offline/` folder together for downloads and license files.
-- **SVG archive** · `galaicons-svg.zip` contains the SVG files grouped by style. The gallery is distributed separately.
+- **SVG archive** · `galaicons-svg.zip` contains the SVG files grouped by style and the icon license. The gallery is distributed separately.
 
 ## Use an icon
 
@@ -171,7 +173,13 @@ Primary buttons use `bg-action`, `hover:bg-action-hover`, and `text-paper`. Chan
 
 Keep `@ui-sdk/web` and `@ui-sdk/core` on matching versions. After an upgrade, run `npm run verify` and check keyboard navigation, dialog dismissal, and offline downloads in a browser.
 
-## Third-party licenses
+## Licenses
+
+**Icons** · The [galaicons Icon License](icons/LICENSE.txt) covers the artwork in [src/sets/](src/sets/), SVGs, and copied code snippets. You can customize the icons and use them in personal projects, paid apps, templates, and client work without visible credit. You cannot sell access to an icon collection or resell the icons as a pack, even after modification. If you share a free icon pack, include the license. Every ZIP export includes it as `LICENSE.txt`.
+
+**Code and documentation** · The [MIT License](LICENSE) covers the gallery, rendering code, tools, and documentation. The separate icon terms still apply to artwork embedded in the code.
+
+### Third-party licenses
 
 - [Figtree](public/fonts/figtree-OFL.txt) and [Bricolage Grotesque](public/fonts/bricolage-OFL.txt) use the SIL Open Font License 1.1.
 - [UI SDK](public/licenses/LICENSE-ui-sdk.txt) uses Apache 2.0. [Tailwind CSS](public/licenses/LICENSE-tailwindcss.txt) uses MIT.

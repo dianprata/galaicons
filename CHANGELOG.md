@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- License the code and documentation under MIT. Allow commercial use of the icons in products while prohibiting icon pack resale. Include the icon license in every ZIP export.
 - Browse and search all icons on the home page. Replace bookmarks to `/catalog/` and `/katalog/` with `/#search`. For offline use, open `offline/index.html`.
 
 ## 0.1.0-beta.1 - 2026-12-28
