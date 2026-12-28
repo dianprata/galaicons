@@ -1,0 +1,140 @@
+---
+import { categories, icons } from '../../index.mjs';
+import Glyph from '../ui/Glyph.astro';
+
+const spotlights = [
+  { key: 'design', art: ['palette', 'cursor', 'pen-tool'], color: 'bg-[#eee9ff] dark:bg-[#29253b]' },
+  { key: 'weather', art: ['lightning', 'droplet', 'cloud-sun'], color: 'bg-[#e0f2ff] dark:bg-[#192f40]' },
+  { key: 'food', art: ['doughnut', 'cherries', 'coffee'], color: 'bg-[#fff2ca] dark:bg-[#392e1c]' },
+  { key: 'animals', art: ['fish', 'paw-print', 'cat'], color: 'bg-hero dark:bg-[#17362b]' },
+];
+const keys = Object.keys(categories);
+const more = keys.filter((key) => !spotlights.some((item) => item.key === key));
+const counts = Object.fromEntries(keys.map((key) => [key, 0]));
+for (const { group } of icons) counts[group]++;
+---
+
+<section id="categories" aria-labelledby="categories-title">
+  <h2 id="categories-title" class="mb-4 font-display text-section sm:mb-6">Browse by category</h2>
+  <div class="grid grid-cols-2 gap-2.5 sm:gap-4 catalog:grid-cols-4">
+    {spotlights.map(({ key, art, color }) => (
+      <a
+        href={`/categories/${key}/`}
+        class:list={['category flex min-w-0 flex-col rounded-control sm:rounded-panel', color]}
+      >
+        <span aria-hidden="true" class="art relative mx-auto block w-full max-w-[22rem]">
+          <svg
+            viewBox="0 0 320 144"
+            class="absolute inset-0 size-full text-ink"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          >
+            <path d="M33 59l-8-2m13-9-8-8m19 2-3-9M274 100v12m-6-6h12" />
+            <path
+              fill="#fff"
+              stroke="#102d26"
+              d="M259 20Q261 34 275 36Q261 38 259 52Q257 38 243 36Q257 34 259 20Z"
+            />
+          </svg>
+          <span class="sticker left-piece">
+            <Glyph name={art[0]} class="size-[62%]" />
+          </span>
+          <span class="sticker right-piece">
+            <Glyph name={art[1]} variant="solid" class="size-[60%]" />
+          </span>
+          <span class="sticker centerpiece">
+            <Glyph name={art[2]} class="size-[65%]" />
+          </span>
+        </span>
+        <span class="caption mt-auto grid items-center gap-x-1 gap-y-0.5">
+          <span class="category-name font-display leading-tight font-bold tracking-tight">{categories[key][0]}</span>
+          <span class="text-caption font-medium text-ink/75 sm:text-sm">{counts[key]} designs</span>
+          <Glyph name="arrow-up-right" class="arrow size-4.5 justify-self-end sm:size-5.5" />
+        </span>
+      </a>
+    ))}
+  </div>
+  <details class="group mt-4 sm:mt-6">
+    <summary class="action action-secondary mx-auto flex w-fit cursor-pointer list-none text-label [&::-webkit-details-marker]:hidden">
+      <span class="group-open:hidden">Show all {keys.length} categories</span>
+      <span class="hidden group-open:inline">Show fewer categories</span>
+      <Glyph name="chevron-down" class="size-4 group-open:rotate-180" />
+    </summary>
+    <nav
+      aria-label="More icon categories"
+      class="mt-4 grid grid-cols-2 gap-x-2 gap-y-1 rounded-panel bg-quiet p-2 sm:grid-cols-3 sm:gap-x-4 sm:p-4 catalog:grid-cols-4 xl:grid-cols-5"
+    >
+      {more.map((key) => (
+        <a
+          href={`/categories/${key}/`}
+          class="flex min-h-target items-center justify-between gap-1 rounded-button px-1.5 py-1 text-sm font-semibold wrap-anywhere hover:bg-surface hover:text-accent focus-visible:bg-surface sm:px-3 sm:text-base"
+        >
+          {categories[key][0]}
+          <span class="text-caption font-medium text-muted">{counts[key]}<span class="sr-only"> designs</span></span>
+        </a>
+      ))}
+    </nav>
+  </details>
+</section>
+
+<style>
+  .category {
+    container-type: inline-size;
+    --left: #ffde71;
+    --right: #bcacff;
+    --tilt: -5deg;
+  }
+  .category:nth-child(even) {
+    --tilt: 5deg;
+  }
+  .category:nth-child(2) { --right: #80ccff; }
+  .category:nth-child(3) { --left: #ffb7c9; --right: #ffcf55; }
+  .category:nth-child(4) { --left: #69edb4; }
+  .art {
+    aspect-ratio: 320 / 144;
+    container-type: inline-size;
+    margin-top: 4%;
+  }
+  .category:nth-child(even) svg { transform: scaleX(-1); }
+  .sticker {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 22%;
+    aspect-ratio: 1;
+    color: #102d26;
+    border: max(1px, .72cqw) solid;
+    border-radius: 22%;
+    box-shadow: .8cqw 1.1cqw currentColor;
+  }
+  .left-piece { top: 31%; left: 18%; rotate: -16deg; background: var(--left); }
+  .right-piece { top: 31%; right: 18%; rotate: 16deg; background: var(--right); }
+  .centerpiece { width: 28%; left: 36%; top: 14%; rotate: var(--tilt); background: #fff; }
+  .caption {
+    grid-template-columns: 1fr auto;
+    padding: 4% 8% 7%;
+  }
+  .category-name { font-size: clamp(1rem, 8cqw, 1.5rem); }
+  .caption :global(.arrow) { grid-column: 2; grid-row: 1 / 3; }
+  @container (width < 12rem) {
+    .category-name { grid-column: 1 / 3; }
+    .caption :global(.arrow) { grid-row: 2; }
+  }
+  .category:is(:hover, :focus-visible) .category-name {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sticker {
+      transition: translate var(--motion-smooth) var(--motion-out), rotate var(--motion-smooth) var(--motion-out);
+    }
+    .category:is(:hover, :focus-visible) .left-piece { translate: -12% 2%; rotate: -22deg; }
+    .category:is(:hover, :focus-visible) .right-piece { translate: 12% 2%; rotate: 22deg; }
+    .category:is(:hover, :focus-visible) .centerpiece { translate: 0 -9%; rotate: 0deg; }
+  }
+  @media (forced-colors: active) {
+    .category { border: 1px solid LinkText; }
+  }
+</style>

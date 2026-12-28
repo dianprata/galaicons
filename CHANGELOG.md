@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.7.0 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Try six icons in the new home page playground. Change the style, color and size, then copy or download the SVG without changing your catalog settings.
+- Browse all 33 categories and open answers to common questions on the home page.
+- The Playground link scrolls smoothly unless your device requests reduced motion.
+
 ## 0.6.2 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

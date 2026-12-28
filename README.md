@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.6.2](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
+[v0.7.0](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
@@ -99,7 +99,9 @@ Unknown IDs, unsupported styles, and out-of-range option values throw a `RangeEr
 
 ### Browse by category or design
 
-The catalog opens in **All types** with 3,000 SVGs. Each of the 1,000 designs appears in Outline, Solid, and Two-tone, side by side. Choose a single style to show one result per design. If you choose a style on the home page, **Browse icons** and **View all** open the catalog in that style.
+The catalog opens in **All types** with 3,000 SVGs. Each of the 1,000 designs appears in Outline, Solid, and Two-tone, side by side. Choose a single style to show one result per design. If you choose a style under **Featured icons** on the home page, **Browse icons** and **View all** open the catalog in that style.
+
+Use **Playground** on the home page to try six icons in different styles, colors and sizes. Copy or download the resulting SVG without changing your catalog settings.
 
 Open **33 categories** in the [catalog](https://galaicons.dev/icons/) banner to visit a category page. For example, [Photography](https://galaicons.dev/categories/photography/) groups `camera`, `camera-plus`, `camera-flash`, and `camera-timer` together. Choose a design to see its three styles and related icons.
 

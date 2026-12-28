@@ -1,0 +1,189 @@
+---
+import Button from '../ui/Button.astro';
+import Glyph from '../ui/Glyph.astro';
+import Slider from '../ui/Slider.astro';
+import StyleSwitch from '../ui/StyleSwitch.astro';
+import { getIcon } from '../../index.mjs';
+
+const choices = ['rocket', 'heart', 'coffee', 'camera', 'headphones', 'paw-print'];
+const colors = [
+  ['Violet', '#7152DC'], ['Blue', '#2563D8'], ['Green', '#00764F'],
+  ['Orange', '#C45210'], ['Pink', '#CE3567'], ['Ink', '#152B25'],
+];
+const initial = { size: 128, color: colors[0][1] };
+---
+
+<section id="playground" aria-labelledby="play-title" style={{ '--play-ink': initial.color }}
+  class="playground grid items-center rounded-panel border border-line bg-surface sm:rounded-hero">
+  <h2 id="play-title" class="font-display text-section">Icon playground</h2>
+  <div class="canvas grid w-full min-w-0 justify-items-center self-stretch">
+    <div class="stage relative grid w-full place-items-center">
+      <svg class="doodles pointer-events-none absolute" aria-hidden="true" viewBox="0 0 480 260" fill="none">
+        <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 158C46 177 83 133 51 127C13 120 49 195 131 199M354 86C399 87 412 19 475 46" stroke-width="2.4" stroke-dasharray="6 8" />
+          <path d="M79 32Q82 56 105 59Q82 62 79 86Q76 62 53 59Q76 56 79 32Z" fill="#ffcf48" stroke="#102d26" />
+          <path d="M408 161Q410 180 430 182Q410 184 408 204Q406 184 386 182Q406 180 408 161Z" fill="#51e8ad" stroke="#102d26" />
+          <path d="M80 215v16m-8-8h16M424 100v14m-7-7h14M353 22l12-14m-23 9 5-14m13 29 15-6" />
+        </g>
+      </svg>
+      <div class="artboard relative grid place-items-center">
+        <div class="selection grid place-items-center">
+          <div id="playArtwork" role="img" aria-label={choices[0] + ', two-tone, ' + initial.size + ' px, ' + initial.color}
+            set:html={getIcon(choices[0], 'two-tone', initial)} />
+        </div>
+      </div>
+    </div>
+    <div class="flex w-full flex-col items-center gap-3">
+      <span id="playName" class="text-label font-semibold">{choices[0]}</span>
+      <fieldset class="dock grid grid-cols-6 rounded-control border border-line bg-surface p-1">
+        <legend class="sr-only">Choose an icon</legend>
+        {choices.map((item, i) => (
+          <label class="relative grid cursor-pointer place-items-center rounded-field hover:bg-hover has-checked:bg-selected has-checked:text-accent">
+            <input class="sr-only" type="radio" name="play-icon" value={item} checked={i === 0} />
+            <span class="sr-only">{item.replaceAll('-', ' ')}</span>
+            <Glyph name={item} class="size-6" />
+          </label>
+        ))}
+      </fieldset>
+    </div>
+  </div>
+  <div class="controls grid min-w-0 gap-5 dark:[&_ui-segmented-control]:bg-paper">
+    <div>
+      <div class="mb-2 text-sm font-[620]" aria-hidden="true">Style</div>
+      <StyleSwitch id="playStyle" label="Playground style" compact initial="two-tone" />
+    </div>
+    <fieldset>
+      <legend class="mb-1 flex w-full items-center justify-between text-sm font-[620]">
+        Color <span id="playHex" class="font-mono text-caption text-muted">{initial.color}</span>
+      </legend>
+      <div class="colors grid grid-cols-6 justify-items-center">
+        {colors.map(([name, hex], i) => (
+          <label class="relative grid cursor-pointer place-items-center rounded-full" style={{ '--swatch': hex }}>
+            <input type="radio" class="sr-only" name="play-color" value={hex} checked={i === 0} />
+            <span class="sr-only">{name}</span>
+            <span class="swatch grid place-items-center rounded-full text-white">
+              <Glyph name="check" class="size-5" />
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <Slider id="playSize" label="Size (px)" min={16} max={160} step={1} initial={initial.size} />
+    <div class="exports grid grid-cols-2 gap-2.5">
+      <Button id="playCopy" pendingLabel="Copying SVG" class="min-h-12 w-full">
+        <Glyph name="copy" /> Copy SVG
+      </Button>
+      <a id="playDownload" download class="action action-secondary min-h-12">
+        <Glyph name="download" /> Download SVG
+      </a>
+    </div>
+    <textarea id="playSource" class="field w-full font-mono text-xs" rows="3" aria-label="SVG code to copy" readonly hidden></textarea>
+  </div>
+</section>
+
+<style>
+  .playground {
+    --inset: clamp(28px, 5vw, 90px);
+    grid-template-columns: 1.05fr 1fr;
+    grid-template-areas: 'canvas title' 'canvas controls';
+    grid-template-rows: auto 1fr;
+    scroll-margin-top: 12px;
+  }
+  h2 {
+    grid-area: title;
+    margin: clamp(32px, 3.5vw, 56px) var(--inset) 0;
+  }
+  .controls {
+    grid-area: controls;
+    margin: 1.6rem var(--inset) clamp(32px, 3.5vw, 56px);
+  }
+  .canvas {
+    grid-area: canvas;
+    grid-template-rows: 1fr auto;
+    padding: 24px 10px 36px;
+    border-radius: inherit;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    background: radial-gradient(color-mix(in srgb, var(--play-ink) 25%, transparent) 1px, transparent 1.25px)
+      center / 19px 19px, color-mix(in srgb, var(--play-ink) 14%, var(--color-surface));
+  }
+  .doodles {
+    width: min(96%, 34rem);
+  }
+  .artboard {
+    width: 212px;
+    aspect-ratio: 1;
+    background: white;
+    border: 3px solid #102d26;
+    border-radius: 28px;
+    box-shadow: 6px 7px #102d26;
+  }
+  .selection {
+    width: 162px;
+    height: 162px;
+    border: 1px dashed var(--play-ink);
+    position: relative;
+  }
+  .selection::before, .selection::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    left: -6px;
+    top: -6px;
+    border: 2px solid var(--play-ink);
+    background: white;
+    box-shadow: 162px 0 0 -2px white, 162px 0 var(--play-ink);
+  }
+  .selection::after { top: auto; bottom: -6px; }
+  .dock {
+    width: min(100%, 19rem);
+    box-shadow: var(--shadow-choice);
+  }
+  label { min-height: 44px; width: 100%; }
+  label:has(:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .swatch {
+    width: 32px;
+    aspect-ratio: 1;
+    background: var(--swatch);
+    border: 1px solid #ffffff40;
+  }
+  label:has(:checked) .swatch {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  label:not(:has(:checked)) .swatch > :global([data-icon]) { visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .swatch, .dock :global([data-icon]) { transition: scale var(--motion-detail) var(--motion-out); }
+    label:hover .swatch, .dock label:hover :global([data-icon]) { scale: 1.1; }
+    .canvas { transition: background-color var(--motion-smooth); }
+  }
+  @media (max-width: 1000px) {
+    .playground { --inset: 26px; }
+  }
+  @media (max-width: 780px) {
+    .playground {
+      --inset: clamp(12px, 4.5vw, 28px);
+      grid-template-areas: 'title' 'canvas' 'controls';
+      grid-template-columns: minmax(0, 1fr);
+    }
+    h2 { margin: 18px var(--inset); }
+    .canvas { padding: 14px 10px; border-radius: 0; }
+    .stage { min-height: 212px; }
+    .doodles { width: min(100%, 400px); }
+    .artboard { width: 192px; border-radius: 22px; box-shadow: 4px 5px #102d26; }
+    .controls { margin: 18px var(--inset) 22px; gap: 14px; }
+  }
+  @media (max-width: 370px) {
+    .swatch { width: 28px; }
+    .exports :global(.action) { font-size: .8125rem; gap: 5px; padding-inline: 5px; }
+    .exports { grid-template-columns: 1fr 1.2fr; }
+  }
+  @media (forced-colors: active) {
+    .swatch { forced-color-adjust: none; }
+    label:has(:checked) { outline: 2px solid Highlight; }
+  }
+</style>

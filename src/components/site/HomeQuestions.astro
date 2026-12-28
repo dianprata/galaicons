@@ -1,0 +1,58 @@
+---
+import mark from '../../assets/mark.svg?raw';
+import Glyph from '../ui/Glyph.astro';
+
+const questions = [
+  {
+    question: 'Can I use these icons in a commercial project?',
+    answer: 'Yes. You can use and modify the icons in apps, websites and client work without visible credit. You can’t sell icon packs or charge for access to a collection.',
+    link: { url: '/license/', label: 'Read the icon license' },
+  },
+  {
+    question: 'How do I download a transparent PNG?',
+    answer: 'Open an icon, choose PNG and set the size from 16 to 1,024 px. Select Download PNG to save it, or Copy as PNG to paste it directly into another app.',
+  },
+  {
+    question: 'Can I search in Indonesian?',
+    answer: 'Yes. Tap the search icon and try “rumah” to find home icons. You can also open search with ⌘ K on Mac or Ctrl + K on Windows and Linux.',
+  },
+  {
+    question: 'How do I use icons in React, Vue or Astro?',
+    answer: 'Open an icon and choose JSX, Vue or Astro. Copy the code into a component file, then import it in your project.',
+    link: { url: '/guide/', label: 'See code examples' },
+  },
+];
+---
+
+<section id="faq" aria-labelledby="faq-title" class="grid gap-4 sm:gap-6 catalog:grid-cols-[.72fr_1.28fr]">
+  <div class="flex items-center justify-between gap-4 catalog:flex-col catalog:items-start catalog:justify-start">
+    <h2 id="faq-title" class="font-display text-section">Common questions</h2>
+    <svg viewBox="0 0 208 165" aria-hidden="true" class="hidden w-21 sm:block catalog:mt-2 catalog:w-46">
+      <g fill="none" stroke="#102d26" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="translate(100 3) rotate(8)" stroke-width="3.4">
+          <path d="M37 6H62a29 29 0 0 1 0 58H35L16 80l2-19A29 29 0 0 1 37 6Z" fill="#b9a6ff" />
+          <path d="M36 27c0-13 22-12 22 0 0 8-11 7-11 13m0 10v.2" stroke-width="6" />
+        </g>
+        <path fill="#ffcf48" stroke-width="3" d="M161 96Q164 116 184 119Q164 122 161 142Q158 122 138 119Q158 116 161 96Z" />
+        <path d="M16 49l-9-4m17-7-7-9m18 5-2-12" stroke="currentColor" stroke-width="3" />
+      </g>
+      <g transform="translate(0 39)" stroke="#102d26" stroke-width="3">
+        <svg width="124" height="124" set:html={mark} />
+      </g>
+    </svg>
+  </div>
+  <div class="divide-y divide-line border-y border-line">
+    {questions.map(({ question, answer, link }) => (
+      <details class="group">
+        <summary class="flex min-h-target cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-5 text-[1.035rem] leading-snug font-bold hover:text-accent sm:py-6 sm:text-[1.15rem] [&::-webkit-details-marker]:hidden">
+          {question}
+          <Glyph name="plus" class="size-5.5 text-accent group-open:rotate-45 motion-safe:transition-transform" />
+        </summary>
+        <p class="max-w-[68ch] pr-6 pb-6 leading-relaxed text-muted sm:text-base">
+          {answer}{link && ' '}
+          {link && <a class="font-semibold text-accent underline underline-offset-4 hover:text-ink" href={link.url}>{link.label}</a>}
+        </p>
+      </details>
+    ))}
+  </div>
+</section>

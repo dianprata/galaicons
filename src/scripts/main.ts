@@ -28,6 +28,7 @@ import { bindMotion } from './motion';
 import { bindIndicators } from './indicators';
 import { bindDialogBackdrop } from './dialog';
 import { bindGlobalSearch } from './global-search';
+import { bindHome } from './home';
 
 bindMotion();
 bindTheme();
@@ -44,6 +45,8 @@ if (document.querySelector('#detail')) {
   bindDownloadAll(savedSettings);
 }
 bindGalleryNavigation(search);
+const playground = document.querySelector<HTMLElement>('#playground');
+if (playground) bindHome(playground);
 bindIndicators();
 
 function bindIconPage() {

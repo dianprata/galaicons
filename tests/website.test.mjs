@@ -6,6 +6,7 @@ import { runInNewContext } from 'node:vm';
 import { getIcon, icons, styles } from '../src/index.mjs';
 import { featured, ordered } from '../src/lib/catalog.mjs';
 import { initialDesigns } from '../src/lib/grid.mjs';
+import { categoryPaths } from '../src/lib/site-pages.mjs';
 import { assertGlobalSearch } from './global-search.mjs';
 
 const repository = 'https://github.com/dianprata/galaicons';
@@ -44,6 +45,9 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     assert.equal(new Set(ids).size, ids.length, 'Element IDs must be unique');
     assert.ok(ids.includes('tiles') && ids.includes('mainstyles'));
     assert.equal(ids.includes('picks-title'), !catalog);
+    for (const id of ['playground', 'categories', 'faq']) {
+      assert.equal(ids.includes(id), !catalog, id);
+    }
     assert.equal(/<html\b[^>]*\sdata-featured\b/.test(html), !catalog);
     for (const id of ['search', 'filters', 'mobilecategory', 'empty', 'reset']) {
       assert.equal(ids.includes(id), catalog, id);
@@ -77,6 +81,7 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     assert.ok(!classes.includes(catalog ? 'hero' : 'intro'));
     assert.ok(banner.includes(total + ' SVG icons'));
     assert.match(banner, /<svg\b[^>]*aria-hidden="true"/);
+    assert.equal(/<a\b[^>]*\shref="#playground"/.test(banner), !catalog);
     if (catalog) {
       assert.match(banner, /<h1\b[^>]*id="title"[^>]*>\s*Icon catalog\s*<\/h1>/);
       assert.doesNotMatch(banner, /<h1\b[^>]*\bsr-only\b/);
@@ -84,6 +89,73 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
       assert.ok(html.indexOf(banner) < html.indexOf('id="catalogControls"'));
     }
   });
+
+  if (!catalog) {
+    const section = (id) => {
+      const match = html.match(new RegExp('<section\\b[^>]*\\sid="' + id + '"[^>]*>[\\s\\S]*?</section>'));
+      assert.ok(match, id);
+      return match[0];
+    };
+    const pageLink = (path) => (offline ? path.slice(1) + 'index.html' : path);
+
+    test('The playground has independent Two-tone defaults and SVG export actions in ' + file, () => {
+      const demo = section('playground');
+      assert.match(demo, /<h2\b[^>]*>\s*Icon playground\s*<\/h2>/);
+      for (const id of ['playArtwork', 'playName', 'playHex']) {
+        assert.ok(demo.includes(' id="' + id + '"'), id);
+      }
+      const artwork = demo.match(/id="playArtwork"[^>]*>\s*(<svg\b[^>]*>[\s\S]*?<\/svg>)/)?.[1];
+      assert.equal(artwork, getIcon('rocket', 'two-tone', { size: 128, color: '#7152DC' }));
+      const style = demo.match(
+        /<ui-segmented-control\s[^>]*id="playStyle"[^>]*>[\s\S]*?<\/ui-segmented-control>/,
+      )?.[0];
+      assert.match(style, /aria-label="Playground style"/);
+      assert.match(style, /default-value="two-tone"/);
+      assert.deepEqual([...style.matchAll(/data-style="([^"]+)"/g)].map((m) => m[1]), styles);
+      const size = demo.match(/<ui-slider\s[^>]*id="playSize"[^>]*>/)?.[0];
+      for (const attr of ['min="16"', 'max="160"', 'step="1"', 'default-value="128"']) {
+        assert.ok(size?.includes(attr), 'playSize ' + attr);
+      }
+      for (const [name, initial] of [['play-icon', 'rocket'], ['play-color', '#7152DC']]) {
+        const choices = [...demo.matchAll(/<input\b[^>]*>/g)]
+          .map(([tag]) => tag)
+          .filter((tag) => tag.includes('name="' + name + '"'));
+        assert.equal(choices.length, 6, name);
+        const value = (tag) => tag.match(/\svalue="([^"]+)"/)?.[1];
+        assert.equal(new Set(choices.map(value)).size, choices.length, name);
+        for (const choice of choices) {
+          assert.match(choice, /type="radio"/);
+          if (name === 'play-icon') assert.ok(icons.some(({ id }) => id === value(choice)), choice);
+          else assert.match(value(choice), /^#[\da-f]{6}$/i);
+        }
+        assert.deepEqual(choices.filter((tag) => /\schecked\b/.test(tag)).map(value), [initial]);
+      }
+      assert.match(demo, /<ui-button\b[^>]*>\s*<button\b[^>]*id="playCopy"[^>]*>[\s\S]*?Copy SVG/);
+      assert.match(demo, /<a\b(?=[^>]*\sid="playDownload")(?=[^>]*\sdownload\b)[^>]*>/);
+      assert.match(demo, /<textarea\b[^>]*\sid="playSource"[^>]*>/);
+    });
+
+    test('Home links to every category exactly once in ' + file, () => {
+      const directory = section('categories');
+      const links = [...directory.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g)];
+      assert.deepEqual(links.map(([, href]) => href).sort(), categoryPaths.map(pageLink).sort());
+      assert.doesNotMatch(directory, /\sdata-catalog\b/);
+      assert.match(directory, /<details\b[^>]*>\s*<summary\b/);
+    });
+
+    test('Four expandable answers link to the guide and license in ' + file, () => {
+      const faq = section('faq');
+      const questions = [...faq.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)];
+      assert.equal(questions.length, 4);
+      for (const [, question] of questions) {
+        assert.match(question, /<summary\b[^>]*>[\s\S]*?<\/summary>\s*\S/);
+      }
+      const links = [...faq.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(([, href]) => href);
+      for (const path of ['/guide/', '/license/']) {
+        assert.ok(links.includes(pageLink(path)), path);
+      }
+    });
+  }
 
   test('Only the home page marks featured cards in ' + file, () => {
     const picks = [...html.matchAll(
@@ -170,10 +242,10 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
       assert.ok(html.includes('data-option-count="mobilecategory-all"'));
       assert.match(main, /All types/);
     }
-    assert.equal((html.match(/data-style="(outline|solid|two-tone)"/g) || []).length, 6);
+    assert.equal((html.match(/data-style="(outline|solid|two-tone)"/g) || []).length, catalog ? 6 : 9);
     assert.match(html, /id="detail"/);
     assert.match(html, /id="copy"/);
-    assert.equal((html.match(/<ui-segmented-control\s/g) || []).length, 3);
+    assert.equal((html.match(/<ui-segmented-control\s/g) || []).length, catalog ? 3 : 4);
     assert.equal((html.match(/<ui-dialog\s/g) || []).length, 3);
     assert.equal((html.match(/<ui-dialog\s[^>]*>\s*<ui-dialog-backdrop\s[^>]*\bhidden\b/g) || []).length, 3);
     assert.match(html, /<ui-collapsible\s/);
@@ -200,7 +272,7 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     const segments = [
       ...html.matchAll(/<ui-segmented-control\s[^>]*>([\s\S]*?)<\/ui-segmented-control>/g),
     ];
-    assert.equal(segments.length, 3);
+    assert.equal(segments.length, catalog ? 3 : 4);
     for (const [, group] of segments) {
       assert.equal((group.match(/<ui-segmented-control-indicator\b/g) ?? []).length, 1);
     }
@@ -231,7 +303,7 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
       'ui-slider-indicator',
       'ui-slider-thumb',
     ]) {
-      assert.equal(count(tag), 4, tag);
+      assert.equal(count(tag), catalog ? 4 : 5, tag);
     }
     assert.match(html, /<ui-slider [^>]*id="stroke"[^>]*default-value="1.8"/);
     assert.match(html, /<ui-slider [^>]*id="opacity"[^>]*default-value="100"/);

@@ -6,8 +6,9 @@ interface Props {
   label: string;
   compact?: boolean;
   includeAll?: boolean;
+  initial?: keyof typeof variants;
 }
-const { id, label, compact = false, includeAll = false } = Astro.props;
+const { id, label, compact = false, includeAll = false, initial = 'outline' } = Astro.props;
 const options = includeAll ? catalogTypes : variants;
 const iconClass = includeAll
   ? 'size-4.25 max-[560px]:hidden sm:size-5'
@@ -19,7 +20,7 @@ const iconClass = includeAll
 <ui-segmented-control
   id={id}
   aria-label={label}
-  default-value={includeAll ? 'all' : 'outline'}
+  default-value={includeAll ? 'all' : initial}
   class:list={[
     'flex items-stretch justify-center gap-1 rounded-control bg-subtle p-[.25rem]',
     !compact && 'min-h-toolbar',

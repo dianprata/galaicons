@@ -40,14 +40,19 @@ import { svgCount } from '../../lib/catalog.mjs';
       Choose from {svgCount} SVG icons for websites and apps. Customize the size and color, then copy the
       code or download the SVG.
     </p>
-    <ButtonLink
-      href="/icons/"
-      data-catalog
-      class="explore min-h-12.25 gap-4.5 rounded-control px-4.75 py-3 text-[.95rem] font-[670]
-             min-[851px]:min-h-13.75 min-[851px]:px-5.75 min-[851px]:py-3.75 min-[851px]:text-[1rem]"
-    >
-      Browse icons <Glyph name="arrow-right" class="size-5.75" />
-    </ButtonLink>
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 min-[701px]:justify-start sm:gap-x-6">
+      <ButtonLink
+        href="/icons/"
+        data-catalog
+        class="explore min-h-12.25 gap-4.5 rounded-control px-4.75 py-3 text-[.95rem] font-[670]
+               min-[851px]:min-h-13.75 min-[851px]:px-5.75 min-[851px]:py-3.75 min-[851px]:text-[1rem]"
+      >
+        Browse icons <Glyph name="arrow-right" class="size-5.75" />
+      </ButtonLink>
+      <a href="#playground" class="try-play inline-flex min-h-11 items-center gap-1.5 rounded-md text-[.95rem] font-[670] underline-offset-4 hover:text-accent hover:underline">
+        Playground <Glyph name="arrow-down" class="size-5" />
+      </a>
+    </div>
   </div>
   <Fragment set:html={hero} />
 </section>
@@ -78,6 +83,18 @@ import { svgCount } from '../../lib/catalog.mjs';
   @media (max-width: 850px) {
     .hero {
       padding-inline: 28px 14px;
+    }
+  }
+
+  @media (width < 370px), (701px <= width < 780px) {
+    .try-play {
+      font-size: .875rem;
+    }
+    .try-play > :global([data-icon]) {
+      display: none;
+    }
+    .pitch > div {
+      column-gap: .875rem;
     }
   }
 
@@ -169,8 +186,15 @@ import { svgCount } from '../../lib/catalog.mjs';
   }
 
   @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-    .explore > :global([data-icon]) {
+    .hero :global(.mascot-eyes) {
+      translate: var(--look-x, 0px) var(--look-y, 0px);
+      transition: translate var(--motion-detail) var(--motion-out);
+    }
+    .try-play > :global([data-icon]), .explore > :global([data-icon]) {
       transition: transform var(--motion-detail) var(--motion-out);
+    }
+    .try-play:hover > :global([data-icon]) {
+      transform: translateY(3px);
     }
     .explore:hover > :global([data-icon]) {
       transform: translateX(4px);
