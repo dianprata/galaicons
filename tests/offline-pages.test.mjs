@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { icons } from '../src/index.mjs';
-import { categoryPaths, infoPaths } from '../src/lib/site-pages.mjs';
+import { categoryPaths, infoPaths, sitePaths } from '../src/lib/site-pages.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
 const anchorLinks = (html) => [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1]);
@@ -20,6 +20,14 @@ for (const root of ['dist', 'offline']) {
     assert.ok(target.href.startsWith(base.href), `${from.href} → ${ref}`);
     return target;
   }
+
+  test(`No ${root} page links to the retired catalog route`, () => {
+    const retired = /\s(?:href|src|action|data-url|data-icon-base)="(?:https?:\/\/galaicons\.dev\/|\/|(?:\.\.?\/)*)catalog(?:[/?#"]|\.html\b)/i;
+    for (const path of sitePaths) {
+      const link = read(page(path)).match(retired);
+      assert.equal(link?.[0], undefined, path);
+    }
+  });
 
   test(`New pages resolve local links, fragments and assets in ${root}`, () => {
     for (const path of [...infoPaths, ...categoryPaths]) {
@@ -43,7 +51,7 @@ for (const root of ['dist', 'offline']) {
   });
 
   test(`Catalog, categories and all icon details link to one another in ${root}`, () => {
-    const catalog = page('/catalog/');
+    const catalog = page('/icons/');
     const links = anchorLinks(read(catalog));
     const categories = new Set(links.filter((ref) => ref.includes('categories/'))
       .map((ref) => resolve(ref, catalog).pathname));

@@ -2,7 +2,7 @@ import type { UiDialogElement } from '@ui-sdk/web/dialog';
 import type { UiInputElement } from '@ui-sdk/web/input';
 import type { UiSelectElement } from '@ui-sdk/web/select';
 import type { UiRadioGroupElement } from '@ui-sdk/web/radio';
-import { catalogTypes, groups, searchCatalog, searchShortcut, stylesFor } from '../lib/catalog.mjs';
+import { catalogTypes, groups, searchCatalog, stylesFor } from '../lib/catalog.mjs';
 import { arrangeCards } from '../lib/grid.mjs';
 import { required, action } from './dom';
 import { library, onLibraryChange } from './library-store';
@@ -22,57 +22,46 @@ function revealSearchResults() {
 }
 
 export function bindGalleryNavigation(search: HTMLInputElement | null) {
-  const dialogs = document.querySelectorAll<UiDialogElement>('ui-dialog');
-  const menus = document.querySelectorAll<UiSelectElement>('ui-select');
-  const shortcut = searchShortcut(navigator.platform || navigator.userAgent);
-  // The offline build resolves this link to a local file, including on nested pages.
-  const catalogLink = required<HTMLAnchorElement>('#catalogLink');
-  const searchUrl = () => catalogLink.href + '#search';
-  if (search) {
-    search.setAttribute('aria-keyshortcuts', shortcut.aria);
-    required('[data-search-shortcut]').textContent = shortcut.label;
-  } else {
-    catalogLink.setAttribute('aria-keyshortcuts', shortcut.aria);
+  function focusResults(field: HTMLInputElement) {
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      field.focus({ preventScroll: true });
+      field.select();
+      field.scrollIntoView({ block: 'nearest' });
+      revealSearchResults();
+    });
   }
 
-  function openSearch() {
-    if (!search) {
-      location.assign(searchUrl());
-      return;
-    }
-    search.focus({ preventScroll: true });
-    search.select();
-    search.scrollIntoView({ block: 'nearest' });
-    revealSearchResults();
+  // Reuse this catalog so clearing the query restores the current filters and saved list.
+  if (search) {
+    const link = required<HTMLAnchorElement>('#searchCatalog');
+    const dialog = required<UiDialogElement>('#globalSearch');
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const query = new URL(link.href).searchParams.get('q');
+      if (!query) return;
+      event.preventDefault();
+      dialog.api.close();
+      if (search.value !== query) {
+        search.value = query;
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      focusResults(search);
+    });
   }
 
   // Bookmarks from the single-page gallery should skip the old address on Back.
   function followSearchHash() {
     if (location.hash !== '#search' && location.hash !== '#cari') return;
     if (!search) {
-      location.replace(searchUrl());
+      location.replace(required<HTMLAnchorElement>('#catalogLink').href + '#search');
       return;
     }
     // Let the browser finish its fragment jump and the sticky toolbar settle first.
-    requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
-      openSearch();
-    });
+    focusResults(search);
   }
   window.addEventListener('hashchange', followSearchHash);
   followSearchHash();
-
-  document.addEventListener('keydown', (event) => {
-    if (event.isComposing || event.defaultPrevented || !shortcut.matches(event)) return;
-    if (
-      Array.from(dialogs).some((dialog) => dialog.open) ||
-      Array.from(menus).some((menu) => menu.open) ||
-      document.querySelector('ui-popover-content:not([hidden])')
-    )
-      return;
-    event.preventDefault();
-    if (!event.repeat) openSearch();
-  });
 }
 
 function bindCatalogScroll(toolbar: HTMLElement) {
@@ -107,6 +96,7 @@ export function bindCatalog(
   search: HTMLInputElement,
   getStyle: () => keyof typeof catalogTypes,
   cards: ReturnType<typeof bindCards>,
+  initialQuery: string | null,
 ) {
   const filters = required<UiRadioGroupElement>('#filters');
   const mobile = required<UiSelectElement>('#mobilecategory');
@@ -265,6 +255,21 @@ export function bindCatalog(
     if (source === mobile) filters.value = next.key;
     else mobile.value = next.key;
     if (!input.api.clear()) renderFromStart();
+  }
+
+  if (initialQuery) {
+    // Seed the native field before the first render. The SDK reads it on mount.
+    search.value = initialQuery;
+    // Once edited, the original link no longer describes this search.
+    search.addEventListener('input', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('q');
+      try {
+        history.replaceState(history.state, '', url);
+      } catch {
+        // Some browsers forbid changing the query on a local file.
+      }
+    }, { once: true });
   }
 
   filters.addEventListener('valuechange', (event) => changeGroup(event.detail.value, filters));

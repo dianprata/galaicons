@@ -3,11 +3,12 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { getIcon, names, styles } from '../src/index.mjs';
 import { relatedIcons } from '../src/lib/related.mjs';
+import { assertGlobalSearch } from './global-search.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
 
 test('Each gallery dialog opens details separately so the current search and edits survive', () => {
-  for (const file of ['index.html', 'catalog/index.html']) {
+  for (const file of ['index.html', 'icons/index.html']) {
     const html = read('dist/' + file);
     const [dialog] = html.match(/<ui-dialog id="detail">[\s\S]*?<\/ui-dialog>/);
     const [link] = dialog.match(/<a\b[^>]*id="viewDetails"[^>]*>[\s\S]*?<\/a>/);
@@ -20,8 +21,11 @@ test('Each gallery dialog opens details separately so the current search and edi
 
 test('All detail pages show the correct artwork and open the matching style for editing', () => {
   for (const id of names) {
-    const hosted = read(`dist/icons/${id}/index.html`);
-    const offline = read(`offline/icons/${id}/index.html`);
+    const file = `icons/${id}/index.html`;
+    const hosted = read('dist/' + file);
+    const offline = read('offline/' + file);
+    assertGlobalSearch(hosted, 'dist/' + file);
+    assertGlobalSearch(offline, 'offline/' + file);
     for (const page of [hosted, offline]) {
       const nav = page.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
       assert.ok(nav?.includes('href="https://github.com/dianprata/galaicons"'), id);
@@ -41,7 +45,8 @@ test('All detail pages show the correct artwork and open the matching style for 
       assert.ok(card.includes(getIcon(id, style)), id + ' ' + style);
       assert.ok(offline.includes(card), id);
     }
-    const links = [...article.matchAll(/href="\/icons\/([^/]+)\/"/g)];
+    assert.match(article, /href="\/icons\/"/, id);
+    const links = [...article.matchAll(/href="\/icons\/([^/"]+)\/"/g)];
     assert.deepEqual(links.map(([, name]) => name), relatedIcons(id).map((item) => item.id), id);
   }
 });

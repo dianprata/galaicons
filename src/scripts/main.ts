@@ -27,10 +27,12 @@ import { bindCustomizer } from './customizer';
 import { bindMotion } from './motion';
 import { bindIndicators } from './indicators';
 import { bindDialogBackdrop } from './dialog';
+import { bindGlobalSearch } from './global-search';
 
 bindMotion();
 bindTheme();
 for (const dialog of document.querySelectorAll('ui-dialog')) bindDialogBackdrop(dialog);
+bindGlobalSearch();
 
 const search = document.querySelector<HTMLInputElement>('#search');
 required<UiToastRegionElement>('ui-toast-region').toaster = toast;
@@ -61,7 +63,7 @@ function bindGallery() {
   const customizer = bindCustomizer();
   customizer.setSolid(style === 'solid');
   const cards = bindCards(() => style, customizer.getSettings);
-  const catalog = search ? bindCatalog(search, () => style, cards) : null;
+  const catalog = search ? bindCatalog(search, () => style, cards, params.get('q')) : null;
   if (!catalog && initialStyle && initialStyle === style) linkToStyle();
   bindCollections(catalog);
 

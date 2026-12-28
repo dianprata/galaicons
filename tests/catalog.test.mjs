@@ -10,11 +10,31 @@ import {
   parseStyle,
   searchCatalog,
   searchShortcut,
+  searchSuggestions,
   stylesFor,
   variants,
 } from '../src/lib/catalog.mjs';
 
 const ids = (query, group) => searchCatalog(query, group).items.map((item) => item.id);
+
+test('Global search starts with featured icons and preserves the catalog ranking and query', () => {
+  for (const query of ['', ' _- ']) {
+    assert.deepEqual(searchSuggestions(query), {
+      items: featured.slice(0, 6), heading: 'Featured icons', catalogQuery: '',
+    });
+  }
+  for (const query of [' kamera ', 'camra', 'panah', 'keranjang belanja', 'user-plus']) {
+    const { items, catalogQuery } = searchSuggestions(query);
+    assert.deepEqual(items, searchCatalog(query).items.slice(0, 6));
+    assert.equal(catalogQuery, query.trim());
+  }
+  const total = ids('panah').length;
+  assert.ok(total > 6);
+  assert.equal(searchSuggestions('panah').heading, `Top 6 of ${total} designs`);
+  assert.deepEqual(searchSuggestions('xyzzy1234567'), {
+    items: [], heading: 'No icons found', catalogQuery: '',
+  });
+});
 
 for (const [platform, apple, label, aria] of [
   ['MacIntel', true, '⌘ K', 'Meta+K'],

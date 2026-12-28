@@ -228,6 +228,19 @@ function search(text) {
   return retry.items.length ? retry.items : direct.items;
 }
 
+/** A short list of designs, with the same ranking as the full catalog. */
+export function searchSuggestions(query = '') {
+  const text = normalize(query);
+  const matches = text ? search(text) : featured;
+  const items = matches.slice(0, 6);
+  const total = matches.length;
+  let heading = total === 1 ? '1 design' : `${total} designs`;
+  if (!text) heading = 'Featured icons';
+  else if (!total) heading = 'No icons found';
+  else if (total > items.length) heading = `Top ${items.length} of ${total} designs`;
+  return { items, heading, catalogQuery: text && total ? query.trim() : '' };
+}
+
 /** @param {string} query @param {string} group @param {ReadonlySet<string> | null} visible */
 export function searchCatalog(query = '', group = 'all', visible = null) {
   const text = normalize(query);

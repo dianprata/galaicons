@@ -8,7 +8,7 @@ import { deferredTiles } from '../../lib/grid.mjs';
     Array.from(deferredTiles(), ({ id, style }) => (
       <div class="tile text-center">
         <svg data-icon aria-hidden="true">
-          <use href={`/catalog/sprite.svg#${style}-${id}`} />
+          <use href={`/icons/sprite.svg#${style}-${id}`} />
         </svg>
         <span class="name">{id}<span class="type">{variants[style]}</span></span>
       </div>

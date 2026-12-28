@@ -30,10 +30,6 @@ const { id, label, placeholder, controls } = Astro.props;
       placeholder={placeholder}
       aria-controls={controls}
     />
-    <kbd
-      data-search-shortcut
-      class="hidden shrink-0 px-2 whitespace-nowrap empty:invisible sm:inline-grid group-data-filled:hidden"
-      aria-hidden="true"></kbd>
     <Tooltip text="Clear search">
       <ui-input-clear>
         <IconButton

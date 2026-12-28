@@ -3,7 +3,7 @@ import Container from './Container.astro';
 import mark from '../../assets/mark.svg?raw';
 
 const links = [
-  ['catalog', 'Catalog'],
+  ['icons', 'Catalog'],
   ['guide', 'Guide'],
   ['license', 'License'],
   ['changelog', 'Changelog'],
@@ -20,8 +20,8 @@ const current = Astro.url.pathname.replace(/\/$/, '');
       {links.map(([slug, label]) => (
         <a
           href={`/${slug}/`}
-          id={slug === 'catalog' ? 'catalogLink' : undefined}
-          data-catalog={slug === 'catalog' ? '' : undefined}
+          id={slug === 'icons' ? 'catalogLink' : undefined}
+          data-catalog={slug === 'icons' ? '' : undefined}
           aria-current={current === '/' + slug ? 'page' : undefined}
           class="inline-flex min-h-target items-center rounded-md text-label font-semibold text-muted underline-offset-4 hover:text-ink hover:underline aria-[current=page]:text-accent"
         >{label}</a>

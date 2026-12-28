@@ -6,7 +6,7 @@ import { variants } from '../src/lib/catalog.mjs';
 import { initialDesigns } from '../src/lib/grid.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
-const sprite = read('dist/catalog/sprite.svg');
+const sprite = read('dist/icons/sprite.svg');
 const rest = icons.slice(initialDesigns).flatMap(({ id }) =>
   styles.map((style) => ({ id, style, key: style + '-' + id })),
 );
@@ -22,13 +22,13 @@ test('The scriptless sprite contains the original paths of each remaining design
 
 for (const dir of ['dist', 'offline']) {
   test('The scriptless catalog continues the initial cards in order in ' + dir, () => {
-    const html = read(dir + '/catalog/index.html');
+    const html = read(dir + '/icons/index.html');
     const fallback = html.match(/<noscript\b[^>]*data-static-tiles[^>]*>([\s\S]*?)<\/noscript>/);
     assert.ok(fallback);
     // An unconditional display utility would paint the raw HTML before JS runs.
     assert.doesNotMatch(fallback[0].split('>')[0], /\b(?:class|style)=/);
-    assert.doesNotMatch(read(dir + '/index.html'), /data-static-tiles|\/catalog\/sprite\.svg/);
-    assert.doesNotMatch(html.replace(fallback[0], ''), /\/catalog\/sprite\.svg|<symbol id="outline-/);
+    assert.doesNotMatch(read(dir + '/index.html'), /data-static-tiles|\/icons\/sprite\.svg/);
+    assert.doesNotMatch(html.replace(fallback[0], ''), /\/icons\/sprite\.svg|<symbol id="outline-/);
     const inline = dir === 'offline';
     if (inline) {
       assert.ok(fallback[1].includes(sprite));
@@ -39,7 +39,7 @@ for (const dir of ['dist', 'offline']) {
     assert.equal(uses.length, rest.length);
     assert.equal(labels.length, rest.length);
     for (const [i, { key, id, style }] of rest.entries()) {
-      assert.equal(uses[i][1], (inline ? '#' : '/catalog/sprite.svg#') + key);
+      assert.equal(uses[i][1], (inline ? '#' : '/icons/sprite.svg#') + key);
       assert.equal(labels[i][1], id);
       assert.equal(labels[i][2], variants[style]);
     }

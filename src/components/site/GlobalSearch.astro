@@ -1,0 +1,95 @@
+---
+import Glyph from '../ui/Glyph.astro';
+import IconButton from '../ui/IconButton.astro';
+---
+
+<ui-dialog id="globalSearch">
+  <ui-dialog-backdrop hidden class="fixed inset-0 m-0 size-full touch-manipulation bg-veil"></ui-dialog-backdrop>
+  <ui-dialog-content
+    hidden
+    keep-mounted
+    class="search-panel fixed inset-x-0 mx-auto my-0 grid h-fit w-[calc(100%-1.5rem)] max-w-[36rem]
+           grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-panel bg-surface text-ink shadow-panel
+           backdrop:pointer-events-none backdrop:bg-transparent"
+  >
+    <ui-dialog-title class="sr-only">Search icons</ui-dialog-title>
+    <div class="flex items-center gap-2 border-b border-line py-2.5 ps-4 pe-2.5 focus-within:border-focus sm:gap-3 sm:py-3 sm:ps-5 sm:pe-4">
+      <Glyph name="search" class="size-6 text-accent" />
+      <input
+        id="globalQuery"
+        type="search"
+        role="combobox"
+        aria-label="Search icons"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="globalResults"
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="go"
+        placeholder="Search icons…"
+        class="min-h-11 min-w-0 flex-1 appearance-none bg-transparent text-[1rem] font-medium placeholder:text-placeholder focus:outline-none sm:text-[1.125rem]"
+      />
+      <IconButton id="clearQuery" icon="close" iconClass="size-4.5" label="Clear search" class="text-muted" hidden />
+      <ui-dialog-close>
+        <button type="button" aria-keyshortcuts="Escape" class="action action-plain min-h-10 px-2 text-sm font-semibold text-accent sm:px-1.5">
+          <span class="sm:hidden">Cancel<span class="sr-only"> search</span></span>
+          <span class="hidden sm:inline-flex"><kbd class="px-2">Esc</kbd><span class="sr-only"> to close search</span></span>
+        </button>
+      </ui-dialog-close>
+    </div>
+    <div id="searchMatches" class="overflow-y-auto overscroll-contain px-2 pb-2 sm:px-3 sm:pb-3">
+      <p id="searchSummary" role="status" aria-atomic="true" class="px-2.5 pt-3.5 pb-2 text-sm font-semibold text-muted"></p>
+      <div id="globalResults" role="listbox" aria-label="Icons" data-icon-base="/icons/"></div>
+      <div id="searchEmpty" hidden class="grid justify-items-center gap-2 px-3 py-8 text-center">
+        <Glyph name="search-x" class="mb-1 size-9 text-muted" />
+        <p class="font-display text-lg font-bold">No icons found</p>
+        <p class="text-label text-muted">Try another word in English or Indonesian.</p>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-4 border-t border-line px-4 py-1 sm:px-5 sm:py-2">
+      <div id="searchKeys" aria-hidden="true" class="me-auto hidden items-center gap-1 text-sm font-medium text-muted sm:flex [&_kbd]:min-h-6 [&_kbd]:px-1">
+        <kbd><Glyph name="arrow-up" class="size-3.5" /></kbd>
+        <kbd><Glyph name="arrow-down" class="size-3.5" /></kbd>
+        <span class="ms-1 me-3">Navigate</span>
+        <kbd><Glyph name="corner-down-left" class="size-3.5" /></kbd>
+        <span class="ms-1">Open</span>
+      </div>
+      <a
+        id="searchCatalog"
+        href="/icons/"
+        class="inline-flex min-h-11 items-center gap-1.5 rounded-md text-label font-bold text-accent underline-offset-4 hover:underline"
+      ><span>Open catalog</span><Glyph name="arrow-right" class="size-4.5" /></a>
+    </div>
+    <template id="searchOption">
+      <a
+        role="option"
+        tabindex="-1"
+        aria-selected="false"
+        class="group flex min-h-14 items-center gap-3 rounded-control px-2.5 py-2 text-ink aria-selected:bg-selected sm:gap-4 sm:px-3"
+      >
+        <span data-art aria-hidden="true" class="flex shrink-0 items-center gap-2 group-aria-selected:text-accent sm:gap-3 [&>svg]:size-5 sm:[&>svg]:size-6"></span>
+        <span class="flex min-w-0 flex-1 flex-col wrap-anywhere sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+          <span data-name class="text-label font-semibold"></span>
+          <span data-category class="text-sm text-muted"></span>
+        </span>
+        <Glyph name="corner-down-left" class="invisible size-4.5 text-accent group-aria-selected:visible" />
+      </a>
+    </template>
+  </ui-dialog-content>
+</ui-dialog>
+
+<style>
+  /* Keep the input still as the number of results changes. */
+  .search-panel {
+    --inset: clamp(0.75rem, calc(var(--available, 100dvh) - 34rem), 14dvh);
+    top: calc(var(--offset, 0px) + var(--inset));
+    max-height: calc(var(--available, 100dvh) - var(--inset) - 0.75rem);
+  }
+  @media (forced-colors: active) {
+    .search-panel :global([aria-selected='true']) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+</style>

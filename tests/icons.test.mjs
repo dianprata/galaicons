@@ -214,6 +214,6 @@ function checkPage(pathname) {
     checkAsset(ref, base);
 }
 
-for (const pathname of ['/', '/catalog/']) {
+for (const pathname of ['/', '/icons/']) {
   test('Astro renders static content and valid local links at ' + pathname, () => checkPage(pathname));
 }

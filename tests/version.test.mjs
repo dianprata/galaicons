@@ -9,7 +9,7 @@ const read = (file) => readFileSync(file, 'utf8');
 const { version } = JSON.parse(read('package.json'));
 
 test('The hosted and offline pages identify the same project version', () => {
-  for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
+  for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     const file = join(dir, 'index.html');
     const html = read(file);
     const tags = [...html.matchAll(/<meta name="galaicons-version" content="([^"]+)"/g)];
@@ -23,7 +23,7 @@ test('The hosted and offline pages identify the same project version', () => {
     assert.ok(html.includes('aria-label="galaicons home"'), file);
     assert.ok(badge.includes(`aria-label="${expected} changelog"`), file);
     const href = dir.startsWith('dist') ? '/changelog/'
-      : (dir.endsWith('/catalog') ? '../' : '') + 'changelog/index.html';
+      : (dir.endsWith('/icons') ? '../' : '') + 'changelog/index.html';
     assert.ok(badge.includes(`href="${href}"`), file);
   }
 });

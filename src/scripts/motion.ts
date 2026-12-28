@@ -13,8 +13,14 @@ export function bindMotion() {
     document.addEventListener('pointermove', pointer, { once: true, capture: true });
   }, true);
   document.addEventListener('pointerdown', pointer, true);
-  window.addEventListener('pageswap', (event) => {
-    if (!canAnimate()) event.viewTransition?.skipTransition();
+  window.addEventListener('pageswap', ({ viewTransition }) => {
+    if (!viewTransition || canAnimate()) return;
+    // Keyboard navigation (including Enter on a search result) skips the animation.
+    // Skipping before the animation starts rejects ready, even on a successful visit.
+    viewTransition.ready.catch((error) => {
+      if (error?.name !== 'AbortError') throw error;
+    });
+    viewTransition.skipTransition();
   });
 }
 

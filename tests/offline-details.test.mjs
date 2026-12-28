@@ -9,7 +9,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 const pages = new Set(names.map((id) => new URL('icons/' + id + '/index.html', root).href));
 
 test('Both offline galleries resolve preview links to files in the same icons directory', () => {
-  for (const page of ['index.html', 'catalog/index.html']) {
+  for (const page of ['index.html', 'icons/index.html']) {
     const link = read(page).match(/<a\b[^>]*\bdata-icon-base="([^"]+)"[^>]*>/);
     assert.ok(link && link[0].includes('data-offline'), page);
     const base = new URL(link[1], new URL(page, root));
@@ -30,7 +30,7 @@ test('Every offline icon links to the gallery and related files, keeping its pub
       links.add(new URL(href.split(/[?#]/)[0], page).href);
     }
     assert.ok(links.has(new URL('index.html', root).href), page);
-    assert.ok(links.has(new URL('catalog/index.html', root).href), page);
+    assert.ok(links.has(new URL('icons/index.html', root).href), page);
     assert.equal(links.intersection(pages).size, 6, page);
     const script = html.match(/<script defer src="([^"]+)"/)?.[1];
     assert.ok(script, page);

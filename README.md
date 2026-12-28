@@ -1,12 +1,12 @@
 # galaicons
 
-[v0.5.1](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
+[v0.6.0](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
 Find an icon in English or Indonesian and compare **Outline**, **Solid**, and **Two-tone**. Customize it in the browser, copy or download an SVG or transparent PNG, or copy code for React, Vue, Astro, or HTML.
 
-[Browse icons](https://galaicons.dev/catalog/) · [Guide](https://galaicons.dev/guide/) · [Changelog](https://galaicons.dev/changelog/) · [License](https://galaicons.dev/license/) · [About](https://galaicons.dev/about/)
+[Browse icons](https://galaicons.dev/icons/) · [Guide](https://galaicons.dev/guide/) · [Changelog](https://galaicons.dev/changelog/) · [License](https://galaicons.dev/license/) · [About](https://galaicons.dev/about/)
 
 [Quick start](#quick-start) · [Use an icon](#use-an-icon) · [Gallery](#gallery) · [Versioning](#versioning) · [Add icons](#add-icons) · [Licenses](#licenses)
 
@@ -21,7 +21,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL Astro prints. The home page at `/` features 16 designs. Go to `/catalog/` for the full collection or `/catalog/#search` to focus the search field.
+Open the URL Astro prints. The home page at `/` features 16 designs. Go to `/icons/` for the full collection or `/icons/#search` to focus the search field.
 
 **Have the SVG files already?** Pick a file from [outline](icons/outline/), [solid](icons/solid/), or [two-tone](icons/two-tone/). You can use it directly without running Astro.
 
@@ -45,7 +45,7 @@ npm run preview
 ### Build outputs
 
 - **Static site** · Serve the contents of `dist/` at the domain root. The host only needs to serve files.
-- **Offline gallery** · Open `offline/index.html` or `offline/catalog/index.html` directly in a browser. Keep the entire `offline/` folder together so the icon, category, and reference pages, downloads, and licenses work without a server.
+- **Offline gallery** · Open `offline/index.html` or `offline/icons/index.html` directly in a browser. Keep the entire `offline/` folder together so the icon, category, and reference pages, downloads, and licenses work without a server.
 - **SVG archive** · `galaicons-svg.zip` contains the SVG files grouped by style and the icon license. The gallery is distributed separately.
 
 ### Production deployment
@@ -101,7 +101,7 @@ Unknown IDs, unsupported styles, and out-of-range option values throw a `RangeEr
 
 The catalog opens in **All types** with 3,000 SVGs. Each of the 1,000 designs appears in Outline, Solid, and Two-tone, side by side. Choose a single style to show one result per design. If you choose a style on the home page, **Browse icons** and **View all** open the catalog in that style.
 
-Open **33 categories** in the [catalog](https://galaicons.dev/catalog/) banner to visit a category page. For example, [Photography](https://galaicons.dev/categories/photography/) groups `camera`, `camera-plus`, `camera-flash`, and `camera-timer` together. Choose a design to see its three styles and related icons.
+Open **33 categories** in the [catalog](https://galaicons.dev/icons/) banner to visit a category page. For example, [Photography](https://galaicons.dev/categories/photography/) groups `camera`, `camera-plus`, `camera-flash`, and `camera-timer` together. Choose a design to see its three styles and related icons.
 
 From the catalog grid, open a preview and choose **View details**. The [icon page](https://galaicons.dev/icons/camera/) opens in a new tab so your search and preview settings stay in place. **Copy link** shares the public URL of the design, even from the offline gallery. Choose a style on the detail page to customize it.
 
@@ -109,13 +109,14 @@ From the catalog grid, open a preview and choose **View details**. The [icon pag
 
 Search ranks exact names and their variants first. It recognizes English and Indonesian synonyms, mixed queries, and common typos. Try `rumah` for `home`, `pengguna invite` for `user-plus`, or `camra` for `camera`.
 
-Search covers every category, even from Favorites or a collection. Your style stays active. Clear the query to return to the previous filter. Cards load as you scroll, and **Select all** includes every matching result.
+The search dialog previews each design in all three styles. In the catalog, search covers every category, even from Favorites or a collection. Your style stays active. Clear the query to return to the previous filter. Cards load as you scroll, and **Select all** includes every matching result.
 
 | Shortcut | Action |
 | --- | --- |
-| `⌘ K` on macOS or `Ctrl K` on Windows | Focus catalog search from any page and select any existing query. |
-| `Enter` in search | Open the first result or toggle it in selection mode. |
-| `Esc` | Close the active preview or exit selection mode. |
+| `⌘ K` on macOS or `Ctrl K` on Windows and Linux | Open icon search from any page, just like the magnifying glass in the header. |
+| `↑` or `↓` in the search dialog | Highlight a design. Press `Enter` to open its page or choose **View all results** to search the catalog. |
+| `Enter` in the catalog search field | Open the first result or toggle it in selection mode. |
+| `Esc` | Close search, close the active preview, or exit selection mode. |
 
 Choose **Light**, **Dark**, or **System** in the header. The theme affects the interface. Exported files keep the chosen icon colors. Motion follows the device's reduced-motion setting. Search, keyboard navigation, and slider changes take effect immediately.
 

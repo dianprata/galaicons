@@ -5,11 +5,31 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 export default defineConfig({
   site: 'https://galaicons.dev',
   output: 'static',
-  // Accept /catalog as well as /catalog/ in development. Both use catalog/index.html.
+  // Accept /icons and /icons/ in development. Both use icons/index.html.
   trailingSlash: 'ignore',
   build: { format: 'directory', inlineStylesheets: 'never' },
   devToolbar: { enabled: false },
   integrations: [
+    {
+      name: 'local-redirects',
+      hooks: {
+        'astro:server:setup'({ server }) {
+          // Mirror Cloudflare's exact 301 rules in the dev server, including search parameters.
+          const rules = readFileSync(new URL('./public/_redirects', import.meta.url), 'utf8');
+          const redirects = new Map();
+          for (const [, from, to] of rules.matchAll(/^(\/\S*)[ \t]+(\/\S*)[ \t]+301\r?$/gm)) {
+            redirects.set(from, to);
+          }
+          server.middlewares.use((req, res, next) => {
+            const [pathname] = req.url.split('?', 1);
+            const to = redirects.get(pathname);
+            if (!to) return next();
+            res.writeHead(301, { Location: to + req.url.slice(pathname.length) });
+            res.end();
+          });
+        },
+      },
+    },
     {
       name: 'preload-icon-data',
       hooks: {

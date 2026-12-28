@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.6.0 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Open the full catalog at `/icons/`. Existing catalog bookmarks still work.
+- Search from any page with the magnifying glass in the header, `⌘ K` on Mac, or `Ctrl K` on Windows and Linux.
+
 ## 0.5.1 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs
@@ -74,7 +81,7 @@
 
 1,000 icons · 33 categories · 3,000 SVGs
 
-- Restore the full gallery at `/catalog/`. Home page links keep the selected style and existing `/#search` bookmarks open catalog search.
+- Restore the full gallery on its own page. Home page links keep the selected style and existing `/#search` bookmarks open catalog search.
 
 ## 0.1.0-beta.4 - 2026-12-28
 
@@ -103,7 +110,7 @@
 - Load featured icon controls first and reuse matching cards when filtering the gallery.
 - Update the CSS selector dependencies used by the SVG optimizer.
 - License the code and documentation under MIT. Allow commercial use of the icons in products while prohibiting icon pack resale. Include the icon license in every ZIP export.
-- Browse and search all icons on the home page. Replace bookmarks to `/catalog/` and `/katalog/` with `/#search`. For offline use, open `offline/index.html`.
+- Browse and search all icons on the home page. Replace old catalog bookmarks with `/#search`. For offline use, open `offline/index.html`.
 
 ## 0.1.0-beta.1 - 2026-12-28
 

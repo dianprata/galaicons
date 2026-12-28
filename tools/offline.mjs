@@ -83,13 +83,13 @@ async function bundleScript(src, page, shareAssets) {
 
 function portable(html, page, shareAssets) {
   const relative = (target) => path.relative(path.dirname(page), target);
-  if (page === 'catalog/index.html') {
+  if (page === 'icons/index.html') {
     // file:// may block external SVG references. Inline the sprite once in
     // noscript, then resolve its uses locally instead of embedding it per tile.
-    const sprite = readFileSync(new URL('catalog/sprite.svg', dist), 'utf8');
+    const sprite = readFileSync(new URL('icons/sprite.svg', dist), 'utf8');
     html = html
       .replace(/<noscript\b[^>]*\bdata-static-tiles\b[^>]*>/, (tag) => tag + sprite)
-      .replaceAll('href="/catalog/sprite.svg#', 'href="#');
+      .replaceAll('href="/icons/sprite.svg#', 'href="#');
   }
   const tags = /<script\b([^>]*)>([\s\S]*?)<\/script>|<style\b[^>]*>([\s\S]*?)<\/style>|<[a-z][^>]*>/gi;
   return html.replace(tags, (tag, attrs, js, css) => {
@@ -117,7 +117,8 @@ function portable(html, page, shareAssets) {
       }
     }
     return tag.replace(/\s(data-icon-base|(?:data-)?(?:href|url|src|action))=["'](\/[^"']*)["']/gi, (_, key, ref) => {
-      if (key === 'data-icon-base') return ' data-offline data-icon-base="' + relative('icons') + '/"';
+      // On the gallery page itself the icon folders are in the same directory.
+      if (key === 'data-icon-base') return ' data-offline data-icon-base="' + (relative('icons') || '.') + '/"';
       const { pathname, search, hash } = resource(ref, page);
       // file:// does not resolve directory links to index.html.
       let target = pathname.slice(dist.pathname.length);

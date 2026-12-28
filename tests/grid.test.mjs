@@ -90,7 +90,7 @@ test('Filtering keeps controls connected and restores keyboard order with minima
 });
 
 for (const dir of ['dist', 'offline']) {
-  for (const [page, icons] of [['index.html', featured], ['catalog/index.html', ordered.slice(0, initialDesigns)]]) {
+  for (const [page, icons] of [['index.html', featured], ['icons/index.html', ordered.slice(0, initialDesigns)]]) {
     const file = dir + '/' + page;
     const html = readFileSync(file, 'utf8');
     const types = icons === featured ? ['outline'] : styles;

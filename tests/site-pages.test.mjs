@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { categories, icons, getIcon, styles } from '../src/index.mjs';
 import { infoPaths, categoryPaths } from '../src/lib/site-pages.mjs';
+import { assertGlobalSearch } from './global-search.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
 const releases = [...read('CHANGELOG.md').matchAll(/^## (\S+) - (\d{4}-\d{2}-\d{2})$/gm)];
@@ -11,13 +12,14 @@ for (const root of ['dist', 'offline']) {
   const page = (path) => read(root + path + 'index.html');
   const prefix = root === 'dist' ? '/' : '../';
 
-  test(`Static pages have shared navigation, a single title and no hidden dialogs in ${root}`, () => {
+  test(`Static pages have shared navigation, a single title and only the global search dialog in ${root}`, () => {
     for (const path of [...infoPaths, ...categoryPaths]) {
       const html = page(path);
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
       assert.equal(new Set(ids).size, ids.length, path);
       assert.equal(html.match(/<h1\b/g)?.length, 1, path);
-      assert.ok(!html.includes('<ui-dialog '), path);
+      assert.equal(html.match(/<ui-dialog\s/g)?.length, 1, path);
+      assertGlobalSearch(html, root + path + 'index.html');
       for (const id of ['how', 'catalogLink', 'site-version', 'all']) assert.ok(ids.includes(id), path);
       assert.ok(html.includes('href="https://github.com/dianprata/galaicons"'), path);
       const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
@@ -30,7 +32,7 @@ for (const root of ['dist', 'offline']) {
   test(`Guide has bilingual search, export actions and framework examples in ${root}`, () => {
     const html = page('/guide/');
     assert.ok(html.includes('English or Indonesian') && html.includes('lang="id">rumah</span>'));
-    assert.ok(html.includes(root === 'dist' ? 'href="/catalog/#search"' : 'href="../catalog/index.html#search"'));
+    assert.ok(html.includes(root === 'dist' ? 'href="/icons/#search"' : 'href="../icons/index.html#search"'));
     for (const text of ['⌘ K', 'Ctrl + K', 'Copy SVG', 'Download SVG', 'Copy as PNG', 'Download PNG',
       'Export ZIP', 'HeartIcon.jsx', 'HeartIcon.vue', 'HeartIcon.astro']) assert.ok(html.includes(text), text);
     assert.equal(html.match(/<pre\b/g)?.length, 3);

@@ -6,12 +6,13 @@ import { runInNewContext } from 'node:vm';
 import { getIcon, icons, styles } from '../src/index.mjs';
 import { featured, ordered } from '../src/lib/catalog.mjs';
 import { initialDesigns } from '../src/lib/grid.mjs';
+import { assertGlobalSearch } from './global-search.mjs';
 
 const repository = 'https://github.com/dianprata/galaicons';
 
-for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
+for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
   const file = dir + '/index.html';
-  const catalog = dir.endsWith('/catalog');
+  const catalog = dir.endsWith('/icons');
   const offline = dir.startsWith('offline');
   const root = offline ? (catalog ? '../' : '') : '/';
   const total = (icons.length * styles.length).toLocaleString('en-US');
@@ -20,6 +21,10 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
   );
   const source = readFileSync(file, 'utf8');
   const html = source.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+
+  test('The navbar opens a separate global icon search in ' + file, () => {
+    assertGlobalSearch(html, file);
+  });
 
   test('Main navigation opens the galaicons repository in a separate tab in ' + file, () => {
     const [nav] = html.match(/<nav\b[^>]*aria-label="Main navigation"[^>]*>[\s\S]*?<\/nav>/);
@@ -48,7 +53,7 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     assert.equal(href('id="skip"'), catalog ? '#search' : '#main');
     assert.equal(href('id="brand"'), root + (offline ? 'index.html' : ''));
     assert.equal(href('id="all"'), root + 'galaicons-svg.zip');
-    const library = offline ? 'catalog/index.html' : '/catalog/';
+    const library = offline ? 'icons/index.html' : '/icons/';
     assert.equal(href('id="how"'), root + 'guide/' + (offline ? 'index.html' : ''));
     assert.equal(href('id="catalogLink"'), offline && catalog ? 'index.html' : library);
     assert.ok(!ids.includes('guide'));
@@ -132,8 +137,9 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     assert.ok(html.includes('aria-label="Main navigation"'));
     assert.ok(html.includes('aria-label="Close preview"'));
     assert.ok(html.includes('aria-label="SVG code"'));
-    assert.equal(html.includes('placeholder="Search in English or Indonesian"'), catalog);
-    assert.equal(html.includes('No icons found'), catalog);
+    const [gallery] = html.match(/<main\b[\s\S]*?<\/main>/);
+    assert.equal(gallery.includes('placeholder="Search in English or Indonesian"'), catalog);
+    assert.equal(gallery.includes('No icons found'), catalog);
     assert.ok(
       !/\b(?:ikon|unduh|salin|panduan|pratinjau|ukuran|warna|ketebalan|opasitas|tutup|pencarian|kategori)\b/i.test(
         html,
@@ -168,8 +174,8 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     assert.match(html, /id="detail"/);
     assert.match(html, /id="copy"/);
     assert.equal((html.match(/<ui-segmented-control\s/g) || []).length, 3);
-    assert.equal((html.match(/<ui-dialog\s/g) || []).length, 2);
-    assert.equal((html.match(/<ui-dialog\s[^>]*>\s*<ui-dialog-backdrop\s[^>]*\bhidden\b/g) || []).length, 2);
+    assert.equal((html.match(/<ui-dialog\s/g) || []).length, 3);
+    assert.equal((html.match(/<ui-dialog\s[^>]*>\s*<ui-dialog-backdrop\s[^>]*\bhidden\b/g) || []).length, 3);
     assert.match(html, /<ui-collapsible\s/);
     assert.equal(/<ui-radio-group\s/.test(html), catalog);
   });
@@ -239,7 +245,7 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
       ['svg', 'png', 'jsx', 'vue', 'astro', 'html'],
     );
     assert.equal(count('ui-field'), count('ui-field-label'));
-    assert.equal(count('ui-tooltip'), catalog ? 10 : 7);
+    assert.equal(count('ui-tooltip'), catalog ? 11 : 8);
     assert.equal(count('ui-preferences'), 1);
     assert.equal(count('ui-select'), catalog ? 4 : 3);
     assert.equal(count('select'), 0);
@@ -377,7 +383,7 @@ function checkOfflinePage(page) {
 
 test('Both offline pages have portable links and embedded assets', () => {
   checkOfflinePage(resolve('offline', 'index.html'));
-  checkOfflinePage(resolve('offline', 'catalog', 'index.html'));
+  checkOfflinePage(resolve('offline', 'icons', 'index.html'));
   assert.deepEqual(
     readFileSync('offline/galaicons-svg.zip'),
     readFileSync('dist/galaicons-svg.zip'),

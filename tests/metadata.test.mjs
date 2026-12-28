@@ -7,7 +7,7 @@ const read = (file) => readFileSync(file, 'utf8');
 const home = 'https://galaicons.dev/';
 const pages = [
   ['index.html', home],
-  ['catalog/index.html', home + 'catalog/'],
+  ['icons/index.html', home + 'icons/'],
 ];
 const sections = [
   'guide/', 'license/', 'changelog/', 'about/',
@@ -19,6 +19,14 @@ function pngSize(path) {
   assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', path);
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 }
+
+test('Legacy catalog bookmarks redirect permanently to the icon gallery and its sprite', () => {
+  const rules = read('dist/_redirects').trim().split(/\r?\n/).map((line) => line.trim().split(/\s+/));
+  for (const from of ['/catalog', '/catalog/', '/catalog/index.html', '/catalog/sprite.svg']) {
+    const to = from.endsWith('.svg') ? '/icons/sprite.svg' : '/icons/';
+    assert.deepEqual(rules.filter(([source]) => source === from), [[from, to, '301']]);
+  }
+});
 
 test('The sitemap lists the galleries, information pages, categories and icons exactly once', () => {
   const locations = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)];
@@ -155,7 +163,9 @@ for (const [file, url] of pages) {
     for (const markup of [hosted, portable]) checkCanonical(markup, url);
   });
 
-  test('Structured data and build version for ' + file, () => checkStructuredData(hosted, meta, url));
+  test('Structured data and build version for ' + file, () => {
+    for (const markup of [hosted, portable]) checkStructuredData(markup, meta, url);
+  });
   test('Link previews and image dimensions for ' + file, () => checkPreviews(hosted, meta));
   test('Hosted and embedded browser icons for ' + file, () => checkBrowserIcons(hosted, portable));
 
