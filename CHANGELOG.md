@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- The online and offline galleries now show the version number next to the logo. Icon names, SVG files, and the API are unchanged from beta.7.
+
 ## 0.1.0-beta.7 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs
