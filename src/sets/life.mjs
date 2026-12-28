@@ -1,4 +1,5 @@
 import { c, icon, r } from '../draw.mjs';
+import { bagArt, cartArt, walletArt, cardArt, coinArt, receiptArt, ticketArt, tagShape, fullTag } from './commerce-parts.mjs';
 
 // Solid details are closed silhouettes or cut-outs, never stroked paths.
 const group = (category) => (id, ...args) => icon(id, category, ...args);
@@ -27,116 +28,116 @@ function plus(x,y) {
 const cross = (x,y) => `M${x-2.5} ${y}h5M${x} ${y-2.5}v5`;
 // Broad, flat arms distinguish the medical emblem from a rounded add button.
 const medicalCross = y => `M11 ${y-3.5}h2q.5 0 .5 .5v1.5h1.5q.5 0 .5 .5v2q0 .5-.5 .5h-1.5v1.5q0 .5-.5 .5h-2q-.5 0-.5-.5v-1.5h-1.5q-.5 0-.5-.5v-2q0-.5 .5-.5h1.5v-1.5q0-.5 .5-.5Z`;
-const crossLarge = 'M9 4Q9 3 10 3H14Q15 3 15 4V9H20Q21 9 21 10V14Q21 15 20 15H15V20Q15 21 14 21H10Q9 21 9 20V15H4Q3 15 3 14V10Q3 9 4 9H9Z';
-const monitor = r(2.5,3.5,19,14,3);
-const shield = 'M12 2.5Q16 5 20.5 5.5V11C20.5 16 17 19.5 12 21.5C7 19.5 3.5 16 3.5 11V5.5Q8 5 12 2.5Z';
-const medicalPin = 'M12 21.5C8.5 18.5 4 14.5 4 10.5A8 8 0 0 1 20 10.5C20 14.5 15.5 18.5 12 21.5Z';
-const folder = 'M2.5 7Q2.5 4 5.5 4H9L12 7H18.5Q21.5 7 21.5 10V17Q21.5 20 18.5 20H5.5Q2.5 20 2.5 17Z';
-const rx = 'M8.5 14V6.5H12A2.5 2.5 0 0 1 12 11.5H8.5M11 11.5L16 17M16 12L11 17';
-const blister = row([6.5,12,17.5], y=>c(9,y,1.5)+c(15,y,1.5));
-const mortar = 'M3 10H21Q20 18 12 18Q4 18 3 10Z';
-const blood = 'M12 2.5C10 5.6 4.5 10.3 4.5 14A7.5 7.5 0 0 0 19.5 14C19.5 10.3 14 5.6 12 2.5Z';
-const lungsPlate = r(4,2.5,16,19,2.5);
+const crossLarge = 'M9 4.6Q9 3 10.6 3H13.4Q15 3 15 4.6V7.9Q15 9 16.1 9H19.4Q21 9 21 10.6V13.4Q21 15 19.4 15H16.1Q15 15 15 16.1V19.4Q15 21 13.4 21H10.6Q9 21 9 19.4V16.1Q9 15 7.9 15H4.6Q3 15 3 13.4V10.6Q3 9 4.6 9H7.9Q9 9 9 7.9Z';
+const monitor = r(2.5,3.5,19,14,4.25);
+const shield = 'M13.07 3.13Q16.03 4.76 19.27 5.32Q20.5 5.5 20.5 6.75V11C20.5 16.52 17.49 19.31 12 21.5C6.51 19.31 3.5 16.52 3.5 11V6.75Q3.5 5.5 4.73 5.32Q7.97 4.76 10.93 3.13Q12 2.5 13.07 3.13Z';
+const medicalPin = 'M11.03 20.66C7.72 17.78 4 14.14 4 10.5A8 8 0 0 1 20 10.5C20 14.14 16.28 17.78 12.97 20.66Q12 21.5 11.03 20.66Z';
+const folder = 'M2.5 7.84Q2.5 4 6.34 4H9L12 7H17.55Q21.5 7 21.5 10.95V16.05Q21.5 20 17.55 20H6.45Q2.5 20 2.5 16.05Z';
+const rx = 'M8.5 14V7.75Q8.5 6.5 9.75 6.5H12A2.5 2.5 0 0 1 12 11.5H8.5M11 11.5L16 17M16 12L11 17';
+const blister = row([6.5,12,17.5], y=>c(9,y,1.625)+c(15,y,1.625));
+const mortar = 'M4.25 10H19.75Q21 10 20.8 11.19Q19.38 18 12 18Q4.62 18 3.2 11.19Q3 10 4.25 10Z';
+const blood = 'M11.14 3.68C8.76 6.71 4.5 10.74 4.5 14A7.5 7.5 0 0 0 19.5 14C19.5 10.74 15.24 6.71 12.86 3.68Q12 2.5 11.14 3.68Z';
+const lungsPlate = r(4,2.5,16,19,3.75);
 const ribs = row([7,11,15],y=>`M8 ${y}q4 3 8 0`);
 const spikes = [[12,3],[18.5,5.5],[21,12],[18.5,18.5],[12,21],[5.5,18.5],[3,12],[5.5,5.5]];
-const cap = 'M5.5 15L2.5 6Q12 0 21.5 6L18.5 15V19.5H5.5Z';
-const crutch = 'M5 3H19M6 3L8 11Q9 14 12 15Q15 14 16 11L18 3M7.5 9H16.5M12 15V21M10.5 21H13.5';
-const powder = r(4,8,16,13,3);
-const inhaler = 'M5.5 6H14V15H18V21H8.5Q5.5 21 5.5 18Z';
-const tank = r(6,6.5,12,15,4);
-const scale = r(3,3,18,18,4);
-const light = 'M5 17V13A7 7 0 0 1 19 13V17Z';
-const buds = 'M3.5 16.5L6 14A2.83 2.83 0 0 1 10 18L7.5 20.5A2.83 2.83 0 0 1 3.5 16.5ZM14 6L16.5 3.5A2.83 2.83 0 0 1 20.5 7.5L18 10A2.83 2.83 0 0 1 14 6Z';
+const cap = 'M5.5 15L2.9 7.19Q2.5 6 3.56 5.37Q12 0.63 20.44 5.37Q21.5 6 21.1 7.19L18.5 15V18.25Q18.5 19.5 17.25 19.5H6.75Q5.5 19.5 5.5 18.25Z';
+const crutch = 'M5 2.75Q12 4.75 19 2.75M6 3L8 11Q9 14 12 15Q15 14 16 11L18 3M7.5 9H16.5M12 15V21M10.5 21H13.5';
+const powder = r(4,8,16,13,4.25);
+const inhaler = 'M6.75 6H12.75Q14 6 14 7.25V13.75Q14 15 15.25 15H16.75Q18 15 18 16.25V19.75Q18 21 16.88 21H9.45Q5.5 21 5.5 17.05V7.15Q5.5 6 6.75 6Z';
+const tank = r(6,6.5,12,15,5.25);
+const scale = r(3,3,18,18,5.25);
+const light = 'M5 15.75V13A7 7 0 0 1 19 13V15.75Q19 17 17.75 17H6.25Q5 17 5 15.75Z';
+const buds = 'M3.5 16.5L6 14A3.15 3.15 0 0 1 10 18L7.5 20.5A3.15 3.15 0 0 1 3.5 16.5ZM14 6L16.5 3.5A3.15 3.15 0 0 1 20.5 7.5L18 10A3.15 3.15 0 0 1 14 6Z';
 
 const care = [
-  health('medical-cross','healthcare pharmacy emergency kesehatan medis apotek darurat',crossLarge,crossLarge,'M9 9H15V15H9Z'),
+  health('medical-cross','healthcare pharmacy emergency kesehatan medis apotek darurat',crossLarge,crossLarge,'M10.25 9H13.75Q15 9 15 10.25V13.75Q15 15 13.75 15H10.25Q9 15 9 13.75V10.25Q9 9 10.25 9Z'),
   health('pulse','activity heartbeat ecg vital signs detak denyut nadi jantung',
-    'M2.5 12H7L10 4L14 20L17 12H21.5',
-    'M2.5 11H6.3L9 3.7Q10 1.7 11 3.8L14.2 16.65L16.1 11.65Q16.35 11 17 11H21.5A1 1 0 0 1 21.5 13H17.7L15 20.35Q14 22.3 13 20.25L9.8 7.35L7.9 12.35Q7.65 13 7 13H2.5A1 1 0 0 1 2.5 11Z',
-    'M7 12L10 4L14 20L17 12Z'),
+    'M2.5 12H5.75Q7 12 7.44 10.83L9.51 5.31Q10 4 10.34 5.36L13.66 18.64Q14 20 14.49 18.69L16.56 13.17Q17 12 18.25 12H21.5',
+    'M2.5 11H5.05Q6.3 11 6.73 9.83L9 3.7Q10 1.7 11 3.8L13.86 15.29Q14.2 16.65 14.7 15.34L16.1 11.65Q16.35 11 17 11H21.5A1 1 0 0 1 21.5 13H18.95Q17.7 13 17.27 14.17L15 20.35Q14 22.3 13 20.25L10.14 8.71Q9.8 7.35 9.3 8.66L7.9 12.35Q7.65 13 7 13H2.5A1 1 0 0 1 2.5 11Z',
+    'M7.49 10.69L9.51 5.31Q10 4 10.34 5.36L13.66 18.64Q14 20 14.49 18.69L16.51 13.31Q17 12 15.6 12H8.4Q7 12 7.49 10.69Z'),
   health('pulse-monitor','heart screen ecg cardiology monitor jantung detak layar',
-    monitor+'M5.5 11H8.5L10 7L13 14L15 10H18.5M12 17.5V21M8 21H16',
-    [r(1.75,2.75,20.5,15.5,3.5)+'M5.5 10H7.8L9.1 6.6Q10 5.1 10.9 6.6L13 11.6L14.1 9.6Q14.5 9 15 9H18.5A1 1 0 0 1 18.5 11H15.6L13.9 14.4Q13 16 12.1 14.4L10 9.6L9.4 11.35Q9.1 12 8.5 12H5.5A1 1 0 0 1 5.5 10Z',v(12,17,5),h(7,21,10)],monitor),
+    monitor+'M5.5 11H7.42Q8.5 11 8.88 9.99L9.51 8.31Q10 7 10.55 8.29L12.45 12.71Q13 14 13.63 12.75L14.44 11.12Q15 10 16.25 10H18.5M12 17.5V21M8 21H16',
+    [r(1.75,2.75,20.5,15.5,4.75)+'M5.5 10H6.97Q7.8 10 8.1 9.23L9.1 6.6Q10 5.1 10.9 6.6L12.68 10.84Q13 11.6 13.4 10.88L14.1 9.6Q14.5 9 15 9H18.5A1 1 0 0 1 18.5 11H16.64Q15.6 11 15.13 11.93L13.9 14.4Q13 16 12.1 14.4L10.27 10.21Q10 9.6 9.78 10.23L9.4 11.35Q9.1 12 8.5 12H5.5A1 1 0 0 1 5.5 10Z',v(12,17,5),h(7,21,10)],monitor),
   health('medical-shield','health insurance protection asuransi perlindungan kesehatan',
     shield,shield+medicalCross(11.5),shield,medicalCross(11.5)),
   health('medical-pin','clinic hospital location apotek lokasi rumah sakit klinik',medicalPin+cross(12,10.5),medicalPin+plus(12,10.5),medicalPin),
   health('medical-folder','patient records health files rekam medis pasien arsip',
-    folder,folder+medicalCross(13.5),'M3 10H21V17Q21 20 18 20H6Q3 20 3 17Z',medicalCross(13.5)),
+    folder,folder+medicalCross(13.5),'M4.25 10H19.75Q21 10 21 11.08V16.05Q21 20 17.05 20H6.95Q3 20 3 16.05V11.08Q3 10 4.25 10Z',medicalCross(13.5)),
   health('prescription','rx doctor medicine resep dokter obat',
     lungsPlate+rx,
-    [r(3,1.75,18,20.5,3)+'M7.5 6.5Q7.5 5.5 8.5 5.5H12A3.5 3.5 0 0 1 13 12.35L13.5 12.9L15.3 11.2Q17.1 10.7 16.7 12.6L14.9 14.4L16.75 16.4Q17.2 18.4 15.3 17.7L13.5 15.8L11.7 17.7Q9.8 18.2 10.3 16.3L12.1 14.4L10.35 12.5H9.5V14A1 1 0 0 1 7.5 14Z','M9.5 7.5H12A1.5 1.5 0 0 1 12 10.5H9.5Z'],lungsPlate),
+    [r(3,1.75,18,20.5,4.25)+'M7.5 7.1Q7.5 5.5 9.1 5.5H12A3.5 3.5 0 0 1 13 12.35L13.5 12.9L15.3 11.2Q17.1 10.7 16.7 12.6L15.55 13.75Q14.9 14.4 15.52 15.07L16.75 16.4Q17.2 18.4 15.3 17.7L14.15 16.48Q13.5 15.8 12.85 16.48L11.7 17.7Q9.8 18.2 10.3 16.3L11.46 15.08Q12.1 14.4 11.47 13.72L10.35 12.5H9.5V14A1 1 0 0 1 7.5 14Z','M10.4 7.5H12A1.5 1.5 0 0 1 12 10.5H10.4Q9.5 10.5 9.5 9.6V8.4Q9.5 7.5 10.4 7.5Z'],lungsPlate),
   health('tablet-pill','aspirin tablet medicine split obat pil bulat dosis',
-    circle+'M5.3 18.7L18.7 5.3',
-    'M4.25 18.3A10 10 0 0 1 18.3 4.25ZM5.7 19.75A10 10 0 0 0 19.75 5.7Z',
-    'M5.3 18.7A9.5 9.5 0 0 1 18.7 5.3Z'),
-  health('blister-pack','medicine tablets pills pack kemasan obat strip pil',lungsPlate+blister,r(3.5,2,17,20,3)+blister,lungsPlate+blister),
+    c(12,12,9.75)+'M5.1 18.9L18.9 5.1',
+    'M4.25 18.3A10.25 10.25 0 0 1 18.3 4.25ZM5.7 19.75A10.25 10.25 0 0 0 19.75 5.7Z',
+    'M5.1 18.9A9.75 9.75 0 0 1 18.9 5.1Z'),
+  health('blister-pack','medicine tablets pills pack kemasan obat strip pil',lungsPlate+blister,r(3.5,2,17,20,4.25)+blister,lungsPlate+blister),
   health('pharmacy','mortar pestle pharmacy herbal medicine apotek obat alu lumpang',
     mortar+'M2 10H22M7.5 20.5H16.5M10 10L16 3.5A2.12 2.12 0 0 1 19 6.5L15.5 10',
-    ['M2 10H22Q21 18.5 12 18.5Q3 18.5 2 10Z',h(1.5,10,21),h(6.5,21,11),bar(11,10,17.5,5,4)],mortar),
+    ['M3.25 10H20.75Q22 10 21.81 11.2Q20.34 18.5 12 18.5Q3.66 18.5 2.19 11.2Q2 10 3.25 10Z',h(1.5,10,21),h(6.5,21,11),bar(11,10,17.5,5,4)],mortar),
   health('blood-drop','blood donation donor test darah donor tes cairan',
     blood,blood+medicalCross(14),blood,medicalCross(14)),
   health('iv-drip','intravenous infusion drip hospital infus cairan rawat rumah sakit',
-    r(5,5,14,11,2.5)+'M12 2V5M5 10H19M12 16V19Q12 21 14 21H17Q19 21 19 19',
-    [r(4,4,16,13,3.5)+r(6.25,6,11.5,3.5,1.25),v(12,1,5),'M11 16H13V19Q13 20 14 20H17Q18 20 18 19A1 1 0 0 1 20 19Q20 22 17 22H14Q11 22 11 19Z'],r(5,10,14,6,2)),
+    r(5,5,14,11,3.75)+'M12 2V5M5 10H19M12 16V18.28Q12 21 14.72 21H17Q19 21 19 19',
+    [r(4,4,16,13,4.75)+r(6.25,6,11.5,3.5,1.75),v(12,1,5),'M11.72 16H12.28Q13 16 13 16.58V18.4Q13 20 14.6 20H17Q18 20 18 19A1 1 0 0 1 20 19Q20 22 17 22H14.72Q11 22 11 18.28V16.55Q11 16 11.72 16Z'],r(5,10,14,6,2.625)),
   health('medical-thermometer','temperature fever digital thermometer termometer digital suhu demam',
-    'M5 15L15.5 4.5A3 3 0 0 1 19.5 8.5L9 19H5ZM5 19L2.5 21.5M11.5 13.5L16 9',
-    ['M4 14.5L15 3.5A3.89 3.89 0 0 1 20.5 9L9.5 20H4Z'+bar(11,13,16.5,7.5),bar(5,19,2.5,21.5)],
-    'M5 15L15.5 4.5A3 3 0 0 1 19.5 8.5L9 19Z'),
+    'M5 15L15.5 4.5A3 3 0 0 1 19.5 8.5L9 19H6.25Q5 19 5 17.75ZM5 19L2.5 21.5M11.5 13.5L16 9',
+    ['M4 14.5L15 3.5A3.89 3.89 0 0 1 20.5 9L9.5 20H5.25Q4 20 4 18.75Z'+bar(11,13,16.5,7.5),bar(5,19,2.5,21.5)],
+    'M5.88 14.12L15.5 4.5A3 3 0 0 1 19.5 8.5L9.88 18.12Q9 19 8.12 18.12L5.88 15.88Q5 15 5.88 14.12Z'),
   health('x-ray','scan ribs spine radiology xray rontgen tulang rusuk radiologi',
     lungsPlate+ribs+'M12 5V19',
-    [r(3,2,18,20,3)+row([7,11,15],y=>`M7 ${y}q0-1.6 1.5-.85q3.5 2.45 7 0q1.5-.75 1.5.85q0 .5-.5.85q-4.5 3.05-9 0q-.5-.35-.5-.85Z`),v(12,4,16,1.5)],lungsPlate),
+    [r(3,2,18,20,4.25)+row([7,11,15],y=>`M7 ${y}q0-1.6 1.5-.85q3.5 2.45 7 0q1.5-.75 1.5.85q0 .5-.5.85q-4.5 3.05-9 0q-.5-.35-.5-.85Z`),v(12,4,16,1.5)],lungsPlate),
   health('virus','germs bacteria infection cell kuman infeksi sel bakteri',
-    [c(12,12,6),...spikes.map(([x,y])=>`M${12+(x-12)*.65} ${12+(y-12)*.65}L${x} ${y}`)],
-    [c(12,12,6.75)+c(10,11,1.3)+c(14,14,1.3),...spikes.map(([x,y])=>bar(12+(x-12)*.6,12+(y-12)*.6,x,y)),...spikes.map(([x,y])=>c(x,y,1.3))],
-    c(12,12,6),[c(10,11,1)+c(14,14,1),...spikes.map(([x,y])=>c(x,y,1.3))]),
+    [c(12,12,6.25),...spikes.map(([x,y])=>`M${12+(x-12)*.65} ${12+(y-12)*.65}L${x} ${y}`)],
+    [c(12,12,7)+c(10,11,1.375)+c(14,14,1.375),...spikes.map(([x,y])=>bar(12+(x-12)*.6,12+(y-12)*.6,x,y)),...spikes.map(([x,y])=>c(x,y,1.375))],
+    c(12,12,6.25),[c(10,11,1.125)+c(14,14,1.125),...spikes.map(([x,y])=>c(x,y,1.375))]),
   health('nurse-cap','nursing uniform clinic perawat topi suster klinik',cap+'M5.5 15H18.5'+cross(12,9.5),
-    ['M5 14L2 5.5Q12-.5 22 5.5L19 14Z'+plus(12,9),r(5,16,14,4.5,1)],'M5.5 15H18.5V19.5H5.5Z'),
+    ['M4.58 12.82L2.42 6.68Q2 5.5 3.07 4.89Q12 0.11 20.93 4.89Q22 5.5 21.58 6.68L19.42 12.82Q19 14 17.75 14H6.25Q5 14 4.58 12.82Z'+plus(12,9),r(5,16,14,4.5,1.625)],'M6.75 15H17.25Q18.5 15 18.5 16.25V18.25Q18.5 19.5 17.25 19.5H6.75Q5.5 19.5 5.5 18.25V16.25Q5.5 15 6.75 15Z'),
   health('crutch','walking aid injury support rehabilitation kruk alat bantu jalan cedera',
-    crutch,[h(4,3,16,3),h(7,9,10),v(12,14,8),h(9.5,21,5),bar(6,3,8,11),bar(18,3,16,11),bar(8,11,12,15),bar(16,11,12,15)],'M6 3H18L16.5 9H7.5Z'),
+    crutch,['M5 1.5Q12 3.5 19 1.5a1.25 1.25 0 0 1 .5 2.5Q12 6 4.5 4A1.25 1.25 0 0 1 5 1.5Z',h(7,9,10),v(12,14,8),h(9.5,21,5),bar(6,3,8,11),bar(18,3,16,11),bar(8,11,12,15),bar(16,11,12,15)],'M7.25 3H16.75Q18 3 17.7 4.21L16.8 7.79Q16.5 9 15.25 9H8.75Q7.5 9 7.2 7.79L6.3 4.21Q6 3 7.25 3Z'),
   health('dental-floss','teeth thread oral hygiene benang gigi kebersihan mulut',
-    powder+c(12,14.5,3.5)+'M8 8V5Q8 3 10 3H15L17 5',
-    [r(3.5,7.5,17,14,3.5)+c(12,14.5,4),c(12,14.5,2),'M7 8V5Q7 2 10 2H15.5L18 4.5L16.5 6L14.5 4H10Q9 4 9 5V8Z'],powder),
+    powder+c(12,14.5,3.75)+'M8 8V5.72Q8 3 10.72 3H15L17 5',
+    [r(3.5,7.5,17,14,4.75)+c(12,14.5,4.25),c(12,14.5,2.25),'M7 7.45V5.72Q7 2 10.72 2H15.5L17.46 3.96Q18 4.5 17.46 5.04L17.04 5.46Q16.5 6 15.96 5.46L14.5 4H10.6Q9 4 9 5.6V7.42Q9 8 8.28 8H7.72Q7 8 7 7.45Z'],powder),
   health('toothbrush','tooth brush dental teeth sikat gigi mulut',
-    'M6 3H18V8H6ZM6 8V19A2 2 0 0 0 10 19V8M10 3V5M14 3V5',
-    ['M5 3Q5 2 6 2H9V5H11V2H13V5H15V2H18Q19 2 19 3V9H5Z',r(5,7,5,15,2.5)],r(6,8,4,13,2)),
+    'M7.25 3H16.75Q18 3 18 4.25V6.75Q18 8 16.75 8H7.25Q6 8 6 6.75V4.25Q6 3 7.25 3ZM6 8V19A2 2 0 0 0 10 19V8M10 3V5M14 3V5',
+    ['M5 3.6Q5 2 6.6 2H8.14Q9 2 9 3.08V4.28Q9 5 9.72 5H10.28Q11 5 11 4.28V2.72Q11 2 11.72 2H12.28Q13 2 13 2.72V4.28Q13 5 13.72 5H14.28Q15 5 15 4.28V3.08Q15 2 15.86 2H17.4Q19 2 19 3.6V7.88Q19 9 17.75 9H6.25Q5 9 5 7.88Z',r(5,7,5,15,2.5)],r(6,8,4,13,2)),
   health('inhaler','asthma respiratory inhalation asma pernapasan semprotan',
-    inhaler+'M7 6V3H12.5V6M18 16H21V20H18M6 11H14',
-    ['M5 5.5H14.5V14.25H18V21.5H8Q5 21.5 5 18.5Z'+h(7,10,5.5),r(6.5,2,6.5,2),r(19.5,15,2.5,5,1)],inhaler),
+    inhaler+'M7 6V4.08Q7 3 8.08 3H11.42Q12.5 3 12.5 4.08V6M18 16H19.92Q21 16 21 17.08V18.92Q21 20 19.92 20H18M6 11H14',
+    ['M6.25 5.5H13.25Q14.5 5.5 14.5 6.75V13Q14.5 14.25 15.75 14.25H16.75Q18 14.25 18 15.5V20.25Q18 21.5 16.87 21.5H8.95Q5 21.5 5 17.55V6.66Q5 5.5 6.25 5.5Z'+h(7,10,5.5),r(6.5,2,6.5,2),r(19.5,15,2.5,5,1)],inhaler),
   health('eye-chart','vision test eye exam optician tes mata penglihatan optik',
-    lungsPlate+'M14.5 6H10V12H14.5M10 9H13',
-    r(3.5,2,17,20,3)+'M9 5H15.5V7H11V8H14V10H11V11H15.5V13H9Z'+h(7,15.5,4,1.6)+h(13,15.5,4,1.6)+h(8,18.5,8,1.6),lungsPlate,
+    lungsPlate+'M14.5 6H11.25Q10 6 10 7.25V10.75Q10 12 11.25 12H14.5M10 9H13',
+    r(3.5,2,17,20,4.25)+'M10.25 5H14.78Q15.5 5 15.5 5.72V6.28Q15.5 7 14.78 7H11V8H13.28Q14 8 14 8.72V9.28Q14 10 13.28 10H11V11H14.78Q15.5 11 15.5 11.72V12.28Q15.5 13 14.78 13H10.25Q9 13 9 11.75V6.25Q9 5 10.25 5Z'+h(7,15.5,4,1.6)+h(13,15.5,4,1.6)+h(8,18.5,8,1.6),lungsPlate,
     h(7,15.5,4,1.6)+h(13,15.5,4,1.6)+h(8,18.5,8,1.6)),
   health('hearing-aid','ear device audio sound alat bantu dengar telinga suara',
-    'M6 13V9A6 6 0 0 1 18 9V15Q18 21 13 21Q10 21 10 18V13A2 2 0 0 1 14 13V15M4 9H6',
-    ['M5 14V9A7 7 0 0 1 19 9V15Q19 22 13 22Q9 22 9 18H11Q11 20 13 20Q17 20 17 15V9A5 5 0 0 0 7 9V14Z',r(8.75,10,6,8,3),r(3,8,3.5,4,1)],r(10,11,4,8,2)),
+    'M6 13V9A6 6 0 0 1 18 9V15Q18 21 13 21Q10 21 10 18V13A2 2 0 0 1 14 13V15M3.5 9H6',
+    ['M5 13.28V9A7 7 0 0 1 19 9V15Q19 22 13 22Q9.36 22 9.03 18.69Q9 18 9.72 18H10.28Q11 18 11.06 18.66Q11.36 20 13 20Q17 20 17 15V9A5 5 0 0 0 7 9V13.28Q7 14 6.28 14H5.72Q5 14 5 13.28Z',r(8.75,10,6,8,3),r(3,8,3.5,4,1.625)],r(10,11,4,8,2)),
   health('oxygen-tank','breathing cylinder oxygen tabung oksigen gas napas',
     tank+'M12 3V6.5M8.5 3H15.5M6 11H18M6 17H18',
-    [r(5.5,6,13,16,4.5)+r(7.5,11,9,5.5,1.5),v(12,2,5),h(7.5,2.75,9)],r(6,11,12,6)),
+    [r(5.5,6,13,16,5.75)+r(7.5,11,9,5.5,2.125),v(12,2,5),h(7.5,2.75,9)],r(6,11,12,6)),
   health('pill-box','weekly medicine organizer case obat harian kotak pil',
-    r(2.5,5,19,14,3)+'M9 5V19M15 5V19M2.5 12H21.5',
-    [2,9,16].flatMap(x=>[r(x,4,6,7,1.5),r(x,13,6,7,1.5)]),r(2.5,5,19,7,1.5)),
+    r(2.5,5,19,14,4.25)+'M9 5V19M15 5V19M2.5 12H21.5',
+    [2,9,16].flatMap(x=>[r(x,4,6,7,2.5),r(x,13,6,7,2.5)]),r(2.5,5,19,7,2.375)),
   health('weighing-scale','weight bmi body mass scale berat badan timbangan',
-    scale+'M6.5 8Q12 4.5 17.5 8L15 13H9ZM12 13L13 10',
-    [r(2,2,20,20,4.5)+'M5.5 7.5Q12 3 18.5 7.5L15.5 14H8.5Z',bar(12,13,13,10)],'M6.5 8Q12 4.5 17.5 8L15 13H9Z'),
+    scale+'M7.55 7.39Q12 5.11 16.45 7.39Q17.5 8 16.94 9.12L15.56 11.88Q15 13 13.75 13H10.25Q9 13 8.44 11.88L7.06 9.12Q6.5 8 7.55 7.39ZM12 13L13 10',
+    [r(2,2,20,20,5.75)+'M6.53 6.84Q12 3.66 17.47 6.84Q18.5 7.5 17.98 8.63L16.02 12.87Q15.5 14 14.25 14H9.75Q8.5 14 7.98 12.87L6.02 8.63Q5.5 7.5 6.53 6.84Z',bar(12,13,13,10)],'M7.55 7.39Q12 5.11 16.45 7.39Q17.5 8 16.94 9.12L15.56 11.88Q15 13 13.75 13H10.25Q9 13 8.44 11.88L7.06 9.12Q6.5 8 7.55 7.39Z'),
   health('hospital-sign','clinic hospital sign emergency tanda rumah sakit klinik',
     scale+'M8.5 7V17M15.5 7V17M8.5 12H15.5',
-    r(2,2,20,20,4.5)+'M7.5 6H9.5V11H14.5V6H16.5V18H14.5V13H9.5V18H7.5Z',scale),
+    r(2,2,20,20,5.75)+'M8.22 6H8.78Q9.5 6 9.5 6.72V9.75Q9.5 11 10.75 11H13.25Q14.5 11 14.5 9.75V6.72Q14.5 6 15.22 6H15.78Q16.5 6 16.5 6.72V17.28Q16.5 18 15.78 18H15.22Q14.5 18 14.5 17.28V14.25Q14.5 13 13.25 13H10.75Q9.5 13 9.5 14.25V17.28Q9.5 18 8.78 18H8.22Q7.5 18 7.5 17.28V6.72Q7.5 6 8.22 6Z',scale),
   health('emergency-siren','ambulance alarm warning sirine peringatan bahaya ambulans',
-    light+'M3 17H21V21H3ZM12 2V3M3 5L4.5 6.5M21 5L19.5 6.5M9 13Q9 11 11 10',
-    ['M4.5 16V13A7.5 7.5 0 0 1 19.5 13V16ZM8 13Q8 10 11 9Q12.75 9.5 11.75 10.75Q10 11.5 10 13Q9 15 8 13Z',r(2,18,20,4,1.5),v(12,1,3),bar(3,5,4.5,6.5),bar(21,5,19.5,6.5)],light),
+    light+'M4.25 17H19.75Q21 17 21 18.25V19.75Q21 21 19.75 21H4.25Q3 21 3 19.75V18.25Q3 17 4.25 17ZM12 2V3M3 5L4.5 6.5M21 5L19.5 6.5M9 13Q9 11 11 10',
+    ['M4.5 14.92V13A7.5 7.5 0 0 1 19.5 13V14.92Q19.5 16 18.42 16H5.58Q4.5 16 4.5 14.92ZM8 13Q7.84 9.89 11 9Q12.75 9.5 11.75 10.75Q10 11.5 10 13Q9 15 8 13Z',r(2,18,20,4,2),v(12,1,3),bar(3,5,4.5,6.5),bar(21,5,19.5,6.5)],light),
   health('cotton-swab','cotton bud hygiene care kapas pembersih telinga',buds+'M10 14L14 10',[buds,bar(9,15,15,9)],buds),
   health('saline-spray','spray nasal medicine bottle semprot hidung obat',
-    r(6,11,12,10,2)+'M9 11L10.5 3H13.5L15 11M6 8H18M10 16H14',
-    [r(5.5,10,13,12,3)+h(9,16,6),'M8.5 11L10 2H14L15.5 11Z',h(5,7,14)],r(6,11,12,10,2)),
+    r(6,11,12,10,2.875)+'M9 11L10.3 4.06Q10.5 3 11.58 3H12.42Q13.5 3 13.7 4.06L15 11M6 8H18M10 16H14',
+    [r(5.5,10,13,12,4.25)+h(9,16,6),'M8.71 9.77L9.79 3.23Q10 2 11.25 2H12.75Q14 2 14.21 3.23L15.29 9.77Q15.5 11 14.25 11H9.75Q8.5 11 8.71 9.77Z',h(5,7,14)],r(6,11,12,10,2.875)),
   health('blood-test','vial blood lab analysis sampel tes darah laboratorium',
-    r(5,2.5,14,4,1.5)+'M7 6.5V16.5A5 5 0 0 0 17 16.5V6.5M7 12H17M7 16H10',
-    [r(4.5,2,15,4,1.5),'M6.25 7.5H17.75V16.5A5.75 5.75 0 0 1 6.25 16.5Z'+r(8.25,9,7.5,3,1)+h(8.5,16,3.5)],
-    'M7 12H17V16.5A5 5 0 0 1 7 16.5Z'),
+    r(5,2.5,14,4,2)+'M7 6.5V16.5A5 5 0 0 0 17 16.5V6.5M7 12H17M7 16H10',
+    [r(4.5,2,15,4,2),'M7.5 7.5H16.5Q17.75 7.5 17.75 8.75V16.5A5.75 5.75 0 0 1 6.25 16.5V8.75Q6.25 7.5 7.5 7.5Z'+r(8.25,9,7.5,3,1)+h(8.5,16,3.5)],
+    'M8.25 12H15.75Q17 12 17 13.25V16.5A5 5 0 0 1 7 16.5V13.25Q7 12 8.25 12Z'),
 ];
 
 // Currency glyphs are negative spaces in a filled coin.
 const coin = (id, words, glyph, cut, inset='') =>
-  finance(id, 'currency coin mata uang koin '+words, circle+glyph, [c(12,12,10)+cut, inset].filter(Boolean),circle);
+  finance(id, 'currency coin mata uang koin '+words, ...coinArt(glyph, cut, inset));
 
 const checks = {
   add: [cross(12,14), plus(12,14)],
@@ -148,27 +149,30 @@ const checks = {
   send: ['M9.5 16.5L14.5 11.5H10M14.5 11.5V16','M8.8 15.8L12.1 12.5H10A1 1 0 0 1 10 10.5H14.5Q15.5 10.5 15.5 11.5V16A1 1 0 0 1 13.5 16V13.9L10.2 17.2A1 1 0 0 1 8.8 15.8Z'],
   receive: ['M14.5 11.5L9.5 16.5H14M9.5 16.5V12','M15.2 12.2L11.9 15.5H14A1 1 0 0 1 14 17.5H9.5Q8.5 17.5 8.5 16.5V12A1 1 0 0 1 10.5 12V14.1L13.8 10.8A1 1 0 0 1 15.2 12.2Z'],
 };
-const cardTop = 'M2 7Q2 3.5 5.5 3.5H18.5Q22 3.5 22 7V7.5H2Z';
-const cardBase = 'M2 9H22V17Q22 20.5 18.5 20.5H5.5Q2 20.5 2 17Z';
+
 // A fixed inset keeps the shackle open even with the thickest card stroke.
-const cardLock = 'M9.5 13.5V13A2.5 2.5 0 0 1 14.5 13V13.5H14.75Q15.75 13.5 15.75 14.5V16Q15.75 17 14.75 17H9.25Q8.25 17 8.25 16V14.5Q8.25 13.5 9.25 13.5ZM11 13.5V13A1 1 0 0 1 13 13V13.5Z';
+const cardLock = 'M9.5 14V13.5A2.5 2.5 0 0 1 14.5 13.5V14H14.75Q15.75 14 15.75 15V16.5Q15.75 17.5 14.75 17.5H9.25Q8.25 17.5 8.25 16.5V15Q8.25 14 9.25 14ZM11 14V13.5A1 1 0 0 1 13 13.5V14Z';
 function card(action, words, [glyph,cut,ink='']=checks[action]) {
   return finance('card-'+action,'credit debit payment kartu kredit pembayaran '+words,
-    r(2.5,4,19,16,3)+'M2.5 8H21.5'+glyph,[cardTop,cardBase+cut],cardTop,ink);
+    ...cardArt(glyph, cut, ink));
 }
-const flap = 'M3 8V6Q3 4.5 5 4L16 2.5Q18 2.25 18 4V7';
 function wallet(action, words) {
   const [glyph,cut] = checks[action];
   return finance('wallet-'+action,'digital wallet balance dompet digital saldo '+words,
-    flap+r(3,7,18,14,2.5)+glyph,['M3 6Q3 4 5 3.5L16.5 2Q19 1.7 19 4V5.25Z',r(2,7,20,15,3)+cut],r(3,7,18,14,2.5));
+    ...walletArt(glyph, cut));
 }
-const note = r(3,4,18,12,2.75);
-const bank = 'M8 7.5V11M12 7.5V11M16 7.5V11M6 11H18';
-const axis = 'M3 3V20Q3 21 4 21H21';
-const axes = [v(3,2,20),h(2,21,20)];
+const note = r(3,3,18,13,4.5);
+const ledge = 'M3 19.25Q12 22.25 21 19.25';
+const ledgeFill = 'M3.25 18.25Q12 21.25 20.75 18.25C22.1 17.8 22.75 19.7 21.25 20.25Q12 23.25 2.75 20.25C1.25 19.7 1.9 17.8 3.25 18.25Z';
+const bank = 'M7 7.5V11M12 8V11M17 7.5V11M5.5 11H18.5';
+const bankTop = 'M4 7.2Q2 7 3.75 6.1L10 3Q12 2 14 3L20.25 6.1Q22 7 20 7.2Q12 8.8 4 7.2Z';
+const axis = 'M3 3V18Q3 21 6 21H21';
+const axes = 'M2 3a1 1 0 0 1 2 0V18Q4 20 6 20H21a1 1 0 0 1 0 2H6Q2 22 2 18Z';
+const chartLine = 'M6.5 14L9 10.5Q10 9 11.25 10.25L12.5 11.5Q14 13 15.25 11.5L21 5';
+const chartArea = 'M6.5 12Q6.5 11 7.25 10L10 6Q11 4.5 12.5 6L15.25 8.75Q16 9.5 17.25 8.75L19.5 7.35Q21 6.5 21 8V16Q21 17.5 19.5 17.5H8Q6.5 17.5 6.5 16Z';
 const cutArrow = 'M8.5 9L12 5.5L15.5 9Q16 10.8 14 10.3L13 9.25V13A1 1 0 0 1 11 13V9.25L10 10.3Q8 10.8 8.5 9Z';
-const certificate = r(2.5,3,19,14,2.5);
-const stamp = c(15.5,14,3.5);
+const certificate = 'M12.75 16.5H6.5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v5.5q0 2.75-3 3.75';
+const stamp = c(15.5,14,3.75);
 const money = [
   coin('pound','sterling british england gbp poundsterling inggris',
     'M16 8Q15 6.5 13 6.5Q10 6.5 10 9.5V14Q10 16.5 8 17.5H16M8 12H14',
@@ -203,268 +207,271 @@ const money = [
   card('decline','reject failed ditolak gagal batal'),
   card('lock','secure frozen blocked aman terkunci blokir',[
     '',
-    'M9 13.5A3 3 0 0 1 15 13.5Q16 13.5 16 14.5V18Q16 19 15 19H9Q8 19 8 18V14.5Q8 13.5 9 13.5ZM10.75 13.5A1.25 1.25 0 0 1 13.25 13.5Z',
-    cardLock+r(9.75,14.625,4.5,1.25,0.25),
+    'M9 14A3 3 0 0 1 15 14Q16 14 16 15V18Q16 19 15 19H9Q8 19 8 18V15Q8 14 9 14ZM10.75 14A1.25 1.25 0 0 1 13.25 14Z',
+    cardLock+r(9.75,15.125,4.5,1.25,0.25),
   ]),
   wallet('add','deposit top up isi ulang tambah'),
   wallet('remove','deduct minus kurangi tarik'),
   wallet('send','transfer pay kirim bayar'),
   wallet('receive','income payment terima pemasukan'),
   finance('deposit','cash money in transfer bank setor tunai uang masuk',
-    note+'M12 6V13M9 10L12 13L15 10M3 20H21',
-    [r(2,3,20,14,3.5)+'M11 6A1 1 0 0 1 13 6V10.6L14.3 9.3A1 1 0 0 1 15.7 10.7L12.7 13.7Q12 14.4 11.3 13.7L8.3 10.7A1 1 0 0 1 9.7 9.3L11 10.6Z',h(2,20,20)],note),
-  finance('withdraw','cash out transfer bank tarik tunai uang keluar',note+'M12 13V5.5M8.5 9L12 5.5L15.5 9M3 20H21',
-    [r(2,3,20,14,3.5)+cutArrow,h(2,20,20)],note),
+    note+'M12 6V13M9 10L12 13L15 10'+ledge,
+    [r(2,2,20,15,5.5)+'M11 6A1 1 0 0 1 13 6V10.6L14.3 9.3A1 1 0 0 1 15.7 10.7L12.7 13.7Q12 14.4 11.3 13.7L8.3 10.7A1 1 0 0 1 9.7 9.3L11 10.6Z',ledgeFill],note),
+  finance('withdraw','cash out transfer bank tarik tunai uang keluar',note+'M12 13V5.5M8.5 9L12 5.5L15.5 9'+ledge,
+    [r(2,2,20,15,5.5)+cutArrow,ledgeFill],note),
   finance('bank-transfer','wire transaction money kirim uang transaksi antar bank',
-    bank+'M3 7.5L12 2L21 7.5ZM7 16H21L18.5 13.5M17 21H3L5.5 18.5',
-    ['M2 7L12 1.5L22 7Z',v(8,6,6),v(12,6,6),v(16,6,6),h(5,11,14),h(6,16,16),bar(21,16,18.5,13.5),h(2,21,16),bar(3,21,5.5,18.5)],'M3 7.5L12 2L21 7.5Z'),
+    bank + bankTop + 'M7 16H21L18.5 13.5M17 21H3L5.5 18.5',
+    ['M3 8Q1 7 3 6L10 2Q12 1 14 2L21 6Q23 7 21 8Q12 9.25 3 8Z',v(7,6,6),v(12,6,6),v(17,6,6),h(4.5,11,15),h(6,16,16),bar(21,16,18.5,13.5),h(2,21,16),bar(3,21,5.5,18.5)],bankTop),
   finance('chart-line','profit revenue statistics graph growth grafik laba statistik pertumbuhan garis',
-    axis+'M6 14L10 9L14 13L21 5',
-    [...axes,bar(6,14,10,9,2.5),bar(10,9,14,13,2.5),bar(14,13,21,5,2.5)],'M6 14L10 9L14 13L21 5V21H6Z'),
+    axis + chartLine,
+    [axes, 'M5.5 13.25L8.25 9.65Q10 7.25 12.15 9.35L13.4 10.6Q14 11.2 14.5 10.55L20 4.25C21 3 23 4.5 22 5.8L16.1 12.3Q14.1 14.8 11.6 12.4L10.2 11L7.5 14.75C6.5 16 4.5 14.55 5.5 13.25Z'],
+    chartLine + 'V21H6.5Z'),
   finance('chart-area','report statistics graph area trend grafik luas laporan statistik',
-    axis+'M6.5 11L11 5L16 10L21 7V17.5H6.5Z',
-    [...axes,'M6 11L11 4L16 9L21 6Q22 5.5 22 7V18H6Z'],'M6.5 11L11 5L16 10L21 7V17.5H6.5Z'),
+    axis + chartArea, [axes, 'M6 11Q6 10 7 9L10 5Q11.25 3 13 4.75L16 7.75Q16.5 8.25 17.25 7.75L19.5 6.25Q22 4.5 22 7V16Q22 18 20 18H8Q6 18 6 16Z'], chartArea),
   finance('chart-donut','distribution portion ring diagram donat grafik distribusi porsi',
-    circle+c(12,12,4)+'M12 2.5V8M16 12H21.5',
-    'M11 2A10 10 0 1 0 22 13H16A4 4 0 1 1 11 8ZM13 2Q21 3 22 11H16Q15.5 8.5 13 8Z',
-    'M12 2.5A9.5 9.5 0 0 1 21.5 12H16A4 4 0 0 0 12 8Z'),
+    c(12,12,9.25) + c(12,12,4.5) + 'M12 2.75V7.5M16.5 12H21.25',
+    'M11 3.25Q11 1.75 9.5 2.15A10.125 10.125 0 1 0 21.85 14.5Q22.25 13 20.75 13H16.4A4.5 4.5 0 1 1 11 7.6ZM13 3.25Q13 1.75 14.5 2.15A10.125 10.125 0 0 1 21.85 9.5Q22.25 11 20.75 11H16.4A4.5 4.5 0 0 0 13 7.6Z',
+    'M12 2.75A9.25 9.25 0 0 1 21.25 12H16.5A4.5 4.5 0 0 0 12 7.5Z'),
   finance('split-payment','split cost shared expense bagi tagihan patungan biaya',
-    'M12 20V12L4 4M4 9V4H9M12 12L20 4M15 4H20V9',
-    [v(12,11,10,2.5),bar(12,12,4,4,2.5),bar(12,12,20,4,2.5),'M3 10V3H10ZM14 3H21V10Z'],
-    'M4 9V4H9ZM15 4H20V9ZM6.5 6.5L12 12L17.5 6.5V10Q17.5 11 16.5 12L12 16.5L7.5 12Q6.5 11 6.5 10Z'),
+    'M12 21V15Q12 12 9.5 9.5L4.45 4.45M4 9V5.5Q4 4 5.5 4H9M12 15Q12 12 14.5 9.5L19.55 4.45M15 4H18.5Q20 4 20 5.5V9',
+    ['M10.75 21V15Q10.75 12.5 8.5 10.25L3.75 5.5L5.5 3.75L10.5 8.75Q11.5 9.75 12 10.75Q12.5 9.75 13.5 8.75L18.5 3.75L20.25 5.5L15.5 10.25Q13.25 12.5 13.25 15V21A1.25 1.25 0 0 1 10.75 21Z',
+      'M3 9V5Q3 3 5 3H9A1 1 0 0 1 9 5H5V9A1 1 0 0 1 3 9ZM21 9V5Q21 3 19 3H15A1 1 0 0 0 15 5H19V9A1 1 0 0 0 21 9Z'],
+    'M4 9V5.5Q4 4 5.5 4H9ZM15 4H18.5Q20 4 20 5.5V9ZM6 6L9.5 9.5Q12 12 14.5 9.5L18 6Q18 14 12 17Q6 14 6 6Z'),
   finance('bond','certificate savings investment surat berharga obligasi investasi',
-    certificate+'M6 7H18M6 11H9'+stamp+'M13.5 17V21.5L15.5 20L17.5 21.5V17',
-    ['M2 6Q2 2.5 5 2.5H19Q22 2.5 22 6V15Q22 17 20 17A5.5 5.5 0 1 0 10.9 17.5H5Q2 17.5 2 14Z'+h(5,6.5,14)+h(5,11,4),c(15.5,14,3.75),'M13 16H18V22L15.5 20.5L13 22Z'],stamp),
+    certificate+'M6 6.5Q12 8.25 18 6.5M6 11H9'+stamp+'M13.25 17V21.5L15.5 20.25L17.75 21.5V17',
+    ['M2 7Q2 2.25 7 2.25H17Q22 2.25 22 7V15Q22 17 20 17A5.5 5.5 0 1 0 10.9 17.5H5Q2 17.5 2 14Z'+'M6 5.5Q12 6.8 18 5.5C19.5 5.3 19.5 7.3 18 7.5Q12 9 6 7.5C4.5 7.3 4.5 5.3 6 5.5Z'+h(5,11,4),c(15.5,14,3.75),'M13 16H18V22L15.5 20.5L13 22Z'],stamp),
   finance('recurring-payment','automatic bill coins payment subscription langganan tagihan rutin berulang',
-    c(12,12,4)+'M3 10A9.2 9.2 0 0 1 19 6L20 7V3M20 7H16M21 14A9.2 9.2 0 0 1 5 18L4 17V21M4 17H8',
-    [c(12,12,4.75)+v(12,9.5,5),'M2 10A10.2 10.2 0 0 1 19 4.6V3A1 1 0 0 1 21 3V8H16A1 1 0 0 1 16 6H17.5A8.2 8.2 0 0 0 4 10ZM22 14A10.2 10.2 0 0 1 5 19.4V21A1 1 0 0 1 3 21V16H8A1 1 0 0 1 8 18H6.5A8.2 8.2 0 0 0 20 14Z'],c(12,12,4)),
+    c(12,12,4.5)+'M3 10A9.2 9.2 0 0 1 19 6L20 7V3M20 7H16M21 14A9.2 9.2 0 0 1 5 18L4 17V21M4 17H8',
+    [c(12,12,5.25)+v(12,9.25,5.5,2.25),'M2 10A10.2 10.2 0 0 1 19 4.6V3A1 1 0 0 1 21 3V8H16A1 1 0 0 1 16 6H17.5A8.2 8.2 0 0 0 4 10ZM22 14A10.2 10.2 0 0 1 5 19.4V21A1 1 0 0 1 3 21V16H8A1 1 0 0 1 8 18H6.5A8.2 8.2 0 0 0 20 14Z'],c(12,12,4.5)),
   finance('money-roll','cash bundle banknotes roll gulungan uang kertas tunai',
-    r(2.5,5,19,14,3)+'M9 5V19M15 5V19M6 10V14M18 10V14',
-    ['M8 4V20H5Q2 20 2 17V7Q2 4 5 4Z'+v(5,9,6),r(10,4,4,16,1),'M16 4H19Q22 4 22 7V17Q22 20 19 20H16Z'+v(19,9,6)],r(9,5,6,14)),
+    r(2.5,5,19,14,4)+'M9 5Q7.5 12 9 19M15 5Q16.5 12 15 19M6 10V14M18 10V14',
+    ['M8 4Q6.5 12 8 20H6Q2 20 2 16V8Q2 4 6 4Z'+v(5,9,6),'M10 4H14Q15.5 12 14 20H10Q8.5 12 10 4ZM16 4H18Q22 4 22 8V16Q22 20 18 20H16Q17.5 12 16 4Z'+v(19,9,6)],'M9 5H15Q16.5 12 15 19H9Q7.5 12 9 5Z'),
   finance('currency-convert','currency swap remittance transfer kirim uang tukar kurs valas',
-    'M3 7H20L16 3M21 17H4L8 21'+c(12,12,3),
-    [h(2,7,20),bar(21,7,17,3,2.5),h(2,17,20),bar(3,17,7,21,2.5),c(12,12,3)],c(12,12,3)),
+    'M3 6.5H18.5Q20.75 6.5 19.25 5L16.75 2.5M21 17.5H5.5Q3.25 17.5 4.75 19L7.25 21.5' + c(12,12,3.25),
+    [h(2,6.5,19,2.25),bar(20,6.5,16.75,2.75,2.25),h(3,17.5,19,2.25),bar(4,17.5,7.25,21.25,2.25),c(12,12,3.125)],c(12,12,3.25)),
   finance('interest-rate','coin percent tax discount bunga pinjaman pajak persen suku',
-    circle+'M8.5 16L15.5 8',c(12,12,10)+bar(8.5,16,15.5,8)+c(8.5,9,1.6)+c(15.5,15,1.6),
-    circle,c(8.5,9,1.4)+c(15.5,15,1.4)),
+    ...coinArt('M8.5 16L15.5 8',bar(8.5,16,15.5,8) + c(8.5,9,1.625) + c(15.5,15,1.625)),
+    c(8.5,9,1.375) + c(15.5,15,1.375)),
   finance('checkbook','cheque signature bank payment buku cek tanda tangan bank',
-    r(2.5,5,19,14,2.5)+'M6 9H11M6 15Q9 9 9.5 13T13 13.5M15.5 14H18M16 9H18',
-    r(2,4,20,16,3.5)+h(5,9,7)+h(15,9,4)+h(15,14,4)+'M5 14.5Q9 8 10.5 13Q11 14.5 12.25 13A1 1 0 0 1 13.75 14.25Q10.75 17.5 8.75 13.8Q8.25 12.8 6.75 15.5Q5 16.5 5 14.5Z',
-    'M2.5 11H21.5V16.5Q21.5 19 19 19H5Q2.5 19 2.5 16.5Z'),
+    r(2.5,5,19,14,4)+'M6 9H11M6 15Q9 9 9.5 13T13 13.5M15.5 14H18M16 9H18',
+    r(2,4,20,16,4.75)+h(5,9,7)+h(15,9,4)+h(15,14,4)+'M5 14.5Q9 8 10.5 13Q11 14.5 12.25 13A1 1 0 0 1 13.75 14.25Q10.75 17.5 8.75 13.8Q8.25 12.8 6.75 15.5Q5 16.5 5 14.5Z',
+    'M2.5 10.5Q12 12.5 21.5 10.5V15a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4Z'),
 ];
-
 // Rooms, fixtures and buildings
 const ground = 'M2 21H22';
 const base = h(1.5,21,21);
 const feet = 'M6 18V21M18 18V21';
 const legs = v(6,17,5)+v(18,17,5);
 const pane = (x,y) => r(x-1,y-1,2,2,.5);
-const tower = 'M7 21V6H17V21ZM10 6V3H14V6M3 21V12H7M17 12H21V21';
+const tower = 'M7 19.75V7.25Q7 6 8.25 6H15.75Q17 6 17 7.25V19.75Q17 21 15.75 21H8.25Q7 21 7 19.75ZM10 6V4.08Q10 3 11.08 3H12.92Q14 3 14 4.08V6M3 21V13.25Q3 12 4.25 12H7M17 12H19.75Q21 12 21 13.25V21';
 const windows = row([9,13,17],y=>pane(10.5,y)+pane(13.5,y));
-const shed = 'M3 21V8L12 3L21 8V21Z';
-const barn = 'M2.5 21V11L6 5L12 2.5L18 5L21.5 11V21Z';
-const beacon = 'M7 21L9 10H15L17 21ZM7 10H17M8.5 10V6H15.5V10M7 6L12 2L17 6Z';
-const dome = 'M6 12Q4 7 12 2.5Q20 7 18 12Z';
+const shed = 'M3 19.75V9.25Q3 8 4.09 7.39L10.91 3.61Q12 3 13.09 3.61L19.91 7.39Q21 8 21 9.25V19.75Q21 21 19.75 21H4.25Q3 21 3 19.75Z';
+const barn = 'M2.5 19.75V11L6 5L12 2.5L18 5L21.5 11V19.75Q21.5 21 20.25 21H3.75Q2.5 21 2.5 19.75Z';
+const beacon = 'M7.22 19.77L8.78 11.23Q9 10 10.25 10H13.75Q15 10 15.22 11.23L16.78 19.77Q17 21 15.75 21H8.25Q7 21 7.22 19.77ZM7 10H17M8.5 10V7.25Q8.5 6 9.75 6H14.25Q15.5 6 15.5 7.25V10M8.09 5.13L11.02 2.78Q12 2 12.98 2.78L15.91 5.13Q17 6 15.6 6H8.4Q7 6 8.09 5.13Z';
+const dome = 'M5.67 10.85Q4.99 6.81 10.96 3.12Q12 2.5 13.04 3.12Q19.01 6.81 18.33 10.85Q18 12 16.75 12H7.25Q6 12 5.67 10.85Z';
 const arch = 'M10 21V17A2 2 0 0 1 14 17V21';
-const entry = 'M9.5 22V17A2.5 2.5 0 0 1 14.5 17V22Z';
-const buildingPlate = r(3.5,3,17,18,2);
-const bellBox = r(6,2.5,12,19,4);
-const mailbox = 'M2.5 15V9A4 4 0 0 1 6.5 5H17.5A4 4 0 0 1 21.5 9V15ZM6.5 5A4 4 0 0 1 10.5 9V15M12 15V21';
-const lampShade = 'M4 12L7 3H17L20 12Z';
-const blade = 'M9 12L2.5 9V13L9 14ZM15 12L21.5 9V13L15 14Z';
-const heater = row([4.5,9.5,14.5,19.5],x=>r(x-1.75,5,3.5,14,1.75));
-const oven = r(3.5,3,17,18,3);
+const entry = 'M9.5 20.75V17A2.5 2.5 0 0 1 14.5 17V20.75Q14.5 22 13.25 22H10.75Q9.5 22 9.5 20.75Z';
+const buildingPlate = r(3.5,3,17,18,3.25);
+const bellBox = r(6,2.5,12,19,5.25);
+const mailbox = 'M2.75 13V9.5A4.25 4.25 0 0 1 7 5.25H17A4.25 4.25 0 0 1 21.25 9.5V13Q21.25 15 19 15.25Q12 16.75 5 15.25Q2.75 15 2.75 13ZM7 5.25A4.25 4.25 0 0 1 11.25 9.5V16M12 16V21';
+const lampShade = 'M4.44 10.67L6.6 4.19Q7 3 8.25 3H15.75Q17 3 17.4 4.19L19.56 10.67Q20 12 18.6 12Q12 14.43 5.4 12Q4 12 4.44 10.67Z';
+const blade = 'M8.35 11.7L3.77 9.59Q2.5 9 2.5 10.4V11.75Q2.5 13 3.74 13.19L8.29 13.89Q9 14 9 13.28V12.72Q9 12 8.35 11.7ZM15.65 11.7L20.23 9.59Q21.5 9 21.5 10.4V11.75Q21.5 13 20.26 13.19L15.71 13.89Q15 14 15 13.28V12.72Q15 12 15.65 11.7Z';
+const heater = row([4.5,9.5,14.5,19.5],x=>r(x-1.75,4.5,3.5,15,1.75));
+const oven = r(3.5,3,17,18,4.25);
 const head = 'M10 9A5.5 5.5 0 0 1 21 9Z';
-const basin = 'M2.5 11H21.5Q20 17 15 17H9Q4 17 2.5 11Z';
-const mirror = r(5,2.5,14,19,7);
-const drawer = r(3,4,18,14,2.5);
+const basin = 'M3.75 11Q12 14.35 20.25 11Q21.5 11 21.16 12.15Q19.49 17 15 17H9Q4.51 17 2.84 12.15Q2.5 11 3.75 11Z';
+const mirror = r(4.75,2.5,14.5,19,7.25);
+const drawer = r(3,4,18,14,3.75);
 const house = [
   property('skyscraper','office skyline city tower gedung pencakar langit kota kantor',
-    tower+ground,[base,r(6.5,5,11,16,1)+windows,r(9.5,2,5,4,1),r(2,11,3,10,.5),r(19,11,3,10,.5)],r(7,6,10,15),windows),
+    tower+ground,[base,r(6.5,5,11,16,2.25)+windows,r(9.5,2,5,4,1.625),r(2,11,3,10,.5),r(19,11,3,10,.5)],r(7,6,10,15),windows),
   property('townhouse','row houses homes neighborhood rumah deret perumahan komplek',
-    'M2.5 21V8L7 4L11.5 8V21ZM11.5 8L16.5 4L21.5 8V21H11.5M7 21V16M16.5 21V16',
-    ['M2 21.5V8L7 3L11 7V21.5H8V16H6V21.5Z'+pane(7,11),'M13 21.5V7L17 3L22 8V21.5H18V16H16V21.5Z'+pane(17,11)],
-    'M11.5 8L16.5 4L21.5 8V21H11.5Z',pane(7,11)+pane(16.5,11)),
+    'M2.5 19.75V8L6.07 4.83Q7 4 7.93 4.83L11.5 8V19.75Q11.5 21 10.25 21H3.75Q2.5 21 2.5 19.75ZM11.5 8L15.52 4.78Q16.5 4 17.48 4.78L21.5 8V19.75Q21.5 21 20.25 21H11.5M7 21V16M16.5 21V16',
+    ['M2 20.25V8L6.12 3.88Q7 3 7.88 3.88L11 7V20.42Q11 21.5 9.92 21.5H9.08Q8 21.5 8 20.42V16.72Q8 16 7.28 16H6.72Q6 16 6 16.72V20.25Q6 21.5 4.75 21.5H3.25Q2 21.5 2 20.25Z'+pane(7,11),'M13 20.42V7L16.12 3.88Q17 3 17.88 3.88L22 8V20.25Q22 21.5 20.75 21.5H19.25Q18 21.5 18 20.25V16.72Q18 16 17.28 16H16.72Q16 16 16 16.72V20.42Q16 21.5 14.92 21.5H14.08Q13 21.5 13 20.42Z'+pane(17,11)],
+    'M11.5 8L15.52 4.78Q16.5 4 17.48 4.78L21.5 8V19.75Q21.5 21 20.25 21H12.75Q11.5 21 11.5 19.75Z',pane(7,11)+pane(16.5,11)),
   property('cottage','cabin holiday home garden pondok kabin vila desa',
-    'M2 13L12 3L22 13M5 10V21H19V10M15 6V3H18V9'+arch+c(12,10,1.5),
-    ['M4 10L12 2L20 10V21.5H14.5V17A2.5 2.5 0 0 0 9.5 17V21.5H4Z'+c(12,10,2),bar(2.5,12.5,12,3),bar(12,3,21.5,12.5),r(15,2,4,6,.75)],
-    'M5 10L12 3L19 10V21H5Z'),
+    'M2 13L11.12 3.88Q12 3 12.88 3.88L22 13M5 10V19.75Q5 21 6.25 21H17.75Q19 21 19 19.75V10M15 6V4.08Q15 3 16.08 3H16.92Q18 3 18 4.08V9'+arch+c(12,10,1.625),
+    ['M4 10L11.12 2.88Q12 2 12.88 2.88L20 10V20.25Q20 21.5 18.75 21.5H15.75Q14.5 21.5 14.5 20.25V17A2.5 2.5 0 0 0 9.5 17V20.25Q9.5 21.5 8.25 21.5H5.25Q4 21.5 4 20.25Z'+c(12,10,2.25),bar(2.5,12.5,12,3),bar(12,3,21.5,12.5),r(15,2,4,6,1.375)],
+    'M5 10L11.12 3.88Q12 3 12.88 3.88L19 10V19.75Q19 21 17.75 21H6.25Q5 21 5 19.75Z'),
   property('warehouse','storage depot logistics gudang penyimpanan logistik',
-    shed+'M7 21V10H17V21M7 14H17M7 17.5H17',
-    ['M2 21.5V7.5L12 2L22 7.5V21.5H18V9H6V21.5Z',r(7.5,10.5,9,2.5,.5),r(7.5,14.5,9,2.5,.5),r(7.5,18.5,9,3,.5)],r(7,10,10,11)),
+    shed+'M7 20.75V16Q7 15 8 15H16Q17 15 17 16V20.75M12 15V21M9.5 15V11Q9.5 10 10.5 10H13.5Q14.5 10 14.5 11V15',
+    ['M2 20.25V8.75Q2 7.5 3.1 6.9L10.9 2.6Q12 2 13.1 2.6L20.9 6.9Q22 7.5 22 8.75V20.25Q22 21.5 20.75 21.5H19.25Q18 21.5 18 20.25V10.25Q18 9 16.75 9H7.25Q6 9 6 10.25V20.25Q6 21.5 4.75 21.5H3.25Q2 21.5 2 20.25Z',r(7.5,16.25,3.75,5.25,1),r(12.75,16.25,3.75,5.25,1),r(9.75,10.5,4.5,4.25,1)],r(7,15,10,6,1)+r(9.5,10,5,5,1)),
   property('barn','farm country storage lumbung peternakan pertanian desa',
-    barn+'M7 21V12H17V21M7 12L17 21M7 21L17 12M10 8H14',
-    ['M2 21.5V11L5.5 4.5L12 2L18.5 4.5L22 11V21.5H18.5V11H5.5V21.5Z'+h(9,7.5,6),bar(7.5,13,16.5,21),bar(7.5,21,16.5,13)],r(7,12,10,9)),
+    barn+'M7 21V13.25Q7 12 8.25 12H15.75Q17 12 17 13.25V21M7 12L17 21M7 21L17 12M10 8H14',
+    ['M2 20.25V11L5.5 4.5L12 2L18.5 4.5L22 11V20.25Q22 21.5 20.75 21.5H19.75Q18.5 21.5 18.5 20.25V12.25Q18.5 11 17.25 11H6.75Q5.5 11 5.5 12.25V20.25Q5.5 21.5 4.25 21.5H3.25Q2 21.5 2 20.25Z'+h(9,7.5,6),bar(7.5,13,16.5,21),bar(7.5,21,16.5,13)],r(7,12,10,9)),
   property('lighthouse','beacon coast navigation coastal tower mercusuar menara pantai',
     beacon+ground+'M8 15H16M2.5 7H4.5M19.5 7H21.5',
-    [base,'M6 21L8.5 9H15.5L18 21Z'+r(9,13,6,2,.5),'M7.5 10V5H16.5V10Z'+r(10,6,4,2,.5),'M5.5 5.5L12 1.5L18.5 5.5Z',h(1.5,7,4),h(18.5,7,4),h(6,10,12)],
-    'M7 21L8 15H16L17 21ZM7 6L12 2L17 6Z'),
+    [base,'M6.25 19.78L8.25 10.22Q8.5 9 9.75 9H14.25Q15.5 9 15.75 10.22L17.75 19.78Q18 21 16.75 21H7.25Q6 21 6.25 19.78Z'+r(9,13,6,2,.5),'M7.5 8.75V6.25Q7.5 5 8.75 5H15.25Q16.5 5 16.5 6.25V8.75Q16.5 10 15.25 10H8.75Q7.5 10 7.5 8.75Z'+r(10,6,4,2,.5),'M6.69 4.77L10.94 2.16Q12 1.5 13.06 2.16L17.31 4.77Q18.5 5.5 17.1 5.5H6.9Q5.5 5.5 6.69 4.77Z',h(1.5,7,4),h(18.5,7,4),h(6,10,12)],
+    'M7.21 19.77L7.79 16.23Q8 15 9.25 15H14.75Q16 15 16.21 16.23L16.79 19.77Q17 21 15.75 21H8.25Q7 21 7.21 19.77ZM8.09 5.13L11.02 2.78Q12 2 12.98 2.78L15.91 5.13Q17 6 15.6 6H8.4Q7 6 8.09 5.13Z'),
   property('church','cross christian building chapel gereja kapel ibadah kristen',
-    'M6 21V11L12 7L18 11V21ZM12 7V2M10 4H14M6 13L2.5 15V21H21.5V15L18 13'+arch,
-    ['M5 22V10.5L12 6L19 10.5V22Z'+entry,v(12,1,7),h(9,4,6),'M1.75 15L5 13V22H1.75ZM19 13L22.25 15V22H19Z'],
-    'M6 21V11L12 7L18 11V21Z'),
+    'M6 19.75V12.25Q6 11 7.04 10.31L10.96 7.69Q12 7 13.04 7.69L16.96 10.31Q18 11 18 12.25V19.75Q18 21 16.75 21H7.25Q6 21 6 19.75ZM12 7V2M10 4H14M6 13L3.59 14.38Q2.5 15 2.5 16.25V19.75Q2.5 21 3.75 21H20.25Q21.5 21 21.5 19.75V16.25Q21.5 15 20.41 14.38L18 13'+arch,
+    ['M5 20.75V11.75Q5 10.5 6.05 9.82L10.95 6.68Q12 6 13.05 6.68L17.95 9.82Q19 10.5 19 11.75V20.75Q19 22 17.75 22H6.25Q5 22 5 20.75Z'+entry,v(12,1,7),h(9,4,6),'M2.81 14.34L3.83 13.72Q5 13 5 14.37V20.83Q5 22 3.83 22H2.92Q1.75 22 1.75 20.83V16.25Q1.75 15 2.81 14.34ZM20.17 13.72L21.19 14.34Q22.25 15 22.25 16.25V20.83Q22.25 22 21.08 22H20.17Q19 22 19 20.83V14.37Q19 13 20.17 13.72Z'],
+    'M6 19.75V12.25Q6 11 7.04 10.31L10.96 7.69Q12 7 13.04 7.69L16.96 10.31Q18 11 18 12.25V19.75Q18 21 16.75 21H7.25Q6 21 6 19.75Z'),
   property('mosque','islam worship dome minaret masjid kubah ibadah islam menara',
-    dome+'M6 21V12H18V21M3 7V21H21V7M2 10H4M20 10H22'+arch,
-    ['M5.5 11Q3 6.5 12 1.75Q21 6.5 18.5 11Z','M5 12.5H19V22H5Z'+entry,v(3,6,16,2.5),v(21,6,16,2.5),h(1,10,4),h(19,10,4)],dome),
+    dome+'M6 21V13.25Q6 12 7.25 12H16.75Q18 12 18 13.25V21M3 7V19.75Q3 21 4.25 21H19.75Q21 21 21 19.75V7M2 10H4M20 10H22'+arch,
+    ['M5.06 9.9Q4.16 6.2 10.94 2.33Q12 1.75 13.06 2.33Q19.84 6.2 18.94 9.9Q18.5 11 17.25 11H6.75Q5.5 11 5.06 9.9Z','M6.25 12.5H17.75Q19 12.5 19 13.75V20.75Q19 22 17.75 22H6.25Q5 22 5 20.75V13.75Q5 12.5 6.25 12.5Z'+entry,v(3,6,16,2.5),v(21,6,16,2.5),h(1,10,4),h(19,10,4)],dome),
   property('hotel','lodging resort stay room penginapan kamar menginap',
-    buildingPlate+'M9 6V12M15 6V12M9 9H15M9 21V16H15V21'+ground,
-    [r(3,2,18,20,2.5)+'M8 5H10V8H14V5H16V13H14V10H10V13H8ZM9 15H15V22H9Z',base],r(9,16,6,5)),
+    buildingPlate+'M9 6V12M15 6V12M9 9H15M9 21V17.25Q9 16 10.25 16H13.75Q15 16 15 17.25V21'+ground,
+    [r(3,2,18,20,3.75)+'M8.72 5H9.28Q10 5 10 5.72V6.92Q10 8 11.08 8H12.92Q14 8 14 6.92V5.72Q14 5 14.72 5H15.28Q16 5 16 5.72V12.28Q16 13 15.28 13H14.72Q14 13 14 12.28V11.08Q14 10 12.92 10H11.08Q10 10 10 11.08V12.28Q10 13 9.28 13H8.72Q8 13 8 12.28V5.72Q8 5 8.72 5ZM10.25 15H13.75Q15 15 15 16.25V20.75Q15 22 13.75 22H10.25Q9 22 9 20.75V16.25Q9 15 10.25 15Z',base],r(9,16,6,5)),
   property('construction-crane','construction site lifting building derek pembangunan konstruksi proyek',
-    'M5 21V8H9V21M2 21H12M2 8V5H21V8ZM5 5L9 2L16 5M18 8V13M18 13A2.5 2.5 0 1 1 15.5 15.5M5 10L9 14L5 18',
-    [r(1.5,4.5,21,4,1),v(7,7,15,4),h(1.5,21,11),bar(4,5,9,2),bar(9,2,16,5),v(18,7,7),'M18 12A3.5 3.5 0 1 1 14.5 15.5H16.5A1.5 1.5 0 1 0 18 14Z'],
-    r(2,5,19,3)+r(5,8,4,13)+'M9 8H18L9 17Z'),
+    'M5 21V9.25Q5 8 6.25 8H7.75Q9 8 9 9.25V21M2 21H12M2 6.92V6.08Q2 5 3.08 5H19.92Q21 5 21 6.08V6.92Q21 8 19.92 8H3.08Q2 8 2 6.92ZM5 5L8 2.75Q9 2 10.15 2.49L16 5M18 8V13M18 13A2.5 2.5 0 1 1 15.5 15.5M5 10L8.12 13.12Q9 14 8.12 14.88L5 18',
+    [r(1.5,4.5,21,4,1.625),v(7,7,15,4),h(1.5,21,11),bar(4,5,9,2),bar(9,2,16,5),v(18,7,7),'M18 12A3.5 3.5 0 1 1 14.5 15.5H16.5A1.5 1.5 0 1 0 18 14Z'],
+    r(2,5,19,3)+r(5,8,4,13)+'M10.25 8H16.6Q18 8 17.01 8.99L9.99 16.01Q9 17 9 15.6V9.25Q9 8 10.25 8Z'),
   property('floor-plan','blueprint room layout denah ruangan arsitektur bangunan',
-    scale+'M11 3V12H3M11 12H14M18 12H21M15 21V16',
-    [r(2,2,20,20,3)+r(4.5,4.5,5.5,6.5,1)+r(12,4.5,7.5,6.5,1)+r(4.5,13,15,6.5,1),v(15,15,6),r(14,10,3.5,4)],r(3,3,8,9,1)),
+    scale+'M11 3V10.75Q11 12 9.75 12H3M11 12H14M18 12H21M15 21V16',
+    [r(2,2,20,20,4.25)+r(4.5,4.5,5.5,6.5,1.625)+r(12,4.5,7.5,6.5,1.625)+r(4.5,13,15,6.5,1.625),v(15,15,6),r(14,10,3.5,4)],r(3,3,8,9,1.875)),
   property('gate','entrance courtyard wrought iron gerbang halaman pagar pintu masuk',
-    'M3 21V5M21 5V21M3 9Q12 2 21 9M3 18H21M12 6V18M7.5 7V18M16.5 7V18',
-    [v(3,4,18,3),v(21,4,18,3),'M3 9Q12 1 21 9V19H3Z'+row([7,12,17],x=>v(x,9,8,2))], 'M3 9Q12 2 21 9V18H3Z'),
+    'M3 21V5M21 5V21M3 9Q12 1.27 21 9M3 18H21M12 6V18M7.5 7V18M16.5 7V18',
+    [v(3,4,18,3),v(21,4,18,3),'M3 9Q12 0.16 21 9V17.75Q21 19 19.75 19H4.25Q3 19 3 17.75Z'+row([7,12,17],x=>v(x,9,8,2))], 'M3 9Q12 1.27 21 9V16.75Q21 18 19.75 18H4.25Q3 18 3 16.75Z'),
   property('elevator','lift up down building floor naik turun gedung lantai',
-    scale+'M8.5 16V8L6 10.5M8.5 8L11 10.5M15.5 8V16L13 13.5M15.5 16L18 13.5',
-    r(2,2,20,20,3)+'M7.5 17V11L6.5 12L5 10.5L8.5 7L12 10.5L10.5 12L9.5 11V17ZM14.5 7H16.5V13L17.5 12L19 13.5L15.5 17L12 13.5L13.5 12L14.5 13Z',scale),
+    scale+'M8.5 16V9.27Q8.5 8 7.6 8.9L6 10.5M8.5 8L11 10.5M15.5 8V14.73Q15.5 16 14.6 15.1L13 13.5M15.5 16L18 13.5',
+    r(2,2,20,20,4.25)+'M7.5 16.28V11.51Q7.5 11 7.14 11.36L6.86 11.64Q6.5 12 6.14 11.64L5.54 11.04Q5 10.5 5.54 9.96L7.62 7.88Q8.5 7 9.38 7.88L11.46 9.96Q12 10.5 11.46 11.04L10.86 11.64Q10.5 12 10.14 11.64L9.86 11.36Q9.5 11 9.5 11.51V16.28Q9.5 17 8.78 17H8.22Q7.5 17 7.5 16.28ZM15.22 7H15.78Q16.5 7 16.5 7.72V12.49Q16.5 13 16.86 12.64L17.14 12.36Q17.5 12 17.86 12.36L18.46 12.96Q19 13.5 18.46 14.04L16.38 16.12Q15.5 17 14.62 16.12L12.54 14.04Q12 13.5 12.54 12.96L13.14 12.36Q13.5 12 13.86 12.36L14.14 12.64Q14.5 13 14.5 12.49V7.72Q14.5 7 15.22 7Z',scale),
   property('door-closed','front entrance closed room pintu tertutup kamar masuk',
-    'M5 21V5Q5 3 7 3H17Q19 3 19 5V21ZM8.5 12H10.5'+ground,
-    [r(4,2,16,20,2)+h(7,12,5),base],r(5,3,14,18,2)),
+    'M5 19.82V5.95Q5 3 7.95 3H16.05Q19 3 19 5.95V19.82Q19 21 17.75 21H6.25Q5 21 5 19.82ZM8.5 12H10.5'+ground,
+    [r(4,2,16,20,3.25)+h(7,12,5),base],r(5,3,14,18,3.25)),
   property('doorbell','intercom button entrance ring bel rumah pintu tombol',
-    bellBox+c(12,14,3)+'M10.5 6.5H13.5',
-    [r(5,2,14,20,4)+c(12,14,4)+h(9.5,6.5,5),c(12,14,2)],c(12,14,3)),
-  property('mailbox','post letter mail kotak surat pos halaman',mailbox+'M16 10V3H20M5 9H8',
-    ['M2 16V9A4.5 4.5 0 0 1 11 9V16Z'+h(4,9,5),'M10 4.5H14V10H18V4.5A4.5 4.5 0 0 1 22 9V16H12.5V9Q12.5 6 10 4.5Z',v(12,15,7,3),v(16,2,7),h(15,3,6)],'M6.5 5H17.5A4 4 0 0 1 21.5 9V15H10.5V9A4 4 0 0 0 6.5 5Z'),
+    bellBox+c(12,14,3.25)+'M10.5 6.5H13.5',
+    [r(5,2,14,20,5.25)+c(12,14,4.25)+h(9.5,6.5,5),c(12,14,2.25)],c(12,14,3.25)),
+  property('mailbox','post letter mail kotak surat pos halaman',mailbox+'M16 10V3H20M5.75 9.75H8.25',
+    ['M1.75 13V9.5A5.25 5.25 0 0 1 12.25 9.5V17Q1.75 17 1.75 13Z'+h(4.5,9.75,5),
+      'M14 10A2.25 2.25 0 0 0 18.5 10V4.4Q22.25 5.25 22.25 9.5V13Q22.25 16.5 14 17Z',
+      v(12,16,6,3),v(16,2,9),h(15,3,6)],
+    'M7 5.25H17A4.25 4.25 0 0 1 21.25 9.5V13Q21.25 15 19 15.25Q16 16 11.25 16V9.5A4.25 4.25 0 0 0 7 5.25Z'),
   property('table-lamp','bedside lamp light office study lampu meja belajar tidur',
-    lampShade+'M9.5 12V16Q6 21 12 21Q18 21 14.5 16V12M18 12V16',
-    ['M3 12L6.5 2.5H17.5L21 12Z','M9 13.5H15V16Q19 22 12 22Q5 22 9 16Z',v(18,11,6)],lampShade),
+    lampShade+'M9.5 12V16Q5.5 21.26 12 21Q18.5 21.26 14.5 16V12M18 12V16',
+    ['M3.48 10.69L6.07 3.67Q6.5 2.5 7.75 2.5H16.25Q17.5 2.5 17.93 3.67L20.52 10.69Q21 12 19.6 12H4.4Q3 12 3.48 10.69Z','M9.9 13.5H14.1Q15 13.5 15 14.4V16Q19.58 22.32 12 22Q4.42 22.32 9 16V14.4Q9 13.5 9.9 13.5Z',v(18,11,6)],lampShade),
   property('pendant-light','hanging ceiling lamp interior lampu gantung plafon',
-    'M12 2V8M3 15A9 7 0 0 1 21 15ZM9 15A3 3 0 0 0 15 15M12 21V21.5M5 19L4 20M19 19L20 20',
-    [v(12,1,8),'M2 15A10 8 0 0 1 22 15Z','M9 16.5A3 2.5 0 0 0 15 16.5Z',bar(4,20,5,19),bar(19,19,20,20)],'M3 15A9 7 0 0 1 21 15Z'),
+    'M12 2V6.5M3 13.25A9 6.75 0 0 1 21 13.25Q12 15.75 3 13.25ZM9 14.5V15A3 3 0 0 0 15 15V14.5M12 21V21.5M5 19L4 20M19 19L20 20',
+    [v(12,1,8),'M2 13.5A10 8 0 0 1 22 13.5Q12 16 2 13.5Z','M9 16.5A3 2.5 0 0 0 15 16.5Z',bar(4,20,5,19),bar(19,19,20,20)],'M3 13.25A9 6.75 0 0 1 21 13.25Q12 15.75 3 13.25Z'),
   property('ceiling-fan','ventilation ceiling fan lamp kipas angin gantung plafon',
     blade+'M12 4V10M9 4H15M9 12A3 3 0 0 1 15 12V14A3 3 0 0 1 9 14ZM12 17V21',
-    [blade,v(12,3,9,2.5),h(8,4,8),c(12,13,3.25),v(12,16,6)],blade),
+    [blade,v(12,3,9,2.5),h(8,4,8),c(12,13,3.5),v(12,16,6)],blade+r(9,10,6,7,3)),
   property('air-conditioner','cooling ventilation ac pendingin udara suhu ruangan',
-    r(2.5,4,19,10,2)+'M6 14V10H18V14M6 7H9M8 17Q8 20 5 20M12 17V21M16 17Q16 20 19 20',
-    [r(2,3.5,20,11,2.5)+h(5,7,5)+r(5,10,14,2.5,1),'M7 16.5H9Q9 21 5 21A1 1 0 0 1 5 19Q7 19 7 16.5ZM15 16.5H17Q17 19 19 19A1 1 0 0 1 19 21Q15 21 15 16.5Z',v(12,16,6)],r(6,10,12,4)),
+    r(2.5,4,19,10,2.875)+'M6 14V11.25Q6 10 7.25 10H16.75Q18 10 18 11.25V14M6 7H9M8 17Q8 20 5 20M12 17V21M16 17Q16 20 19 20',
+    [r(2,3.5,20,11,3.75)+h(5,7,5)+r(5,10,14,2.5,1),'M7.72 16.5H8.28Q9 16.5 8.97 17.19Q8.68 21 5 21A1 1 0 0 1 5 19Q6.71 19 6.96 17.17Q7 16.5 7.72 16.5ZM15.72 16.5H16.28Q17 16.5 17.04 17.17Q17.29 19 19 19A1 1 0 0 1 19 21Q15.32 21 15.03 17.19Q15 16.5 15.72 16.5Z',v(12,16,6)],r(6,10,12,4)),
   property('radiator','heater heating warm room pemanas ruangan hangat',
     heater+'M4.5 19V21M19.5 19V21M3 8H2M21 8H22',
     [heater,v(4.5,18,4),v(19.5,18,4),h(1,8,4),h(19,8,4)],heater),
   property('cooktop','stove gas burner kitchen kompor gas dapur tungku',
-    scale+c(8.25,8.25,2.5)+c(15.75,15.75,2.5)+c(8.25,15.75,1.5)+c(15.75,8.25,1.5),
-    r(2,2,20,20,3)+c(8,8,3.2)+c(16,16,3.2)+c(8,16,1.8)+c(16,8,1.8),c(8.25,8.25,2.5)+c(15.75,15.75,2.5)),
+    scale+c(8.25,8.25,2.75)+c(15.75,15.75,2.75)+c(8.25,15.75,1.625)+c(15.75,8.25,1.625),
+    r(2,2,20,20,4.25)+c(8,8,3.5)+c(16,16,3.5)+c(8,16,2)+c(16,8,2),c(8.25,8.25,2.75)+c(15.75,15.75,2.75)),
   property('oven','kitchen baking stove appliance oven pemanggang kue dapur',
     oven+'M3.5 9H20.5M8 12H16'+r(7,15,10,3,1),
-    r(3,2,18,20,3.5)+c(7,6,1.25)+c(12,6,1.25)+c(17,6,1.25)+h(6,11,12)+r(6,14,12,5,1.5),
-    'M3.5 9V6A3 3 0 0 1 6.5 3H17.5A3 3 0 0 1 20.5 6V9Z'+r(7,15,10,3,1),row([7,12,17],x=>c(x,6,1))),
+    r(3,2,18,20,4.75)+c(7,6,1.375)+c(12,6,1.375)+c(17,6,1.375)+h(6,11,12)+r(6,14,12,5,2.125),
+    'M3.5 7.92V6A3 3 0 0 1 6.5 3H17.5A3 3 0 0 1 20.5 6V7.92Q20.5 9 19.42 9H4.58Q3.5 9 3.5 7.92Z'+r(7,15,10,3,1),row([7,12,17],x=>c(x,6,1.125))),
   property('microwave','kitchen appliance reheating oven gelombang mikro pemanas makanan dapur',
-    r(2.5,5,19,14,2.5)+r(5.5,8.5,9,7,1.5)+'M5 19V21M19 19V21',
-    [r(1.5,4,21,16,3)+r(5,8,10,8,1.5)+c(18.5,10,1.2)+c(18.5,14,1.2),v(5,18,4),v(19,18,4)],
-    r(5.5,8.5,9,7,1.5),c(18,10,1)+c(18,14,1)),
+    r(2.5,5,19,14,3.75)+r(5.5,8.5,9,7,2.375)+'M5 19V21M19 19V21',
+    [r(1.5,4,21,16,4.25)+r(5,8,10,8,2.375)+c(18.5,10,1.375)+c(18.5,14,1.375),v(5,18,4),v(19,18,4)],
+    r(5.5,8.5,9,7,2.375),c(18,10,1.125)+c(18,14,1.125)),
   property('shower','showerhead bathroom bath mandi pancuran air kamar mandi',
-    head+'M3 21V6Q3 2.5 6.5 2.5H11Q13 2.5 13.5 4M11 13V15M15.5 13V15M20 13V15M13 18V20M18 18V20',
-    ['M2 22V6Q2 1.5 6.5 1.5H11Q14 1.5 15 5H13Q12.5 3.5 11 3.5H6.5Q4 3.5 4 6V22Z','M9 10A6.5 6.5 0 0 1 22 10Z',row([11,15.5,20],x=>v(x,12,4)),row([13,18],x=>v(x,17.5,4))],head),
+    head+'M3 21V6.95Q3 2.5 7.45 2.5H11Q13 2.5 13.5 4M11 13V15M15.5 13V15M20 13V15M13 18V20M18 18V20',
+    ['M2 21.32V6.95Q2 1.5 7.45 1.5H11Q13.7 1.5 14.78 4.34Q15 5 14.28 5H13.57Q13 5 12.79 4.51Q12.23 3.5 11 3.5H7.45Q4 3.5 4 6.95V21.32Q4 22 3.28 22H2.72Q2 22 2 21.32Z','M9 10A6.5 6.5 0 0 1 22 10Z',row([11,15.5,20],x=>v(x,12,4)),row([13,18],x=>v(x,17.5,4))],head),
   property('toilet','bathroom wc restroom lavatory jamban kloset kamar kecil',
-    'M4 12V3H10V12M3 12H21Q20 17 15 18L16 21H7L8 17Q4 16 4 12ZM6.5 6H7.5',
-    [r(3,2,8,9,1.5)+h(5,5.5,4),'M2 12H22Q21 17 16 18L17 22H6L7 18Q3 17 2 12Z'],'M3 12H21Q20 18 12 18Q4 18 3 12Z'),
+    'M4 12V4.25Q4 3 5.25 3H8.75Q10 3 10 4.25V12M3 12H19.75Q21 12 20.69 13.17Q19.55 16.62 16.07 17.73Q15 18 15.36 19.08L15.64 19.92Q16 21 14.86 21H8.25Q7 21 7.3 19.79L7.7 18.21Q8 17 6.88 16.63Q4 15.39 4 12ZM6.5 6H7.5',
+    [r(3,2,8,9,2.375)+h(5,5.5,4),'M3.25 12H20.75Q22 12 21.69 13.17Q20.57 16.57 17.17 17.69Q16 18 16.3 19.21L16.7 20.79Q17 22 15.75 22H7.25Q6 22 6.3 20.79L6.7 19.21Q7 18 5.86 17.6Q3.28 16.44 2.29 13.17Q2 12 3.25 12Z'],'M4.25 12H19.75Q21 12 20.72 13.17Q19.18 18 12 18Q4.82 18 3.28 13.17Q3 12 4.25 12Z'),
   property('sink','bathroom wash faucet water tap wastafel keran air cuci tangan',
-    basin+'M9 17V21H15V17M12 11V5Q12 2.5 14.5 2.5Q17 2.5 17 5V6M7 8H12',
-    ['M2 10H22Q21 18 15 18H9Q3 18 2 10Z',r(8,17,8,5,.5),'M11 10V5A3.5 3.5 0 0 1 18 5V6H16V5A1.5 1.5 0 0 0 13 5V10Z',h(6,7.5,7)],basin),
+    basin+'M9 17V19.75Q9 21 10.25 21H13.75Q15 21 15 19.75V17M12 11V5Q12 2.5 14.5 2.5Q17 2.5 17 5V6M7 8H12',
+    ['M3.25 10H20.75Q22 10 21.81 11.19Q20.53 18 15 18H9Q3.47 18 2.19 11.19Q2 10 3.25 10Z',r(8,17,8,5,1.125),'M11 9.28V5A3.5 3.5 0 0 1 18 5V6H16V5A1.5 1.5 0 0 0 13 5V9.28Q13 10 12.28 10H11.72Q11 10 11 9.28Z',h(6,7.5,7)],basin),
   property('mirror','oval glass reflection vanity cermin kaca rias pantulan',
     mirror+'M9 12L13.5 7.5M11.5 16L15 12.5',
-    r(4.5,2,15,20,7.5)+bar(8.5,12,13.5,7)+bar(11.5,16.5,15.5,12.5),mirror),
+    r(4,2,16,20,8)+bar(8.5,12,13.5,7)+bar(11.5,16.5,15.5,12.5),mirror),
   property('dresser','drawers cabinet furniture laci lemari perabot penyimpanan',
     drawer+feet+'M3 11H21M10 7.5H14M10 14.5H14',
-    [r(2,3,20,7.25,2)+h(9,6.5,6),r(2,11.75,20,7.25,2)+h(9,15.5,6),legs],r(3,11,18,7,1.5)),
+    [r(2,3,20,7.25,2.875)+h(9,6.5,6),r(2,11.75,20,7.25,2.875)+h(9,15.5,6),legs],r(3,11,18,7,2.375)),
   property('stool','seat chair furniture wooden kursi bangku kayu perabot',
-    r(3,4,18,5,2)+'M7 9L4 21M17 9L20 21M5.5 15H18.5',
-    [r(2,3,20,6.5,2.5),bar(7,8,4,21,2.75),bar(17,8,20,21,2.75),h(5,15,14)],r(3,4,18,5,2)),
+    r(3,4,18,5,2.5)+'M7 9L4 21M17 9L20 21M5.5 15H18.5',
+    [r(2,3,20,6.5,3.125),bar(7,8,4,21,2.75),bar(17,8,20,21,2.75),h(5,15,14)],r(3,4,18,5,2.5)),
 ];
 
 // Board games, training and sports equipment.
 const chessFoot = r(4.5,17.5,15,3.5,1.5);
-const chessNeck = 'M8.5 11H15.5L17 17.5H7Z';
+const chessNeck = 'M9.75 11H14.25Q15.5 11 15.78 12.22L16.72 16.28Q17 17.5 15.75 17.5H8.25Q7 17.5 7.28 16.28L8.22 12.22Q8.5 11 9.75 11Z';
 const pedestal = r(3.5,18.5,17,3.5,1.5);
 const chess = (piece,words,top,body,tone,ink='') =>
   sport('chess-'+piece,'chess board game piece bidak catur permainan '+words,top+chessFoot,[...body,pedestal],tone,ink);
-const king = 'M8.5 11L6 7H18L15.5 11Z';
-const queen = 'M8 11L5 5L9.5 7.5L12 2.5L14.5 7.5L19 5L16 11Z';
-const bishop = 'M8.5 11Q6 8 12 2.5Q18 8 15.5 11Z';
-const knight = 'M6 17.5L11 11L6 13L3.5 10L10 5L9 2.5Q20 3 18 17.5Z';
-const rook = 'M7 11L5.5 8V3H8V6H10.75V3H13.25V6H16V3H18.5V8L17 11Z';
-const die = row([7.5,16.5],x=>c(x,7.5,1.65)+c(x,16.5,1.65))+c(12,12,1.65);
-const net = 'M20 4C17 1 12 2 9 5C5 9 6 13 8 15C11 18 16 16 19 13Q24 8 20 4Z';
-const bat = 'M8.5 17.5L6.5 15.5L15 4Q18 0.5 20.5 3.5Q23.5 6 20 9Z';
-const shoe = 'M3 8Q6 11 10 5L15 10Q17 12 20 12.5Q21.5 13 21.5 16V19H2.5V12Z';
-const bellWeight = 'M6 21C1 15 5 8 12 8S23 15 18 21Z';
-const rope = 'M7 12V8A5 5 0 0 1 17 8V12M7 12Q3 13 4 17M17 12Q21 13 20 17';
-const mat = 'M13 10V18H3V6H17'+c(17,10,4);
-const board = 'M4 20C4 9 11 2.5 21.5 2.5C21.5 13 15 20 4 20Z';
-const goggles = 'M2.5 9H8Q10.5 9 10.5 12V13A4 4 0 0 1 2.5 13ZM21.5 9H16Q13.5 9 13.5 12V13A4 4 0 0 0 21.5 13Z';
-const skiPair = 'M4 19L8 5Q9 2 12 2.5L6.5 21L3.5 20ZM12 19L16 5Q17 2 20 2.5L14.5 21L11.5 20Z';
-const stick = 'M21 3L15 18Q14 21 11 21H4Q2.5 21 2.5 18.5T4 16H11L16.5 3Z';
-const rugby = 'M3.5 20.5C0 10 10 0 20.5 3.5C24 14 14 24 3.5 20.5Z';
-const goal = 'M3 19V6H18V19ZM18 6L21.5 10V19H18';
-const score = r(2.5,5,19,14,2);
-const arena = 'M2.5 9Q12 3 21.5 9L19 18Q12 22 5 18Z';
-const finish = 'M4 3H21V15H4Z';
-const podium = 'M3 21V13H9V9H15V16H21V21Z';
-const race = r(2.5,5,19,14,7);
+const king = 'M7.84 9.94L6.74 8.19Q6 7 7.4 7H16.6Q18 7 17.26 8.19L16.16 9.94Q15.5 11 14.25 11H9.75Q8.5 11 7.84 9.94Z';
+const queen = 'M7.44 9.88L5.63 6.25Q5 5 6.22 5.68L8.41 6.89Q9.5 7.5 10.06 6.38L11.37 3.75Q12 2.5 12.63 3.75L13.94 6.38Q14.5 7.5 15.59 6.89L17.78 5.68Q19 5 18.37 6.25L16.56 9.88Q16 11 14.75 11H9.25Q8 11 7.44 9.88Z';
+const bishop = 'M8.5 11Q6.19 8.23 11.13 3.33Q12 2.5 12.87 3.33Q17.81 8.23 15.5 11Z';
+const knight = 'M6.85 16.39L10.15 12.11Q11 11 9.7 11.52L7.16 12.54Q6 13 5.2 12.04L4.3 10.96Q3.5 10 4.49 9.24L9.23 5.59Q10 5 9.64 4.1L9.36 3.4Q9 2.5 9.94 2.57Q19.47 3.59 18.15 16.29Q18 17.5 16.75 17.5H7.4Q6 17.5 6.85 16.39Z';
+const rook = 'M6.46 9.92L5.5 8V3.9Q5.5 3 6.4 3H7.1Q8 3 8 3.9V5.01Q8 6 8.99 6H9.76Q10.75 6 10.75 5.01V3.9Q10.75 3 11.65 3H12.35Q13.25 3 13.25 3.9V5.01Q13.25 6 14.24 6H15.01Q16 6 16 5.01V3.9Q16 3 16.9 3H17.6Q18.5 3 18.5 3.9V8L17.54 9.92Q17 11 15.79 11H8.21Q7 11 6.46 9.92Z';
+const die = row([7.5,16.5],x=>c(x,7.5,1.75)+c(x,16.5,1.75))+c(12,12,1.75);
+const net = 'M20 4C16.68 0.69 12.31 1.69 9 5C4.63 9.37 5.79 12.79 8 15C11.31 18.32 15.69 16.32 19 13Q24.47 7.95 20 4Z';
+const bat = 'M7.78 16.78L7.22 16.22Q6.5 15.5 7.11 14.68L15 4Q18.03 0.16 20.5 3.5Q23.84 5.97 20 9L9.32 16.89Q8.5 17.5 7.78 16.78Z';
+const shoe = 'M4.02 8.74Q6.39 9.88 9.31 5.97Q10 5 10.88 5.88L15 10Q17 12 20 12.5Q21.5 13 21.5 16V17.92Q21.5 19 20.42 19H3.75Q2.5 19 2.5 17.75V12L2.83 9.39Q3 8 4.02 8.74Z';
+const bellWeight = 'M6 21C0.66 14.6 4.48 8 12 8C19.52 8 23.34 14.6 18 21Q12 22.27 6 21Z';
+const rope = 'M7 12V8A5 5 0 0 1 17 8V12M7 12Q2.74 12.84 4 17M17 12Q21.26 12.84 20 17';
+const mat = 'M13 10V16.75Q13 18 11.75 18H4.25Q3 18 3 16.75V7.25Q3 6 4.25 6H17'+c(17,10,4.25);
+const board = 'M4.03 18.77C4.51 8.94 10.84 3 20.27 2.53Q21.5 2.5 21.47 3.73C21 13.16 15.06 19.49 5.23 19.97Q4 20 4.03 18.77Z';
+const goggles = 'M3.75 9H8Q10.5 9 10.5 12V13A4 4 0 0 1 2.5 13V10.25Q2.5 9 3.75 9ZM20.25 9H16Q13.5 9 13.5 12V13A4 4 0 0 0 21.5 13V10.25Q21.5 9 20.25 9Z';
+const skiPair = 'M3.25 18.5L7.5 5Q8.5 2.25 11 2.5Q12.75 2.5 12 4.5L7.5 20Q7 21.75 5.5 21.25L4 20.75Q2.75 20.25 3.25 18.5ZM11.5 18.5L15.75 5Q16.75 2.25 19.25 2.5Q21 2.5 20.25 4.5L15.75 20Q15.25 21.75 13.75 21.25L12.25 20.75Q11 20.25 11.5 18.5Z';
+const stick = 'M20.48 4.3L15 18Q14.11 21.16 11 21H4Q2.5 21 2.5 18.5Q2.5 16 4 16H9.75Q11 16 11.49 14.85L16.01 4.15Q16.5 3 17.75 3H19.6Q21 3 20.48 4.3Z';
+const rugby = 'M3.5 20.5C-0.17 9.5 9.5 -0.17 20.5 3.5C24.17 14.5 14.5 24.17 3.5 20.5Z';
+const goal = 'M3 17.75V7.25Q3 6 4.25 6H16.75Q18 6 18 7.25V17.75Q18 19 16.75 19H4.25Q3 19 3 17.75ZM18 6L21.5 10V17.75Q21.5 19 20.25 19H18';
+const score = r(2.5,5,19,14,3.25);
+const arena = 'M3.56 8.37Q12 3.63 20.44 8.37Q21.5 9 21.17 10.2L19 18Q12 22.42 5 18L2.83 10.2Q2.5 9 3.56 8.37Z';
+const finish = 'M5.25 3H19.75Q21 3 21 4.25V13.75Q21 15 19.75 15H5.25Q4 15 4 13.75V4.25Q4 3 5.25 3Z';
+const podium = 'M3 19.75V14.25Q3 13 4.25 13H7.75Q9 13 9 11.75V10.25Q9 9 10.25 9H13.75Q15 9 15 10.25V14.75Q15 16 16.25 16H19.75Q21 16 21 17.25V19.75Q21 21 19.75 21H4.25Q3 21 3 19.75Z';
+const race = r(2.5,4.5,19,15,7.5);
 const games = [
   chess('king','king raja',king+chessNeck+'M12 2V7M10 4H14',
-    [king,v(12,1,7),h(9,4,6),'M8 12.5H16L17.5 17H6.5Z'],king),
+    [king,v(12,1,7),h(9,4,6),'M9.25 12.5H14.75Q16 12.5 16.4 13.69L17.06 15.67Q17.5 17 16.1 17H7.9Q6.5 17 6.94 15.67L7.6 13.69Q8 12.5 9.25 12.5Z'],king),
   chess('queen','queen ratu menteri',queen+chessNeck,
-    [queen,'M8 12.5H16L17.5 17H6.5Z'],queen),
+    [queen,'M9.25 12.5H14.75Q16 12.5 16.4 13.69L17.06 15.67Q17.5 17 16.1 17H7.9Q6.5 17 6.94 15.67L7.6 13.69Q8 12.5 9.25 12.5Z'],queen),
   chess('bishop','bishop gajah peluncur',bishop+chessNeck+'M14.5 5.5L12 8',
-    ['M8 11Q5 8 12 2L14 4L11 7Q10.5 9 12.5 8.5L15 5.75Q17.75 9 16 11Z','M8 12.5H16L17.5 17H6.5Z'],bishop),
-  chess('knight','horse kuda',knight,[knight+c(11,7,1.4)],knight,c(11,7,1)),
+    ['M8 11Q5.17 8.17 11.26 2.65Q12 2 12.72 2.72L13.28 3.28Q14 4 13.28 4.72L11 7Q10.5 9 12.5 8.5L14.16 6.67Q15 5.75 15.71 6.68Q17.49 9.29 16 11Z','M9.25 12.5H14.75Q16 12.5 16.4 13.69L17.06 15.67Q17.5 17 16.1 17H7.9Q6.5 17 6.94 15.67L7.6 13.69Q8 12.5 9.25 12.5Z'],bishop),
+  chess('knight','horse kuda',knight,[knight+c(11,7,1.5)],knight,c(11,7,1.125)),
   chess('rook','castle benteng',rook+'M8 11L7 17M16 11L17 17',
-    [rook,'M7.5 12.5H16.5L17.5 17H6.5Z'],rook),
-  chess('pawn','pawn pion prajurit',c(12,6.5,4)+'M10 10L7 17.5M14 10L17 17.5',
-    [c(12,6.5,4.5),'M9.25 10H14.75L17.5 17H6.5Z'],c(12,6.5,4)),
+    [rook,'M8.75 12.5H15.25Q16.5 12.5 16.77 13.72L17.23 15.78Q17.5 17 16.25 17H7.75Q6.5 17 6.77 15.78L7.23 13.72Q7.5 12.5 8.75 12.5Z'],rook),
+  chess('pawn','pawn pion prajurit',c(12,6.5,4.25)+'M10 10L7 17.5M14 10L17 17.5',
+    [c(12,6.5,4.75),'M10.5 10H13.5Q14.75 10 15.21 11.16L16.99 15.7Q17.5 17 16.1 17H7.9Q6.5 17 7.01 15.7L8.79 11.16Q9.25 10 10.5 10Z'],c(12,6.5,4.25)),
   sport('dice','game chance random roll board dadu permainan acak angka lima',
-    scale,r(2,2,20,20,4)+die,scale,die),
+    scale,r(2,2,20,20,5.25)+die,scale,die),
   sport('chessboard','chess checkers board game papan catur permainan petak',
-    r(3,3,18,18,1.5)+'M9 3V21M15 3V21M3 9H21M3 15H21',
-    r(2,2,20,20,2)+r(9,4,6,5)+r(4,9,5,6)+r(15,9,5,6)+r(9,15,6,5),
+    r(3,3,18,18,2.75)+'M9 3V21M15 3V21M3 9H21M3 15H21',
+    r(2,2,20,20,3.25)+r(9,4,6,5)+r(4,9,5,6)+r(15,9,5,6)+r(9,15,6,5),
     r(3,3,6,6)+r(15,3,6,6)+r(9,9,6,6)+r(3,15,6,6)+r(15,15,6,6)),
   sport('billiards','pool ball eight snooker biliar bola delapan',
-    circle+c(12,9.5,2.5)+c(12,14.5,2.5),
-    [c(12,12,10)+'M12 5.5C15.5 5.5 17 9 14.6 12C17 15 15.5 18.5 12 18.5S7 15 9.4 12Q6 6 12 5.5Z',c(12,9.5,1.5),c(12,14.5,1.5)],circle),
+    circle+c(12,9.5,2.75)+c(12,14.5,2.75),
+    [c(12,12,10.5)+'M12 5.5C15.12 5.5 16.65 8.28 15.25 11.01Q14.6 12 15.25 12.99C16.65 15.72 15.12 18.5 12 18.5C8.88 18.5 7.35 15.72 8.75 12.99Q9.4 12 8.86 10.96Q6.54 5.95 12 5.5Z',c(12,9.5,1.625),c(12,14.5,1.625)],circle),
   sport('baseball-bat','baseball softball bat stick pemukul kasti bisbol tongkat',
     bat+'M7.5 16.5L4 20M2.5 18.5L5.5 21.5M12.5 8L16 11.5',
     [bat,bar(7.5,16.5,4,20,2.25),bar(2,18,6,22)],bat),
   sport('tennis-racket','tennis court strings net sport raket tenis lapangan',
     net+'M8 15L3 20M2.5 19.5L4.5 21.5M9 9H18M13.5 5.5V13',
-    ['M20.5 3.5C17 0 11.5 1.5 8 5C4 9 5 13 7.5 15.5C11 19 16 17.5 19.5 14Q25 8 20.5 3.5Z'+'M18.5 5.5C16 3 12 5 10 7S7.5 12 9.5 13.5S15 15 17.5 12Q21 8 18.5 5.5Z',bar(8,15,3,20,3.25),h(7,9,13,1.5),v(13.5,4,11,1.5)],net),
+    ['M20.5 3.5C16.63 -0.37 11.87 1.13 8 5C3.63 9.37 4.74 12.74 7.5 15.5C11.37 19.37 15.63 17.87 19.5 14Q25.52 7.92 20.5 3.5Z'+'M18.5 5.5C15.74 2.74 12.21 4.79 10 7C7.79 9.21 7.29 11.84 9.5 13.5C11.71 15.16 14.74 15.31 17.5 12Q21.32 7.92 18.5 5.5Z',bar(8,15,3,20,3.25),h(7,9,13,1.5),v(13.5,4,11,1.5)],net),
   sport('running-shoe','sneaker run jogging trainer shoe sepatu lari olahraga kets',
     shoe+'M3 16H21M10 10L12 7M13.5 12L15 10',
     shoe+h(4.5,16,15)+bar(9,10.5,10.5,8.5)+bar(12.25,13,13.5,11.25),shoe),
   sport('kettlebell','strength fitness workout kettlebell gym beban latihan angkat besi',
     bellWeight+'M7 9V7A5 5 0 0 1 17 7V9M10 14H14',
-    [bellWeight+h(9,14,6),'M6 9V7A6 6 0 0 1 18 7V9H15V7A3 3 0 0 0 9 7V9Z'],bellWeight),
+    [bellWeight+h(9,14,6),'M6 8.28V7A6 6 0 0 1 18 7V8.28Q18 9 17.28 9H15.72Q15 9 15 8.28V7A3 3 0 0 0 9 7V8.28Q9 9 8.28 9H6.72Q6 9 6 8.28Z'],bellWeight),
   sport('barbell','weights strength gym training angkat besi barbel beban latihan',
-    r(5,4,3.5,16,1.5)+r(15.5,4,3.5,16,1.5)+'M8.5 12H15.5M2.5 8V16M21.5 8V16',
-    [v(6.5,3,18,4),v(17.5,3,18,4),h(5,12,14,2.5),v(2,7,10),v(22,7,10)],
+    r(5,4,3.5,16,1.75)+r(15.5,4,3.5,16,1.75)+'M8.5 12H15.5M2.5 8V16M21.5 8V16',
+    [v(6.75,3,18,4.5),v(17.25,3,18,4.5),h(5,12,14,2.5),v(2,7,10),v(22,7,10)],
     r(5,4,3.5,16,1.5)+r(15.5,4,3.5,16,1.5)),
   sport('gym-bench','bench press strength weights bangku beban latihan angkat besi',
-    'M3 7H21M5 4V10M19 4V10M8 7V21M16 7V21M5 21H19'+r(5,13,14,4,1.5),
-    [h(2,7,20),v(4.5,3,8,3),v(19.5,3,8,3),v(8,7,15),v(16,7,15),h(4,21,16),r(4,13,16,4,1.5)],r(5,13,14,4,1.5)),
+    'M3 7H21M5 4V10M19 4V10M8 7V21M16 7V21M5 21H19'+r(5,13,14,4,2),
+    [h(2,7,20),v(4.5,3,8,3),v(19.5,3,8,3),v(8,7,15),v(16,7,15),h(4,21,16),r(4,13,16,4,2)],r(5,13,14,4,2)),
   sport('jump-rope','skipping cardio fitness exercise lompat tali olahraga latihan',
-    rope+'M4 17L8 21L10 19L6 15ZM20 17L16 21L14 19L18 15Z',
-    ['M3 17Q2 13 6 11V8A6 6 0 0 1 18 8V11Q22 13 21 17L19 16Q19 14 16 13V8A4 4 0 0 0 8 8V13Q5 14 5 16Z',bar(5,16,9,20,4),bar(19,16,15,20,4)],
-    'M7 12V8A5 5 0 0 1 17 8V12ZM4 17L8 21L10 19L6 15ZM20 17L16 21L14 19L18 15Z'),
+    rope+'M4.72 17.72L7.28 20.28Q8 21 8.72 20.28L9.28 19.72Q10 19 9.28 18.28L6.72 15.72Q6 15 5.28 15.72L4.72 16.28Q4 17 4.72 17.72ZM19.28 17.72L16.72 20.28Q16 21 15.28 20.28L14.72 19.72Q14 19 14.72 18.28L17.28 15.72Q18 15 18.72 15.72L19.28 16.28Q20 17 19.28 17.72Z',
+    ['M2.85 16.24Q2.45 13.26 5.11 11.51Q6 11 6 9.92V8A6 6 0 0 1 18 8V9.92Q18 11 18.89 11.51Q21.55 13.26 21.15 16.24Q21 17 20.28 16.64L19.64 16.32Q19 16 18.9 15.31Q18.56 14.15 16.98 13.39Q16 13 16 11.86V8A4 4 0 0 0 8 8V11.86Q8 13 7.02 13.39Q5.44 14.15 5.1 15.31Q5 16 4.36 16.32L3.72 16.64Q3 17 2.85 16.24Z',bar(5,16,9,20,4),bar(19,16,15,20,4)],
+    'M7 10.75V8A5 5 0 0 1 17 8V10.75Q17 12 15.75 12H8.25Q7 12 7 10.75ZM4.72 17.72L7.28 20.28Q8 21 8.72 20.28L9.28 19.72Q10 19 9.28 18.28L6.72 15.72Q6 15 5.28 15.72L4.72 16.28Q4 17 4.72 17.72ZM19.28 17.72L16.72 20.28Q16 21 15.28 20.28L14.72 19.72Q14 19 14.72 18.28L17.28 15.72Q18 15 18.72 15.72L19.28 16.28Q20 17 19.28 17.72Z'),
   sport('yoga-mat','fitness exercise roll stretch matras yoga gulung latihan peregangan',
     mat+'M7 6V18',
-    ['M2 5H13Q11 7 11 10V19H2Z'+v(6,7,10),ring(17,10,5,3)],r(3,6,4,12),c(17,10,1.25)),
+    ['M3.25 5H11.98Q13 5 12.34 5.75Q11 7.54 11 10V17.75Q11 19 9.75 19H3.25Q2 19 2 17.75V6.25Q2 5 3.25 5Z'+v(6,7,10),ring(17,10,5,3)],r(3,6,4,12),c(17,10,1.375)),
   sport('weight-plate','gym barbell plate fitness strength piringan beban angkat besi',
-    circle+c(12,12,2.5)+'M7 8Q12 3 17 8M7 16Q12 21 17 16',
-    c(12,12,10)+c(12,12,2.5)+'M6 8Q12 1.5 18 8L16.5 9.5Q12 5 7.5 9.5ZM6 16Q12 22.5 18 16L16.5 14.5Q12 19 7.5 14.5Z',ring(12,12,9.5,7)),
+    circle+c(12,12,2.75)+'M7 8Q12 2.47 17 8M7 16Q12 21.52 17 16',
+    c(12,12,10.5)+c(12,12,2.75)+'M6.52 7.46Q12 2.04 17.48 7.46Q18 8 17.46 8.54L17.04 8.96Q16.5 9.5 15.96 8.99Q12 5.51 8.04 8.99Q7.5 9.5 6.96 8.96L6.54 8.54Q6 8 6.52 7.46ZM6.52 16.54Q12 21.96 17.48 16.54Q18 16 17.46 15.46L17.04 15.04Q16.5 14.5 15.96 15.01Q12 18.49 8.04 15.01Q7.5 14.5 6.96 15.04L6.54 15.46Q6 16 6.52 16.54Z',ring(12,12,9.5,7)),
   sport('surfboard','surf wave sea beach water papan selancar ombak pantai',
     board+'M4 20L21.5 2.5M5 14L10 19M14 4L20 10',
-    ['M3 19Q3 4 19.5 1.5ZM5 21Q20 21 22.5 4Z'],
-    'M4 20C4 9 11 2.5 21.5 2.5Z'),
+    ['M3.04 17.63Q3.74 4.49 18.14 1.73Q19.5 1.5 18.54 2.52L3.96 17.98Q3 19 3.04 17.63ZM6.37 20.96Q19.53 20.24 22.28 5.36Q22.5 4 21.5 4.98L6 20.02Q5 21 6.37 20.96Z'],
+    'M4.04 18.62C4.57 8.93 10.82 3.06 20.12 2.54Q21.5 2.5 20.51 3.49L4.99 19.01Q4 20 4.04 18.62Z'),
   sport('swim-goggles','swimming gear pool goggles kacamata renang kolam',
     goggles+'M10.5 12H13.5M2.5 9L5 5.5H19L21.5 9M6 12H7M17 12H18',
     [goggles+h(4.5,12.5,4)+h(15.5,12.5,4),h(10,12,4),h(4,5,16),bar(2.75,9,5,5),bar(21.25,9,19,5)],goggles),
   sport('skis','winter snow downhill skis papan ski salju musim dingin',
     skiPair+'M6 12L9 13M14 12L17 13',
-    ['M5.8 10.5L7 5Q8 1 13 2L10.25 12ZM5.2 12.5L9.75 14L7 22L2.75 20.5ZM13.8 10.5L15 5Q16 1 21 2L18.25 12ZM13.2 12.5L17.75 14L15 22L10.75 20.5Z'],skiPair),
+    ['M6.07 9.28L7 5Q7.88 1.49 11.83 1.83Q13 2 12.67 3.21L10.58 10.79Q10.25 12 9.07 11.6L6.98 10.9Q5.8 10.5 6.07 9.28ZM6.39 12.89L8.56 13.61Q9.75 14 9.34 15.18L7.41 20.82Q7 22 5.82 21.58L3.93 20.92Q2.75 20.5 3.12 19.3L4.83 13.7Q5.2 12.5 6.39 12.89ZM14.07 9.28L15 5Q15.88 1.49 19.83 1.83Q21 2 20.67 3.21L18.58 10.79Q18.25 12 17.07 11.6L14.98 10.9Q13.8 10.5 14.07 9.28ZM14.39 12.89L16.56 13.61Q17.75 14 17.34 15.18L15.41 20.82Q15 22 13.82 21.58L11.93 20.92Q10.75 20.5 11.12 19.3L12.83 13.7Q13.2 12.5 14.39 12.89Z'],skiPair),
   sport('hockey-stick','ice hockey puck stick tongkat hoki es keping',
     stick+'M7 16V21M15 7H19'+r(3,9,6,3,1.5),
     [stick,r(2,8,8,4,2)],stick),
@@ -473,151 +480,143 @@ const games = [
     [rugby+bar(9,15,15,9,2.4)+bar(4.5,15,9,19.5)+bar(15,4.5,19.5,9)],rugby),
   sport('goal','net goal football soccer field jaring gawang sepak bola lapangan',
     goal+'M3 10H18M3 14.5H18M8 6V19M13 6V19',
-    [r(2,5,17,15,1.5)+row([4,9,14],x=>r(x,7,3,4,.5)+r(x,13,3,5,.5)),'M18 5L22 10V20H18Z'],r(3,6,15,13)),
+    [r(2,5,17,15,2.75)+row([4,9,14],x=>r(x,7,3,4,.5)+r(x,13,3,5,.5)),'M18.87 6.09L22 10V18.75Q22 20 20.75 20H19.25Q18 20 18 18.75V6.4Q18 5 18.87 6.09Z'],r(3,6,15,13)),
   sport('scoreboard','game score match result papan skor nilai pertandingan',
-    score+'M12 5V19M7 3V6M17 3V6M6 10L8 9V15'+r(15,9,3.5,6,1.5),
-    [r(2,5,9,15,2)+'M4 10L7 8H8V16H6V11L5 12Z',r(13,5,9,15,2)+r(15,8.5,5,8,2),v(17.5,10,5,1.5),v(6.5,2,5),v(17.5,2,5)],r(2.5,5,9.5,14,2)),
+    score+'M12 5V19M7 3V6M17 3V6M6 10L7.28 9.36Q8 9 8 9.8V15'+r(15,9,3.5,6,1.5),
+    [r(2,5,9,15,2.875)+'M4.67 9.55L7 8H8V15.28Q8 16 7.28 16H6.72Q6 16 6 15.28V11.51Q6 11 5.64 11.36L5.36 11.64Q5 12 4.77 11.54L4.36 10.72Q4 10 4.67 9.55Z',r(13,5,9,15,2.875)+r(15,8.5,5,8,2.5),v(17.5,10,5,1.5),v(6.5,2,5),v(17.5,2,5)],r(2.5,5,9.5,14,2.875)),
   sport('stadium','sports arena field match stadion arena lapangan pertandingan',
-    arena+'M2.5 9Q12 15 21.5 9M5 7.5V3H8M19 7.5V3H16M9 12L10 19M15 12L14 19',
-    [arena+'M5 9Q12 6 19 9Q12 12 5 9Z'+bar(9,13.5,9.5,17.5,1.5)+bar(15,13.5,14.5,17.5,1.5),v(5,2,6),v(19,2,6),h(4,3,5),h(15,3,5)],
-    'M2.5 9Q12 15 21.5 9L19 18Q12 22 5 18Z'),
+    arena+'M2.5 9Q12 15.63 21.5 9M5 7.5V4.08Q5 3 6.08 3H8M19 7.5V4.08Q19 3 17.92 3H16M9 12L10 19M15 12L14 19',
+    [arena+'M6.29 8.5Q12 6.5 17.71 8.5Q19 9 17.71 9.5Q12 11.5 6.29 9.5Q5 9 6.29 8.5Z'+bar(9,13.5,9.5,17.5,1.5)+bar(15,13.5,14.5,17.5,1.5),v(5,2,6),v(19,2,6),h(4,3,5),h(15,3,5)],
+    'M3.68 9.7Q12 14.3 20.32 9.7Q21.5 9 21.13 10.35L19 18Q12 22.42 5 18L2.87 10.35Q2.5 9 3.68 9.7Z'),
   sport('finish-flag','race checkered finish line bendera balap finis kotak',
     finish+'M4 15V21M4 9H21M9.5 3V15M15.5 3V15',
-    [v(3.5,2,20,2.5),r(4,2,18,14,1)+r(10,4,5,5)+r(5,9,5,5)+r(15,9,5,5)],
+    [v(3.5,2,20,2.5),r(4,2,18,14,2.25)+r(10,4,5,5)+r(5,9,5,5)+r(15,9,5,5)],
     r(4,3,5.5,6)+r(15.5,3,5.5,6)+r(9.5,9,6,6)),
   sport('podium','rank competition winner first place juara pemenang peringkat lomba',
-    podium+'M9 13V21M15 16V21M10.5 4L12 2.5V6',
-    [r(2,12,5,10,1),r(9,9,6,13,1),r(17,15,5,7,1),bar(10,4.5,12,2.5),v(12,1.5,5.5)],r(9,9,6,12)),
+    podium+'M9 13V21M15 16V21M10.5 4L11.46 3.04Q12 2.5 12 3.26V6',
+    [r(2,12,5,10,1.625),r(9,9,6,13,1.625),r(17,15,5,7,1.625),bar(10,4.5,12,2.5),v(12,1.5,5.5)],r(9,9,6,12)),
   sport('boxing-ring','boxing arena fight ropes arena tinju tali pertandingan',
-    'M3 6L12 3L21 6L12 10ZM3 11L12 15L21 11M3 16L12 21L21 16M3 5V16M12 10V21M21 5V16',
-    ['M2 6L12 2L22 6V17L12 22L2 17ZM6 6.5L12 4L18 6.5L12 9ZM4 8L11 11V14L4 11ZM20 8L13 11V14L20 11ZM4 13L11 16V19L4 16ZM20 13L13 16V19L20 16Z'],
-    'M3 16L12 12L21 16L12 21Z'),
+    'M4.33 5.56L12 3L19.67 5.56Q21 6 19.72 6.57L12 10L4.28 6.57Q3 6 4.33 5.56ZM3 11L12 15L21 11M3 16L10.91 20.39Q12 21 13.09 20.39L21 16M3 5V16M12 10V21M21 5V16',
+    ['M3.16 5.54L12 2L20.84 5.54Q22 6 22 7.25V15.75Q22 17 20.88 17.56L12 22L3.12 17.56Q2 17 2 15.75V7.25Q2 6 3.16 5.54ZM7.29 5.96L12 4L16.71 5.96Q18 6.5 16.71 7.04L12 9L7.29 7.04Q6 6.5 7.29 5.96ZM4.99 8.43L10.01 10.57Q11 11 11 12.08V12.92Q11 14 10.01 13.57L4.99 11.43Q4 11 4 9.92V9.08Q4 8 4.99 8.43ZM19.01 8.43L13.99 10.57Q13 11 13 12.08V12.92Q13 14 13.99 13.57L19.01 11.43Q20 11 20 9.92V9.08Q20 8 19.01 8.43ZM4.99 13.43L10.01 15.57Q11 16 11 17.08V17.92Q11 19 10.01 18.57L4.99 16.43Q4 16 4 14.92V14.08Q4 13 4.99 13.43ZM19.01 13.43L13.99 15.57Q13 16 13 17.08V17.92Q13 19 13.99 18.57L19.01 16.43Q20 16 20 14.92V14.08Q20 13 19.01 13.43Z'],
+    'M4.28 15.43L12 12L19.72 15.43Q21 16 19.78 16.68L13.09 20.39Q12 21 10.91 20.39L4.22 16.68Q3 16 4.28 15.43Z'),
   sport('racetrack','track running athletics race circuit lintasan lari atletik balapan',
     race+r(6.5,9,11,6,3)+'M12 5V9M15 5V9',
-    [r(1.5,4,21,16,8)+r(6,9,12,6,3)+r(10,5,2,3,.5)+r(14,5,2,3,.5)],race+r(6.5,9,11,6,3)),
+    [r(1.5,3.5,21,17,8.5)+r(6,9,12,6,3)+r(10,5,2,3,.5)+r(14,5,2,3,.5)],race+r(6.5,9,11,6,3)),
 ];
 
 // Shopping, orders and fulfilment.
-const bag = 'M5 7H19L21 18Q21.5 21 18 21H6Q2.5 21 3 18Z';
-const handle = 'M8 8V6A4 4 0 0 1 16 6V8';
-const handleFill = 'M7 8V6A5 5 0 0 1 17 6V8H15V6A3 3 0 0 0 9 6V8Z';
-const wishlist = 'M12 17.5C10 16 8.5 15 8.5 13A2 2 0 0 1 12 11.5A2 2 0 0 1 15.5 13Q15.5 15 12 17.5Z';
+const wishlist = 'M11 16.9C6 12.8 9.75 9 12 11.6C14.25 9 18 12.8 13 16.9Q12 17.75 11 16.9Z';
 function shoppingBag(action,words,[glyph,cut]=checks[action]) {
   return shop('shopping-bag-'+action,'shopping bag order belanja tas pesanan '+words,
-    bag+handle+glyph,[handleFill,bag+cut],bag);
+    ...bagArt(glyph, cut));
 }
-const wheels = c(8,20,1.5)+c(18,20,1.5);
-const trolley = 'M5 5H21.5L19 14Q18.5 16 16.5 16H9Q7 16 6.5 14Z';
 function cart(action, words,glyph,cut) {
   return shop('cart-'+action,'shopping cart basket belanja keranjang pesanan '+words,
-    'M2 2.5H4.5L5 5'+trolley+glyph,[h(1,2.5,4.5),bar(4.5,2.5,5.5,7),trolley+cut,c(8,20,2)+c(18,20,2)],trolley,wheels);
+    ...cartArt(glyph, cut));
 }
-const carton = r(3,3,18,18,2.5);
-const tape = 'M9 3V8L12 6.5L15 8V3';
+const carton = r(3,3,18,18,4.5);
+const tape = 'M9 3V7.5Q12 9.5 15 7.5V3';
 function parcel(action,words,[glyph,cut]=checks[action]) {
   return shop('package-'+action,'parcel shipment box order paket kotak kiriman pesanan '+words,
-    carton+tape+glyph,[r(2,2,20,20,3)+'M8 2H16V9L12 7.25L8 9Z'+cut,r(10,2,4,3,.5)],tape+'Z');
+    carton + tape + glyph, r(2,2,20,20,5.5) + 'M9 3.75V7.5Q12 9.5 15 7.5V3.75Z' + cut, tape + 'Z');
 }
-const receipt = 'M5 21V3L8.5 5L12 3L15.5 5L19 3V21L15.5 19L12 21L8.5 19Z';
 function bill(action,words,[glyph,cut]=checks[action]) {
   return shop('receipt-'+action,'bill invoice order struk nota tagihan pesanan '+words,
-    receipt+'M9 8.5H15'+glyph,receipt+h(8,8.5,8)+cut,receipt);
+    ...receiptArt(glyph, cut));
 }
-const basket = 'M3 9H21L19 19Q18.5 21 16 21H8Q5.5 21 5 19Z';
-const register = 'M3 15L6 9H18L21 15V21H3Z';
-const barcode = row([3,7,10,14,18,21], x=>'M'+x+' 5V17');
-const bars = row([2,9,13,20],x=>r(x,4,2,14))+r(5.5,4,1,14)+r(16.5,4,1.5,14);
-const qr = r(3,3,6.5,6.5,1)+r(14.5,3,6.5,6.5,1)+r(3,14.5,6.5,6.5,1);
-const scanCorners = 'M3 8V4H7M17 4H21V8M3 16V20H7M17 20H21V16';
-const coupon = 'M3 5H21V9A3 3 0 0 0 21 15V19H3V15A3 3 0 0 0 3 9Z';
-const price = 'M3 3H12L21 12Q22 13 21 14L14 21Q13 22 12 21L3 12Z';
-const openBox = 'M4 13V18L12 21.5L20 18V13M4 9L12 6L20 9L12 12Z';
-const boxFlaps = 'M4 9L2 12L9.5 15L12 12L14.5 15L22 12L20 9';
-const fastTruck = 'M7 5H16V17H4M16 9H19L22 13V17H16';
-const tire = c(8,18.5,2)+c(18.5,18.5,2);
-const dolly = 'M3 3H6L9 17L21 14';
-const freight = 'M8 7L17.5 4.5L20 14L10.5 16.5Z';
-const crate = r(3,5,8,11,1.5)+r(13,5,8,11,1.5);
-const present = 'M9 10Q2 6 6 4Q9 2 10 9Q12 2 15 4Q19 7 11 10Z';
-const shopPin = 'M12 21.5C8 18 5 15 5 10A7 7 0 0 1 19 10C19 15 16 18 12 21.5Z';
-const glass = 'M6 3H18L17 10Q16.5 14 12 14Q7.5 14 7 10Z';
-const label = 'M3 5H15L21.5 12L15 19H3Z';
+const basket = 'M3 8.5Q12 11 21 8.5L19.5 17Q19 20 16 20.5Q12 21.3 8 20.5Q5 20 4.5 17Z';
+const register = 'M3 15L5.25 10.5Q6 9 8 9H16Q18 9 18.75 10.5L21 15V18Q21 21 18 21H6Q3 21 3 18Z';
+const cashDrawer = 'M3 15Q12 16.5 21 15V18Q21 21 18 21H6Q3 21 3 18Z';
+const barcode = row([3,7,10,14,17,21], x=>'M'+x+' 4.5V16.5');
+const bars = row([2,9,13,20],x=>r(x,3.5,2,14,1))+r(5.5,3.5,1,14,.5)+r(16.5,3.5,1.5,14,.75);
+const qr = r(3,3,6.5,6.5,1.625)+r(14.5,3,6.5,6.5,1.625)+r(3,14.5,6.5,6.5,1.625);
+const scanCorners = 'M3 8V5.25Q3 4 4.25 4H7M17 4H19.75Q21 4 21 5.25V8M3 16V18.75Q3 20 4.25 20H7M17 20H19.75Q21 20 21 18.75V16';
+const openBox = 'M4 13V16.5Q4 18 5.5 18.5L10.5 21Q12 21.75 13.5 21L18.5 18.5Q20 18 20 16.5V13M4 9L12 6L20 9L12 12Z';
+const boxFlaps = 'M4 9L2.75 11Q2 12 3.25 12.5L8.5 14.6Q9.5 15 10.25 14.1L12 12L13.75 14.1Q14.5 15 15.5 14.6L20.75 12.5Q22 12 21.25 11L20 9';
+const fastTruck = 'M7 5H12Q16 5 16 9V17H9.75M6.25 17H4M16 9Q19 9 20 11L21.5 13.5V15.5Q21.5 17 20.25 17M16 17H16.75';
+const tire = c(8,18.5,2.25)+c(18.5,18.5,2.25);
+const dolly = 'M2.75 3H4Q5.5 3 6 5L8.25 15Q8.75 17.25 11 16.5L21 14';
+const freight = 'M8.5 9.5Q8 7 10.5 6.5L15 5.25Q17.5 4.5 18.25 7L20 14.25L10 16.75Z';
+const crate = r(3,5,8,11,2.5)+r(13,5,8,11,2.5);
+const present = 'M10 8C9 1 3 .95 4.5 5.8Q5.5 8 10 8C11 1 17 .95 15.5 5.8Q14.5 8 10 8Z';
+const shopPin = 'M10.5 20.5C7.5 18 4.5 14 4.5 10A7.5 7.5 0 0 1 19.5 10C19.5 14 16.5 18 13.5 20.5Q12 21.8 10.5 20.5Z';
+const glass = 'M6.25 3Q12 4 17.75 3L17.5 8Q17.25 14 12 14Q6.75 14 6.5 8Z';
+const label = 'M3 8Q3 5 6 5H13Q15 5 16.25 6.25L20.25 10.5Q21.75 12 20.25 13.5L16.25 17.75Q15 19 13 19H6Q3 19 3 16Z';
 const business = [
   shoppingBag('add','new item plus tambah barang baru'),
   shoppingBag('remove','minus take out kurangi hapus barang'),
   shoppingBag('check','success complete confirmed berhasil selesai konfirmasi'),
   shoppingBag('favorite','wishlist saved love daftar keinginan favorit simpan',[wishlist,wishlist]),
   shoppingBag('lock','secure checkout safe aman kunci pembayaran'),
-  cart('add','plus item tambah barang',cross(13,10.5),plus(13,10.5)),
-  cart('remove','minus item kurangi barang','M10.5 10.5H15.5',h(9,10.5,8)),
+  cart('add','plus item tambah barang','M10.875 11H15.125M13 8.875V13.125',plus(13,11)),
+  cart('remove','minus item kurangi barang','M10.5 11H15.5',h(9,11,8)),
   cart('check','success order complete berhasil selesai konfirmasi',
-    'M10 10L12 12L16 8','M9.3 10.7Q8.75 8.75 10.7 9.3L12 10.6L15.3 7.3Q17.25 6.75 16.7 8.7L12.7 12.7Q12 13.4 11.3 12.7Z'),
+    'M10 11L12 13L16 9','M9.3 11.7Q8.75 9.75 10.7 10.3L12 11.6L15.3 8.3Q17.25 7.75 16.7 9.7L12.7 13.7Q12 14.4 11.3 13.7Z'),
   cart('clear','cancel empty delete kosongkan batal hapus',
-    'M11 8.5L15 12.5M11 12.5L15 8.5','M10 9L11.5 7.5L13 9L14.5 7.5L16 9L14.5 10.5L16 12L14.5 13.5L13 12L11.5 13.5L10 12L11.5 10.5Z'),
+    'M11 9L15 13M11 13L15 9','M10.25 9.75A1 1 0 0 1 11.75 8.25L13 9.5L14.25 8.25A1 1 0 0 1 15.75 9.75L14.5 11L15.75 12.25A1 1 0 0 1 14.25 13.75L13 12.5L11.75 13.75A1 1 0 0 1 10.25 12.25L11.5 11Z'),
   parcel('add','new inventory tambah barang stok'),
   parcel('check','delivered verified received diterima terkirim sukses'),
   parcel('return','refund send back retur pengembalian kembali',
     ['M10.5 11L8 13.5L10.5 16M8 13.5H14Q16 13.5 16 16V17',
-      'M7 13.5L10.5 10L12 11.5L11 12.5H14Q17 12.5 17 16.5V17.5H15V16.5Q15 14.5 14 14.5H11L12 15.5L10.5 17Z']),
+      'M7.25 13L9.75 10.5A1 1 0 0 1 11.25 12L10.5 12.75H13.5Q17 12.75 17 16.25V17.25A1 1 0 0 1 15 17.25V16.25Q15 14.75 13.5 14.75H10.5L11.25 15.5A1 1 0 0 1 9.75 17L7.25 14.5Q6.5 13.75 7.25 13Z']),
   parcel('cancel','failed delivery rejected batal gagal ditolak',checks.decline),
   bill('check','paid approved lunas berhasil dibayar'),
   bill('cancel','refund rejected void batal pengembalian ditolak',checks.decline),
   shop('shopping-basket','groceries market basket keranjang belanja pasar toko',
-    basket+'M2 9H22M6 9L10 3M18 9L14 3M9 13V17M15 13V17',
-    [basket+v(9,12,6)+v(15,12,6),h(1,9,22),bar(6,9,10,3),bar(18,9,14,3)],basket),
+    basket + 'M6.5 9.25L10 3M17.5 9.25L14 3M9 13.5V17M15 13.5V17',
+    [basket+v(9,12,6.75)+v(15,12,6.75),'M3 7.5Q12 10 21 7.5C22.5 7 23 9 21.5 9.5Q12 12 2.5 9.5C1 9 1.5 7 3 7.5Z',bar(6.5,9.5,10,3),bar(17.5,9.5,14,3)],basket),
   shop('cash-register','checkout sales cashier machine pos mesin kasir pembayaran penjualan',
-    register+r(7,3,10,4,1)+'M12 7V9M3 15H21M10 18H14',
-    [r(6,2,12,5,1.5),v(12,6,4),'M2 15L5 9H19L22 15Z'+row([8,12,16],x=>c(x,12,1.2)),r(2,16.5,20,5,1)+h(9,19,6)],
-    r(3,15,18,6),row([8,12,16],x=>c(x,12,1))),
+    register + r(7,3,10,4,1.75) + 'M12 7V9M3 15Q12 16.5 21 15M10 18.5H14',
+    [r(6,2,12,5,2),v(12,6,4),'M2 14L4.5 10Q5.5 8.5 7 8.5H17Q18.5 8.5 19.5 10L22 14Q12 15.5 2 14Z'+row([8,12,16],x=>c(x,11.8,1.2)),
+      'M2 16Q12 17.5 22 16V18Q22 22 18 22H6Q2 22 2 18Z'+h(9,19.25,6)],
+    cashDrawer,row([8,12,16],x=>c(x,12.25,1))),
   shop('barcode','price code inventory scan kode batang harga barang pindai stok',
     barcode+'M3 20H7M11 20H13M17 20H21',
-    [bars,h(2,20.5,6),h(10,20.5,4),h(16,20.5,6)],r(3,5,4,12)+r(10,5,4,12)+r(18,5,3,12)),
+    [bars,h(2,20,6),h(10,20,4),h(16,20,6)],r(3,4.5,4,12,1)+r(10,4.5,4,12,1)+r(17,4.5,4,12,1)),
   shop('qr-code','quick response scan payment kode qr pindai pembayaran qris',
-    qr+'M14.5 14.5H17.5V17.5H21M14.5 19V21H17.5M21 21H21.1M21 14.5V14.6',
-    [r(2,2,8,8,1.5)+r(4.5,4.5,3,3,.5)+r(14,2,8,8,1.5)+r(16.5,4.5,3,3,.5)+r(2,14,8,8,1.5)+r(4.5,16.5,3,3,.5),
-    'M13 13H18V16H22V19H16V15.5H13ZM13 18H15V20H18V22H13Z',r(20,13,2,2)+r(20,20,2,2)],qr,
-    c(6.25,6.25,1.1)+c(17.75,6.25,1.1)+c(6.25,17.75,1.1)),
+    qr+'M14.5 14.5H16.42Q17.5 14.5 17.5 15.58V16.42Q17.5 17.5 18.58 17.5H21M14.5 19V20.28Q14.5 21 15.22 21H17.5M21 21H21.1M21 14.5V14.6',
+    [r(2,2,8,8,2.375)+r(4.5,4.5,3,3,.5)+r(14,2,8,8,2.375)+r(16.5,4.5,3,3,.5)+r(2,14,8,8,2.375)+r(4.5,16.5,3,3,.5),
+    'M13.9 13H16.92Q18 13 18 14.08V14.92Q18 16 19.08 16H20.92Q22 16 22 17.08V17.92Q22 19 20.92 19H17.25Q16 19 16 17.75V16.58Q16 15.5 14.92 15.5H13.9Q13 15.5 13 14.6V13.9Q13 13 13.9 13ZM13.72 18H14.28Q15 18 15 18.72V19.28Q15 20 15.72 20H17.28Q18 20 18 20.72V21.28Q18 22 17.28 22H14.25Q13 22 13 20.75V18.72Q13 18 13.72 18Z',r(20,13,2,2)+r(20,20,2,2)],qr,
+    c(6.25,6.25,1.25)+c(17.75,6.25,1.25)+c(6.25,17.75,1.25)),
   shop('barcode-scan','barcode reader retail scanner price pindai kode batang pemindai harga',
     scanCorners+'M2 12H22M7 8V12M11 8V16M14.5 8V16M18 12V16',
-    ['M2 9V3H8V5H4V9ZM16 3H22V9H20V5H16ZM2 15H4V19H8V21H2ZM20 15H22V21H16V19H20Z',
+    ['M2 8.28V4.25Q2 3 3.25 3H7.28Q8 3 8 3.72V4.28Q8 5 7.28 5H5.25Q4 5 4 6.25V8.28Q4 9 3.28 9H2.72Q2 9 2 8.28ZM16.72 3H20.75Q22 3 22 4.25V8.28Q22 9 21.28 9H20.72Q20 9 20 8.28V6.25Q20 5 18.75 5H16.72Q16 5 16 4.28V3.72Q16 3 16.72 3ZM2.72 15H3.28Q4 15 4 15.72V17.75Q4 19 5.25 19H7.28Q8 19 8 19.72V20.28Q8 21 7.28 21H3.25Q2 21 2 19.75V15.72Q2 15 2.72 15ZM20.72 15H21.28Q22 15 22 15.72V19.75Q22 21 20.75 21H16.72Q16 21 16 20.28V19.72Q16 19 16.72 19H18.75Q20 19 20 17.75V15.72Q20 15 20.72 15Z',
     h(1,12,22),v(7,7,6),v(10.5,7,10),v(14.5,7,10),v(18,11,6)],r(7,8,7.5,8)),
   shop('coupon','voucher ticket promo discount code kupon potongan harga diskon promosi',
-    coupon+'M9 5V8M9 11V13M9 16V19M12 12H15',
-    coupon+r(8,5,2,3)+v(9,10,4)+r(8,16,2,3)+h(11.5,12,5),
-    'M3 5H9V19H3V15A3 3 0 0 0 3 9Z'),
+    ...ticketArt(9,'M12 12H15',h(11.5,12,5))),
   shop('tag-percent','sale discount promotion offer label persen tanda diskon potongan harga promo',
-    price+'M9.5 15.5L15.5 9.5',
-    price+c(6.5,6.5,1.5)+c(10,10,1.25)+c(15,15,1.25)+bar(9.5,15.5,15.5,9.5),
-    price,c(6.5,6.5,1.25)+c(10,10,1)+c(15,15,1)),
+    tagShape+'M9.5 15.5L15.5 9.5',
+    fullTag+c(6.5,6.5,1.5)+c(10,10,1.25)+c(15,15,1.25)+bar(9.5,15.5,15.5,9.5),
+    tagShape,c(6.5,6.5,1.25)+c(10,10,1)+c(15,15,1)),
   shop('package-open','box unboxing shipment packing kotak paket terbuka kemasan barang',
     openBox+boxFlaps+'M4 9L2 6L10 3L12 6L14 3L22 6L20 9M12 12V21',
-    ['M2 5.5L10 2L11.5 5L4 8ZM12.5 5L14 2L22 5.5L20 8ZM1 12L3.5 9L11 12L9 15ZM13 12L20.5 9L23 12L15 15Z',
-    'M3.5 14.5L10 17L11 15.5V22L3.5 18.5ZM13 15.5L14 17L20.5 14.5V18.5L13 22ZM6 8.5L12 6L18 8.5L12 11Z'],
+    ['M2.4 6.25Q1.75 5.5 2.75 5L8.75 2.5Q9.75 2 10.25 3L11.25 4.75L4 7.75ZM12.75 4.75L13.75 3Q14.25 2 15.25 2.5L21.25 5Q22.25 5.5 21.6 6.25L20 7.75ZM1.75 11Q1 12 2 12.5L8 14.9Q9 15.3 9.5 14.5L11 12L3.5 9ZM13 12L14.5 14.5Q15 15.3 16 14.9L22 12.5Q23 12 22.25 11L20.5 9Z',
+    'M3.5 14.5L10 17L11 15.5V22L5.5 19.5Q3.5 18.5 3.5 16.5ZM13 15.5L14 17L20.5 14.5V16.5Q20.5 18.5 18.5 19.5L13 22ZM6 8.5L12 6L18 8.5L12 11Z'],
     boxFlaps+'L12 6Z'),
   shop('truck-fast','express delivery vehicle logistics transport truk pengiriman cepat ekspres kurir',
     fastTruck+tire+'M3 9H10M2 13H7',
-    [r(6,4,10,13,1.5)+r(6,8,5,2)+r(6,12,3,2),'M17.5 8H20L22.5 13V17H17.5Z',h(2,9,7),h(1,13,5),
-      c(8,19.5,2.5)+c(18.5,19.5,2.5)],'M7 5H16V17H7Z'),
+    ['M6.25 6.9Q6.5 4 10 4H12Q16 4 16 8V16Q16 17.5 14.5 17.5H11.5Q10.25 15.1 7 15.5V14.875H9C11.5 14.875 11.5 11.125 9 11.125H11C14 11.125 14 6.9 11 6.9Z','M17.5 8Q20.25 8 21.5 11L22.5 13V15Q22.5 16.5 21.5 16.5Q20 14.9 17.5 15.5Z',h(2,9,8),h(1,13,7),
+      c(8,19.25,2.25)+c(18.5,19.25,2.25)],'M7 5H12Q16 5 16 9V17H9.75Q8.5 15.75 7 16.5Z'),
   shop('hand-truck','dolly transport delivery trolley parcel troli angkut pengiriman barang',
     dolly+freight+c(9,19,2.5)+'M12 6L13 9',
-    [h(2,3,5),bar(6,3,9,17),bar(9,17,21,14),c(9,19,3),freight+bar(13.25,7.75,13.875,10.125)],
+    ['M2.75 2H4Q6.5 2 7 5L9.5 16L20.75 13.25A1 1 0 0 1 21.25 15.25L9.25 18Q8 18.25 7.75 17L5 5Q4.75 4 4 4H2.75A1 1 0 0 1 2.75 2Z',c(9,19.25,3),
+      'M9.25 9Q8.75 7 10.75 6.5L16.25 5.1Q18.25 4.6 18.75 6.6L20 12L10.5 14.3Z'+bar(13.75,7.875,14.375,10.25)],
     freight),
   shop('pallet','warehouse shipping inventory boxes storage palet gudang pengiriman stok kotak barang',
     crate+'M7 5V9M17 5V9M2 16H22M4 16V20M12 16V20M20 16V20',
-    [r(2.5,4,8.5,10,1)+r(5.5,4,2.5,4),r(13,4,8.5,10,1)+r(16,4,2.5,4),h(1,16.5,22,2.5),v(4,16,5,3),v(12,16,5,3),v(20,16,5,3)],crate),
+    [r(2.5,4,8.5,10,2.5)+r(5.5,5.25,2.5,4,1.25),r(13,4,8.5,10,2.5)+r(16,5.25,2.5,4,1.25),h(1,16.5,22,2.5),v(4,16,5,3),v(12,16,5,3),v(20,16,5,3)],crate),
   shop('gift-card','voucher present credit reward kartu hadiah kado kupon saldo',
-    r(2.5,8,19,13,2)+present+'M10 8V21M2.5 13H21.5M14 17H17.5',
-    [present,r(2,8,7,4,1)+r(11,8,11,4,1)+r(2,14,7,8,1)+r(11,14,11,8,1)+h(13.5,18,6)],
-    r(2.5,13,7.5,8)+r(10,8,11.5,5)),
+    r(2.5,8,19,13,3.5) + present + 'M10 8V21M2.5 12.5Q12 15 21.5 12.5M14 17H17.5',
+    [present, 'M2 11.5Q2 7 6 7H9V12.75Q5.5 12.5 2 11.5ZM11 7H18Q22 7 22 11.5Q16 13 11 12.75ZM2 13.5Q5.5 14.5 9 14.75V22H6Q2 22 2 18ZM11 14.75Q16 15 22 13.5V18Q22 22 18 22H11Z'+h(13.5,18,6)],
+    'M2.5 12.5Q12 15 21.5 12.5V17.5a3.5 3.5 0 0 1-3.5 3.5H6a3.5 3.5 0 0 1-3.5-3.5Z'),
   shop('store-pin','market shop map pickup location toko pasar peta lokasi ambil gerai',
     shopPin+'M9 13V9H15V13ZM8 9L9 6.5H15L16 9Z',
-    shopPin+'M7 9L8.5 6H15.5L17 9H16V14H8V9ZM10 10H14V12H10Z',shopPin),
+    shopPin+'M7 8.75L8 6.6Q8.25 6 9 6H15Q15.75 6 16 6.6L17 8.75Q17.5 9.75 16 9.75V12.25Q16 14 14.25 14H9.75Q8 14 8 12.25V9.75Q6.5 9.75 7 8.75ZM10 10Q12 10.75 14 10V12H10Z',shopPin),
   shop('fragile','shipment care package broken glass pecah belah gelas mudah rusak pengiriman',
-    glass+'M12 14V21M8 21H16M13 3L10 7L13 8L10.5 11',
-    [glass+'M12 3L8.5 7.5L11.5 8.5L9.5 11L11 12L15 7.5L12 6.5L15 3Z',v(12,13,9),h(7,21,10)],glass),
+    glass+'M12 14V21M8 21H16M13 3.5L10 7L13 8L10.5 11',
+    [glass+'M12 3.5L8.5 7.5L11.5 8.5L9.5 11L11 12L15 7.5L12 6.5L14.5 3.41Q13.25 3.5 12 3.5Z',v(12,13,9),h(7,21,10)],glass),
   shop('price-label','price tag product shelf retail label harga barang produk rak',
     label+'M6 10H12M6 14H10',
     label+h(5,10,8)+h(5,14,6)+c(16.5,12,1.5),label,c(16.5,12,1.25)),
 ];
-
 export default [...care, ...money, ...house, ...games, ...business];

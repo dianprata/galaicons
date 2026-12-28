@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- The Gala Smile brings softer silhouettes, curved edges and clearer cutouts to all 1,000 icons in Outline, Solid and Two-tone. Icon names, categories, search keywords and the SVG API stay the same.
+
 ## 0.1.0 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

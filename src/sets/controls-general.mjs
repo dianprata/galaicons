@@ -1,4 +1,5 @@
 import { c, r, icon } from '../draw.mjs';
+import { house, heart, bellFrame, calendarFrame, compactPlus, compactCheck, compactCross } from './smile-forms.mjs';
 import {
   sign,
   inset,
@@ -15,50 +16,33 @@ import {
 } from './controls-parts.mjs';
 
 const general = (id, ...args) => icon(id, 'general', ...args);
-const day = r(3, 4.5, 18, 16.5, 3);
-const pins = [r(7, 1.5, 2, 6, 1), r(15, 1.5, 2, 6, 1)];
-const date = (id, words, [line, fill, ink = '']) =>
-  general(
-    'calendar-' + id,
-    'date tanggal jadwal ' + words,
-    day + 'M8 2.5V6M16 2.5V6M3 9H21' + line,
-    [day + r(4.25, 8, 15.5, 1.75, 0.875) + fill, ...pins],
-    r(3, 9, 18, 12, 2.5),
-    ink,
-  );
-const ribbon = 'M5 6Q5 3 8 3H16Q19 3 19 6V20Q19 22 17.4 21L12 17.6L6.6 21Q5 22 5 20Z';
+const date = (id, words, mark) =>
+  general('calendar-' + id, 'date tanggal jadwal ' + words, ...calendarFrame(...mark));
+// Two connected endpoints distinguish a range from the three dots on the base calendar.
+const interval =
+  'M8.75 15.5H15.25a2 2 0 1 1 0 1.5H8.75a2 2 0 1 1 0-1.5Z';
+const ribbon = 'M5 7.25Q5 3 9.25 3H14.75Q19 3 19 7.25V19Q19 22.5 16.25 20.5L13.65 18.65Q12 17.5 10.35 18.65L7.75 20.5Q5 22.5 5 19Z';
 const save = (id, words, mark) =>
   general('bookmark-' + id, 'save simpan penanda ' + words, ...inset(ribbon, mark));
-const heart =
-  'M12 21C9.5 19.5 2.5 14.5 2.5 9C2.5 3.5 8.5 2.1 12 6.5C15.5 2.1 21.5 3.5 21.5 9C21.5 14.5 14.5 19.5 12 21Z';
 const love = (id, words, mark) =>
   general('heart-' + id, 'like hati suka ' + words, ...inset(heart, mark));
-const dome = 'M5 10a7 7 0 0 1 14 0C19 14 21 14 21 16Q21 17.5 19 17.5H5Q3 17.5 3 16C3 14 5 14 5 10Z';
-const clapper = 'M9 19Q12 25 15 19Z';
-const notify = (id, words, [line, fill, ink = '']) =>
-  general(
-    'bell-' + id,
-    'notification notifikasi lonceng ' + words,
-    dome + 'M9.75 20Q12 22.8 14.25 20' + line,
-    [dome + fill, clapper],
-    dome,
-    ink,
-  );
-const house =
-  'M3 11Q3 9 4.5 8L10 3.8Q12 2.3 14 3.8L19.5 8Q21 9 21 11V17.5Q21 21 17.5 21H6.5Q3 21 3 17.5Z';
-const home = (id, words, mark) =>
-  general('home-' + id, 'house rumah beranda ' + words, ...inset(house, mark));
-const lens = c(10.5, 10.5, 7.75);
+const notify = (id, words, mark) =>
+  general('bell-' + id, 'notification notifikasi lonceng ' + words, ...bellFrame(...mark));
+const houseFill =
+  'M2.25 11Q2.1 8.65 4.3 7L9.6 3Q12 1.2 14.4 3L19.7 7Q21.9 8.65 21.75 11L21.3 16.75Q20.95 20.45 17.25 21.25Q12 22.55 6.75 21.25Q3.05 20.45 2.7 16.75Z';
+const home = (id, words, [stroke, cut, ink = '']) =>
+  general('home-' + id, 'house rumah beranda ' + words, house + stroke, houseFill + cut, house, ink);
+const lens = c(10.5, 10.5, 8);
 const magnify = (id, words, [line, fill, ink = '']) =>
   general(
     'search-' + id,
     'find cari pencarian ' + words,
-    lens + 'M16 16L21.5 21.5' + line,
-    [lens + fill, 'M15 17L17 15L22 20Q23 21 22 22Q21 23 20 22Z'],
+    lens + 'M16 16L20.75 20.75' + line,
+    [lens + fill, 'M15.72 16.28L16.28 15.72Q17 15 17.72 15.72L22 20Q23 21 22 22Q21 23 20 22L15.72 17.72Q15 17 15.72 16.28Z'],
     lens,
     ink,
   );
-const dial = c(12, 13, 8);
+const dial = c(12, 13, 8.375);
 const alarm = (id, words, [line, fill, ink = '']) =>
   general(
     id,
@@ -68,42 +52,43 @@ const alarm = (id, words, [line, fill, ink = '']) =>
       dial + fill,
       'M2 5L5 2C6.6 .4 8.6 2.4 7 4L4 7C2.4 8.6 .4 6.6 2 5Z',
       'M19 2L22 5C23.6 6.6 21.6 8.6 20 7L17 4C15.4 2.4 17.4 .4 19 2Z',
-      'M7 18L9 19L6.5 22Q4 23 4.5 20.5Z',
-      'M17 18L15 19L17.5 22Q20 23 19.5 20.5Z',
+      'M7.72 18.36L8.28 18.64Q9 19 8.48 19.62L6.5 22Q4 23 4.5 20.5L6.43 18.57Q7 18 7.72 18.36Z',
+      'M16.28 18.36L15.72 18.64Q15 19 15.52 19.62L17.5 22Q20 23 19.5 20.5L17.57 18.57Q17 18 16.28 18.36Z',
     ],
     dial,
     ink,
   );
 
 export default [
-  date('plus', 'add event tambah acara', sign(plus, 12, 15, 0.8)),
-  date('minus', 'remove event hapus acara', sign(minus, 12, 15)),
-  date('check', 'confirmed appointment janji disetujui', sign(tick, 12, 15, 0.9)),
-  date('x', 'cancel batal acara', cross(12, 15, 0.85)),
-  date('range', 'period periode rentang', sign(dots, 12, 15, 1.15)),
-  date('day', 'today hari ini', [r(6.75, 12.75, 4.5, 4.5, 1), r(6.25, 12.25, 5.5, 5.5, 1.25)]),
+  date('plus', 'add event tambah acara', ['', sign(plus, 12, 16.5, 0.7)[1], compactPlus]),
+  date('minus', 'remove event hapus acara', sign(minus, 12, 16.25, 0.9)),
+  date('check', 'confirmed appointment janji disetujui', ['', sign(tick, 12, 16.5, 0.82)[1], compactCheck]),
+  date('x', 'cancel batal acara', ['', cross(12, 16.5, 0.78)[1], compactCross]),
+  date('range', 'period periode rentang', ['', interval, interval]),
+  date('day', 'today hari ini', ['', r(9.5, 14, 5, 5, 1.5), r(9.625, 14, 4.75, 4.75, 1.5)]),
   save('plus', 'add tambah', sign(plus, 12, 10, 0.9)),
   save('minus', 'remove hapus', sign(minus, 12, 10, 0.9)),
   save('check', 'saved tersimpan', sign(tick, 12, 10, 0.85)),
   save('heart', 'favorite favorit', sign(favorite, 12, 10, 0.8)),
   save('list', 'reading list daftar bacaan', sign(lines, 12, 10, 0.95)),
-  love('plus', 'add favorite tambah favorit', sign(plus, 12, 12, 0.8)),
+  love('plus', 'add favorite tambah favorit', sign(plus, 12, 12.25, 0.72)),
   love('minus', 'remove favorite hapus favorit', sign(minus, 12, 12, 0.9)),
-  love('check', 'liked disukai', sign(tick, 12, 12, 0.85)),
+  love('check', 'liked disukai', sign(tick, 12, 12, 0.9)),
   love('sparkle', 'special istimewa', [
-    sign(spark, 12, 13, 0.55)[0],
-    sign(spark, 12, 12, 0.8)[1],
+    '',
+    sign(spark, 12, 12, 0.9)[1],
+    sign(spark, 12, 12.75, 0.8)[0],
   ]),
-  notify('plus', 'subscribe berlangganan', sign(plus, 12, 11, 0.85)),
-  notify('minus', 'unsubscribe berhenti langganan', sign(minus, 12, 11, 0.85)),
-  notify('check', 'read sudah dibaca', sign(tick, 12, 11, 0.85)),
-  notify('alert', 'warning peringatan', sign(warning, 12, 10.25, 0.85)),
-  home('heart', 'favorite favorit keluarga', sign(favorite, 12, 13.5, 0.95)),
-  home('plus', 'add tambah alamat', sign(plus, 12, 13.5, 1)),
-  home('check', 'verified alamat terverifikasi', sign(tick, 12, 13.5, 1)),
+  notify('plus', 'subscribe berlangganan', sign(plus, 12, 10, 0.74)),
+  notify('minus', 'unsubscribe berhenti langganan', sign(minus, 12, 10, 0.8)),
+  notify('check', 'read sudah dibaca', sign(tick, 12, 10.25, 0.7)),
+  notify('alert', 'warning peringatan', sign(warning, 12, 9.75, 0.86)),
+  home('heart', 'favorite favorit keluarga', [sign(favorite, 12, 13.5, 0.8)[0], sign(favorite, 12, 13, 0.95)[1]]),
+  home('plus', 'add tambah alamat', sign(plus, 12, 13, 1)),
+  home('check', 'verified alamat terverifikasi', sign(tick, 12, 13, 1)),
   home('window', 'residence hunian jendela', [
-    r(8, 10, 8, 8, 1) + 'M12 10V18M8 14H16',
-    [8, 13].flatMap((x) => [10, 15].map((y) => r(x, y, 3, 3, 0.5))).join(''),
+    r(8, 9, 8, 8, 1.5) + 'M12 9V17M8 13H16',
+    [7.5, 13].flatMap((x) => [8.5, 14].map((y) => r(x, y, 3.5, 3.5, 1))).join(''),
   ]),
   magnify('check', 'found ditemukan', sign(tick, 10.5, 10.5, 0.9)),
   magnify('x', 'clear no results hapus kosong', cross(10.5, 10.5, 1)),

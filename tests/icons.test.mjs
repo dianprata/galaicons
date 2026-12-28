@@ -29,6 +29,25 @@ test('Catalog IDs, categories and search keywords', () => {
   assert.match(icons.find((i) => i.id === 'cart').keywords, /keranjang/);
 });
 
+test('Badged icons keep the silhouette of their base icon', () => {
+  const families = [
+    'home', 'heart', 'camera', 'bell', 'calendar', 'folder', 'chat',
+    'monitor', 'smartphone', 'shield', 'browser', 'wallet', 'cart',
+  ];
+  for (const family of families) {
+    const base = icons.find(icon => icon.id === family);
+    const contour = base.outline.match(/^M[^Z]+Z/)?.[0];
+    assert.ok(contour, family);
+    // The open folder has a separate flap. Bell pepper belongs to food.
+    const variants = icons.filter(({ id, group }) =>
+      id.startsWith(family + '-') && group === base.group && id !== 'folder-open');
+    assert.ok(variants.length, family);
+    for (const variant of variants) {
+      assert.ok(variant.outline.startsWith(contour), variant.id);
+    }
+  }
+});
+
 test('All SVGs correspond to the source and have distinct variants', () => {
   const variants = new Set();
   for (const style of styles) {

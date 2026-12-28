@@ -1,7 +1,11 @@
 import { c, r, icon } from '../draw.mjs';
 import {
+  avatar, avatarFill, bust, envelope, envelopeFill, handset, handsetFill, face, faceFill,
+  leftEye, eyes as eyePair, smile, grin,
+} from './shared-shapes.mjs';
+import { chat as bubble, chatFill } from './smile-forms.mjs';
+import {
   sign,
-  inset,
   plus,
   minus,
   tick,
@@ -15,76 +19,74 @@ import {
 } from './controls-parts.mjs';
 
 const talk = (id, ...args) => icon(id, 'social', ...args);
-const shoulders = 'M2.5 19C2.5 12 15.5 12 15.5 19Q15.5 21 13.5 21H4.5Q2.5 21 2.5 19Z';
 const user = (id, words, [stroke, fill, ink = '']) =>
   talk(
     'user-' + id,
     'account profile akun pengguna ' + words,
-    c(8.5, 7.5, 3.5) + shoulders + stroke,
-    [c(8.5, 7.5, 4), 'M1.5 19C1.5 11 16.5 11 16.5 19Q16.5 22 13.5 22H4.5Q1.5 22 1.5 19Z', fill],
-    shoulders,
+    avatar + bust + stroke,
+    [avatarFill, fill],
+    bust,
     ink,
   );
-const bubble = 'M3 8Q3 3.5 7.5 3.5H16.5Q21 3.5 21 8V13Q21 17.5 16.5 17.5H11L5.5 21V17Q3 16 3 13Z';
-const chat = (id, words, mark) =>
-  talk('chat-' + id, 'message conversation obrolan pesan ' + words, ...inset(bubble, mark));
-const envelope = 'M2.5 7.5Q2.5 4 6 4H18Q21.5 4 21.5 7.5V16.5Q21.5 20 18 20H6Q2.5 20 2.5 16.5Z';
-const flap = 'M3 5.75L10 10Q12 11.25 14 10L21 5.75';
-const crease = 'M3.5 5.5L10.5 9.5Q12 10.5 13.5 9.5L20.5 5.5V7.75L14.25 11.5Q12 13 9.75 11.5L3.5 7.75Z';
+const chat = (id, words, [stroke, cut, ink = '']) =>
+  talk('chat-' + id, 'message conversation obrolan pesan ' + words,
+    bubble + stroke, chatFill + cut, bubble, ink);
+// Lift the flap on marked envelopes so the sign stays open at small sizes.
+const flap = 'M3.3 6.9Q12 13.4 20.7 6.9';
+const crease =
+  'M4.7 8.2C3.65 7.25 4.95 5.8 6 6.65Q12 11.65 18 6.65C19.05 5.8 20.35 7.25 19.3 8.2Q12 14.25 4.7 8.2Z';
 const mail = (id, words, [stroke, fill, ink = '']) =>
   talk(
     'mail-' + id,
     'email letter surel surat ' + words,
     envelope + flap + stroke,
-    [envelope + crease + fill],
-    'M3 5.75Q3.5 4 6 4H18Q20.5 4 21 5.75L14 10Q12 11.25 10 10Z',
+    envelopeFill + crease + fill,
+    flap + 'Q20.05 4.25 16.25 4.25H7.75Q3.95 4.25 3.3 6.9Z',
     ink,
   );
-const receiver =
-  'M3.5 5L5 3.5Q6.5 2 8 4L10 7Q10.5 8 9.5 9L8.5 10Q10 13.5 14 15.5L15 14.5Q16 13.5 17 14L20 16Q22 17.5 20.5 19L19 20.5C15.5 24 0 8.5 3.5 5Z';
 const phone = (id, words, [stroke, fill]) =>
   talk(
     'phone-' + id,
     'telephone call telepon panggilan ' + words,
-    receiver + stroke,
-    [receiver, fill],
-    receiver,
+    handset + stroke,
+    [handsetFill, fill],
+    handset,
   );
-const face = c(12, 12, 9.5);
-const eyePair = c(8.5, 10, 1.15) + c(15.5, 10, 1.15);
 const expression = (id, words, mouth, hole, eyes = eyePair, extra = '') =>
   talk(
     'face-' + id,
     'emoji emotion wajah ekspresi ' + words,
     face + extra + mouth,
-    face + eyes + hole,
+    faceFill + eyes + hole,
     face,
     eyes,
   );
-const smile = 'M8 14Q12 19 16 14';
-const grin = 'M7 14Q12 21 17 14Q16.5 12.5 15 13.5Q12 17 9 13.5Q7.5 12.5 7 14Z';
-
 export default [
-  user('minus', 'remove member hapus anggota', sign(minus, 18.5, 8, 0.82)),
-  user('x', 'block reject tolak blokir', cross(18, 8, 0.96)),
+  user('minus', 'remove member hapus anggota', sign(minus, 18.75, 8.5, 0.75)),
+  user('x', 'block reject tolak blokir', cross(18.75, 8.5, 0.91)),
   user('heart', 'favorite friend teman favorit', [
-    sign(favorite, 18.75, 8, 0.6)[0],
-    sign(favorite, 18.5, 8, 0.74)[1],
+    '',
+    sign(favorite, 18.75, 8.5, 0.74)[1],
+    sign(favorite, 18.5, 8.5, 0.775)[0] + sign(favorite, 18.5, 8.5, 0.39)[0],
   ]),
-  user('edit', 'edit pencil sunting ubah', sign(pen, 18.5, 8, 0.66)),
+  user('edit', 'edit pencil sunting ubah', sign(pen, 18.75, 8.25, 0.625)),
   user('alert', 'notice warning peringatan', sign(warning, 20.25, 8.5, 1.125)),
   talk(
     'user-circle',
     'account avatar profile akun profil pengguna',
-    face + c(12, 9, 3) + 'M5.75 19Q12 11 18.25 19',
-    face + c(12, 9, 3.5) + 'M6 17.5Q12 10.5 18 17.5Q12 22.5 6 17.5Z',
+    face + c(12, 9.125, 2.75) + 'M6 18.875C7.5 13.875 16.5 13.875 18 18.875',
+    faceFill + c(12, 9.25, 3.375) + 'M6.5 17.75C7.7 13 16.3 13 17.5 17.75Q12 22.4 6.5 17.75Z',
     face,
   ),
-  chat('typing', 'typing reply mengetik balasan', sign(dots, 12, 10.5, 1.2)),
-  chat('plus', 'new start tambah baru', sign(plus, 12, 10.5)),
+  chat('typing', 'typing reply mengetik balasan', [
+    '',
+    c(7, 10, 1.55) + c(12, 11.5, 1.55) + c(17, 10, 1.55),
+    c(7.25, 10, 1.3) + c(12, 11.5, 1.3) + c(16.75, 10, 1.3),
+  ]),
+  chat('plus', 'new start tambah baru', sign(plus, 12, 10.75, 1)),
   chat('x', 'close end tutup akhiri', cross(12, 10.5, 1.1)),
-  chat('check', 'read sent dibaca terkirim', sign(tick, 12, 10.5, 1.1)),
-  chat('heart', 'like love suka cinta', sign(favorite, 12, 10.5)),
+  chat('check', 'read sent dibaca terkirim', sign(tick, 12, 10.75, 1)),
+  chat('heart', 'like love suka cinta', [sign(favorite, 12, 10.75, 0.88)[0], sign(favorite, 12, 10.5)[1]]),
   // Solid inset marks keep both tips and lobes clear when the frame thickens.
   chat('bolt', 'quick instant cepat kilat', [
     '',
@@ -92,57 +94,63 @@ export default [
     sign(bolt, 12, 10.5, 0.9)[0],
   ]),
   chat('alert', 'report warning laporan peringatan', sign(warning, 12, 10.5)),
-  mail('check', 'sent verified terkirim terverifikasi', sign(tick, 12, 15.25, 0.72)),
-  mail('plus', 'add subscribe tambah langganan', [
-    sign(plus, 12, 15.25, 0.62)[0],
-    'M11.2 14.05a.8 .8 0 0 1 1.6 0v1.25h1.25a.8 .8 0 0 1 0 1.6H12.8v1.25a.8 .8 0 0 1-1.6 0V16.9H9.95a.8 .8 0 0 1 0-1.6h1.25Z',
+  mail('check', 'sent verified terkirim terverifikasi', [
+    '',
+    sign(tick, 12, 16.125, 0.85)[1],
+    sign(tick, 12, 15.125, 0.73)[1],
   ]),
-  mail('x', 'delete cancel hapus batal', cross(12, 15.25, 0.68)),
+  mail('plus', 'add subscribe tambah langganan', [
+    '',
+    'M11.2 14.05a.8 .8 0 0 1 1.6 0v1.25h1.25a.8 .8 0 0 1 0 1.6H12.8v1.25a.8 .8 0 0 1-1.6 0V16.9H9.95a.8 .8 0 0 1 0-1.6h1.25Z',
+    'M11.2 13.25a.8 .8 0 0 1 1.6 0v1.25h1.25a.8 .8 0 0 1 0 1.6H12.8v1.25a.8 .8 0 0 1-1.6 0V16.1H9.95a.8 .8 0 0 1 0-1.6h1.25Z',
+  ]),
+  mail('x', 'delete cancel hapus batal', ['', cross(12, 16, 0.85)[1], cross(12, 15.25, 0.76)[1]]),
   mail('heart', 'love favorite cinta favorit', [
     '',
     sign(favorite, 12, 16.125, 0.6)[1],
-    sign(favorite, 12, 15.25, 0.59)[0],
+    sign(favorite, 12, 15.25, 0.59)[0] + sign(favorite, 12, 15.25, 0.235)[0],
   ]),
   mail('more', 'pending draft tertunda konsep', sign(dots, 12, 15.5)),
   talk(
     'mail-unread',
     'email message new inbox surel surat baru belum dibaca',
-    'M12 5H6Q2.5 5 2.5 8.5V16Q2.5 19.5 6 19.5H18Q21.5 19.5 21.5 16V13M3.5 7.5L10 12Q12 13.5 14 12L15.5 11',
+    'M12 4.25H7.75Q3 4.25 3 9V15Q3 19 7 19.75Q12 20.6 17 19.75Q21 19 21 15V12.75M3.25 7.15Q10.15 14.95 15.25 11',
     [
-      'M13.2 4H6Q1.5 4 1.5 8.5V16Q1.5 20.5 6 20.5H18Q22.5 20.5 22.5 16V11Q19.5 13 16 11L14.5 12Q12 14 9.5 12L3.5 8V6L10.5 10.4Q12 11.5 13.5 10.4L14.7 9.5Q12.5 7.5 13.2 4Z',
-      c(19, 5.75, 3.5),
+      'M12.75 3.25H7.75Q2 3.25 2 9V15Q2 19.9 7 20.75Q12 21.6 17 20.75Q22 19.9 22 15V11.2Q19.65 12.6 16.7 11.6Q11.1 16.25 4.55 9A1 1 0 0 1 6 7.55Q10.9 13.5 14.9 10.5Q11.5 8 12.75 3.25Z',
+      c(18.5, 5.75, 3.625),
     ],
-    'M3 8L12 13L19 9V19H4Z',
-    c(19, 5.75, 3.25),
+    'M3.25 7.15Q10.15 14.95 15.25 11L12 4.25H7.75Q3.95 4.25 3.25 7.15Z',
+    c(18.5, 5.75, 3.25),
   ),
-  phone('incoming', 'received masuk diterima', sign(arrow, 17.25, 6.5, 0.92, 135)),
-  phone('outgoing', 'dial outgoing keluar hubungi', sign(arrow, 17.25, 6.5, 0.92, 315)),
+  phone('incoming', 'received masuk diterima', sign(arrow, 17.75, 6.25, 0.88, 135)),
+  phone('outgoing', 'dial outgoing keluar hubungi', sign(arrow, 17.75, 6.25, 0.88, 315)),
   phone('x', 'declined missed ditolak tak terjawab', cross(17.25, 6.5, 1.06)),
-  phone('plus', 'add number tambah nomor', sign(plus, 17.25, 6.5, 0.91)),
-  phone('check', 'connected verified tersambung sah', sign(tick, 17.25, 6.5, 0.96)),
-  expression('neutral', 'flat datar netral', 'M8.5 15.5H15.5', r(7.5, 14.5, 9, 2, 1)),
+  phone('plus', 'add number tambah nomor', sign(plus, 17.75, 6.25, 0.85)),
+  phone('check', 'connected verified tersambung sah', sign(tick, 17.75, 6.25, 0.92)),
+  expression('neutral', 'flat datar netral', 'M9 15H15', r(8, 13.875, 8, 2.25, 1.125)),
   expression(
     'laugh',
     'laughing happy tertawa gembira',
-    'M7.5 13.5H16.5C16 19.5 8 19.5 7.5 13.5Z',
-    'M7 13H17C16.5 20 7.5 20 7 13Z',
+    'M7.75 13.5Q12 14.65 16.25 13.5C15.7 19.5 8.3 19.5 7.75 13.5Z',
+    'M7 13Q12 14.25 17 13C16.5 20 7.5 20 7 13Z',
   ),
   expression('surprised', 'wow shock kaget terkejut', c(12, 15.5, 2), c(12, 15.5, 2.5)),
   expression(
     'wink',
     'winking kedip genit',
     smile,
-    grin + r(13.25, 9, 4.5, 2, 1),
-    c(8.5, 10, 1.15),
-    'M14 10H17',
+    grin + 'M13.25 9.25Q15.5 6.5 17.75 9.25a1 1 0 0 1-1.5 1.5q-.75-1-1.5 0a1 1 0 0 1-1.5-1.5Z',
+    leftEye,
+    'M14 10Q15.5 8.5 17 10',
   ),
   expression(
     'sleep',
     'tired sleepy tidur kantuk',
     'M10 16H14',
-    r(9, 15, 6, 2, 1) + r(6, 9, 5, 2, 1) + r(13, 9, 5, 2, 1),
+    r(9, 15, 6, 2, 1) +
+      'M6.3 10.2a1 1 0 0 1 1.4-1.4q.8 1 1.6 0a1 1 0 0 1 1.4 1.4q-2.2 2.75-4.4 0ZM13.3 10.2a1 1 0 0 1 1.4-1.4q.8 1 1.6 0a1 1 0 0 1 1.4 1.4q-2.2 2.75-4.4 0Z',
     '',
-    'M7 10H10M14 10H17',
+    'M7 9.5Q8.5 11.5 10 9.5M14 9.5Q15.5 11.5 17 9.5',
   ),
   expression(
     'angry',
