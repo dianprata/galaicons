@@ -3,6 +3,7 @@ import Button from '../components/ui/Button.astro';
 import Filters from '../components/catalog/Filters.astro';
 import LibraryBar from '../components/catalog/LibraryBar.astro';
 import SelectionBar from '../components/catalog/SelectionBar.astro';
+import CatalogIntro from '../components/site/CatalogIntro.astro';
 import Layout from '../layouts/Layout.astro';
 import Toolbar from '../components/catalog/Toolbar.astro';
 import Glyph from '../components/ui/Glyph.astro';
@@ -15,7 +16,7 @@ import { icons } from '../index.mjs';
   title={`Icon catalog · ${icons.length.toLocaleString('en-US')} SVG icons`}
   description="Browse the icon catalog by category or search in English and Indonesian. Customize and download SVGs in Outline, Solid, and Two-tone styles."
 >
-  <h1 class="sr-only">Icon catalog</h1>
+  <CatalogIntro />
   <noscript
     >Enable JavaScript to search and customize icons. You can still use Download all to get the full SVG
     collection.</noscript

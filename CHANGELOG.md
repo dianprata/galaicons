@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.0-beta.6 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Restore the illustrated “Icon catalog” banner above search, with the current icon and style counts.
+
 ## 0.1.0-beta.5 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

@@ -8,6 +8,19 @@ import { required, action } from './dom';
 import { library, onLibraryChange } from './library-store';
 import type { bindCards } from './cards';
 
+// On short screens the banner and keyboard can push every result below the fold.
+function revealSearchResults() {
+  const viewport = window.visualViewport;
+  const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+  const first = document.querySelector('#tiles .icon-card:not([hidden])') ?? required('#empty');
+  if (first.getBoundingClientRect().bottom <= bottom) return;
+  const controls = required('#catalogControls');
+  const desktop = controls.offsetHeight > 0;
+  const bar = desktop ? controls : required('.toolbar');
+  const nav = desktop ? required('header').offsetHeight : 0;
+  window.scrollBy(0, bar.getBoundingClientRect().top - nav);
+}
+
 export function bindGalleryNavigation(search: HTMLInputElement | null, guide: UiDialogElement) {
   const detail = required<UiDialogElement>('#detail');
   const collections = required<UiDialogElement>('#collections');
@@ -29,6 +42,7 @@ export function bindGalleryNavigation(search: HTMLInputElement | null, guide: Ui
     search.focus({ preventScroll: true });
     search.select();
     search.scrollIntoView({ block: 'nearest' });
+    revealSearchResults();
   }
 
   // Bookmarks from the single-page gallery should skip the old address on Back.
@@ -205,6 +219,7 @@ export function bindCatalog(
   function renderFromStart() {
     render();
     showStart();
+    if (document.activeElement === search) revealSearchResults();
   }
 
   function updateLibraryBar() {

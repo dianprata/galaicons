@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { icons } from '../src/index.mjs';
+import { icons, styles } from '../src/index.mjs';
 import { featured, ordered } from '../src/lib/catalog.mjs';
 
 for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
@@ -40,14 +40,28 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     const library = offline ? 'catalog/index.html' : '/catalog/';
     assert.equal(href('id="guideSearch"'), catalog ? '#search' : library + '#search');
     if (catalog) {
-      assert.doesNotMatch(html, /class="[^"]*\bhero\b|Browse icons|View all [\d,]+ icons/);
+      assert.doesNotMatch(html, /Browse icons|View all [\d,]+ icons/);
     } else {
-      assert.match(html, /class="[^"]*\bhero\b/);
       assert.equal(href('Browse icons'), library);
       assert.equal(href('View all ' + icons.length.toLocaleString('en-US') + ' icons'), library);
       for (const path of ['katalog', 'katalog.html']) {
         assert.equal(existsSync(resolve(dir, path)), false, path);
       }
+    }
+  });
+
+  test('The page has its own illustrated banner in ' + file, () => {
+    const banner = html.match(/<section\b[^>]*aria-labelledby="title"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(banner);
+    const classes = banner.match(/class="([^"]+)"/)[1].split(/\s+/);
+    assert.ok(classes.includes(catalog ? 'intro' : 'hero'));
+    assert.ok(!classes.includes(catalog ? 'hero' : 'intro'));
+    assert.match(banner, /<svg\b[^>]*aria-hidden="true"/);
+    if (catalog) {
+      assert.match(banner, /<h1\b[^>]*id="title"[^>]*>\s*Icon catalog\s*<\/h1>/);
+      assert.doesNotMatch(banner, /<h1\b[^>]*\bsr-only\b/);
+      assert.ok(banner.includes(`${icons.length.toLocaleString('en-US')} icons in ${styles.length} styles`));
+      assert.ok(html.indexOf(banner) < html.indexOf('id="catalogControls"'));
     }
   });
 
@@ -258,7 +272,7 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     }
     assert.ok(start >= 0 && end > start);
     const controls = html.slice(start, end);
-    assert.match(html.slice(0, start), /<header\b[\s\S]*<h1\b[^>]*class="[^"]*\bsr-only\b/);
+    assert.match(html.slice(0, start), /<header\b[\s\S]*<h1\b/);
     for (const id of [
       'search',
       'mainstyles',

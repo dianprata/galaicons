@@ -1,0 +1,44 @@
+---
+import art from '../../assets/catalog.svg?raw';
+import { icons, styles } from '../../index.mjs';
+---
+
+<section
+  aria-labelledby="title"
+  class="intro banner flex min-h-37.5 items-center justify-between rounded-[1.0625rem]
+         min-[641px]:min-h-[calc(clamp(160px,14.5vw,196px)*var(--ui-scale))] min-[641px]:rounded-panel"
+>
+  <div
+    class="relative w-[59%] min-w-0 py-5.25 ps-3.25 min-[391px]:ps-4.75
+           min-[641px]:w-auto min-[641px]:py-7.5 min-[641px]:ps-[clamp(26px,3.3vw,48px)]"
+  >
+    <h1
+      id="title"
+      class="font-display text-[clamp(1.6rem,6.94vw,2.325rem)] leading-[1.08] font-[760] tracking-[-.049em] text-balance text-ink
+             min-[641px]:text-[clamp(2.375rem,4.18vw,3.25rem)] wide:text-[clamp(2.625rem,3.85vw,3.25rem)]"
+    >
+      Icon catalog
+    </h1>
+    <p
+      class="mt-2 max-w-[21ch] text-sm leading-normal font-[480] text-pretty text-hero-copy min-[391px]:text-[.875rem]
+             min-[641px]:mt-2.75 min-[641px]:max-w-[36ch] min-[641px]:text-[clamp(.95rem,1.22vw,1.08rem)] min-[1041px]:max-w-none"
+    >
+      {icons.length.toLocaleString('en-US')} icons in {styles.length} styles. Copy code or download SVGs.
+    </p>
+  </div>
+  <Fragment set:html={art} />
+</section>
+
+<style>
+  .intro > :global(svg) {
+    flex-shrink: 0;
+    width: min(41%, calc(495px * var(--ui-scale)));
+    margin-inline-end: 3%;
+  }
+  @media (max-width: 640px) {
+    .intro > :global(svg) {
+      width: 49%;
+      margin-inline: -9% -1%;
+    }
+  }
+</style>
