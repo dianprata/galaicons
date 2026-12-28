@@ -109,6 +109,7 @@ for (const dir of ['dist', 'offline']) {
     assert.match(html, /id="copy"/);
     assert.equal((html.match(/<ui-segmented-control\s/g) || []).length, 3);
     assert.equal((html.match(/<ui-dialog\s/g) || []).length, 3);
+    assert.equal((html.match(/<ui-dialog\s[^>]*>\s*<ui-dialog-backdrop\s[^>]*\bhidden\b/g) || []).length, 3);
     assert.match(html, /<ui-collapsible\s/);
     assert.match(html, /<ui-radio-group\s/);
   });

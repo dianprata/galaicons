@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.1.0-beta.4 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Fix taps outside the icon preview, Guide, and Collections on touchscreens. A single tap closes only the top layer.
+- Extend the mobile search bar background to keep scrolling icons hidden along the top edge.
+
 ## 0.1.0-beta.3 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

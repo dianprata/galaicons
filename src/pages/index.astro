@@ -103,7 +103,9 @@ import { icons } from '../index.mjs';
   }
   @variant max-catalog {
     html:not([data-featured]) #catalogControls > .toolbar {
-      @apply sticky top-0 z-4 -mx-2 max-h-(--controls-limit) overflow-y-auto bg-paper px-2;
+      @apply sticky top-0 z-4 -mx-(--page-gutter) max-h-(--controls-limit) overflow-y-auto bg-paper px-(--page-gutter);
+      /* Cover the top edge even when scrolling lands between device pixels. */
+      box-shadow: 0 -2px 0 var(--color-paper);
     }
     .library button,
     #mobilecategory button {

@@ -12,11 +12,12 @@ const { id, titleId, title, closeLabel, wide = false } = Astro.props;
 ---
 
 <ui-dialog id={id}>
+  <ui-dialog-backdrop hidden class="fixed inset-0 m-0 size-full touch-manipulation bg-veil"></ui-dialog-backdrop>
   <ui-dialog-content
     hidden
     keep-mounted
     class:list={[
-      'fixed inset-0 m-auto h-fit max-h-[calc(100dvh-2.25rem)] w-[calc(100%-1.625rem)] overflow-y-auto overscroll-contain rounded-panel bg-surface p-4 text-ink shadow-panel backdrop:bg-veil sm:p-6',
+      'fixed inset-0 m-auto h-fit max-h-[calc(100dvh-2.25rem)] w-[calc(100%-1.625rem)] overflow-y-auto overscroll-contain rounded-panel bg-surface p-4 text-ink shadow-panel backdrop:pointer-events-none backdrop:bg-transparent sm:p-6',
       wide ? 'max-w-guide' : 'max-w-dialog',
     ]}
   >

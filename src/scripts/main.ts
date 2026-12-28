@@ -26,9 +26,11 @@ import { bindTheme } from './theme';
 import { bindCustomizer } from './customizer';
 import { bindMotion } from './motion';
 import { bindIndicators } from './indicators';
+import { bindDialogBackdrop } from './dialog';
 
 bindMotion();
 bindTheme();
+for (const dialog of document.querySelectorAll('ui-dialog')) bindDialogBackdrop(dialog);
 const guide = required<UiDialogElement>('#guide');
 
 const styleControl = required<UiSegmentedControlElement>('#mainstyles');
