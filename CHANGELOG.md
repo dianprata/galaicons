@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.2.2 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Search recognizes English and Indonesian synonyms and common typos. Searching for `camra` finds `camera`, and `shopping cart` ranks `cart` first.
+- The catalog loads interactive cards as they approach the screen. Select all still includes every matching SVG, even before you scroll.
+
 ## 0.2.1 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

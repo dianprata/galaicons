@@ -128,6 +128,57 @@ test('All search terms must match regardless of order or language', () => {
   assert.deepEqual(ids('user no-such-word'), []);
 });
 
+test('Every exact icon ID still wins over aliases and spelling corrections', () => {
+  for (const { id } of ordered) assert.equal(ids(id)[0], id, id);
+});
+
+test('Bilingual aliases work on their own and alongside other search terms', () => {
+  for (const [query, canonical] of [
+    ['handphone', 'smartphone'], ['hp', 'smartphone'], ['  CELL_phone ', 'smartphone'],
+    ['telpon', 'telepon'], ['tong sampah', 'trash'], ['trash can', 'trash'],
+    ['qrcode', 'qr code'], ['E-mail', 'email'], ['café', 'cafe'],
+  ]) assert.deepEqual(ids(query), ids(canonical), query);
+  assert.deepEqual(ids('hp tambah'), ['smartphone-plus']);
+  assert.deepEqual(ids('telpon masuk'), ['phone-incoming']);
+  assert.deepEqual(ids('hapus tong sampah'), ['trash']);
+});
+
+test('Short terms do not match incidental fragments inside other words', () => {
+  for (const query of ['Wi-Fi', 'WI_FI', 'wi‑fi', 'wi fi']) {
+    assert.deepEqual(ids(query), ['wifi', 'wifi-router'], query);
+  }
+  assert.deepEqual(ids('wi fi router'), ['wifi-router']);
+  assert.ok(!ids('ai').includes('train'));
+  assert.ok(ids('ai').includes('robot'));
+  assert.equal(ids('kam')[0], 'camera');
+});
+
+test('Shopping phrases lead with the cart family and retain other relevant matches', () => {
+  for (const query of ['shopping cart', 'keranjang belanja', 'belanja keranjang']) {
+    assert.deepEqual(ids(query).slice(0, 5), ['cart', 'cart-add', 'cart-remove', 'cart-check', 'cart-clear']);
+  }
+  assert.ok(ids('keranjang belanja').includes('shopping-basket'));
+});
+
+test('Missing, repeated, swapped or mistyped letters recover names and translations', () => {
+  for (const [query, canonical] of [
+    ['camra', 'camera'], ['kamra', 'kamera'], ['panha', 'panah'], ['arow', 'arrow'],
+    ['hmoe', 'home'], ['serach', 'search'], ['kpoi', 'kopi'], ['cofee', 'coffee'],
+    ['kucingg', 'kucing'], ['wiffi', 'wifi'], ['cameta', 'camera'],
+  ]) assert.deepEqual(ids(query), ids(canonical), query);
+});
+
+test('Spelling corrections keep all terms and search globally with matching counts', () => {
+  assert.deepEqual(ids('kamra add'), ['camera-plus']);
+  assert.deepEqual(ids('camra plsu'), ['camera-plus']);
+  assert.deepEqual(ids('tong smapah'), ['trash']);
+  assert.deepEqual(searchCatalog('panha kiri', 'users', new Set()), searchCatalog('panah kiri'));
+  // "filz" could be either file or film. Short and ambiguous words are not guessed.
+  for (const query of ['filz', 'wfi', 'camra zz', 'camera no-such-word', 'z'.repeat(1000)]) {
+    assert.deepEqual(ids(query), [], query);
+  }
+});
+
 test('Specific translations beat incidental keywords even outside the selected category', () => {
   const books = ids('buku', 'finance');
   assert.deepEqual(books, ids('buku'));

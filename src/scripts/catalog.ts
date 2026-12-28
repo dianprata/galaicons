@@ -178,9 +178,11 @@ export function bindCatalog(
     const styles = stylesFor(getStyle());
     gallery.toggleAttribute('data-all-types', getStyle() === 'all');
     const countFor = (key: string) => formatCount(counts[key] * styles.length);
-    selectedCount.textContent = `(${countFor(shownCategory().key)})`;
+    const selectedText = `(${countFor(shownCategory().key)})`;
+    if (selectedCount.textContent !== selectedText) selectedCount.textContent = selectedText;
     for (const { key, count, optionCount } of categories) {
-      count.textContent = optionCount.textContent = countFor(key);
+      const value = countFor(key);
+      if (count.textContent !== value) count.textContent = optionCount.textContent = value;
     }
     const matches = items.flatMap(({ id }) => styles.map((style) => cards.tile(id, style)));
     const active = document.activeElement;
@@ -188,7 +190,7 @@ export function bindCatalog(
     const position = previous ? visible.indexOf(previous) : -1;
     arrangeCards(gallery, visible, matches, searching ? 'ranked' : 'catalog');
     visible = matches;
-    cards.syncGrid();
+    cards.syncGrid(matches);
     empty.hidden = items.length !== 0;
     if (!empty.hidden) {
       if (searching) {
@@ -211,6 +213,7 @@ export function bindCatalog(
       (removed || active !== document.activeElement)
     ) {
       const next = matches[Math.min(position, matches.length - 1)];
+      if (next && removed) cards.mount(next);
       const fallback = next?.querySelector<HTMLElement>(
         active.matches('.card-tool') ? '.card-tool' : '.tile',
       );

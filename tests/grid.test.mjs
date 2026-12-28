@@ -3,7 +3,21 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { styles } from '../src/index.mjs';
 import { featured, ordered, searchCatalog } from '../src/lib/catalog.mjs';
-import { arrangeCards } from '../src/lib/grid.mjs';
+import { arrangeCards, deferredTiles, initialDesigns } from '../src/lib/grid.mjs';
+
+test('Initial cards and unvisited slots together cover every selection exactly once', () => {
+  const all = ordered.flatMap(({ id }) => styles.map((style) => ({ id, style })));
+  const initial = all.slice(0, initialDesigns * styles.length);
+  const grid = [...initial, ...deferredTiles()];
+  assert.deepEqual(grid, all);
+  const keys = new Set(grid.map(({ id, style }) => style + '/' + id));
+  assert.equal(keys.size, all.length);
+  for (const query of ['camra', 'telpon', 'tong sampah', 'wi-fi', 'keranjang belanja']) {
+    for (const { id } of searchCatalog(query).items) {
+      for (const style of styles) assert.ok(keys.has(style + '/' + id));
+    }
+  }
+});
 
 test('Filtering keeps controls connected and restores keyboard order with minimal moves', () => {
   const children = [];
@@ -76,7 +90,7 @@ test('Filtering keeps controls connected and restores keyboard order with minima
 });
 
 for (const dir of ['dist', 'offline']) {
-  for (const [page, icons] of [['index.html', featured], ['catalog/index.html', ordered]]) {
+  for (const [page, icons] of [['index.html', featured], ['catalog/index.html', ordered.slice(0, initialDesigns)]]) {
     const file = dir + '/' + page;
     const html = readFileSync(file, 'utf8');
     const types = icons === featured ? ['outline'] : styles;
@@ -86,10 +100,22 @@ for (const dir of ['dist', 'offline']) {
       const heart = ordered.find(({ id }) => id === 'heart');
       assert.ok(shape?.includes(`d="${heart.outline}"`));
       const references = html.match(/<use href="#favorite-heart"/g);
-      assert.equal(references?.length, icons.length * types.length);
+      const template = html.match(/<template id="tile-template">([\s\S]*?)<\/template>/)?.[1];
+      assert.equal(Boolean(template), icons !== featured);
+      assert.equal(references?.length, icons.length * types.length + Number(Boolean(template)));
+      if (template) {
+        assert.match(template, /<ui-dialog-trigger for="detail"/);
+        assert.match(template, /<ui-toggle>/);
+        assert.match(template, /class="type"/);
+        assert.match(template, /<use href="#favorite-heart"/);
+        assert.doesNotMatch(template, /\s(?:payload|data-id|data-variant)=/);
+      }
     });
 
-    test('The static grid contains only cards for ' + file, () => {
+    test('Initial interactive cards preserve order and the first viewport in ' + file, () => {
+      if (icons !== featured) {
+        assert.ok(initialDesigns * styles.length >= 36 && initialDesigns * styles.length <= 72);
+      }
       assert.doesNotMatch(html, /id="deferred-icons"/);
       const grid = html.split('id="tiles"')[1].split('</section>')[0];
       assert.deepEqual(

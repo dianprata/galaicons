@@ -1,3 +1,15 @@
+import { ordered, stylesFor } from './catalog.mjs';
+
+// Six rows on the widest All types grid, in complete groups of three.
+export const initialDesigns = 18;
+
+// The JS grid, static fallback and SVG sprite must continue the exact same sequence.
+export function* deferredTiles() {
+  for (const { id } of ordered.slice(initialDesigns)) {
+    for (const style of stylesFor('all')) yield { id, style };
+  }
+}
+
 /**
  * Hide filtered cards without disconnecting their SDK controls. Keep DOM order
  * aligned with search rank so Tab and Enter follow the visible results.
@@ -7,6 +19,7 @@
  * @param {'ranked' | 'catalog'} order
  */
 export function arrangeCards(gallery, visible, matches, order) {
+  if (visible.length === matches.length && matches.every((card, i) => card === visible[i])) return;
   const restore = order === 'catalog';
   /** @type {Set<Element>} */
   const keep = new Set(matches);

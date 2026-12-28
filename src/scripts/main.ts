@@ -47,10 +47,7 @@ customizer.setSolid(style === 'solid');
 bindPreview(customizer.getSettings);
 const cards = bindCards(() => style, customizer.getSettings);
 const catalog = search ? bindCatalog(search, () => style, cards) : null;
-if (!catalog) {
-  cards.syncGrid();
-  if (initialStyle && initialStyle === style) linkToStyle();
-}
+if (!catalog && initialStyle && initialStyle === style) linkToStyle();
 bindCollections(catalog);
 
 // Browse all types until the visitor explicitly picks a style on the home page.

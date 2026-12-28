@@ -1,12 +1,14 @@
 ---
-import { getIcon } from '../../index.mjs';
-import { featured as picks, ordered, stylesFor, variants } from '../../lib/catalog.mjs';
+import { featured as picks, ordered, stylesFor } from '../../lib/catalog.mjs';
+import { initialDesigns } from '../../lib/grid.mjs';
+import IconCard from './IconCard.astro';
+import StaticTiles from './StaticTiles.astro';
 
 interface Props {
   featured?: boolean;
 }
 const { featured = false } = Astro.props;
-const items = featured ? picks : ordered;
+const items = featured ? picks : ordered.slice(0, initialDesigns);
 const types = stylesFor(featured ? 'outline' : 'all');
 const heart = ordered.find(({ id }) => id === 'heart')!;
 ---
@@ -19,37 +21,16 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
   </defs>
 </svg>
 
+{!featured && <template id="tile-template"><IconCard /></template>}
 <div id="tiles" data-all-types={!featured ? '' : undefined} class="grid grid-cols-2 gap-2.25">
   {
     items.flatMap(({ id }, position) => types.map((style) => (
       <div class="icon-card" data-pick={featured ? position + 1 : undefined}>
-        <ui-dialog-trigger for="detail" payload={id} class="contents">
-          <button
-            type="button"
-            class="tile"
-            data-id={id}
-            data-variant={style}
-            aria-haspopup="dialog"
-            aria-label={`Preview ${id} (${variants[style]})`}
-          >
-            <span data-icon={id} aria-hidden="true" set:html={getIcon(id, style)} />
-            <span lang="en" class="name">
-              {id}
-              {!featured && <span class="type">{variants[style]}</span>}
-            </span>
-          </button>
-        </ui-dialog-trigger>
-        <ui-toggle>
-          <button type="button" class="card-tool" aria-label={`Favorite ${id}`}>
-            <svg class="size-4" data-icon="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <use href="#favorite-heart" />
-            </svg>
-            <span class="check" aria-hidden="true" />
-          </button>
-        </ui-toggle>
+        <IconCard id={id} variant={style} featured={featured} />
       </div>
     )))
   }
+  {!featured && <StaticTiles />}
 </div>
 
 <style is:global>
@@ -176,6 +157,14 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
   }
   html:not([data-featured]) #tiles[data-all-types] .icon-card {
     contain-intrinsic-block-size: auto 6.875rem;
+  }
+  /* Reserve the same space before the offscreen controls are connected. */
+  #tiles .icon-card[tabindex] {
+    @apply place-items-center rounded-control border border-line bg-surface text-caption text-muted wrap-anywhere;
+    min-height: 6.25rem;
+  }
+  #tiles[data-all-types] .icon-card[tabindex] {
+    min-height: 6.875rem;
   }
   html:not([data-featured]) #tiles .tile > [data-icon] {
     @apply mt-1 @[427px]:mt-[clamp(4px,.9cqw,10px)];

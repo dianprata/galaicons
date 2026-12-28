@@ -46,6 +46,12 @@ import { svgCount } from '../lib/catalog.mjs';
 <style is:global>
   @reference "../styles/global.css";
 
+  /* With scripting enabled the fallback is one large text node. Only expose
+     the children to the grid when the browser parsed them as actual tiles. */
+  #tiles noscript[data-static-tiles]:has(> .tile) {
+    display: contents;
+  }
+
   html:not([data-featured]) {
     --catalog-nav: 0px;
     --catalog-top: 8.125rem;

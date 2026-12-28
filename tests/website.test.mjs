@@ -5,6 +5,7 @@ import { resolve, dirname } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { getIcon, icons, styles } from '../src/index.mjs';
 import { featured, ordered } from '../src/lib/catalog.mjs';
+import { initialDesigns } from '../src/lib/grid.mjs';
 
 for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
   const file = dir + '/index.html';
@@ -12,7 +13,7 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
   const offline = dir.startsWith('offline');
   const root = offline ? (catalog ? '../' : '') : '/';
   const total = (icons.length * styles.length).toLocaleString('en-US');
-  const cards = (catalog ? ordered : featured).flatMap(({ id }) =>
+  const cards = (catalog ? ordered.slice(0, initialDesigns) : featured).flatMap(({ id }) =>
     (catalog ? styles : ['outline']).map((style) => ({ id, style })),
   );
   const source = readFileSync(file, 'utf8');
@@ -141,7 +142,7 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     assert.deepEqual(keys, cards.map(({ id, style }) => style + '/' + id));
     assert.equal(new Set(keys).size, cards.length);
     for (const [, id, style, svg] of tiles) assert.equal(svg, getIcon(id, style));
-    assert.equal(keys.length, catalog ? icons.length * styles.length : featured.length);
+    assert.equal(keys.length, catalog ? initialDesigns * styles.length : featured.length);
     assert.equal((html.match(/data-style="all"/g) || []).length, catalog ? 1 : 0);
     const main = html.match(
       /<ui-segmented-control\b[^>]*id="mainstyles"[^>]*>[\s\S]+?<\/ui-segmented-control>/,

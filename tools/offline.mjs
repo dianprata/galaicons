@@ -64,6 +64,14 @@ async function bundleScript(src, page) {
 }
 
 function portable(html, page) {
+  if (page === 'catalog/index.html') {
+    // file:// may block external SVG references. Inline the sprite once in
+    // noscript, then resolve its uses locally instead of embedding it per tile.
+    const sprite = readFileSync(new URL('catalog/sprite.svg', dist), 'utf8');
+    html = html
+      .replace(/<noscript\b[^>]*\bdata-static-tiles\b[^>]*>/, (tag) => tag + sprite)
+      .replaceAll('href="/catalog/sprite.svg#', 'href="#');
+  }
   const tags = /<script\b([^>]*)>([\s\S]*?)<\/script>|<style\b[^>]*>([\s\S]*?)<\/style>|<[a-z][^>]*>/gi;
   return html.replace(tags, (tag, attrs, js, css) => {
     if (attrs !== undefined) {
