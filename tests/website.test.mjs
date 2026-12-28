@@ -229,7 +229,7 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     assert.match(format[0], /default-value="svg"/);
     assert.deepEqual(
       [...format[1].matchAll(/<ui-segmented-control-item [^>]*value="([^"]+)"/g)].map((m) => m[1]),
-      ['svg', 'jsx', 'vue', 'astro', 'html'],
+      ['svg', 'png', 'jsx', 'vue', 'astro', 'html'],
     );
     assert.equal(count('ui-field'), count('ui-field-label'));
     assert.equal(count('ui-tooltip'), catalog ? 10 : 7);
@@ -247,6 +247,20 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     assert.equal(count('ui-input'), catalog ? 2 : 1);
     for (const tag of ['ui-input-group', 'ui-input-clear']) assert.equal(count(tag), catalog ? 1 : 0, tag);
     assert.equal(/<ui-button[^>]*>\s*<button[^>]*id="reset"/.test(html), catalog);
+  });
+
+  test('PNG uses the individual preview without changing the global size presets in ' + file, () => {
+    const [preview] = html.match(/<ui-dialog id="detail">[\s\S]*?<\/ui-dialog>/);
+    assert.match(preview, /<button\b[^>]*id="downloadPng"[^>]*hidden[^>]*>[\s\S]*?Download PNG\s*<\/button>/);
+    assert.match(preview, /id="pngHint"[^>]*hidden/);
+    assert.match(preview, /id="exportError"[^>]*role="status"/);
+    const options = (id) => {
+      const [, menu] = html.match(new RegExp('<ui-select [^>]*id="' + id + '"[^>]*>([\\s\\S]*?)</ui-select>'));
+      return [...menu.matchAll(/<ui-select-item [^>]*value="(\d+)"/g)].map(([, size]) => Number(size));
+    };
+    const defaults = [16, 20, 24, 32, 48, 64, 96];
+    assert.deepEqual(options('global-size'), defaults);
+    assert.deepEqual(options('size'), [...defaults, 128, 256, 512, 1024]);
   });
 
   test('Global and individual icon controls have separate IDs in ' + file, () => {

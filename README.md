@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.3.0](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
+[v0.4.0](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
@@ -117,12 +117,13 @@ Choose **Light**, **Dark**, or **System** in the header. The theme affects the i
 
 - **Auto** follows the interface color in the grid, preserves `currentColor` in ZIPs, and starts individual previews at `#172B26`.
 - **Reset** in the global panel restores 24 px, Auto, a 1.8 stroke width, and 100% opacity. The current style stays selected.
-- **Reset** inside a preview restores the global settings and the style you opened. The chosen code format stays selected. Opening a different icon starts fresh.
+- **Reset** inside a preview restores the global settings and the style you opened. The chosen format stays selected. Opening a different icon starts fresh.
 
 | To get | Choose |
 | --- | --- |
 | Code for one icon | Pick SVG, JSX, Vue, Astro, or HTML, then **Copy**. Use **Show code** for manual copying if clipboard access is blocked. |
-| One customized file | **Download SVG** in the preview, regardless of the code format. |
+| One customized SVG | **Download SVG** in the preview with any code format selected. |
+| A transparent PNG | Choose **PNG** and set **Size**. A single preview also offers 128, 256, 512, and 1024 px. Use **Copy as PNG** to paste the image into another app or **Download PNG** to save it if clipboard access is blocked. |
 | A set in one or more styles | **Select** → pick icons → **Export ZIP**. Current global settings apply. Mixed selections use one folder per style. |
 | All three styles | **Download all**. Reset global settings first for the original collection. |
 

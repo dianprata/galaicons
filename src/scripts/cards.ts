@@ -5,7 +5,7 @@ import { catalogTypes, variants } from '../lib/catalog.mjs';
 import iconLicense from '../../icons/LICENSE.txt?raw';
 import { createIconZips } from '../lib/selection-zip.mjs';
 import { defaults, sameSettings, type IconSettings } from '../lib/icon-settings.mjs';
-import { action, required } from './dom';
+import { action, downloadBlob, required } from './dom';
 import { library, onLibraryChange, save } from './library-store';
 import { createGrid, type Tile } from './grid';
 import { popMark } from './motion';
@@ -15,15 +15,7 @@ type Style = keyof typeof variants;
 const { catalogZip, variantZip } = createIconZips(iconLicense);
 
 function downloadZip(archive: ArrayBuffer, filename: string) {
-  const file = new Blob([archive], { type: 'application/zip' });
-  const link = document.createElement('a');
-  link.download = filename;
-  link.href = URL.createObjectURL(file);
-  document.body.append(link);
-  link.click();
-  link.remove();
-  // Allow downloads to start before releasing the temporary URL.
-  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  downloadBlob(new Blob([archive], { type: 'application/zip' }), filename);
 }
 
 export function bindDownloadAll(getSettings: () => IconSettings) {

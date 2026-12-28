@@ -6,7 +6,7 @@ import { library, onLibraryChange, save } from './library-store';
 import type { UiCollapsibleElement } from '@ui-sdk/web/collapsible';
 import type { UiDialogElement } from '@ui-sdk/web/dialog';
 import type { UiSegmentedControlElement } from '@ui-sdk/web/segmented-control';
-import { formats, iconCode } from '../lib/icon-code.mjs';
+import { exportFormats, iconCode } from '../lib/icon-code.mjs';
 import { parseStyle } from '../lib/catalog.mjs';
 import {
   luminance,
@@ -15,8 +15,9 @@ import {
   type IconSettings,
 } from '../lib/icon-settings.mjs';
 import { bindIconSettings } from './icon-settings';
-import { required } from './dom';
+import { downloadBlob, required } from './dom';
 import { popMark } from './motion';
+import { copyPng, renderPng } from './png';
 
 type Style = ReturnType<typeof parseStyle>;
 
@@ -35,6 +36,10 @@ export function bindPreview(getSettings: () => IconSettings) {
   const copy = required('#copy', content);
   const copyLabel = required('[data-copy-label]', copy);
   const download = required<HTMLAnchorElement>('#download', content);
+  const pngButton = required<HTMLButtonElement>('#downloadPng', content);
+  const pngHint = required('#pngHint', content);
+  const codeToggle = required('ui-collapsible-trigger button', code);
+  const exportError = required('#exportError', content);
   const favorite = required<UiToggleElement>('#previewFavorite');
   let icon = '';
   let initialStyle: Style = 'outline';
@@ -44,13 +49,17 @@ export function bindPreview(getSettings: () => IconSettings) {
     settings = next;
     render();
   });
-  let selected: keyof typeof formats = 'svg';
+  let selected: keyof typeof exportFormats = 'svg';
+  let artwork = '';
+  // Discard late clipboard feedback after a change or a visit to another icon.
+  let revision = 0;
   let copyTimer: number | undefined;
 
   function clearConfirmation() {
     window.clearTimeout(copyTimer);
     copy.removeAttribute('data-copied');
     toast.dismiss('copy');
+    exportError.textContent = '';
   }
 
   function syncFavorite() {
@@ -66,17 +75,27 @@ export function bindPreview(getSettings: () => IconSettings) {
     if (!icon) return;
     reset.disabled = style === initialStyle && sameSettings(settings, previewSettings(getSettings()));
     controls.setSolid(style === 'solid');
-    const { svg, code: snippet } = iconCode(icon, style, settings, selected);
+    revision++;
+    const png = selected === 'png';
+    const { svg, code: snippet } = iconCode(icon, style, settings, png ? 'svg' : selected);
+    artwork = svg;
     preview.innerHTML = svg;
-    preview.style.setProperty('--icon-scale', String(0.9 * Math.sqrt(settings.size / 96)));
+    const scale = Math.min(0.86, 0.52 * Math.sqrt(settings.size / 24));
+    preview.style.setProperty('--icon-scale', String(scale));
     preview.toggleAttribute('data-light', luminance(settings.color) > 0.35);
-    const label = formats[selected];
-    copyLabel.textContent = `Copy ${label}`;
-    source.setAttribute('aria-label', `${label} code`);
-    textarea.value = snippet;
-    source.scrollTop = 0;
-    download.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    download.download = icon + '-' + style + '.svg';
+    const label = exportFormats[selected];
+    copyLabel.textContent = png ? 'Copy as PNG' : `Copy ${label}`;
+    pngButton.hidden = pngHint.hidden = !png;
+    codeToggle.hidden = download.hidden = png;
+    if (png) {
+      code.open = false;
+    } else {
+      source.setAttribute('aria-label', `${label} code`);
+      textarea.value = snippet;
+      source.scrollTop = 0;
+      download.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      download.download = icon + '-' + style + '.svg';
+    }
     clearConfirmation();
   }
 
@@ -86,8 +105,8 @@ export function bindPreview(getSettings: () => IconSettings) {
   });
   format.addEventListener('valuechange', (event) => {
     const value = event.detail.value;
-    if (!value || !Object.hasOwn(formats, value)) return;
-    selected = value as keyof typeof formats;
+    if (!value || !Object.hasOwn(exportFormats, value)) return;
+    selected = value as keyof typeof exportFormats;
     render();
   });
 
@@ -109,22 +128,21 @@ export function bindPreview(getSettings: () => IconSettings) {
     if (dialog.open && code.open) source.scrollIntoView({ block: 'nearest' });
   });
 
-  async function copyCode() {
+  async function copyCode(start: number) {
     const text = source.value;
-    clearConfirmation();
-    let copied = false;
     try {
       await navigator.clipboard.writeText(text);
-      copied = true;
+      return true;
     } catch {
-      if (source.value !== text || !dialog.open) return;
+      if (start !== revision || !dialog.open) return false;
       const wasOpen = code.open;
       code.open = true;
       // Clipboard access may be unavailable in an offline file. Keep the text selected for manual copying.
       await new Promise(requestAnimationFrame);
-      if (source.value !== text || !dialog.open) return;
+      if (start !== revision || !dialog.open) return false;
       source.focus();
       source.select();
+      let copied = false;
       try {
         copied = document.execCommand('copy');
       } catch {
@@ -134,12 +152,24 @@ export function bindPreview(getSettings: () => IconSettings) {
         code.open = wasOpen;
         copy.focus();
       }
+      return copied;
     }
-    if (source.value !== text || !dialog.open) return;
+  }
+
+  async function copyCurrent() {
+    const start = revision;
+    clearConfirmation();
+    const png = selected === 'png';
+    const copied = png
+      ? await copyPng(artwork, settings.size).then(() => true, () => false)
+      : await copyCode(start);
+    if (start !== revision || !dialog.open) return;
     if (copied) {
       copy.setAttribute('data-copied', '');
       copyTimer = window.setTimeout(() => copy.removeAttribute('data-copied'), 2500);
-      toast.success(`${formats[selected]} copied.`, { id: 'copy', duration: 2500 });
+      toast.success(`${exportFormats[selected]} copied.`, { id: 'copy', duration: 2500 });
+    } else if (png) {
+      showError('Couldn’t copy this image. Use Download PNG instead.');
     } else {
       toast.info('Use your device’s Copy command to copy the selected code.', {
         id: 'copy',
@@ -148,17 +178,39 @@ export function bindPreview(getSettings: () => IconSettings) {
     }
   }
 
+  function showError(message: string) {
+    exportError.textContent = message;
+    exportError.scrollIntoView({ block: 'nearest' });
+  }
+
+  async function downloadPng() {
+    const start = revision;
+    const filename = `${icon}-${style}-${settings.size}px.png`;
+    exportError.textContent = '';
+    try {
+      const file = await renderPng(artwork, settings.size);
+      downloadBlob(file, filename);
+    } catch {
+      if (start === revision && dialog.open) {
+        showError('Couldn’t create the PNG. Try a smaller size or download SVG.');
+      }
+    }
+  }
+
+  required<UiButtonElement>('ui-button:has(> #downloadPng)', content).addEventListener(
+    'action',
+    (event) => event.detail.waitUntil(downloadPng()),
+  );
   required<UiButtonElement>('ui-button:has(> #copy)', content).addEventListener(
     'action',
-    (event) => {
-      event.detail.waitUntil(copyCode());
-    },
+    (event) => event.detail.waitUntil(copyCurrent()),
   );
 
   // Read the current trigger on every open, including consecutive visits to the same icon.
   dialog.addEventListener('openchange', (event) => {
     if (event.target !== dialog) return;
     if (!event.detail.value) {
+      revision++;
       clearConfirmation();
       return;
     }

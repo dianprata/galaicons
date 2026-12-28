@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Choose PNG in the icon preview to download a transparent image or copy it to the clipboard. Sizes range from 16 to 1024 px.
+- The compact preview places the icon beside its settings on larger screens and keeps both export actions together on mobile.
+
 ## 0.3.0 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

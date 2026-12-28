@@ -10,7 +10,8 @@ interface Props {
   prefix?: string;
 }
 const { prefix = '' } = Astro.props;
-const options = sizes.map((size) => ({ value: String(size), label: size + ' px' }));
+const presets = prefix ? sizes : [...sizes, 128, 256, 512, 1024];
+const options = presets.map((size) => ({ value: String(size), label: size + ' px' }));
 ---
 
 <Field label="Size">

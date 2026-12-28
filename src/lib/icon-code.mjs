@@ -1,6 +1,9 @@
 import { getIcon } from '../index.mjs';
 
-export const formats = { svg: 'SVG', jsx: 'JSX', vue: 'Vue', astro: 'Astro', html: 'HTML' };
+const snippets = { jsx: 'JSX', vue: 'Vue', astro: 'Astro', html: 'HTML' };
+export const formats = { svg: 'SVG', ...snippets };
+// PNG is an image output, never a code snippet.
+export const exportFormats = { svg: formats.svg, png: 'PNG', ...snippets };
 
 function indent(text, spaces) {
   return text.replace(/^/gm, ' '.repeat(spaces));

@@ -7,8 +7,9 @@ interface Props {
   title?: string;
   closeLabel: string;
   wide?: boolean;
+  class?: string;
 }
-const { id, titleId, title, closeLabel, wide = false } = Astro.props;
+const { id, titleId, title, closeLabel, wide = false, class: className } = Astro.props;
 ---
 
 <ui-dialog id={id}>
@@ -19,9 +20,10 @@ const { id, titleId, title, closeLabel, wide = false } = Astro.props;
     class:list={[
       'fixed inset-0 m-auto h-fit max-h-[calc(100dvh-2.25rem)] w-[calc(100%-1.625rem)] overflow-y-auto overscroll-contain rounded-panel bg-surface p-4 text-ink shadow-panel backdrop:pointer-events-none backdrop:bg-transparent sm:p-6',
       wide ? 'max-w-guide' : 'max-w-dialog',
+      className,
     ]}
   >
-    <div class="mb-4 flex items-center justify-between gap-3">
+    <div data-dialog-header class="mb-4 flex items-center justify-between gap-3">
       <div class="me-auto flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
         <ui-dialog-title id={titleId} class="font-display text-dialog wrap-anywhere"
           >{title}</ui-dialog-title
