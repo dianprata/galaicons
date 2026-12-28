@@ -1,0 +1,28 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+import notes from '../../CHANGELOG.md?raw';
+import { parseReleases } from '../lib/releases.mjs';
+
+const releases = parseReleases(notes);
+const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<InfoPage page="changelog" description="Follow new icons, design changes and improvements to the gallery across releases.">
+  <ol class="ms-1.5 border-s border-line">
+    {releases.map(({ version, date, counts, html }, index) => (
+      <li class="relative ps-5 pb-10 last:pb-0 sm:ps-8">
+        <span aria-hidden="true" class:list={['absolute top-3 -left-1.75 size-3.5 rounded-full border-2 ring-4 ring-paper', index === 0 ? 'border-accent bg-mint' : 'border-border bg-paper']} />
+        <article id={'v' + version}>
+          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <h2 class="mb-0!">
+              <a class="rounded-md underline-offset-4 hover:underline" href={'#v' + version}>v{version}</a>
+            </h2>
+            <time datetime={date} class="text-sm font-medium">{format.format(new Date(date))}</time>
+          </div>
+          {counts && (index === 0 || counts !== releases[index + 1]?.counts) && <p class="mt-2 text-sm font-semibold text-accent">{counts}</p>}
+          <div class="mt-3" set:html={html} />
+        </article>
+      </li>
+    ))}
+  </ol>
+</InfoPage>

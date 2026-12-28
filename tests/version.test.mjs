@@ -15,11 +15,16 @@ test('The hosted and offline pages identify the same project version', () => {
     const tags = [...html.matchAll(/<meta name="galaicons-version" content="([^"]+)"/g)];
     assert.deepEqual(tags.map((m) => m[1]), [version], file);
     const brand = html.match(/<a\b[^>]*\sid="brand"[^>]*>([\s\S]*?)<\/a>/)?.[1];
-    const label = brand?.match(/<small\b[^>]*\sid="site-version"[^>]*>([^<]+)<\/small>/)?.[1];
+    const badge = html.match(/<a\b[^>]*\sid="site-version"[^>]*>[\s\S]*?<\/a>/)?.[0];
+    const label = badge?.match(/<small\b[^>]*>([^<]+)<\/small>/)?.[1];
     const expected = version.includes('-beta.') ? 'beta' : 'v' + version;
     assert.equal(label?.trim(), expected, file);
-    assert.equal(brand?.replace(/<[^>]+>/g, '').trim(), 'galaicons ' + expected, file);
-    assert.ok(html.includes(`aria-label="galaicons ${expected} home"`), file);
+    assert.equal(brand?.replace(/<[^>]+>/g, '').trim(), 'galaicons', file);
+    assert.ok(html.includes('aria-label="galaicons home"'), file);
+    assert.ok(badge.includes(`aria-label="${expected} changelog"`), file);
+    const href = dir.startsWith('dist') ? '/changelog/'
+      : (dir.endsWith('/catalog') ? '../' : '') + 'changelog/index.html';
+    assert.ok(badge.includes(`href="${href}"`), file);
   }
 });
 

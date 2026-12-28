@@ -21,22 +21,23 @@ function revealSearchResults() {
   window.scrollBy(0, bar.getBoundingClientRect().top - nav);
 }
 
-export function bindGalleryNavigation(search: HTMLInputElement | null, guide: UiDialogElement) {
-  const detail = required<UiDialogElement>('#detail');
-  const collections = required<UiDialogElement>('#collections');
+export function bindGalleryNavigation(search: HTMLInputElement | null) {
+  const dialogs = document.querySelectorAll<UiDialogElement>('ui-dialog');
   const menus = document.querySelectorAll<UiSelectElement>('ui-select');
   const shortcut = searchShortcut(navigator.platform || navigator.userAgent);
-  const guideLink = required<HTMLAnchorElement>('#guideSearch', guide);
+  // The offline build resolves this link to a local file, including on nested pages.
+  const catalogLink = required<HTMLAnchorElement>('#catalogLink');
+  const searchUrl = () => catalogLink.href + '#search';
   if (search) {
     search.setAttribute('aria-keyshortcuts', shortcut.aria);
     required('[data-search-shortcut]').textContent = shortcut.label;
   } else {
-    guideLink.setAttribute('aria-keyshortcuts', shortcut.aria);
+    catalogLink.setAttribute('aria-keyshortcuts', shortcut.aria);
   }
 
   function openSearch() {
     if (!search) {
-      location.assign(guideLink.href);
+      location.assign(searchUrl());
       return;
     }
     search.focus({ preventScroll: true });
@@ -49,7 +50,7 @@ export function bindGalleryNavigation(search: HTMLInputElement | null, guide: Ui
   function followSearchHash() {
     if (location.hash !== '#search' && location.hash !== '#cari') return;
     if (!search) {
-      location.replace(guideLink.href);
+      location.replace(searchUrl());
       return;
     }
     // Let the browser finish its fragment jump and the sticky toolbar settle first.
@@ -61,19 +62,10 @@ export function bindGalleryNavigation(search: HTMLInputElement | null, guide: Ui
   window.addEventListener('hashchange', followSearchHash);
   followSearchHash();
 
-  guideLink.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    guide.addEventListener('openchangecomplete', openSearch, { once: true });
-    guide.open = false;
-  });
-
   document.addEventListener('keydown', (event) => {
     if (event.isComposing || event.defaultPrevented || !shortcut.matches(event)) return;
     if (
-      detail.open ||
-      guide.open ||
-      collections.open ||
+      Array.from(dialogs).some((dialog) => dialog.open) ||
       Array.from(menus).some((menu) => menu.open) ||
       document.querySelector('ui-popover-content:not([hidden])')
     )

@@ -1,0 +1,68 @@
+---
+import Glyph from '../ui/Glyph.astro';
+import mark from '../../assets/mark.svg?raw';
+
+interface Props {
+  title: string;
+  symbol: string;
+  companion: string;
+}
+const { title, symbol, companion } = Astro.props;
+---
+
+<section aria-labelledby="title" class="banner flex items-center justify-between rounded-[1.0625rem] px-4 py-6 min-[391px]:px-5 sm:rounded-panel sm:px-[clamp(26px,3.3vw,48px)] sm:py-7">
+  <div class="min-w-0">
+    <h1 id="title" class="font-display text-[clamp(1.75rem,4.45vw,3.25rem)] leading-[1.08] font-[760] tracking-[-.049em] text-balance wrap-anywhere max-[390px]:text-[min(1.75rem,7.5vw)]">{title}</h1>
+    <div class="mt-2 max-w-[50ch] text-sm leading-normal font-[480] text-pretty text-hero-copy sm:mt-3 sm:text-[clamp(.95rem,1.22vw,1.08rem)]">
+      <slot />
+    </div>
+  </div>
+  <div aria-hidden="true" class="art relative ms-2 w-[28%] shrink-0 sm:w-[36%]">
+    <svg viewBox="0 0 400 160" class="absolute inset-0 size-full" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path stroke-dasharray="3 6" stroke-width="1.7" d="M2 94C48 135 71 61 44 63S73 131 144 78L304 48Q353 57 389 23" />
+      <path d="M75 37l-8-14m-4 23-14-7m280 58 15 1m-12 10 10 6M249 16v12m-6-6h12"/>
+      <g stroke="#102d26">
+        <path fill="#ffcb41" d="M112 9Q115 24 128 25Q115 27 112 42Q110 27 96 25Q110 24 112 9Z"/>
+        <path fill="#20d58c" d="M365 66Q368 84 384 86Q368 88 365 106Q362 88 346 86Q362 84 365 66Z"/>
+      </g>
+    </svg>
+    <span class="sticker absolute top-[31%] left-[16%] w-[21%] -rotate-[14deg] bg-[#ffde71]">
+      <Glyph name={companion} variant="two-tone" class="size-[62%]" />
+    </span>
+    <span class="sticker absolute top-[25%] left-[61%] w-[22%] rotate-[15deg] bg-[#bcacff] [&>svg]:w-[78%]">
+      <Fragment set:html={mark} />
+    </span>
+    <span class="sticker absolute top-[13%] left-[35%] w-[28%] rotate-[5deg] bg-white">
+      <Glyph name={symbol} variant="two-tone" class="size-[63%]" />
+    </span>
+  </div>
+</section>
+
+<style>
+  .art {
+    max-width: 24rem;
+    aspect-ratio: 5 / 2;
+    container-type: inline-size;
+  }
+  .sticker {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: max(1px, .65cqw) solid;
+    border-radius: 20%;
+    box-shadow: .9cqw 1.35cqw currentColor;
+    color: #102d26;
+  }
+  @media (max-width: 639px) {
+    .art { aspect-ratio: 1; }
+    .art > svg, .sticker:first-of-type { display: none; }
+    .sticker:nth-of-type(2) { width: 53%; top: 41%; left: 48%; }
+    .sticker:last-of-type { width: 63%; top: 5%; left: 0; transform: rotate(-16deg); }
+    .sticker { border-width: max(1.5px, 1.5cqw); box-shadow: 1.5cqw 2cqw currentColor; }
+  }
+  @media (max-width: 359px) {
+    .art { width: 22%; }
+    .sticker:nth-of-type(2) { display: none; }
+    .sticker:last-of-type { width: 90%; }
+  }
+</style>

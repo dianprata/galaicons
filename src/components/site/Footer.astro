@@ -1,0 +1,31 @@
+---
+import Container from './Container.astro';
+import mark from '../../assets/mark.svg?raw';
+
+const links = [
+  ['catalog', 'Catalog'],
+  ['guide', 'Guide'],
+  ['license', 'License'],
+  ['changelog', 'Changelog'],
+  ['about', 'About'],
+];
+const current = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<Container as="footer">
+  <nav aria-label="Footer" class="flex flex-wrap items-center justify-between gap-x-5 border-t border-line py-5 sm:py-7">
+    <a href="/" class="inline-flex min-h-10 items-center gap-1 rounded-md font-display text-xl font-extrabold tracking-[-.05em] [&>svg]:size-7" aria-label="galaicons home">
+      <Fragment set:html={mark} />galaicons</a>
+    <div class="flex flex-wrap gap-x-5 sm:gap-x-7">
+      {links.map(([slug, label]) => (
+        <a
+          href={`/${slug}/`}
+          id={slug === 'catalog' ? 'catalogLink' : undefined}
+          data-catalog={slug === 'catalog' ? '' : undefined}
+          aria-current={current === '/' + slug ? 'page' : undefined}
+          class="inline-flex min-h-target items-center rounded-md text-label font-semibold text-muted underline-offset-4 hover:text-ink hover:underline aria-[current=page]:text-accent"
+        >{label}</a>
+      ))}
+    </div>
+  </nav>
+</Container>

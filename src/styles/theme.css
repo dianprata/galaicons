@@ -64,7 +64,6 @@
   --spacing-glyph: calc(1.9375rem * var(--ui-scale));
   --container-page: 87.5rem;
   --container-dialog: calc(28.125rem * var(--ui-scale));
-  --container-guide: calc(30rem * var(--ui-scale));
   --breakpoint-catalog: 53.8125rem;
   --breakpoint-wide: 65.0625rem;
 

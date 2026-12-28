@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/site/PageIntro.astro';
+import Glyph from '../../components/ui/Glyph.astro';
+import { categories, icons, styles } from '../../index.mjs';
+
+export function getStaticPaths() {
+  return Object.entries(categories).map(([slug, [label, symbol]]) => ({
+    params: { slug },
+    props: { label, symbol, items: icons.filter(({ group }) => group === slug) },
+  }));
+}
+
+const { label, symbol, items } = Astro.props;
+const simple = items.filter(({ id }) => !id.includes('-'));
+const samples = (simple.length >= 3 ? simple : items).slice(0, 3);
+const names = new Intl.ListFormat('en').format(samples.map(({ id }) => id.replaceAll('-', ' ')));
+const title = `${label} icons`;
+---
+
+<Layout
+  pageType="CollectionPage"
+  title={title}
+  description={`Browse ${items.length} ${label} designs in Outline, Solid and Two-tone. Customize ${names} icons and download SVG or PNG files.`}
+>
+  <PageIntro title={title} symbol={symbol} companion="layers">
+    <p>{items.length} designs in Outline, Solid and Two-tone.</p>
+  </PageIntro>
+  <nav aria-label="Breadcrumb" class="my-2 flex items-center gap-2 text-sm font-semibold text-muted sm:my-4">
+    <a href="/catalog/" class="inline-flex min-h-target items-center rounded-md text-accent underline-offset-4 hover:underline">Catalog</a>
+    <Glyph name="chevron-right" class="size-4" />
+    <span aria-current="page">{label}</span>
+  </nav>
+  <ul aria-labelledby="title" class="grid grid-cols-2 gap-2 pb-12 min-[34.375rem]:grid-cols-3 sm:gap-gutter catalog:grid-cols-4 wide:grid-cols-5 xl:grid-cols-6">
+    {items.map(({ id }) => (
+      <li class="min-w-0">
+        <a
+          href={`/icons/${id}/`}
+          class="group flex h-full min-h-26 flex-col items-center justify-center gap-3 rounded-control border border-line bg-surface px-2 py-4 text-center text-caption font-medium wrap-anywhere hover:border-tint-border hover:bg-tint hover:text-accent focus-visible:bg-tint sm:min-h-32 sm:text-label"
+        >
+          <span class="flex items-center justify-center gap-2 sm:gap-3">
+            {styles.map((style) => <Glyph name={id} variant={style} class="size-6 min-[391px]:size-7 sm:size-glyph" />)}
+          </span>
+          <span class="text-muted group-hover:text-inherit">{id}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>

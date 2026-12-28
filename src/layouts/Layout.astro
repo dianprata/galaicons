@@ -6,7 +6,7 @@ import { theme } from '../lib/theme';
 import Toast from '../components/ui/Toast.astro';
 import Container from '../components/site/Container.astro';
 import Header from '../components/site/Header.astro';
-import Guide from '../components/site/Guide.astro';
+import Footer from '../components/site/Footer.astro';
 import IconPreview from '../components/catalog/IconPreview.astro';
 import CollectionsDialog from '../components/catalog/CollectionsDialog.astro';
 interface Props {
@@ -14,22 +14,23 @@ interface Props {
   description: string;
   catalog?: boolean;
   iconId?: string;
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage';
 }
-const { title, description, catalog = false, iconId } = Astro.props;
-const pageTitle = iconId ? title + ' · galaicons' : 'galaicons · ' + title;
-const path = iconId ? `/icons/${iconId}/` : catalog ? '/catalog/' : '/';
+const { title, description, catalog = false, iconId, pageType } = Astro.props;
+const pageTitle = iconId || pageType ? title + ' · galaicons' : 'galaicons · ' + title;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(path, Astro.site).href;
 const image = new URL('/galaicons.png', canonical).href;
 const imageAlt = 'The galaicons mascot beside a heart in Outline, Solid, and Two-tone styles.';
 const website = {
   '@context': 'https://schema.org',
-  '@type': iconId ? 'WebPage' : catalog ? 'CollectionPage' : 'WebSite',
-  name: iconId || catalog ? pageTitle : 'galaicons',
+  '@type': pageType ?? (iconId ? 'WebPage' : catalog ? 'CollectionPage' : 'WebSite'),
+  name: path === '/' ? 'galaicons' : pageTitle,
   url: canonical,
   inLanguage: 'en',
   description,
   image,
-  mainEntity: iconId ? {
+  mainEntity: pageType ? undefined : iconId ? {
     '@type': 'ImageObject',
     name: title,
     identifier: iconId,
@@ -50,7 +51,7 @@ const website = {
 ---
 
 <!doctype html>
-<html lang="en" data-color-scheme={theme.defaultValue} data-featured={catalog || iconId ? undefined : ''}>
+<html lang="en" data-color-scheme={theme.defaultValue} data-featured={path === '/' ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="galaicons-version" content={version} />
@@ -99,9 +100,9 @@ const website = {
     >
     <Header version={version} />
     <Container as="main" id="main"><slot /></Container>
-    <Guide catalog={catalog} />
-    <IconPreview showDetails={!iconId} />
-    <CollectionsDialog />
+    <Footer />
+    {!pageType && <IconPreview showDetails={!iconId} />}
+    {!pageType && <CollectionsDialog />}
     <Toast />
   </body>
 </html>

@@ -7,6 +7,8 @@ import { getIcon, icons, styles } from '../src/index.mjs';
 import { featured, ordered } from '../src/lib/catalog.mjs';
 import { initialDesigns } from '../src/lib/grid.mjs';
 
+const repository = 'https://github.com/dianprata/galaicons';
+
 for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
   const file = dir + '/index.html';
   const catalog = dir.endsWith('/catalog');
@@ -19,11 +21,16 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
   const source = readFileSync(file, 'utf8');
   const html = source.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
 
-  test('The guide links to the original icon and code licenses in ' + file, () => {
-    for (const [link, original] of [['icons/LICENSE.txt', 'icons/LICENSE.txt'], ['LICENSE.txt', 'LICENSE']]) {
-      assert.ok(html.includes(`href="${root}${link}"`), link);
-      assert.deepEqual(readFileSync(resolve(offline ? 'offline' : 'dist', link)), readFileSync(original));
-    }
+  test('Main navigation opens the galaicons repository in a separate tab in ' + file, () => {
+    const [nav] = html.match(/<nav\b[^>]*aria-label="Main navigation"[^>]*>[\s\S]*?<\/nav>/);
+    const links = [...nav.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)]
+      .filter(([, href]) => href === repository);
+    assert.equal(links.length, 1);
+    const [[link]] = links;
+    assert.match(link, /aria-label="GitHub[^"]*galaicons[^"]*"/);
+    assert.match(link, /target="_blank"/);
+    assert.match(link, /rel="[^"]*\bnoopener\b/);
+    assert.match(link, /<svg\b[^>]*aria-hidden="true"/);
   });
 
   test('Home and catalog navigation in ' + file, () => {
@@ -42,7 +49,9 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     assert.equal(href('id="brand"'), root + (offline ? 'index.html' : ''));
     assert.equal(href('id="all"'), root + 'galaicons-svg.zip');
     const library = offline ? 'catalog/index.html' : '/catalog/';
-    assert.equal(href('id="guideSearch"'), catalog ? '#search' : library + '#search');
+    assert.equal(href('id="how"'), root + 'guide/' + (offline ? 'index.html' : ''));
+    assert.equal(href('id="catalogLink"'), offline && catalog ? 'index.html' : library);
+    assert.ok(!ids.includes('guide'));
     if (catalog) {
       assert.doesNotMatch(html, /Browse icons|View all [\d,]+ icons/);
     } else {
@@ -123,8 +132,6 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     assert.ok(html.includes('aria-label="Main navigation"'));
     assert.ok(html.includes('aria-label="Close preview"'));
     assert.ok(html.includes('aria-label="SVG code"'));
-    assert.ok(html.includes('English or Indonesian'));
-    assert.ok(html.includes('lang="id">rumah</span>'));
     assert.equal(html.includes('placeholder="Search in English or Indonesian"'), catalog);
     assert.equal(html.includes('No icons found'), catalog);
     assert.ok(
@@ -161,8 +168,8 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     assert.match(html, /id="detail"/);
     assert.match(html, /id="copy"/);
     assert.equal((html.match(/<ui-segmented-control\s/g) || []).length, 3);
-    assert.equal((html.match(/<ui-dialog\s/g) || []).length, 3);
-    assert.equal((html.match(/<ui-dialog\s[^>]*>\s*<ui-dialog-backdrop\s[^>]*\bhidden\b/g) || []).length, 3);
+    assert.equal((html.match(/<ui-dialog\s/g) || []).length, 2);
+    assert.equal((html.match(/<ui-dialog\s[^>]*>\s*<ui-dialog-backdrop\s[^>]*\bhidden\b/g) || []).length, 2);
     assert.match(html, /<ui-collapsible\s/);
     assert.equal(/<ui-radio-group\s/.test(html), catalog);
   });
@@ -359,7 +366,10 @@ function checkOfflinePage(page) {
   assert.doesNotMatch(html, /\bimport\s*\(|\bfrom\s*["'`][./]/);
   assert.match(html, /data:font\/woff2;base64,/);
   const links = [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1]);
+  // Only the repository link leaves the offline gallery. All other files must be local.
+  assert.equal(links.filter((href) => href === repository).length, 1);
   for (const href of links.filter((x) => !x.startsWith('#'))) {
+    if (href === repository) continue;
     assert.doesNotMatch(href, /^(\/|\w+:)/);
     assert.ok(statSync(resolve(dirname(page), href.split(/[?#]/)[0])).isFile());
   }

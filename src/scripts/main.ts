@@ -14,7 +14,6 @@ import '@ui-sdk/web/collapsible';
 import '@ui-sdk/web/toggle';
 import '@ui-sdk/web/preferences';
 import { toast, type UiToastRegionElement } from '@ui-sdk/web/toast';
-import type { UiDialogElement } from '@ui-sdk/web/dialog';
 import type { UiSegmentedControlElement } from '@ui-sdk/web/segmented-control';
 import { catalogTypes, ordered, parseCatalogType, parseStyle } from '../lib/catalog.mjs';
 import { bindCatalog, bindGalleryNavigation } from './catalog';
@@ -32,14 +31,17 @@ import { bindDialogBackdrop } from './dialog';
 bindMotion();
 bindTheme();
 for (const dialog of document.querySelectorAll('ui-dialog')) bindDialogBackdrop(dialog);
-const guide = required<UiDialogElement>('#guide');
 
 const search = document.querySelector<HTMLInputElement>('#search');
 required<UiToastRegionElement>('ui-toast-region').toaster = toast;
-const getSettings = document.querySelector('[data-icon-page]') ? bindIconPage() : bindGallery();
-bindDownloadAll(getSettings);
-bindPreview(getSettings);
-bindGalleryNavigation(search, guide);
+if (document.querySelector('#detail')) {
+  const getSettings = document.querySelector('[data-icon-page]') ? bindIconPage() : bindGallery();
+  bindDownloadAll(getSettings);
+  bindPreview(getSettings);
+} else {
+  bindDownloadAll(savedSettings);
+}
+bindGalleryNavigation(search);
 bindIndicators();
 
 function bindIconPage() {

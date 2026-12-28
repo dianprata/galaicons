@@ -1,0 +1,58 @@
+---
+import Layout from './Layout.astro';
+import PageIntro from '../components/site/PageIntro.astro';
+import Glyph from '../components/ui/Glyph.astro';
+
+const pages = {
+  guide: ['Guide', 'book-open', 'search'],
+  license: ['License', 'shield-check', 'file-text'],
+  changelog: ['Changelog', 'megaphone', 'clock'],
+  about: ['About', 'heart', 'pen-tool'],
+};
+interface Props {
+  page: keyof typeof pages;
+  description: string;
+}
+const { page, description } = Astro.props;
+const [label, symbol, companion] = pages[page];
+const title = page === 'about' ? 'About galaicons' : label;
+---
+
+<Layout title={title} description={description} pageType={page === 'about' ? 'AboutPage' : 'WebPage'}>
+  <PageIntro title={title} symbol={symbol} companion={companion}>
+    <p>{description}</p>
+  </PageIntro>
+  <div class="mx-auto grid max-w-[64rem] items-start gap-6 pt-4 pb-12 sm:pt-7 sm:pb-16 catalog:grid-cols-[12rem_minmax(0,1fr)] catalog:gap-14 catalog:pt-12 wide:gap-20">
+    <nav aria-label="Resources" class="grid grid-cols-4 gap-1 border-b border-line pb-3 catalog:sticky catalog:top-6 catalog:grid-cols-1 catalog:border-b-0 catalog:pb-0">
+      {Object.entries(pages).map(([key, [name, icon]]) => (
+        <a
+          href={`/${key}/`}
+          aria-current={key === page ? 'page' : undefined}
+          class="flex min-h-target flex-col items-center justify-center gap-1 rounded-button py-2 text-[.78rem] font-semibold text-muted hover:bg-quiet hover:text-ink aria-[current=page]:bg-selected aria-[current=page]:text-accent min-[391px]:text-sm sm:flex-row sm:gap-2 sm:text-base catalog:justify-start catalog:gap-3 catalog:px-4 catalog:py-3"
+        >
+          <Glyph name={icon} variant={key === page ? 'two-tone' : 'outline'} />
+          {name}
+        </a>
+      ))}
+    </nav>
+    <div class="reading mx-auto w-full min-w-0 max-w-[44rem] text-[1rem] leading-[1.65] text-pretty text-muted sm:text-[1.0625rem]">
+      <slot />
+    </div>
+  </div>
+</Layout>
+
+<style>
+  @reference "../styles/global.css";
+
+  .reading > :global(section + section) { @apply mt-8 border-t border-line pt-8; }
+  .reading :global(h2) { @apply mb-3 font-display text-dialog text-ink sm:text-[1.875rem]; }
+  .reading :global(h3) { @apply mt-5 mb-1 text-lg font-bold text-ink; }
+  .reading :global(p + p) { @apply mt-3; }
+  .reading :global(b), .reading :global(strong) { @apply font-semibold text-ink; }
+  .reading :global(p a), .reading :global(li a) {
+    @apply rounded-sm font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .reading :global(ul) { @apply list-disc space-y-2 ps-5 marker:text-accent; }
+  .reading :global(code) { @apply rounded-md bg-quiet px-1 py-0.5 text-[.87em] wrap-anywhere text-ink; }
+  .reading :global(kbd) { @apply px-2 whitespace-nowrap; }
+</style>

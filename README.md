@@ -1,14 +1,16 @@
 # galaicons
 
-[v0.4.0](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
+[v0.5.0](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
-Every icon comes in **Outline**, **Solid**, and **Two-tone**. Find one by name in English or Indonesian, customize it in the browser, and copy the code or download the SVG.
+Find an icon in English or Indonesian and compare **Outline**, **Solid**, and **Two-tone**. Customize it in the browser, copy or download an SVG or transparent PNG, or copy code for React, Vue, Astro, or HTML.
+
+[Browse icons](https://galaicons.dev/catalog/) · [Guide](https://galaicons.dev/guide/) · [Changelog](https://galaicons.dev/changelog/) · [License](https://galaicons.dev/license/) · [About](https://galaicons.dev/about/)
 
 [Quick start](#quick-start) · [Use an icon](#use-an-icon) · [Gallery](#gallery) · [Versioning](#versioning) · [Add icons](#add-icons) · [Licenses](#licenses)
 
-You can use the icons in commercial products. You cannot sell them as an icon pack.
+You can use the icons in personal and commercial products without visible credit. The [icon license](icons/LICENSE.txt) prohibits selling them as an icon pack.
 
 ## Quick start
 
@@ -19,7 +21,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL Astro prints. The home page is at `/` and the full icon catalog is at `/catalog/`. Use `/catalog/#search` to focus the search field.
+Open the URL Astro prints. The home page at `/` features 16 designs. Go to `/catalog/` for the full collection or `/catalog/#search` to focus the search field.
 
 **Have the SVG files already?** Pick a file from [outline](icons/outline/), [solid](icons/solid/), or [two-tone](icons/two-tone/). You can use it directly without running Astro.
 
@@ -43,7 +45,7 @@ npm run preview
 ### Build outputs
 
 - **Static site** · Serve the contents of `dist/` at the domain root. The host only needs to serve files.
-- **Offline gallery** · Open `offline/index.html` or `offline/catalog/index.html` directly in a browser. Keep the entire `offline/` folder together for navigation, downloads, and license files.
+- **Offline gallery** · Open `offline/index.html` or `offline/catalog/index.html` directly in a browser. Keep the entire `offline/` folder together so the icon, category, and reference pages, downloads, and licenses work without a server.
 - **SVG archive** · `galaicons-svg.zip` contains the SVG files grouped by style and the icon license. The gallery is distributed separately.
 
 ### Production deployment
@@ -95,23 +97,31 @@ Unknown IDs, unsupported styles, and out-of-range option values throw a `RangeEr
 
 ## Gallery
 
-### Find an icon
+### Browse by category or design
 
 The catalog opens in **All types** with 3,000 SVGs. Each of the 1,000 designs appears in Outline, Solid, and Two-tone, side by side. Choose a single style to show one result per design. If you choose a style on the home page, **Browse icons** and **View all** open the catalog in that style.
 
-**All icons** groups icons by category and places each base icon before its variants. For example, **Photography** starts with `camera`, `camera-plus`, `camera-flash`, and `camera-timer`.
+Open **33 categories** in the [catalog](https://galaicons.dev/catalog/) banner to visit a category page. For example, [Photography](https://galaicons.dev/categories/photography/) groups `camera`, `camera-plus`, `camera-flash`, and `camera-timer` together. Choose a design to see its three styles and related icons.
 
-Select a category to narrow the results. Search covers all categories, even from Favorites or a collection. Clear the search to return to your previous view. Search ranks exact names and their variants first. Try `home` or `rumah`, `coffee` or `kopi`, or mix languages with `pengguna invite` to find `user-plus`. Your chosen style stays active.
+From the catalog grid, open a preview and choose **View details**. The [icon page](https://galaicons.dev/icons/camera/) opens in a new tab so your search and preview settings stay in place. **Copy link** shares the public URL of the design, even from the offline gallery. Choose a style on the detail page to customize it.
+
+### Smart Search
+
+Search ranks exact names and their variants first. It recognizes English and Indonesian synonyms, mixed queries, and common typos. Try `rumah` for `home`, `pengguna invite` for `user-plus`, or `camra` for `camera`.
+
+Search covers every category, even from Favorites or a collection. Your style stays active. Clear the query to return to the previous filter. Cards load as you scroll, and **Select all** includes every matching result.
 
 | Shortcut | Action |
 | --- | --- |
-| `⌘ K` on macOS or `Ctrl K` on Windows | Focus catalog search from either page and select any existing query. |
+| `⌘ K` on macOS or `Ctrl K` on Windows | Focus catalog search from any page and select any existing query. |
 | `Enter` in search | Open the first result or toggle it in selection mode. |
 | `Esc` | Close the active preview or exit selection mode. |
 
 Choose **Light**, **Dark**, or **System** in the header. The theme affects the interface. Exported files keep the chosen icon colors. Motion follows the device's reduced-motion setting. Search, keyboard navigation, and slider changes take effect immediately.
 
 ### Customize and export
+
+Open **Guide** in the header for export instructions and examples for React, Vue, and Astro.
 
 **Customize** sets defaults for the grid, favorites, collections, new previews, and ZIP exports. The size presets are 16, 20, 24, 32, 48, 64, and 96 px. The grid scales previews to fit. Exports use the selected size.
 
@@ -121,9 +131,9 @@ Choose **Light**, **Dark**, or **System** in the header. The theme affects the i
 
 | To get | Choose |
 | --- | --- |
-| Code for one icon | Pick SVG, JSX, Vue, Astro, or HTML, then **Copy**. Use **Show code** for manual copying if clipboard access is blocked. |
+| Code for one icon | Pick SVG, JSX (React), Vue, Astro, or HTML, then use the matching copy button. Use **Show code** for manual copying if clipboard access is blocked. |
 | One customized SVG | **Download SVG** in the preview with any code format selected. |
-| A transparent PNG | Choose **PNG** and set **Size**. A single preview also offers 128, 256, 512, and 1024 px. Use **Copy as PNG** to paste the image into another app or **Download PNG** to save it if clipboard access is blocked. |
+| A transparent PNG | Choose **PNG** and select a size from 16 to 1024 px. Use **Copy as PNG** to paste the image into another app or **Download PNG** to save it. |
 | A set in one or more styles | **Select** → pick icons → **Export ZIP**. Current global settings apply. Mixed selections use one folder per style. |
 | All three styles | **Download all**. Reset global settings first for the original collection. |
 
@@ -159,7 +169,7 @@ For a specific release, run one command below **before** committing. Stage `pack
 
 The version commands update the same four files without creating commits or tags.
 
-The next build embeds the version in the `galaicons-version` meta tag on every hosted and offline page. You can check it in the page source without opening the project files.
+The next build embeds the version in the `galaicons-version` meta tag on every hosted and offline page. Click the version badge in the header to see the changelog. It reads dated releases from [CHANGELOG.md](CHANGELOG.md) and omits **Unreleased** notes.
 
 ## Add icons
 
@@ -170,7 +180,7 @@ The next build embeds the version in the `galaicons-version` meta tag on every h
 
 ## Project map
 
-Astro renders the home page and catalog as static HTML. Tailwind CSS 4 supplies the design tokens and utilities. UI SDK Web Components from Vercel Labs handle interactive controls without a React runtime.
+Astro generates static HTML for the home page, catalog, every category and icon, and the four reference pages. Tailwind CSS 4 supplies the design tokens and utilities. UI SDK Web Components from Vercel Labs handle interactive controls without a React runtime.
 
 | Path | Responsibility |
 | --- | --- |
@@ -178,8 +188,9 @@ Astro renders the home page and catalog as static HTML. Tailwind CSS 4 supplies 
 | [src/components/](src/components/) | UI components, site sections, and catalog controls |
 | [src/styles/](src/styles/) | Tokens in `theme.css`, base styles in `global.css`, shared controls in `components.css`, and transitions in `motion.css`, `overlays.css`, and `indicators.css` |
 | [src/assets/](src/assets/) | Logo and illustrations |
-| [src/lib/](src/lib/) | Search, favorites, collections, settings, code generation, and ZIP exports |
-| [src/scripts/](src/scripts/) | UI SDK registration, keyboard input, previews, and browser interactions |
+| [site-pages.mjs](src/lib/site-pages.mjs) | Shared page list for the sitemap and offline build |
+| [src/lib/](src/lib/) | Search, related icons, favorites, collections, settings, release notes, code generation, and ZIP exports |
+| [src/scripts/](src/scripts/) | UI SDK registration, keyboard input, preview controls, PNG rendering, and clipboard actions |
 | [tools/](tools/) | SVG generation, archive creation, offline bundling, and version updates |
 
 Primary buttons use `bg-action`, `hover:bg-action-hover`, and `text-paper`. Change the shared tokens in `theme.css` for site-wide changes or `.action-primary` in `components.css` for buttons alone.

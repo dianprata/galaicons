@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Open the Guide from the header and the Changelog from the version badge. Find the License and About pages in the footer.
+- Browse all 33 categories from the catalog banner. Each category links to its icons in the online and offline galleries.
+- Open the galaicons repository from the GitHub link in the header.
+
 ## 0.4.0 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

@@ -22,6 +22,10 @@ test('All detail pages show the correct artwork and open the matching style for 
   for (const id of names) {
     const hosted = read(`dist/icons/${id}/index.html`);
     const offline = read(`offline/icons/${id}/index.html`);
+    for (const page of [hosted, offline]) {
+      const nav = page.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
+      assert.ok(nav?.includes('href="https://github.com/dianprata/galaicons"'), id);
+    }
     const ids = [...hosted.matchAll(/\sid="([^"]+)"/g)].map(([, value]) => value);
     assert.equal(new Set(ids).size, ids.length, id);
     assert.ok(ids.includes('copyLink') && ids.includes('iconUrl'), id);

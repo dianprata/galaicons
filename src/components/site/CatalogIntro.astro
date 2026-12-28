@@ -1,45 +1,80 @@
 ---
 import art from '../../assets/catalog.svg?raw';
-import { icons, styles } from '../../index.mjs';
+import Glyph from '../ui/Glyph.astro';
+import { categories, icons, styles } from '../../index.mjs';
 import { svgCount } from '../../lib/catalog.mjs';
+const directory = Object.entries(categories);
 ---
 
 <section
   aria-labelledby="title"
-  class="intro banner flex min-h-37.5 items-center justify-between rounded-[1.0625rem]
-         min-[641px]:min-h-[calc(clamp(160px,14.5vw,196px)*var(--ui-scale))] min-[641px]:rounded-panel"
+  class="intro banner flex items-center rounded-[1.0625rem] min-[641px]:rounded-panel"
 >
-  <div
-    class="relative w-[59%] min-w-0 py-5.25 ps-3.25 min-[391px]:ps-4.75
-           min-[641px]:w-auto min-[641px]:py-7.5 min-[641px]:ps-[clamp(26px,3.3vw,48px)]"
-  >
-    <h1
-      id="title"
-      class="font-display text-[clamp(1.6rem,6.94vw,2.325rem)] leading-[1.08] font-[760] tracking-[-.049em] text-balance text-ink
-             min-[641px]:text-[clamp(2.375rem,4.18vw,3.25rem)] wide:text-[clamp(2.625rem,3.85vw,3.25rem)]"
-    >
-      Icon catalog
-    </h1>
-    <p
-      class="mt-2 max-w-[21ch] text-sm leading-normal font-[480] text-pretty text-hero-copy min-[391px]:text-[.875rem]
-             min-[641px]:mt-2.75 min-[641px]:max-w-[36ch] min-[641px]:text-[clamp(.95rem,1.22vw,1.08rem)] min-[1041px]:max-w-none"
-    >
-      {svgCount} SVG icons. <span class="max-[641px]:block">{icons.length.toLocaleString('en-US')} designs in {styles.length} styles.</span>
-    </p>
+  <div class="w-full min-w-0 px-3.25 pt-5 pb-2.5 min-[391px]:px-4.75 min-[641px]:px-[clamp(26px,3.3vw,48px)] min-[641px]:pt-7 min-[641px]:pb-4">
+    <div class="copy">
+      <h1
+        id="title"
+        class="font-display text-[clamp(1.6rem,6.94vw,2.325rem)] leading-[1.08] font-[760] tracking-[-.049em] text-balance text-ink
+               min-[641px]:text-[clamp(2.375rem,4.18vw,3.25rem)] wide:text-[clamp(2.625rem,3.85vw,3.25rem)]"
+      >
+        Icon catalog
+      </h1>
+      <p
+        class="mt-2 max-w-[21ch] text-sm leading-normal font-[480] text-pretty text-hero-copy min-[391px]:text-[.875rem]
+               min-[641px]:mt-2.75 min-[641px]:max-w-[36ch] min-[641px]:text-[clamp(.95rem,1.22vw,1.08rem)] min-[1041px]:max-w-none"
+      >
+        {svgCount} SVG icons. <span class="max-[641px]:block">{icons.length.toLocaleString('en-US')} designs in {styles.length} styles.</span>
+      </p>
+    </div>
+    <details class="group">
+      <summary class="mt-1 flex min-h-target w-fit cursor-pointer list-none items-center gap-1 rounded-md text-sm font-bold text-accent underline-offset-4 hover:underline min-[641px]:text-base [&::-webkit-details-marker]:hidden">
+        {directory.length} categories
+        <Glyph name="chevron-down" class="size-4 group-open:rotate-180" />
+      </summary>
+      <nav
+        aria-label="Icon categories"
+        class="relative my-2 grid grid-cols-2 gap-1 rounded-control bg-surface p-2 min-[37.5rem]:grid-cols-3 sm:p-4 catalog:grid-cols-4 min-[72rem]:grid-cols-5"
+      >
+        {directory.map(([slug, [name, symbol]]) => (
+          <a
+            href={`/categories/${slug}/`}
+            class="flex min-h-target items-center gap-1.5 rounded-button px-1 text-sm font-semibold wrap-anywhere hover:bg-selected hover:text-accent sm:gap-2.5 sm:px-3 sm:text-base"
+          >
+            <Glyph name={symbol} class="size-4.5 text-accent max-[359px]:hidden sm:size-5" />{name}
+          </a>
+        ))}
+      </nav>
+    </details>
   </div>
   <Fragment set:html={art} />
 </section>
 
 <style>
+  .intro {
+    --height: calc(clamp(170px,14.5vw,196px)*var(--ui-scale));
+    min-height: var(--height);
+  }
+  .copy { max-width: 55%; }
+  .intro :is(summary, a) { scroll-margin-top: calc(var(--catalog-nav) + .75rem); }
   .intro > :global(svg) {
-    flex-shrink: 0;
+    position: absolute;
+    pointer-events: none;
+    top: calc(var(--height) / 2);
+    transform: translateY(-50%);
+    right: 3%;
     width: min(41%, calc(495px * var(--ui-scale)));
-    margin-inline-end: 3%;
+    max-height: var(--height);
+    z-index: -1;
   }
   @media (max-width: 640px) {
+    .intro { --height: calc(157px * var(--ui-scale)); }
+    .copy { max-width: 61%; }
     .intro > :global(svg) {
       width: 49%;
-      margin-inline: -9% -1%;
+      right: -1%;
     }
+  }
+  @media (max-width: 359px) {
+    .intro > :global(svg) { width: 45%; right: -2%; }
   }
 </style>

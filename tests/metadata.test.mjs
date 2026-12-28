@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { icons, styles } from '../src/index.mjs';
+import { categories, icons, styles } from '../src/index.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
 const home = 'https://galaicons.dev/';
 const pages = [
   ['index.html', home],
   ['catalog/index.html', home + 'catalog/'],
+];
+const sections = [
+  'guide/', 'license/', 'changelog/', 'about/',
+  ...Object.keys(categories).map((key) => `categories/${key}/`),
 ];
 
 function pngSize(path) {
@@ -16,12 +20,15 @@ function pngSize(path) {
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 }
 
-test('The sitemap lists home, the English catalog and every icon exactly once', () => {
+test('The sitemap lists the galleries, information pages, categories and icons exactly once', () => {
   const locations = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)];
-  assert.deepEqual(
-    locations.map((m) => m[1]),
-    [...pages.map(([, url]) => url), ...icons.map(({ id }) => `${home}icons/${id}/`)],
-  );
+  const expected = new Set([
+    ...pages.map(([, url]) => url),
+    ...sections.map((path) => home + path),
+    ...icons.map(({ id }) => `${home}icons/${id}/`),
+  ]);
+  assert.equal(locations.length, expected.size);
+  assert.deepEqual(new Set(locations.map((m) => m[1])), expected);
   const robots = read('dist/robots.txt');
   assert.match(robots, /^User-agent: \*\s+Allow: \/$/m);
   assert.ok(robots.includes('Sitemap: ' + home + 'sitemap.xml'));
@@ -38,6 +45,25 @@ function structuredData(head) {
     head.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1],
   );
 }
+
+test('Information and category pages keep distinct titles, descriptions and public URLs offline', () => {
+  for (const root of ['dist', 'offline']) {
+    const titles = new Set();
+    const descriptions = new Set();
+    for (const path of sections) {
+      const file = `${root}/${path}index.html`;
+      const head = read(file).split('</head>', 1)[0];
+      checkCanonical(head, home + path);
+      assert.equal(structuredData(head).url, home + path, file);
+      const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
+      const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1];
+      assert.ok(title?.trim() && description?.trim(), file);
+      assert.ok(!titles.has(title) && !descriptions.has(description), file);
+      titles.add(title);
+      descriptions.add(description);
+    }
+  }
+});
 
 test('Each hosted and offline icon has distinct metadata and identifies the licensed artwork', () => {
   for (const root of ['dist', 'offline']) {
