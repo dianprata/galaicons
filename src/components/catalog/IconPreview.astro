@@ -1,20 +1,14 @@
 ---
 import Button from '../ui/Button.astro';
-import ButtonLink from '../ui/ButtonLink.astro';
+import IconActions from './IconActions.astro';
 import Collapsible from '../ui/Collapsible.astro';
 import IconSettings from './IconSettings.astro';
 import Glyph from '../ui/Glyph.astro';
-import IconButton from '../ui/IconButton.astro';
-import Tooltip from '../ui/Tooltip.astro';
+import SaveIcon from './SaveIcon.astro';
 import Modal from '../ui/Modal.astro';
 import { exportFormats } from '../../lib/icon-code.mjs';
 import StyleSwitch from '../ui/StyleSwitch.astro';
 import Textarea from '../ui/Textarea.astro';
-
-interface Props {
-  showDetails: boolean;
-}
-const { showDetails } = Astro.props;
 ---
 
 <Modal
@@ -24,18 +18,16 @@ const { showDetails } = Astro.props;
   class="@container/preview sm:max-w-[39rem] [@media(max-height:32rem)]:py-3 dark:[&_ui-segmented-control]:bg-paper"
 >
   <Fragment slot="titleLink">
-    {showDetails && (
-      <a
-        id="viewDetails"
-        data-icon-base="/icons/"
-        target="_blank"
-        rel="noopener"
-        aria-label="View details (opens in a new tab)"
-        class="inline-flex min-h-9 items-center gap-0.5 rounded-md text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-offset-1"
-      >
-        View details<Glyph name="arrow-up-right" class="size-4" />
-      </a>
-    )}
+    <a
+      id="viewDetails"
+      data-icon-base="/icons/"
+      target="_blank"
+      rel="noopener"
+      aria-label="View details (opens in a new tab)"
+      class="inline-flex min-h-9 items-center gap-0.5 rounded-md text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-offset-1"
+    >
+      View details<Glyph name="arrow-up-right" class="size-4" />
+    </a>
   </Fragment>
   <Button
     slot="actions"
@@ -55,24 +47,7 @@ const { showDetails } = Astro.props;
       >
       </div>
       <div class="absolute inset-x-2 top-2 flex justify-between">
-        <Tooltip text="Favorite">
-          <ui-toggle id="previewFavorite">
-            <IconButton
-              label="Favorite"
-              icon="heart"
-              class="bg-paper text-muted shadow-choice hover:text-accent aria-pressed:text-brand aria-pressed:[&_path]:fill-current"
-            />
-          </ui-toggle>
-        </Tooltip>
-        <Tooltip text="Save to collection">
-          <ui-dialog-trigger for="collections" payload="icon">
-            <IconButton
-              label="Save to collection"
-              icon="folder-plus"
-              class="bg-paper text-muted shadow-choice hover:text-accent"
-            />
-          </ui-dialog-trigger>
-        </Tooltip>
+        <SaveIcon />
       </div>
     </div>
     <div class="min-w-0">
@@ -107,8 +82,10 @@ const { showDetails } = Astro.props;
         ))
       }
     </ui-segmented-control>
+    <p id="manualCopy" role="status" class="mt-2 text-sm text-muted empty:hidden"></p>
     <Textarea
       id="source"
+      aria-describedby="manualCopy"
       rows={4}
       class="mt-2.5 scroll-mb-24"
       aria-label="SVG code"
@@ -116,38 +93,9 @@ const { showDetails } = Astro.props;
       readonly
     />
   </Collapsible>
-  <div
-    class="actions mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3 [&_.action]:min-h-12 [&_.action]:w-full
-           [&_.action]:px-1 @max-[21rem]/preview:[&_.action]:text-sm @max-[21rem]/preview:[&_.action]:gap-1
-           @max-[21rem]/preview:[&_[data-icon]]:size-4 @min-[21rem]/preview:[&_.action]:text-label"
-  >
-    <Button id="copy" pendingLabel="Copying">
-      <span class="copy-mark grid">
-        <Glyph name="copy" class="col-start-1 row-start-1 size-5" />
-        <Glyph name="check" class="col-start-1 row-start-1 size-5" />
-      </span>
-      <span data-copy-label>Copy SVG</span>
-    </Button>
-    <ButtonLink variant="secondary" id="download" download
-      ><Glyph name="download" />Download SVG</ButtonLink
-    >
-    <Button variant="secondary" id="downloadPng" pendingLabel="Preparing PNG" hidden>
-      <Glyph name="download" />Download PNG
-    </Button>
-  </div>
-  <p id="exportError" role="status" class="mt-2 text-sm font-medium text-danger empty:mt-0"></p>
+  <IconActions />
 </Modal>
 <style>
-  #copy:not([data-copied]) .copy-mark :global([data-icon="check"]),
-  #copy[data-copied] .copy-mark :global([data-icon="copy"]) {
-    opacity: 0;
-    scale: .8;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .copy-mark :global([data-icon]) {
-      transition: scale var(--motion-detail) var(--motion-out), opacity var(--motion-detail) ease;
-    }
-  }
   .art {
     min-height: clamp(5rem, 17dvh, 9rem);
   }
@@ -186,7 +134,7 @@ const { showDetails } = Astro.props;
         row-gap: 0.5rem;
       }
       .settings,
-      .actions {
+      :global(.actions) {
         margin-top: 0.5rem;
       }
       :global([data-dialog-header]) {
@@ -215,10 +163,10 @@ const { showDetails } = Astro.props;
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .settings,
-    .actions {
+    :global(.actions) {
       grid-template-columns: 1fr;
     }
-    .actions :global(.action) {
+    :global(.actions .action) {
       white-space: normal;
     }
     .editor .art {

@@ -7,8 +7,9 @@ interface Props {
   compact?: boolean;
   includeAll?: boolean;
   initial?: keyof typeof variants;
+  icon?: string;
 }
-const { id, label, compact = false, includeAll = false, initial = 'outline' } = Astro.props;
+const { id, label, compact = false, includeAll = false, initial = 'outline', icon = 'heart' } = Astro.props;
 const options = includeAll ? catalogTypes : variants;
 const iconClass = includeAll
   ? 'size-4.25 max-[560px]:hidden sm:size-5'
@@ -44,7 +45,7 @@ const iconClass = includeAll
         ]}
       >
         <Glyph
-          name={style === 'all' ? 'layers' : 'heart'}
+          name={style === 'all' ? 'layers' : icon}
           variant={style === 'all' ? 'outline' : style}
           class={iconClass}
         />

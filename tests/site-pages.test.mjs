@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { categories, icons, getIcon, styles } from '../src/index.mjs';
+import { variants } from '../src/lib/catalog.mjs';
 import { infoPaths, categoryPaths } from '../src/lib/site-pages.mjs';
 import { assertGlobalSearch } from './global-search.mjs';
 
@@ -12,13 +13,15 @@ for (const root of ['dist', 'offline']) {
   const page = (path) => read(root + path + 'index.html');
   const prefix = root === 'dist' ? '/' : '../';
 
-  test(`Static pages have shared navigation, a single title and only the global search dialog in ${root}`, () => {
+  test(`Static pages have shared navigation, a single title and the expected dialogs in ${root}`, () => {
     for (const path of [...infoPaths, ...categoryPaths]) {
       const html = page(path);
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
       assert.equal(new Set(ids).size, ids.length, path);
       assert.equal(html.match(/<h1\b/g)?.length, 1, path);
-      assert.equal(html.match(/<ui-dialog\s/g)?.length, 1, path);
+      const dialogs = [...html.matchAll(/<ui-dialog\s[^>]*\bid="([^"]+)"/g)].map((m) => m[1]);
+      assert.deepEqual(dialogs.sort(), categoryPaths.includes(path)
+        ? ['collections', 'detail', 'globalSearch'] : ['globalSearch'], path);
       assertGlobalSearch(html, root + path + 'index.html');
       for (const id of ['how', 'catalogLink', 'site-version', 'all']) assert.ok(ids.includes(id), path);
       assert.ok(html.includes('href="https://github.com/dianprata/galaicons"'), path);
@@ -54,14 +57,47 @@ for (const root of ['dist', 'offline']) {
     assert.ok(!html.includes('Unreleased'));
   });
 
-  test(`Categories show every design once in catalog order with all three SVGs in ${root}`, () => {
+  test(`Category stickers, style filters, ZIP counts and neighbors match the catalog in ${root}`, () => {
+    const keys = Object.keys(categories);
+    for (const [index, key] of keys.entries()) {
+      const html = page(`/categories/${key}/`);
+      const ids = icons.filter((i) => i.group === key).map((i) => i.id);
+      const art = html.match(/<div\b[^>]*data-category-art[\s\S]*?<\/div>/)?.[0];
+      const stickers = [...art.matchAll(/data-icon="([^"]+)"/g)].map((m) => m[1]);
+      assert.equal(new Set(stickers).size, 3, key);
+      assert.ok(stickers.includes(categories[key][1]) && stickers.every((id) => ids.includes(id)), key);
+      const filter = html.match(/<ui-segmented-control\s[^>]*id="categoryStyles"[\s\S]*?<\/ui-segmented-control>/)?.[0];
+      assert.deepEqual([...filter.matchAll(/data-style="([^"]+)"/g)].map((m) => m[1]), ['all', ...styles], key);
+      assert.ok(html.includes('id="categoryDownload"') && html.includes(ids.length * styles.length + ' SVGs'), key);
+      for (const [rel, step] of [['prev', -1], ['next', 1]]) {
+        const neighbor = keys[(index + step + keys.length) % keys.length];
+        const target = root === 'dist' ? `/categories/${neighbor}/` : `../${neighbor}/index.html`;
+        const link = html.match(new RegExp(`<a\\b[^>]*rel="${rel}"[^>]*>`))?.[0];
+        assert.ok(link?.includes(`href="${target}"`), key + ' ' + rel);
+      }
+    }
+  });
+
+  test(`Category cards link to each design in order and expose all SVGs for preview and copy in ${root}`, () => {
     for (const key of Object.keys(categories)) {
       const html = page(`/categories/${key}/`);
-      const cards = [...html.matchAll(/<li\b[^>]*>\s*<a\b[^>]*href="[^"]*icons\/([^/]+)\/(?:index.html)?"[\s\S]*?<\/a>/g)];
+      const cards = [...html.matchAll(/<li\b[^>]*>\s*<a\b[^>]*href="[^"]*icons\/([^/]+)\/(?:index.html)?"[\s\S]*?<\/li>/g)];
       assert.deepEqual(cards.map((m) => m[1]), icons.filter((i) => i.group === key).map((i) => i.id));
       for (const [card, id] of cards) {
-        const drawings = card.match(/<svg\b[\s\S]*?<\/svg>/g);
-        assert.deepEqual(drawings, styles.map((style) => getIcon(id, style)), id);
+        const previews = [...card.matchAll(/<ui-dialog-trigger\s[^>]*>[\s\S]*?<\/ui-dialog-trigger>/g)].map((m) => m[0]);
+        const copies = card.match(/<button\b[^>]*data-copy-svg[^>]*>[\s\S]*?<\/button>/g) ?? [];
+        assert.equal(previews.length, styles.length, id);
+        assert.equal(copies.length, styles.length, id);
+        for (const [i, style] of styles.entries()) {
+          assert.ok(previews[i].includes('for="detail"') && previews[i].includes(`payload="${id}"`), id);
+          assert.ok(previews[i].includes(`data-variant="${style}"`), id);
+          assert.equal(previews[i].match(/<svg\b[\s\S]*?<\/svg>/)?.[0], getIcon(id, style), id);
+          assert.ok(copies[i].includes(`aria-label="Copy SVG for ${id} (${variants[style]})"`), id);
+          const marks = [...copies[i].matchAll(/data-icon="([^"]+)"/g)].map((m) => m[1]);
+          assert.deepEqual(marks.sort(), ['check', 'copy'], id + ' ' + style);
+          assert.match(copies[i], /<span\b[^>]*\sdata-copy-label\b[^>]*>\s*Copy\b/, id);
+          assert.match(copies[i], /<span\b(?![^>]*data-icon=)[^>]*aria-hidden="true"[^>]*>[\s\S]*?\bCopied\s*<\/span>/, id);
+        }
       }
     }
   });

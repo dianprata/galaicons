@@ -1,21 +1,33 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import PageIntro from '../../components/site/PageIntro.astro';
+import CategoryArt from '../../components/site/CategoryArt.astro';
+import Button from '../../components/ui/Button.astro';
+import CopyMark from '../../components/ui/CopyMark.astro';
 import Glyph from '../../components/ui/Glyph.astro';
-import { categories, icons, styles } from '../../index.mjs';
+import StyleSwitch from '../../components/ui/StyleSwitch.astro';
+import { categories, icons } from '../../index.mjs';
+import { stylesFor, variants } from '../../lib/catalog.mjs';
 
 export function getStaticPaths() {
-  return Object.entries(categories).map(([slug, [label, symbol]]) => ({
+  const keys = Object.keys(categories);
+  return keys.map((slug, index) => ({
     params: { slug },
-    props: { label, symbol, items: icons.filter(({ group }) => group === slug) },
+    props: {
+      items: icons.filter(({ group }) => group === slug),
+      previous: keys[(index + keys.length - 1) % keys.length],
+      next: keys[(index + 1) % keys.length],
+    },
   }));
 }
 
-const { label, symbol, items } = Astro.props;
+const { slug }: { slug: string } = Astro.params;
+const { items, previous, next } = Astro.props;
+const [label] = categories[slug];
 const simple = items.filter(({ id }) => !id.includes('-'));
 const samples = (simple.length >= 3 ? simple : items).slice(0, 3);
 const names = new Intl.ListFormat('en').format(samples.map(({ id }) => id.replaceAll('-', ' ')));
 const title = `${label} icons`;
+const styles = stylesFor('all');
 ---
 
 <Layout
@@ -23,27 +35,107 @@ const title = `${label} icons`;
   title={title}
   description={`Browse ${items.length} ${label} designs in Outline, Solid and Two-tone. Customize ${names} icons and download SVG or PNG files.`}
 >
-  <PageIntro title={title} symbol={symbol} companion="layers">
-    <p>{items.length} designs in Outline, Solid and Two-tone.</p>
-  </PageIntro>
-  <nav aria-label="Breadcrumb" class="my-2 flex items-center gap-2 text-sm font-semibold text-muted sm:my-4">
-    <a href="/icons/" class="inline-flex min-h-target items-center rounded-md text-accent underline-offset-4 hover:underline">Catalog</a>
-    <Glyph name="chevron-right" class="size-4" />
-    <span aria-current="page">{label}</span>
-  </nav>
-  <ul aria-labelledby="title" class="grid grid-cols-2 gap-2 pb-12 min-[34.375rem]:grid-cols-3 sm:gap-gutter catalog:grid-cols-4 wide:grid-cols-5 xl:grid-cols-6">
-    {items.map(({ id }) => (
-      <li class="min-w-0">
+  <div data-category-page={slug}>
+    <section
+      aria-labelledby="title"
+      class="banner flex items-center justify-between gap-1 rounded-[1.0625rem] px-4 py-5 min-[391px]:px-5 sm:rounded-panel sm:px-[clamp(26px,3.3vw,48px)]"
+    >
+      <div class="min-w-0">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-1 text-caption font-semibold text-hero-copy sm:gap-x-2 sm:text-sm">
+          <a href="/icons/" class="inline-flex min-h-9 items-center rounded-md text-accent underline-offset-4 hover:underline">Catalog</a>
+          <Glyph name="chevron-right" class="size-4" />
+          <span aria-current="page">{label}</span>
+        </nav>
+        <h1 id="title" class="mt-1 font-display text-[clamp(1.75rem,4.45vw,3.25rem)] leading-[1.08] font-[760] tracking-[-.049em] text-balance wrap-anywhere max-[390px]:text-[min(1.75rem,7.5vw)]">
+          {title}
+        </h1>
+        <p class="mt-2 mb-2 text-sm font-medium text-hero-copy sm:mt-3 sm:text-[clamp(.95rem,1.22vw,1.08rem)]">
+          {items.length} designs in three styles
+        </p>
+      </div>
+      <CategoryArt slug={slug} />
+    </section>
+
+    <div class="category-tools my-4 flex flex-col gap-2 sm:my-6 sm:gap-4 catalog:flex-row catalog:items-center catalog:justify-between">
+      <StyleSwitch id="categoryStyles" label="Icon style" includeAll />
+      <Button id="categoryDownload" class="min-h-12 w-full text-label catalog:w-auto">
+        <Glyph name="download" />
+        Download ZIP
+        <span aria-hidden="true">·</span>
+        <span id="categoryCount" aria-live="polite" class="font-medium">{items.length * styles.length} SVGs</span>
+      </Button>
+    </div>
+
+    <ul id="categoryGrid" aria-labelledby="title" class="grid gap-gutter">
+      {items.map(({ id }) => (
+        <li class="min-w-0 rounded-control border border-line bg-surface p-1.5">
+          <a
+            href={`/icons/${id}/`}
+            class="flex min-h-10 items-center justify-center gap-1.5 rounded-field px-1 text-center text-sm font-semibold wrap-anywhere hover:bg-quiet hover:text-accent focus-visible:bg-quiet"
+          >
+            {id}<Glyph name="arrow-up-right" class="size-4 text-muted" />
+          </a>
+          <div class="flex gap-1">
+            {styles.map((style) => (
+              <div data-category-style={style} class="group min-w-0 flex-1 rounded-field hover:bg-tint focus-within:bg-tint">
+                <ui-dialog-trigger for="detail" payload={id} class="contents">
+                  <button
+                    type="button"
+                    class="tile flex min-h-22 w-full flex-col items-center justify-center gap-2 rounded-field text-caption font-medium hover:text-accent focus-visible:text-accent"
+                    data-id={id}
+                    data-variant={style}
+                    aria-label={`Preview ${id} (${variants[style]})`}
+                    aria-haspopup="dialog"
+                  >
+                    <Glyph name={id} variant={style} class="size-8.5 motion-safe:transition-transform motion-safe:duration-(--motion-fast) motion-safe:group-hover:scale-105" />
+                    <span class="text-muted">{variants[style]}</span>
+                  </button>
+                </ui-dialog-trigger>
+                <button
+                  type="button"
+                  data-copy-svg
+                  aria-label={`Copy SVG for ${id} (${variants[style]})`}
+                  class="flex min-h-10 w-full items-center justify-center gap-1 rounded-field bg-quiet text-caption font-semibold text-accent hover:bg-selected focus-visible:bg-selected"
+                >
+                  <CopyMark size="size-4">Copy<span class="single-only">{' SVG'}</span></CopyMark>
+                </button>
+              </div>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p id="categoryCopyStatus" role="status" class="sr-only"></p>
+    <div id="categoryCode" class="p-1.5" hidden>
+      <label for="categorySource" class="text-sm text-muted">Copy this SVG manually</label>
+      <textarea id="categorySource" rows="3" readonly spellcheck="false" class="mt-1 block w-full rounded-field bg-quiet p-2 font-mono text-sm"></textarea>
+    </div>
+    <nav aria-label="Browse categories" class="mt-6 mb-12 grid grid-cols-2 gap-gutter sm:mt-8">
+      {[
+        { rel: 'prev', direction: 'Previous', key: previous, arrow: 'arrow-left' },
+        { rel: 'next', direction: 'Next', key: next, arrow: 'arrow-right' },
+      ].map(({ rel, direction, key, arrow }) => (
         <a
-          href={`/icons/${id}/`}
-          class="group flex h-full min-h-26 flex-col items-center justify-center gap-3 rounded-control border border-line bg-surface px-2 py-4 text-center text-caption font-medium wrap-anywhere hover:border-tint-border hover:bg-tint hover:text-accent focus-visible:bg-tint sm:min-h-32 sm:text-label"
+          rel={rel}
+          href={`/categories/${key}/`}
+          class="flex min-w-0 items-center gap-2 rounded-control bg-quiet px-2 py-4 hover:bg-tint hover:text-accent focus-visible:bg-tint sm:gap-4 sm:px-5 [&[rel=next]]:flex-row-reverse [&[rel=next]]:text-end"
         >
-          <span class="flex items-center justify-center gap-2 sm:gap-3">
-            {styles.map((style) => <Glyph name={id} variant={style} class="size-6 min-[391px]:size-7 sm:size-glyph" />)}
+          <Glyph name={arrow} class="size-5 sm:size-6" />
+          <span class="min-w-0">
+            <span class="block text-caption font-medium text-muted">{direction}<span class="hidden sm:inline"> category</span></span>
+            <span class="font-display font-bold tracking-tight wrap-anywhere sm:text-lg">{categories[key][0]}</span>
           </span>
-          <span class="text-muted group-hover:text-inherit">{id}</span>
         </a>
-      </li>
-    ))}
-  </ul>
+      ))}
+    </nav>
+  </div>
 </Layout>
+<style>
+  #categoryGrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  #categoryGrid[data-single] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.25rem), 1fr)); }
+  #categoryGrid:not([data-single]) .single-only { display: none; }
+  @media (scripting: none) {
+    .category-tools, [data-copy-svg] { display: none; }
+    .tile { pointer-events: none; }
+  }
+</style>

@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Script } from 'node:vm';
 import { names } from '../src/index.mjs';
+import { iconFamily, relatedIcons } from '../src/lib/related.mjs';
 
 const root = new URL('../offline/', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
-const pages = new Set(names.map((id) => new URL('icons/' + id + '/index.html', root).href));
+const pageFor = (id) => new URL('icons/' + id + '/index.html', root).href;
+const gallery = new URL('icons/', root).href;
 
 test('Both offline galleries resolve preview links to files in the same icons directory', () => {
   for (const page of ['index.html', 'icons/index.html']) {
@@ -17,21 +19,25 @@ test('Both offline galleries resolve preview links to files in the same icons di
   }
 });
 
-test('Every offline icon links to the gallery and related files, keeping its public canonical URL', () => {
+test('Every offline icon links to its family and related files, keeping its public canonical URL', () => {
   const scripts = new Set();
   const sheets = new Set();
-  for (const page of pages) {
+  for (const id of names) {
+    const page = pageFor(id);
     const html = read(page);
-    const publicUrl = 'https://galaicons.dev/' + page.slice(root.href.length, -'index.html'.length);
+    const publicUrl = 'https://galaicons.dev/icons/' + id + '/';
     assert.ok(html.includes('rel="canonical" href="' + publicUrl + '"'), page);
-    const links = new Set();
+    const links = [];
     for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
       if (href.startsWith('#')) continue;
-      links.add(new URL(href.split(/[?#]/)[0], page).href);
+      links.push(new URL(href.split(/[?#]/)[0], page).href);
     }
-    assert.ok(links.has(new URL('index.html', root).href), page);
-    assert.ok(links.has(new URL('icons/index.html', root).href), page);
-    assert.equal(links.intersection(pages).size, 6, page);
+    assert.ok(links.includes(new URL('index.html', root).href), page);
+    assert.ok(links.includes(gallery + 'index.html'), page);
+    const details = links.filter((url) => url.startsWith(gallery) && url !== gallery + 'index.html');
+    const siblings = iconFamily(id).filter((item) => item.id !== id);
+    const related = relatedIcons(id, { excludeFamily: true });
+    assert.deepEqual(details, [...siblings, ...related].map((item) => pageFor(item.id)), page);
     const script = html.match(/<script defer src="([^"]+)"/)?.[1];
     assert.ok(script, page);
     scripts.add(new URL(script, page).href);

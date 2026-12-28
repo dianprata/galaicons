@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.8.0 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Customize icons directly on their detail pages. Compare sizes, preview icons in common interface elements and copy code in five formats.
+- Filter a category by style, preview or copy individual SVGs and download the visible icons as a ZIP.
+- Copy buttons in previews, categories and icon details now show a check and “Copied” in place. If copying fails, the page offers a manual copy or a download.
+
 ## 0.7.0 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

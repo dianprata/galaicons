@@ -1,0 +1,31 @@
+---
+import { exportFormats } from '../../lib/icon-code.mjs';
+
+interface Props {
+  code?: boolean;
+}
+const { code = false } = Astro.props;
+const choices = code ? ['svg', 'html', 'jsx', 'vue', 'astro'] as const : ['svg', 'png'] as const;
+---
+
+<ui-segmented-control
+  id={code ? 'codeFormat' : 'format'}
+  aria-label={code ? 'Code format' : 'File format'}
+  default-value="svg"
+  class:list={[
+    'grid gap-0.5 rounded-control bg-subtle p-1',
+    code ? 'grid-cols-5' : 'w-36 shrink-0 grid-cols-2 @max-[20rem]/preview:w-30',
+  ]}
+>
+  <ui-segmented-control-indicator></ui-segmented-control-indicator>
+  {choices.map((value) => (
+    <ui-segmented-control-item
+      value={value}
+      class="flex min-h-10 min-w-0 items-center justify-center rounded-field text-sm font-semibold text-muted
+             select-none data-unchecked:hover:bg-hover data-checked:bg-choice data-checked:font-[720]
+             data-checked:text-accent data-checked:shadow-choice"
+    >
+      {exportFormats[value]}
+    </ui-segmented-control-item>
+  ))}
+</ui-segmented-control>

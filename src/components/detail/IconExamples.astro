@@ -1,0 +1,122 @@
+---
+import { getIcon } from '../../index.mjs';
+import { defaults, previewSettings } from '../../lib/icon-settings.mjs';
+import Glyph from '../ui/Glyph.astro';
+import Textarea from '../ui/Textarea.astro';
+import Button from '../ui/Button.astro';
+import CopyMark from '../ui/CopyMark.astro';
+import FormatSwitch from './FormatSwitch.astro';
+
+interface Props { id: string; name: string }
+const { id, name } = Astro.props;
+const svg = getIcon(id, 'outline', previewSettings(defaults));
+---
+
+<div class="mt-9 grid gap-9 catalog:mt-12 catalog:grid-cols-[1.1fr_1fr] catalog:gap-7">
+  <section id="contexts" aria-labelledby="contextTitle" class="flex min-w-0 flex-col gap-4">
+    <h2 id="contextTitle" class="flex min-h-target items-center font-display text-dialog">In context</h2>
+    <div class="grid grow grid-cols-2 gap-3">
+      <figure data-context="button" class="bg-hero">
+        <div aria-hidden="true">
+          <span class="sample rounded-button px-4 py-2.5">
+            <span data-sample set:html={svg} />
+            <span class="truncate">{name}</span>
+          </span>
+        </div>
+        <figcaption>Button</figcaption>
+      </figure>
+      <figure data-context="navbar" class="bg-[#eeeaff] dark:bg-[#302c46]">
+        <div aria-hidden="true">
+          <span class="sample w-full max-w-52 justify-around rounded-full px-2 py-2.5">
+            <Glyph name="home" class="size-5 opacity-55" />
+            <span data-sample set:html={svg} />
+            <Glyph name="user" class="size-5 opacity-55" />
+          </span>
+        </div>
+        <figcaption>Navigation</figcaption>
+      </figure>
+      <figure data-context="card" class="bg-[#fff1d9] dark:bg-[#3e3325]">
+        <div aria-hidden="true">
+          <span class="sample w-full max-w-48 rounded-control p-3.5">
+            <span data-sample set:html={svg} />
+            <span class="grid min-w-0 grow gap-1.5 text-left">
+              <span class="truncate">{name}</span>
+              <span class="h-1.5 w-3/4 rounded-full bg-current opacity-20"></span>
+            </span>
+          </span>
+        </div>
+        <figcaption>Card</figcaption>
+      </figure>
+      <figure data-context="input" class="bg-[#e4f2ff] dark:bg-[#22384c]">
+        <div aria-hidden="true">
+          <span class="sample w-full max-w-55 rounded-field px-3 py-2.5 ring-1 ring-[#89ade2]">
+            <span data-sample set:html={svg} />
+            <span class="min-w-0 truncate font-medium opacity-80">{id}</span>
+            <span class="-ms-1 h-4 w-px shrink-0 bg-current"></span>
+          </span>
+        </div>
+        <figcaption>Input</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="code" aria-labelledby="codeTitle" class="flex min-w-0 flex-col gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 id="codeTitle" class="font-display text-dialog">Code</h2>
+      <Button id="copySnippet" pendingLabel="Copying code" variant="secondary"
+        class="text-sm data-copied:text-accent">
+        <CopyMark size="size-4">Copy code</CopyMark>
+      </Button>
+    </div>
+    <FormatSwitch code />
+    <p id="manualCopy" role="status" class="text-sm text-muted empty:hidden"></p>
+    <Textarea
+      id="source"
+      aria-describedby="manualCopy"
+      rows={8}
+      class="rounded-control border border-line p-4 leading-relaxed"
+      aria-label="SVG code"
+      spellcheck="false"
+      readonly
+    />
+  </section>
+</div>
+
+<style>
+  @reference "../../styles/global.css";
+  figure {
+    @apply flex min-w-0 flex-col gap-2 rounded-control px-3 pt-5 pb-3 text-center;
+  }
+  figure > div {
+    @apply flex min-h-16 min-w-0 grow items-center justify-center;
+  }
+  figcaption {
+    @apply text-sm font-semibold text-ink/75;
+  }
+  .sample {
+    @apply flex min-w-0 items-center gap-2.5 bg-white text-sm font-semibold text-[#152b25] shadow-choice;
+  }
+  #contexts[data-light] .sample {
+    background: #263b35;
+    color: #fff;
+  }
+  [data-sample] {
+    @apply block shrink-0;
+    width: var(--sample-size, 24px);
+  }
+  [data-sample] :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  @media (width < 24rem) {
+    figure { @apply px-2; }
+    .sample { @apply gap-1.5 px-2; }
+  }
+  #code :global(ui-textarea) {
+    display: flex;
+    flex: 1;
+  }
+  #code :global(textarea) {
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+</style>

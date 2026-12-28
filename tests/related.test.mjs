@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { icons } from '../src/index.mjs';
-import { relatedIcons } from '../src/lib/related.mjs';
+import { iconFamily, relatedIcons } from '../src/lib/related.mjs';
 
 const ids = id => relatedIcons(id).map(item => item.id);
+const familyIds = id => iconFamily(id).map(item => item.id);
 
 test('Every icon has six distinct, stable links to other icons in its category', () => {
   const originals = new Map(icons.map(item => [item.id, item]));
@@ -39,7 +40,67 @@ test('Siblings, directional sets and related subjects come before unrelated vari
   assert.ok(!ids('cloud-sun').includes('cloud'));
 });
 
+test('Families include the current design and all its variants, even across catalog rows', () => {
+  assert.deepEqual(familyIds('heart-plus'), ['heart', 'heart-plus', 'heart-minus', 'heart-check', 'heart-sparkle']);
+  assert.deepEqual(familyIds('folder-lock'), [
+    'folder', 'folder-open', 'folder-plus', 'folder-minus', 'folder-check', 'folder-x',
+    'folder-heart', 'folder-download', 'folder-upload', 'folder-lock',
+  ]);
+  assert.deepEqual(familyIds('arrow-up-circle'), [
+    'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down',
+    'arrow-up-left', 'arrow-up-right', 'arrow-down-left', 'arrow-down-right',
+    'arrow-to-left', 'arrow-to-right', 'arrow-to-up', 'arrow-to-down',
+    'arrow-left-circle', 'arrow-right-circle', 'arrow-up-circle', 'arrow-down-circle',
+  ]);
+  assert.deepEqual(familyIds('git-pull-request'), ['git-pull-request', 'git-pull-request-closed']);
+  assert.deepEqual(familyIds('shopping-bag-add'), [
+    'shopping-bag', 'shopping-bag-add', 'shopping-bag-remove', 'shopping-bag-check',
+    'shopping-bag-favorite', 'shopping-bag-lock',
+  ]);
+});
+
+test('Pairs and alternate names are grouped without merging nearby subjects', () => {
+  assert.deepEqual(familyIds('upload'), ['download', 'upload']);
+  assert.deepEqual(familyIds('x-circle'), ['close', 'x-circle', 'x-square']);
+  assert.deepEqual(familyIds('trending-down'), ['trending-up', 'trending-down']);
+  assert.deepEqual(familyIds('sunrise'), ['sun', 'sun-rain', 'sun-haze', 'sunrise', 'sunset']);
+  assert.deepEqual(familyIds('moon'), ['moon', 'moon-rain', 'half-moon', 'full-moon']);
+  assert.deepEqual(familyIds('alarm-plus'), ['alarm-clock', 'alarm-plus', 'alarm-check', 'alarm-x']);
+  assert.deepEqual(familyIds('card-lock'), [
+    'credit-card', 'card-add', 'card-remove', 'card-check', 'card-decline', 'card-lock',
+  ]);
+  assert.deepEqual(familyIds('align-center'), ['align-left', 'align-center', 'align-right']);
+  assert.deepEqual(familyIds('cloud-sun'), [
+    'cloud-sun', 'cloud-moon', 'cloud-rain', 'cloud-drizzle', 'cloud-hail', 'cloud-snow',
+    'cloud-lightning', 'cloud-wind', 'cloud-fog',
+  ]);
+  for (const id of ['coffee', 'share', 'floor-plan', 'usb-c', 'school-bus', 'star', 'robot-vacuum'])
+    assert.deepEqual(familyIds(id), [id]);
+});
+
+test('Every family is symmetric, unique and ordered, with no overlap in opt-in related links', () => {
+  const byGroup = Map.groupBy(icons, item => item.group);
+  for (const current of icons) {
+    const { id, group } = current;
+    const family = iconFamily(id);
+    const members = new Set(family);
+    const category = byGroup.get(group);
+    assert.ok(members.has(current), id);
+    assert.deepEqual(family, category.filter(item => members.has(item)), id);
+    for (const member of family) assert.deepEqual(iconFamily(member.id), family, id);
+
+    const other = relatedIcons(id, { excludeFamily: true });
+    assert.equal(other.length, Math.min(6, category.length - family.length), id);
+    assert.equal(new Set(other).size, other.length, id);
+    assert.ok(other.every(item => category.includes(item) && !members.has(item)), id);
+    const retained = relatedIcons(id).filter(item => !members.has(item));
+    assert.deepEqual(other.slice(0, retained.length), retained, id);
+  }
+});
+
 test('Unknown names never resolve to an unrelated icon list', () => {
   assert.throws(() => relatedIcons('not-an-icon'), RangeError);
   assert.throws(() => relatedIcons('__proto__'), RangeError);
+  assert.throws(() => iconFamily('not-an-icon'), RangeError);
+  assert.throws(() => iconFamily('__proto__'), RangeError);
 });

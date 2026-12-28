@@ -18,6 +18,7 @@ interface Props {
   pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage';
 }
 const { title, description, catalog = false, iconId, pageType } = Astro.props;
+const hasIcons = !pageType || pageType === 'CollectionPage';
 const pageTitle = iconId || pageType ? title + ' · galaicons' : 'galaicons · ' + title;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(path, Astro.site).href;
@@ -103,8 +104,8 @@ const website = {
     <Container as="main" id="main"><slot /></Container>
     <Footer />
     <GlobalSearch />
-    {!pageType && <IconPreview showDetails={!iconId} />}
-    {!pageType && <CollectionsDialog />}
+    {hasIcons && !iconId && <IconPreview />}
+    {hasIcons && <CollectionsDialog />}
     <Toast />
   </body>
 </html>

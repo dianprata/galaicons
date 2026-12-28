@@ -10,9 +10,9 @@ interface CatalogActions {
   view(id: string | null): void;
 }
 
-export function bindCollections(catalog: CatalogActions | null) {
+export function bindCollections(catalog: CatalogActions | null, pageIcon?: string) {
   const dialog = required<UiDialogElement<string>>('#collections');
-  const detail = required<UiDialogElement<string>>('#detail');
+  const detail = pageIcon ? null : required<UiDialogElement<string>>('#detail');
   const title = required('#collectionsTitle');
   const content = required<HTMLElementTagNameMap['ui-dialog-content']>('ui-dialog-content', dialog);
   const picker = required('#collectionPicker');
@@ -156,7 +156,7 @@ export function bindCollections(catalog: CatalogActions | null) {
     queueMicrotask(() => {
       if (!dialog.open) return;
       const mode = dialog.api.getPayload();
-      const icon = detail.api.getPayload();
+      const icon = pageIcon ?? detail?.api.getPayload();
       ids = mode === 'icon' && icon ? [icon] : mode === 'selection' && catalog ? catalog.selected() : [];
       target = null;
       if (mode === 'rename' || mode === 'delete') {

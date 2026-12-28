@@ -1,0 +1,55 @@
+---
+import Glyph from './Glyph.astro';
+
+interface Props {
+  size?: 'size-4' | 'size-5';
+  icon?: 'copy' | 'link';
+}
+const { size = 'size-5', icon = 'copy' } = Astro.props;
+---
+
+<span class="copy-mark grid whitespace-nowrap">
+  <span class="state original">
+    <Glyph name={icon} class={size} />
+    <span data-copy-label><slot /></span>
+  </span>
+  <span class="state success" aria-hidden="true">
+    <Glyph name="check" class={size} />
+    Copied
+  </span>
+</span>
+<style>
+  /* A short clipboard write should not dim the entire button for a frame. */
+  :global(button[data-pending]:has(> .copy-mark)) {
+    opacity: 1;
+  }
+  /* Both labels size the button, even while one is faded out. */
+  .copy-mark, .state {
+    gap: inherit;
+  }
+  .state {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  :global(button:not([data-copied])) .success,
+  :global(button[data-copied]) .original {
+    opacity: 0;
+    pointer-events: none;
+    --soften: blur(2px);
+    --mark-scale: .9;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(:root:not([data-keyboard])) .state {
+      /* Match the two curves so the labels never disappear together. */
+      --swap: var(--motion-panel) cubic-bezier(.4, 0, .2, 1);
+      filter: var(--soften, none);
+      transition: opacity var(--swap), filter var(--swap);
+    }
+    :global(:root:not([data-keyboard])) .state :global([data-icon]) {
+      scale: var(--mark-scale, 1);
+      transition: scale var(--swap);
+    }
+  }
+</style>

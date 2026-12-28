@@ -2,6 +2,7 @@
 import '@ui-sdk/web/button';
 import '@ui-sdk/web/field';
 import '@ui-sdk/web/input';
+import '@ui-sdk/web/textarea';
 import '@ui-sdk/web/select';
 import '@ui-sdk/web/slider';
 import '@ui-sdk/web/color-picker';
@@ -29,6 +30,7 @@ import { bindIndicators } from './indicators';
 import { bindDialogBackdrop } from './dialog';
 import { bindGlobalSearch } from './global-search';
 import { bindHome } from './home';
+import { bindCategory } from './category';
 
 bindMotion();
 bindTheme();
@@ -37,23 +39,25 @@ bindGlobalSearch();
 
 const search = document.querySelector<HTMLInputElement>('#search');
 required<UiToastRegionElement>('ui-toast-region').toaster = toast;
-if (document.querySelector('#detail')) {
-  const getSettings = document.querySelector('[data-icon-page]') ? bindIconPage() : bindGallery();
-  bindDownloadAll(getSettings);
+const iconPage = document.querySelector<HTMLElement>('[data-icon-page]');
+const category = document.querySelector<HTMLElement>('[data-category-page]');
+const getSettings = document.querySelector('#tiles') ? bindGallery() : savedSettings;
+bindDownloadAll(getSettings);
+if (iconPage) {
+  bindCopyLink();
+  bindCollections(null, iconPage.dataset.iconPage);
+  bindPreview(getSettings, iconPage);
+} else if (document.querySelector('#detail')) {
+  if (category) {
+    bindCategory(category);
+    bindCollections(null);
+  }
   bindPreview(getSettings);
-} else {
-  bindDownloadAll(savedSettings);
 }
 bindGalleryNavigation(search);
 const playground = document.querySelector<HTMLElement>('#playground');
 if (playground) bindHome(playground);
 bindIndicators();
-
-function bindIconPage() {
-  bindCopyLink();
-  bindCollections(null);
-  return savedSettings;
-}
 
 function bindGallery() {
   const styleControl = required<UiSegmentedControlElement>('#mainstyles');

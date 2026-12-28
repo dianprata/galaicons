@@ -1,0 +1,23 @@
+---
+import IconButton from '../ui/IconButton.astro';
+import Tooltip from '../ui/Tooltip.astro';
+---
+
+<Tooltip text="Favorite">
+  <ui-toggle id="previewFavorite">
+    <IconButton
+      label="Favorite"
+      icon="heart"
+      class="bg-paper text-muted shadow-choice hover:text-accent aria-pressed:text-brand aria-pressed:[&_path]:fill-current"
+    />
+  </ui-toggle>
+</Tooltip>
+<Tooltip text="Save to collection">
+  <ui-dialog-trigger for="collections" payload="icon">
+    <IconButton
+      label="Save to collection"
+      icon="folder-plus"
+      class="bg-paper text-muted shadow-choice hover:text-accent"
+    />
+  </ui-dialog-trigger>
+</Tooltip>

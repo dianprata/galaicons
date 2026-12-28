@@ -1,0 +1,103 @@
+---
+import Glyph from '../ui/Glyph.astro';
+import { categories } from '../../index.mjs';
+
+interface Props {
+  slug: string;
+}
+
+// The central sticker matches the catalog filter. Flank it with distinct silhouettes.
+const companions: Record<string, [string, string]> = {
+  general: ['heart', 'star'],
+  actions: ['trash', 'share'],
+  datetime: ['clock', 'stopwatch'],
+  notifications: ['megaphone', 'alert'],
+  arrows: ['rotate-left', 'arrow-up-circle'],
+  navigation: ['expand', 'navigation'],
+  users: ['contact', 'users'],
+  communication: ['mail', 'phone'],
+  emoji: ['thumbs-up', 'face-wink'],
+  files: ['paperclip', 'file'],
+  weather: ['lightning', 'droplet'],
+  maps: ['globe', 'location'],
+  photography: ['aperture', 'image'],
+  media: ['film', 'clapperboard'],
+  audio: ['headphones', 'microphone'],
+  shopping: ['cart', 'gift'],
+  business: ['award', 'calculator'],
+  finance: ['bank', 'coins'],
+  charts: ['trending-up', 'chart-pie'],
+  devices: ['smartphone', 'mouse'],
+  security: ['key', 'lock'],
+  connectivity: ['satellite', 'bluetooth'],
+  developer: ['terminal', 'bug'],
+  ai: ['brain', 'magic-wand'],
+  design: ['palette', 'cursor'],
+  transport: ['bicycle', 'plane'],
+  food: ['doughnut', 'cherries'],
+  education: ['book', 'pencil'],
+  health: ['stethoscope', 'pill'],
+  property: ['cottage', 'lighthouse'],
+  sports: ['basketball', 'shuttlecock'],
+  nature: ['flower', 'tree'],
+  animals: ['fish', 'cat'],
+};
+const { slug } = Astro.props;
+const [left, right] = companions[slug];
+const [, symbol] = categories[slug];
+---
+
+<div data-category-art aria-hidden="true" class="art relative shrink-0">
+  <svg viewBox="0 0 400 180" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="absolute inset-0 size-full">
+    <path stroke-dasharray="3 6" stroke-width="1.8" d="M1 98c20 28 58 38 61 16s-31-2-8 19c50 46 180-24 222-48S387 67 399 31" />
+    <path d="M68 50 53 43m25-4L68 22m24 10-1-12m251 98 15 5m-22 6 12 13M275 12v15m-7-7h14"/>
+    <g stroke="#102d26">
+      <path fill="#ffcb41" d="M39 55Q41 71 55 72Q41 74 39 89Q37 74 23 72Q37 71 39 55Z" />
+      <path fill="#20d58c" d="M353 54Q356 75 374 76Q356 79 353 98Q350 79 332 76Q350 75 353 54Z" />
+      <circle cx="129" cy="154" r="6" fill="#fff" />
+    </g>
+  </svg>
+  <span class="sticker left-[17%] top-[28%] -rotate-[15deg] bg-[#ffde71]">
+    <Glyph name={left} class="size-[62%]" />
+  </span>
+  <span class="sticker right-[17%] top-[29%] rotate-[16deg] bg-[#bcacff]">
+    <Glyph name={right} variant="solid" class="size-[60%]" />
+  </span>
+  <span class="sticker center left-[36%] top-[14%] -rotate-[5deg] bg-white">
+    <Glyph name={symbol} variant="two-tone" class="size-[66%]" />
+  </span>
+</div>
+
+<style>
+  .art {
+    container-type: inline-size;
+    width: min(40%, 26rem);
+    aspect-ratio: 400 / 180;
+  }
+  .sticker {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 22%;
+    aspect-ratio: 1;
+    color: #102d26;
+    border: max(1.5px, .7cqw) solid;
+    border-radius: 22%;
+    box-shadow: .8cqw 1.1cqw currentColor;
+  }
+  .center { width: 28%; }
+  @media (width < 40rem) {
+    .art { width: 32%; aspect-ratio: 1; }
+    .art svg { display: none; }
+    .sticker { width: 42%; border-width: max(1.5px, 1.4cqw); box-shadow: 1.5cqw 2cqw currentColor; }
+    .sticker:first-of-type { top: 50%; left: 3%; }
+    .sticker:nth-of-type(2) { top: 50%; right: 3%; }
+    .center { top: 6%; left: 21%; width: 58%; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .sticker { transition: translate var(--motion-smooth) var(--motion-out), rotate var(--motion-smooth) var(--motion-out); }
+    .art:hover .sticker:first-of-type { translate: -10% 0; rotate: -21deg; }
+    .art:hover .sticker:nth-of-type(2) { translate: 10% 0; rotate: 23deg; }
+    .art:hover .center { translate: 0 -7%; rotate: 0deg; }
+  }
+</style>

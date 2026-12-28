@@ -1,0 +1,24 @@
+---
+import Button from '../ui/Button.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
+import CopyMark from '../ui/CopyMark.astro';
+import Glyph from '../ui/Glyph.astro';
+---
+
+<div
+  class="actions mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3 [&_.action]:min-h-12 [&_.action]:w-full
+         [&_.action]:px-1 @max-[21rem]/preview:[&_.action]:text-sm @max-[21rem]/preview:[&_.action]:gap-1
+         @max-[21rem]/preview:[&_[data-icon]]:size-4 @min-[21rem]/preview:[&_.action]:text-label"
+>
+  <Button id="copy" pendingLabel="Copying">
+    <CopyMark>Copy SVG</CopyMark>
+  </Button>
+  <ButtonLink variant="secondary" id="download" download
+    ><Glyph name="download" />Download SVG</ButtonLink
+  >
+  <Button variant="secondary" id="downloadPng" pendingLabel="Preparing PNG" hidden>
+    <Glyph name="download" />Download PNG
+  </Button>
+</div>
+<p id="copyStatus" role="status" class="sr-only"></p>
+<p id="exportError" role="status" class="mt-2 text-sm font-medium text-danger empty:mt-0"></p>

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { crc32 } from 'node:zlib';
-import { getIcon, names, styles } from '../src/index.mjs';
+import { categories, getIcon, icons, names, styles } from '../src/index.mjs';
 import { createIconZips } from '../src/lib/selection-zip.mjs';
 
 const license = readFileSync('icons/LICENSE.txt', 'utf8');
@@ -103,6 +103,21 @@ test('Selecting every variant exports all SVGs in icon order with one license', 
   const picks = names.flatMap((id) => styles.map((style) => ({ id, style })));
   const files = picks.map(({ id, style }) => [style + '/' + id + '.svg', getIcon(id, style) + '\n']);
   verifyZip(variantZip(picks), files);
+});
+
+test('Each category grid exports exactly the displayed SVGs with their license, together or by style', () => {
+  for (const group of Object.keys(categories)) {
+    const html = readFileSync(`dist/categories/${group}/index.html`, 'utf8');
+    const entries = [...html.matchAll(/<button\b[^>]*\sdata-id="([^"]+)"[^>]*\sdata-variant="([^"]+)"/g)]
+      .map(([, id, style]) => ({ id, style }));
+    const members = icons.filter((item) => item.group === group).map((item) => item.id);
+    verifyZip(variantZip(entries), members.flatMap((id) =>
+      styles.map((style) => [style + '/' + id + '.svg', getIcon(id, style) + '\n'])));
+    for (const style of styles) {
+      const filtered = entries.filter((entry) => entry.style === style);
+      verifyZip(variantZip(filtered, custom), selectedFiles(members, style, custom));
+    }
+  }
 });
 
 test('Variant ZIP rejects empty selections, invalid icons and filter values', () => {

@@ -279,6 +279,8 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     const copy = html.match(/<button\b[^>]*\sid="copy"[^>]*>[\s\S]*?<\/button>/)?.[0];
     assert.match(copy, /data-icon="copy"/);
     assert.match(copy, /data-icon="check"/);
+    assert.match(copy, /<span\b[^>]*\sdata-copy-label\b[^>]*>\s*Copy SVG\b/);
+    assert.match(copy, /<span\b(?![^>]*data-icon=)[^>]*aria-hidden="true"[^>]*>[\s\S]*?\bCopied\s*<\/span>/);
     assert.doesNotMatch(copy, /data-copied/);
   });
 
