@@ -35,21 +35,9 @@
     animation: gala-page-in var(--motion-panel) var(--motion-out) both;
     mix-blend-mode: plus-lighter;
   }
-  :root[data-theme-change] header {
-    view-transition-name: none;
-  }
-  /* The two snapshots already blend the colors. Capture the new theme at full contrast. */
+  /* Switch foreground and background together without blocking the next click. */
   :root[data-theme-change] :is(.tile, .action) {
     transition: none;
-  }
-  :root[data-theme-change]::view-transition-group(root) {
-    animation-duration: var(--motion-normal);
-  }
-  :root[data-theme-change]::view-transition-old(root) {
-    animation: gala-fade-out var(--motion-normal) ease-in-out both;
-  }
-  :root[data-theme-change]::view-transition-new(root) {
-    animation: gala-fade-out var(--motion-normal) ease-in-out reverse both;
   }
 
   :root[data-featured]:not([data-internal]) header > div {

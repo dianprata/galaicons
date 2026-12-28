@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.6.0](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
+[v0.6.1](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
@@ -118,7 +118,7 @@ The search dialog previews each design in all three styles. In the catalog, sear
 | `Enter` in the catalog search field | Open the first result or toggle it in selection mode. |
 | `Esc` | Close search, close the active preview, or exit selection mode. |
 
-Choose **Light**, **Dark**, or **System** in the header. The theme affects the interface. Exported files keep the chosen icon colors. Motion follows the device's reduced-motion setting. Search, keyboard navigation, and slider changes take effect immediately.
+The site follows your device’s theme until you choose one. Use the moon or sun in the header to switch between dark and light mode. The browser remembers your choice. Exported files keep the chosen icon colors. Motion follows the device's reduced-motion setting. Search, keyboard navigation, and slider changes take effect immediately.
 
 ### Customize and export
 

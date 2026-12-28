@@ -95,25 +95,25 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     );
   });
 
-  test('Theme choices and first paint in ' + file, () => {
+  test('One icon button toggles dark mode without a menu in ' + file, () => {
+    const [nav] = html.match(/<nav\b[^>]*aria-label="Main navigation"[^>]*>[\s\S]*?<\/nav>/);
+    const [button] = nav.match(/<button\b[^>]*\sid="theme"[^>]*>[\s\S]*?<\/button>/);
+    assert.match(button, /type="button"/);
+    assert.match(button, /aria-label="Dark mode"/);
+    assert.match(button, /aria-pressed="false"/);
+    assert.deepEqual([...button.matchAll(/data-icon="([^"]+)"/g)].map(([, icon]) => icon), ['moon', 'sun']);
+    // Tailwind selectors like [&>svg] contain a ">" inside quoted attributes.
+    assert.equal(button.replace(/<(?:[^">]|"[^"]*")*>/g, '').trim(), '');
+    assert.doesNotMatch(nav, /<ui-select\b|\bSystem\b|data-icon="chevron-down"/);
+  });
+
+  test('First paint respects saved modes and defaults to the device theme in ' + file, () => {
     const head = source.slice(0, source.indexOf('</head>'));
     assert.match(head, /<html[^>]+data-color-scheme="system"/);
     const boot = [...head.matchAll(/<script>([\s\S]*?)<\/script>/g)].find((match) =>
       match[1].includes('galaicons.theme'),
     );
     assert.ok(boot, 'Theme initialization must run before the page body');
-    const menu = html.match(/<ui-select [^>]*id="theme"[^>]*>([\s\S]*?)<\/ui-select>/);
-    assert.ok(menu);
-    assert.deepEqual(
-      [...menu[1].matchAll(/<ui-select-item [^>]*value="([^"]+)"[^>]*label="([^"]+)"/g)].map(
-        ([, value, label]) => [value, label],
-      ),
-      [
-        ['light', 'Light'],
-        ['dark', 'Dark'],
-        ['system', 'System'],
-      ],
-    );
 
     for (const saved of ['dark', 'light', 'system', null, 'unknown', 'blocked']) {
       const attrs = {};
@@ -245,9 +245,9 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
       ['svg', 'png', 'jsx', 'vue', 'astro', 'html'],
     );
     assert.equal(count('ui-field'), count('ui-field-label'));
-    assert.equal(count('ui-tooltip'), catalog ? 11 : 8);
+    assert.equal(count('ui-tooltip'), catalog ? 12 : 9);
     assert.equal(count('ui-preferences'), 1);
-    assert.equal(count('ui-select'), catalog ? 4 : 3);
+    assert.equal(count('ui-select'), catalog ? 3 : 2);
     assert.equal(count('select'), 0);
     assert.match(
       html,

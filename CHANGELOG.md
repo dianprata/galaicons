@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.6.1 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Switch between light and dark mode with one click in the header. The site follows your device’s theme until you choose one.
+
 ## 0.6.0 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

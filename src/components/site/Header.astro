@@ -2,7 +2,6 @@
 import ButtonLink from '../ui/ButtonLink.astro';
 import Tooltip from '../ui/Tooltip.astro';
 import Container from './Container.astro';
-import ThemeSelect from './ThemeSelect.astro';
 import Glyph from '../ui/Glyph.astro';
 import IconButton from '../ui/IconButton.astro';
 import GitHubMark from '../../assets/github.svg';
@@ -83,7 +82,13 @@ const current = Astro.url.pathname.replace(/\/$/, '');
         <span class="hidden md:inline">GitHub</span>
       </a>
     </Tooltip>
-    <ThemeSelect />
+    <ui-preferences>
+      <Tooltip text="Toggle theme" side="bottom">
+        <IconButton id="theme" label="Dark mode" aria-pressed="false" icon="moon" iconClass="size-5 dark:hidden">
+          <span class="hidden dark:flex"><Glyph name="sun" /></span>
+        </IconButton>
+      </Tooltip>
+    </ui-preferences>
     <ButtonLink
       class="gap-1.5 px-3 max-[520px]:w-target sm:gap-2 sm:text-label md:px-4.75"
       id="all"
