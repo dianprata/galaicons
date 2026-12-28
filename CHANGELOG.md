@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.1.0-beta.7 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Show all 3,000 SVGs by default in the catalog, with Outline, Solid, and Two-tone side by side for each of the 1,000 designs.
+- Search across categories, favorites, and collections. Clear the query to return to the previous view.
+- Open previews in the selected style and export mixed selections in separate ZIP folders by style.
+- Refine 56 icon designs across 112 SVG files.
+
 ## 0.1.0-beta.6 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

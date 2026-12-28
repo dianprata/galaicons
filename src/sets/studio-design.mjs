@@ -45,7 +45,8 @@ const handles = [
 const mirror = 'M5 3h14q1 0 .5 1L16 8.5H8L4.5 4Q4 3 5 3ZM5 21h14q1 0 .5-1L16 15.5H8L4.5 20Q4 21 5 21Z';
 const sheet = 'M3 7q0-4 4-4h10q4 0 4 4v5q0 2.5-2.5 5L17 18.5Q14.5 21 12 21H7q-4 0-4-4Z';
 const curl = 'M13 21v-4q0-4 4-4h4';
-const blend = c(9, 12, 6.5) + c(15, 12, 6.5);
+// Separate translucent discs darken the overlap where the colors mix.
+const blend = [c(9, 15, 6.5), c(15, 9, 6.5)];
 const droplet = 'M12 2.5C10 6 4.5 10.5 4.5 14a7.5 7.5 0 1 0 15 0C19.5 10.5 14 6 12 2.5Z';
 const pen = 'M3 21l1.5-6L16 3.5q1.5-1.5 3 0L20.5 5q1.5 1.5 0 3L9 19.5Z';
 export default [
@@ -181,8 +182,8 @@ export default [
     'blend',
     'overlap mix merge color tumpang tindih campur warna',
     blend,
-    c(8.5, 12, 7) + c(15.5, 12, 7),
-    c(9, 12, 6.5),
+    c(9, 15, 7) + c(15, 9, 7),
+    blend,
   ),
   design(
     'opacity',

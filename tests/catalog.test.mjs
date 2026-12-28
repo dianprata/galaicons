@@ -2,12 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { categories, icons, styles } from '../src/index.mjs';
 import {
+  catalogTypes,
   featured,
   groups,
   ordered,
+  parseCatalogType,
   parseStyle,
   searchCatalog,
   searchShortcut,
+  stylesFor,
   variants,
 } from '../src/lib/catalog.mjs';
 
@@ -125,18 +128,21 @@ test('All search terms must match regardless of order or language', () => {
   assert.deepEqual(ids('user no-such-word'), []);
 });
 
-test('Specific translations beat incidental keywords without bypassing filters', () => {
-  assert.deepEqual(ids('buku').slice(0, 3), ['book', 'book-open', 'book-audio']);
-  assert.deepEqual(ids('buku', 'finance'), ['checkbook']);
+test('Specific translations beat incidental keywords even outside the selected category', () => {
+  const books = ids('buku', 'finance');
+  assert.deepEqual(books, ids('buku'));
+  assert.deepEqual(books.slice(0, 3), ['book', 'book-open', 'book-audio']);
+  assert.ok(books.includes('checkbook'));
   for (const [term, id] of [
     ['pesan', 'chat'], ['matahari', 'sun'], ['bulan', 'moon'], ['lokasi', 'location'],
     ['pembayaran', 'wallet'], ['keranjang', 'cart'], ['pesawat', 'plane'], ['sepeda', 'bicycle'],
   ]) assert.equal(ids(term)[0], id, term);
 });
 
-test('Changing category filters the results without changing the search counts', () => {
+test('Search spans every category and preserves global ranking and counts', () => {
   const { items, counts } = searchCatalog('kirim', 'actions');
-  assert.deepEqual(items.map((item) => item.id), ['upload', 'share']);
+  assert.deepEqual(items.map((item) => item.id), ids('kirim'));
+  assert.equal(items.length, counts.all);
   assert.deepEqual(counts, searchCatalog('kirim').counts);
   assert.equal(counts.communication, 3);
   assert.equal(counts.actions, 2);
@@ -147,29 +153,73 @@ test('Changing category filters the results without changing the search counts',
   assert.deepEqual(ids('kirim', 'constructor'), ids('kirim'));
 });
 
-test('Favorites and collections restrict bilingual results and category counts', () => {
-  const saved = new Set(['home', 'user-plus', 'coffee']);
-  const all = searchCatalog('', 'all', saved);
-  assert.equal(all.counts.all, 3);
-  assert.equal(all.counts.food, 1);
-  assert.deepEqual(
-    searchCatalog('kopi', 'food', saved).items.map((i) => i.id),
-    ['coffee'],
-  );
-  assert.deepEqual(
-    searchCatalog('pengguna invite', 'all', saved).items.map((i) => i.id),
-    ['user-plus'],
-  );
-  assert.deepEqual(searchCatalog('kopi', 'users', saved).items, []);
-  assert.equal(searchCatalog('home', 'all', new Set()).counts.all, 0);
+test('The catalog can distinguish a global search from a filtered view even with zero results', () => {
+  const none = new Set();
+  for (const query of ['kamera', 'no-such-icon']) {
+    const { items, searching } = searchCatalog(query, 'finance', none);
+    assert.equal(searching, true);
+    assert.equal(items[0]?.id, query === 'kamera' ? 'camera' : undefined);
+  }
+  assert.equal(searchCatalog(' _- ', 'finance', none).searching, false);
+});
+
+test('Search ignores favorites and collections, even empty ones and combined filters', () => {
+  for (const query of ['camera', 'kopi', 'pengguna INVITE', '  mail_OPEN ', 'dompet']) {
+    const expected = searchCatalog(query);
+    assert.ok(expected.items.length, query);
+    for (const saved of [new Set(), new Set(['home', 'wallet-add'])]) {
+      for (const group of ['all', 'users']) {
+        const { items, counts } = searchCatalog(query, group, saved);
+        assert.deepEqual(items, expected.items, query);
+        assert.deepEqual(counts, expected.counts, query);
+      }
+    }
+  }
+});
+
+test('Clearing the search restores category and saved icons in catalog order', () => {
+  const saved = new Set(['coffee', 'user-plus', 'home']);
+  assert.equal(searchCatalog('camera', 'users', saved).items[0]?.id, 'camera');
+  for (const query of ['', '   ', '-', '_', ' -_  ']) {
+    const { items, counts } = searchCatalog(query, 'users', saved);
+    assert.deepEqual(items.map((item) => item.id), ['user-plus']);
+    assert.equal(counts.all, 3);
+    assert.equal(counts.food, 1);
+    assert.equal(counts.users, 1);
+    assert.equal(counts.photography, 0);
+    assert.deepEqual(searchCatalog(query, 'all', saved).items.map((item) => item.id), [
+      'home', 'user-plus', 'coffee',
+    ]);
+    assert.deepEqual(ids(query, 'users'), ids('', 'users'));
+    assert.equal(searchCatalog(query, 'all', new Set()).counts.all, 0);
+  }
   assert.equal(searchCatalog().items.length, icons.length);
 });
 
-test('No matches return an empty list and counts of zero', () => {
-  const { items, counts } = searchCatalog('nonexistent-icon');
-  assert.deepEqual(items, []);
-  assert.deepEqual(Object.keys(counts), Object.keys(groups));
-  assert.ok(Object.values(counts).every((value) => value === 0));
+test('No matches return an empty list and counts of zero regardless of filters', () => {
+  for (const result of [
+    searchCatalog('nonexistent-icon'),
+    searchCatalog('nonexistent-icon', 'users', new Set(['user-plus'])),
+  ]) {
+    assert.deepEqual(result.items, []);
+    assert.deepEqual(Object.keys(result.counts), Object.keys(groups));
+    assert.ok(Object.values(result.counts).every((value) => value === 0));
+  }
+});
+
+test('All types is a catalog filter only and keeps each design in style order', () => {
+  assert.deepEqual(Object.keys(catalogTypes), ['all', ...styles]);
+  for (const value of [null, undefined, '', 'all']) {
+    assert.equal(parseCatalogType(value), 'all');
+    assert.deepEqual(stylesFor(parseCatalogType(value)), styles);
+    assert.equal(parseStyle(value), 'outline');
+  }
+  for (const value of styles) assert.deepEqual(stylesFor(parseCatalogType(value)), [value]);
+  for (const value of ['Solid', 'invalid', 'toString']) assert.equal(parseCatalogType(value), 'outline');
+  const { items } = searchCatalog('kamera', 'users', new Set());
+  const matches = items.flatMap(({ id }) => stylesFor('all').map((style) => style + '/' + id));
+  assert.deepEqual(matches.slice(0, 3), ['outline/camera', 'solid/camera', 'two-tone/camera']);
+  assert.equal(new Set(matches).size, items.length * styles.length);
 });
 
 test('Only supported URL styles override the outline default', () => {

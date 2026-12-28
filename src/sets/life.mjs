@@ -25,6 +25,8 @@ function plus(x,y) {
   return `M${x-1} ${y-1}v-1.5a1 1 0 0 1 2 0V${y-1}h1.5a1 1 0 0 1 0 2H${x+1}v1.5a1 1 0 0 1-2 0V${y+1}h-1.5a1 1 0 0 1 0-2Z`;
 }
 const cross = (x,y) => `M${x-2.5} ${y}h5M${x} ${y-2.5}v5`;
+// Broad, flat arms distinguish the medical emblem from a rounded add button.
+const medicalCross = y => `M11 ${y-3.5}h2q.5 0 .5 .5v1.5h1.5q.5 0 .5 .5v2q0 .5-.5 .5h-1.5v1.5q0 .5-.5 .5h-2q-.5 0-.5-.5v-1.5h-1.5q-.5 0-.5-.5v-2q0-.5 .5-.5h1.5v-1.5q0-.5 .5-.5Z`;
 const crossLarge = 'M9 4Q9 3 10 3H14Q15 3 15 4V9H20Q21 9 21 10V14Q21 15 20 15H15V20Q15 21 14 21H10Q9 21 9 20V15H4Q3 15 3 14V10Q3 9 4 9H9Z';
 const monitor = r(2.5,3.5,19,14,3);
 const shield = 'M12 2.5Q16 5 20.5 5.5V11C20.5 16 17 19.5 12 21.5C7 19.5 3.5 16 3.5 11V5.5Q8 5 12 2.5Z';
@@ -55,9 +57,11 @@ const care = [
   health('pulse-monitor','heart screen ecg cardiology monitor jantung detak layar',
     monitor+'M5.5 11H8.5L10 7L13 14L15 10H18.5M12 17.5V21M8 21H16',
     [r(1.75,2.75,20.5,15.5,3.5)+'M5.5 10H7.8L9.1 6.6Q10 5.1 10.9 6.6L13 11.6L14.1 9.6Q14.5 9 15 9H18.5A1 1 0 0 1 18.5 11H15.6L13.9 14.4Q13 16 12.1 14.4L10 9.6L9.4 11.35Q9.1 12 8.5 12H5.5A1 1 0 0 1 5.5 10Z',v(12,17,5),h(7,21,10)],monitor),
-  health('medical-shield','health insurance protection asuransi perlindungan kesehatan',shield+cross(12,11.5),shield+plus(12,11.5),shield),
+  health('medical-shield','health insurance protection asuransi perlindungan kesehatan',
+    shield,shield+medicalCross(11.5),shield,medicalCross(11.5)),
   health('medical-pin','clinic hospital location apotek lokasi rumah sakit klinik',medicalPin+cross(12,10.5),medicalPin+plus(12,10.5),medicalPin),
-  health('medical-folder','patient records health files rekam medis pasien arsip',folder+cross(12,13.5),folder+plus(12,13.5),'M3 10H21V17Q21 20 18 20H6Q3 20 3 17Z'),
+  health('medical-folder','patient records health files rekam medis pasien arsip',
+    folder,folder+medicalCross(13.5),'M3 10H21V17Q21 20 18 20H6Q3 20 3 17Z',medicalCross(13.5)),
   health('prescription','rx doctor medicine resep dokter obat',
     lungsPlate+rx,
     [r(3,1.75,18,20.5,3)+'M7.5 6.5Q7.5 5.5 8.5 5.5H12A3.5 3.5 0 0 1 13 12.35L13.5 12.9L15.3 11.2Q17.1 10.7 16.7 12.6L14.9 14.4L16.75 16.4Q17.2 18.4 15.3 17.7L13.5 15.8L11.7 17.7Q9.8 18.2 10.3 16.3L12.1 14.4L10.35 12.5H9.5V14A1 1 0 0 1 7.5 14Z','M9.5 7.5H12A1.5 1.5 0 0 1 12 10.5H9.5Z'],lungsPlate),
@@ -65,11 +69,12 @@ const care = [
     circle+'M5.3 18.7L18.7 5.3',
     'M4.25 18.3A10 10 0 0 1 18.3 4.25ZM5.7 19.75A10 10 0 0 0 19.75 5.7Z',
     'M5.3 18.7A9.5 9.5 0 0 1 18.7 5.3Z'),
-  health('blister-pack','medicine tablets pills pack kemasan obat strip pil',lungsPlate+blister,r(3.5,2,17,20,3)+blister,blister),
+  health('blister-pack','medicine tablets pills pack kemasan obat strip pil',lungsPlate+blister,r(3.5,2,17,20,3)+blister,lungsPlate+blister),
   health('pharmacy','mortar pestle pharmacy herbal medicine apotek obat alu lumpang',
     mortar+'M2 10H22M7.5 20.5H16.5M10 10L16 3.5A2.12 2.12 0 0 1 19 6.5L15.5 10',
     ['M2 10H22Q21 18.5 12 18.5Q3 18.5 2 10Z',h(1.5,10,21),h(6.5,21,11),bar(11,10,17.5,5,4)],mortar),
-  health('blood-drop','blood donation donor test darah donor tes cairan',blood+'M8.5 14Q8.5 17 12 17.7',blood+'M7.5 14a1 1 0 0 1 2 0Q9.5 16.15 12.2 16.7a1 1 0 0 1-.4 2Q7.5 18 7.5 14Z',blood),
+  health('blood-drop','blood donation donor test darah donor tes cairan',
+    blood,blood+medicalCross(14),blood,medicalCross(14)),
   health('iv-drip','intravenous infusion drip hospital infus cairan rawat rumah sakit',
     r(5,5,14,11,2.5)+'M12 2V5M5 10H19M12 16V19Q12 21 14 21H17Q19 21 19 19',
     [r(4,4,16,13,3.5)+r(6.25,6,11.5,3.5,1.25),v(12,1,5),'M11 16H13V19Q13 20 14 20H17Q18 20 18 19A1 1 0 0 1 20 19Q20 22 17 22H14Q11 22 11 19Z'],r(5,10,14,6,2)),
@@ -145,10 +150,11 @@ const checks = {
 };
 const cardTop = 'M2 7Q2 3.5 5.5 3.5H18.5Q22 3.5 22 7V7.5H2Z';
 const cardBase = 'M2 9H22V17Q22 20.5 18.5 20.5H5.5Q2 20.5 2 17Z';
-function card(action, words) {
-  const [glyph,cut] = checks[action];
+// A fixed inset keeps the shackle open even with the thickest card stroke.
+const cardLock = 'M9.5 13.5V13A2.5 2.5 0 0 1 14.5 13V13.5H14.75Q15.75 13.5 15.75 14.5V16Q15.75 17 14.75 17H9.25Q8.25 17 8.25 16V14.5Q8.25 13.5 9.25 13.5ZM11 13.5V13A1 1 0 0 1 13 13V13.5Z';
+function card(action, words, [glyph,cut,ink='']=checks[action]) {
   return finance('card-'+action,'credit debit payment kartu kredit pembayaran '+words,
-    r(2.5,4,19,16,3)+'M2.5 8H21.5'+glyph,[cardTop,cardBase+cut],cardTop);
+    r(2.5,4,19,16,3)+'M2.5 8H21.5'+glyph,[cardTop,cardBase+cut],cardTop,ink);
 }
 const flap = 'M3 8V6Q3 4.5 5 4L16 2.5Q18 2.25 18 4V7';
 function wallet(action, words) {
@@ -195,7 +201,11 @@ const money = [
   card('remove','delete unlink hapus lepaskan'),
   card('check','verified accepted sukses berhasil disetujui verifikasi'),
   card('decline','reject failed ditolak gagal batal'),
-  card('lock','secure frozen blocked aman terkunci blokir'),
+  card('lock','secure frozen blocked aman terkunci blokir',[
+    '',
+    'M9 13.5A3 3 0 0 1 15 13.5Q16 13.5 16 14.5V18Q16 19 15 19H9Q8 19 8 18V14.5Q8 13.5 9 13.5ZM10.75 13.5A1.25 1.25 0 0 1 13.25 13.5Z',
+    cardLock+r(9.75,14.625,4.5,1.25,0.25),
+  ]),
   wallet('add','deposit top up isi ulang tambah'),
   wallet('remove','deduct minus kurangi tarik'),
   wallet('send','transfer pay kirim bayar'),
@@ -220,7 +230,8 @@ const money = [
     'M12 2.5A9.5 9.5 0 0 1 21.5 12H16A4 4 0 0 0 12 8Z'),
   finance('split-payment','split cost shared expense bagi tagihan patungan biaya',
     'M12 20V12L4 4M4 9V4H9M12 12L20 4M15 4H20V9',
-    [v(12,11,10,2.5),bar(12,12,4,4,2.5),bar(12,12,20,4,2.5),'M3 10V3H10ZM14 3H21V10Z'],'M4 9V4H9ZM15 4H20V9Z'),
+    [v(12,11,10,2.5),bar(12,12,4,4,2.5),bar(12,12,20,4,2.5),'M3 10V3H10ZM14 3H21V10Z'],
+    'M4 9V4H9ZM15 4H20V9ZM6.5 6.5L12 12L17.5 6.5V10Q17.5 11 16.5 12L12 16.5L7.5 12Q6.5 11 6.5 10Z'),
   finance('bond','certificate savings investment surat berharga obligasi investasi',
     certificate+'M6 7H18M6 11H9'+stamp+'M13.5 17V21.5L15.5 20L17.5 21.5V17',
     ['M2 6Q2 2.5 5 2.5H19Q22 2.5 22 6V15Q22 17 20 17A5.5 5.5 0 1 0 10.9 17.5H5Q2 17.5 2 14Z'+h(5,6.5,14)+h(5,11,4),c(15.5,14,3.75),'M13 16H18V22L15.5 20.5L13 22Z'],stamp),
@@ -300,7 +311,8 @@ const house = [
     [r(3,2,18,20,2.5)+'M8 5H10V8H14V5H16V13H14V10H10V13H8ZM9 15H15V22H9Z',base],r(9,16,6,5)),
   property('construction-crane','construction site lifting building derek pembangunan konstruksi proyek',
     'M5 21V8H9V21M2 21H12M2 8V5H21V8ZM5 5L9 2L16 5M18 8V13M18 13A2.5 2.5 0 1 1 15.5 15.5M5 10L9 14L5 18',
-    [r(1.5,4.5,21,4,1),v(7,7,15,4),h(1.5,21,11),bar(4,5,9,2),bar(9,2,16,5),v(18,7,7),'M18 12A3.5 3.5 0 1 1 14.5 15.5H16.5A1.5 1.5 0 1 0 18 14Z'],r(2,5,19,3)),
+    [r(1.5,4.5,21,4,1),v(7,7,15,4),h(1.5,21,11),bar(4,5,9,2),bar(9,2,16,5),v(18,7,7),'M18 12A3.5 3.5 0 1 1 14.5 15.5H16.5A1.5 1.5 0 1 0 18 14Z'],
+    r(2,5,19,3)+r(5,8,4,13)+'M9 8H18L9 17Z'),
   property('floor-plan','blueprint room layout denah ruangan arsitektur bangunan',
     scale+'M11 3V12H3M11 12H14M18 12H21M15 21V16',
     [r(2,2,20,20,3)+r(4.5,4.5,5.5,6.5,1)+r(12,4.5,7.5,6.5,1)+r(4.5,13,15,6.5,1),v(15,15,6),r(14,10,3.5,4)],r(3,3,8,9,1)),
@@ -339,7 +351,7 @@ const house = [
   property('oven','kitchen baking stove appliance oven pemanggang kue dapur',
     oven+'M3.5 9H20.5M8 12H16'+r(7,15,10,3,1),
     r(3,2,18,20,3.5)+c(7,6,1.25)+c(12,6,1.25)+c(17,6,1.25)+h(6,11,12)+r(6,14,12,5,1.5),
-    r(7,15,10,3,1),row([7,12,17],x=>c(x,6,1))),
+    'M3.5 9V6A3 3 0 0 1 6.5 3H17.5A3 3 0 0 1 20.5 6V9Z'+r(7,15,10,3,1),row([7,12,17],x=>c(x,6,1))),
   property('microwave','kitchen appliance reheating oven gelombang mikro pemanas makanan dapur',
     r(2.5,5,19,14,2.5)+r(5.5,8.5,9,7,1.5)+'M5 19V21M19 19V21',
     [r(1.5,4,21,16,3)+r(5,8,10,8,1.5)+c(18.5,10,1.2)+c(18.5,14,1.2),v(5,18,4),v(19,18,4)],
@@ -422,7 +434,7 @@ const games = [
     ['M20.5 3.5C17 0 11.5 1.5 8 5C4 9 5 13 7.5 15.5C11 19 16 17.5 19.5 14Q25 8 20.5 3.5Z'+'M18.5 5.5C16 3 12 5 10 7S7.5 12 9.5 13.5S15 15 17.5 12Q21 8 18.5 5.5Z',bar(8,15,3,20,3.25),h(7,9,13,1.5),v(13.5,4,11,1.5)],net),
   sport('running-shoe','sneaker run jogging trainer shoe sepatu lari olahraga kets',
     shoe+'M3 16H21M10 10L12 7M13.5 12L15 10',
-    shoe+h(4.5,16,15)+bar(9,10,11,7.5)+bar(12.5,12,14.5,9.5),r(2.5,16,19,3)),
+    shoe+h(4.5,16,15)+bar(9,10.5,10.5,8.5)+bar(12.25,13,13.5,11.25),shoe),
   sport('kettlebell','strength fitness workout kettlebell gym beban latihan angkat besi',
     bellWeight+'M7 9V7A5 5 0 0 1 17 7V9M10 14H14',
     [bellWeight+h(9,14,6),'M6 9V7A6 6 0 0 1 18 7V9H15V7A3 3 0 0 0 9 7V9Z'],bellWeight),
@@ -436,7 +448,7 @@ const games = [
   sport('jump-rope','skipping cardio fitness exercise lompat tali olahraga latihan',
     rope+'M4 17L8 21L10 19L6 15ZM20 17L16 21L14 19L18 15Z',
     ['M3 17Q2 13 6 11V8A6 6 0 0 1 18 8V11Q22 13 21 17L19 16Q19 14 16 13V8A4 4 0 0 0 8 8V13Q5 14 5 16Z',bar(5,16,9,20,4),bar(19,16,15,20,4)],
-    'M4 17L8 21L10 19L6 15ZM20 17L16 21L14 19L18 15Z'),
+    'M7 12V8A5 5 0 0 1 17 8V12ZM4 17L8 21L10 19L6 15ZM20 17L16 21L14 19L18 15Z'),
   sport('yoga-mat','fitness exercise roll stretch matras yoga gulung latihan peregangan',
     mat+'M7 6V18',
     ['M2 5H13Q11 7 11 10V19H2Z'+v(6,7,10),ring(17,10,5,3)],r(3,6,4,12),c(17,10,1.25)),
@@ -458,7 +470,7 @@ const games = [
     [stick,r(2,8,8,4,2)],stick),
   sport('american-football','football rugby ball sport bola rugbi amerika',
     rugby+'M9 15L15 9M9 12L12 15M12 9L15 12M3 15L9 21M15 3L21 9',
-    [rugby+bar(8,16,16,8,2.4)+bar(4.5,15,9,19.5)+bar(15,4.5,19.5,9)],rugby),
+    [rugby+bar(9,15,15,9,2.4)+bar(4.5,15,9,19.5)+bar(15,4.5,19.5,9)],rugby),
   sport('goal','net goal football soccer field jaring gawang sepak bola lapangan',
     goal+'M3 10H18M3 14.5H18M8 6V19M13 6V19',
     [r(2,5,17,15,1.5)+row([4,9,14],x=>r(x,7,3,4,.5)+r(x,13,3,5,.5)),'M18 5L22 10V20H18Z'],r(3,6,15,13)),
@@ -588,7 +600,7 @@ const business = [
       c(8,19.5,2.5)+c(18.5,19.5,2.5)],'M7 5H16V17H7Z'),
   shop('hand-truck','dolly transport delivery trolley parcel troli angkut pengiriman barang',
     dolly+freight+c(9,19,2.5)+'M12 6L13 9',
-    [h(2,3,5),bar(6,3,9,17),bar(9,17,21,14),c(9,19,3),freight+bar(12,6,13,9)],
+    [h(2,3,5),bar(6,3,9,17),bar(9,17,21,14),c(9,19,3),freight+bar(13.25,7.75,13.875,10.125)],
     freight),
   shop('pallet','warehouse shipping inventory boxes storage palet gudang pengiriman stok kotak barang',
     crate+'M7 5V9M17 5V9M2 16H22M4 16V20M12 16V20M20 16V20',

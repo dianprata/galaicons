@@ -90,7 +90,10 @@ export default [
   love('plus', 'add favorite tambah favorit', sign(plus, 12, 12, 0.8)),
   love('minus', 'remove favorite hapus favorit', sign(minus, 12, 12, 0.9)),
   love('check', 'liked disukai', sign(tick, 12, 12, 0.85)),
-  love('sparkle', 'special istimewa', sign(spark, 12, 12, 0.8)),
+  love('sparkle', 'special istimewa', [
+    sign(spark, 12, 13, 0.55)[0],
+    sign(spark, 12, 12, 0.8)[1],
+  ]),
   notify('plus', 'subscribe berlangganan', sign(plus, 12, 11, 0.85)),
   notify('minus', 'unsubscribe berhenti langganan', sign(minus, 12, 11, 0.85)),
   notify('check', 'read sudah dibaca', sign(tick, 12, 11, 0.85)),

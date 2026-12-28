@@ -5,11 +5,11 @@ import Hero from '../components/site/Hero.astro';
 import Toolbar from '../components/catalog/Toolbar.astro';
 import Glyph from '../components/ui/Glyph.astro';
 import IconGrid from '../components/catalog/IconGrid.astro';
-import { icons } from '../index.mjs';
+import { svgCount } from '../lib/catalog.mjs';
 ---
 
 <Layout
-  title={`${icons.length.toLocaleString('en-US')} customizable SVG icons in three styles`}
+  title={`${svgCount} customizable SVG icons in three styles`}
   description="Search in English or Indonesian. Customize Outline, Solid, and Two-tone icons for websites and apps, then copy the code or download SVG files."
 >
   <Hero />
@@ -23,7 +23,7 @@ import { icons } from '../index.mjs';
       <IconGrid featured />
       <div class="mt-5.5 flex justify-center @min-[461px]:mt-8">
         <ButtonLink variant="secondary" class="min-h-12.5 px-5.25" href="/catalog/" data-catalog>
-          <Glyph name="grid" />View all {icons.length.toLocaleString('en-US')} icons
+          <Glyph name="grid" /><span>View all <span data-catalog-count>{svgCount}</span> icons</span>
         </ButtonLink>
       </div>
     </div>

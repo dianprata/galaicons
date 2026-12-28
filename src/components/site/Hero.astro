@@ -2,7 +2,7 @@
 import ButtonLink from '../ui/ButtonLink.astro';
 import Glyph from '../ui/Glyph.astro';
 import hero from '../../assets/hero.svg?raw';
-import { icons } from '../../index.mjs';
+import { svgCount } from '../../lib/catalog.mjs';
 ---
 
 <section
@@ -37,7 +37,7 @@ import { icons } from '../../index.mjs';
              min-[701px]:mx-0 min-[701px]:mt-[clamp(25px,2.3vw,34px)] min-[701px]:mb-[clamp(22px,1.8vw,29px)] min-[701px]:max-w-[34ch] min-[701px]:text-[.96rem]
              min-[851px]:text-[calc(clamp(1.06rem,1.42vw,1.28rem)*var(--ui-scale))] min-[1041px]:max-w-[39ch]"
     >
-      Choose from {icons.length.toLocaleString('en-US')} icons for websites and apps. Customize the size and color, then copy the
+      Choose from {svgCount} SVG icons for websites and apps. Customize the size and color, then copy the
       code or download the SVG.
     </p>
     <ButtonLink

@@ -73,17 +73,15 @@ const sort = (id, words, d) => {
   );
 };
 const uturn = (id, word, d) => {
-  const [a, b] = sign(
-    [
-      'M-6.5 8L-6.5 -1C-6.5 -10 6.5 -10 6.5 -1L6.5 6M2.5 2L6.5 6L10.5 2',
-      'M-8 8L-8 -1C-8 -12 8 -12 8 -1L8 2.4L9.5 1C10.7 -.2 12.4 1.6 11.3 2.8L7.5 7Q6.5 8 5.5 7L1.5 3C0 1.5 2 -0.5 3.5 1L5 2.4L5 -1C5 -8 -5 -8 -5 -1L-5 8C-5 10 -8 10 -8 8Z',
-    ],
-    12,
-    12,
-    0.94,
-    d,
-  );
-  return nav('u-turn-' + id, 'turn around putar balik ' + word, a, b, a.slice(a.lastIndexOf('M')) + 'Z');
+  const bend = '-6.5 -1C-6.5 -10 6.5 -10 6.5 -1';
+  const head = 'M2.5 2L6.5 6L10.5 2';
+  const rotate = (paths) => sign(paths, 12, 12, 0.94, d);
+  const [a, b] = rotate([
+    'M-6.5 8L' + bend + 'L6.5 6' + head,
+    'M-8 8L-8 -1C-8 -12 8 -12 8 -1L8 2.4L9.5 1C10.7 -.2 12.4 1.6 11.3 2.8L7.5 7Q6.5 8 5.5 7L1.5 3C0 1.5 2 -0.5 3.5 1L5 2.4L5 -1C5 -8 -5 -8 -5 -1L-5 8C-5 10 -8 10 -8 8Z',
+  ]);
+  const [tone] = rotate(['M' + bend + 'Z' + head + 'Z']);
+  return nav('u-turn-' + id, 'turn around putar balik ' + word, a, b, tone);
 };
 const signpost = 'M4 4.5H17L21 8.5L17 12.5H4Q3 12.5 3 11.5V5.5Q3 4.5 4 4.5Z';
 
@@ -129,7 +127,7 @@ export default [
       'M5.5 21V6.6L4.5 7.6C3.1 9 1 7 2.5 5.5L6 2Q7 1 8 2L11.5 5.5C13 7 11 9 9.5 7.5L8.5 6.5V21Q7 24 5.5 21Z',
       'M15.5 3V17.4L14.5 16.4C13.1 15 11 17 12.5 18.5L16 22Q17 23 18 22L21.5 18.5C23 17 21 15 19.5 16.5L18.5 17.5V3Q17 0 15.5 3Z',
     ],
-    'M3.5 6.5L7 3L10.5 6.5ZM13.5 17.5L17 21L20.5 17.5Z',
+    'M3.5 6.5L7 3L10.5 6.5L7 21ZM13.5 17.5L17 21L20.5 17.5L17 3Z',
   ),
   nav(
     'milestone',

@@ -1,7 +1,7 @@
 import type { UiToggleElement } from '@ui-sdk/web/toggle';
 import { toast } from '@ui-sdk/web/toast';
 import { getIcon } from '../index.mjs';
-import { ordered, variants } from '../lib/catalog.mjs';
+import { catalogTypes, parseStyle, variants } from '../lib/catalog.mjs';
 import iconLicense from '../../icons/LICENSE.txt?raw';
 import { createIconZips } from '../lib/selection-zip.mjs';
 import { defaults, sameSettings, type IconSettings } from '../lib/icon-settings.mjs';
@@ -11,7 +11,7 @@ import { popMark } from './motion';
 
 type Style = keyof typeof variants;
 
-const { catalogZip, selectionZip } = createIconZips(iconLicense);
+const { catalogZip, variantZip } = createIconZips(iconLicense);
 
 function downloadZip(archive: ArrayBuffer, filename: string) {
   const file = new Blob([archive], { type: 'application/zip' });
@@ -26,8 +26,7 @@ function downloadZip(archive: ArrayBuffer, filename: string) {
 }
 
 export function bindCards(
-  tiles: Map<string, HTMLElement>,
-  getStyle: () => Style,
+  getStyle: () => keyof typeof catalogTypes,
   getSettings: () => IconSettings,
 ) {
   // Keep the static download for the original collection and for browsers without JavaScript.
@@ -42,64 +41,73 @@ export function bindCards(
     }
   });
   const gallery = required('#tiles');
-  const selection = new Set<string>();
+  // Favorites and collections store icon names. A ZIP selection stores exact SVGs.
+  const selection = new Set<ReturnType<typeof bindCard>>();
   const mode = document.querySelector<UiToggleElement>('#selectionMode');
   let selecting = false;
   let updateBar = () => {};
-  // Reuse SDK controls when a filtered card becomes visible again.
-  const bound = new Map<string, ReturnType<typeof bindCard>>();
+  const tiles = new Map<string, ReturnType<typeof bindCard>>();
   let shown: ReturnType<typeof bindCard>[] = [];
-  function bindCard(id: string, card: HTMLElement) {
+  function bindCard(card: HTMLElement) {
     const toggle = required<UiToggleElement>('ui-toggle', card);
     const preview = required('ui-dialog-trigger', card);
     const tool = required('button', toggle);
     const button = required('.tile', preview);
+    const id = button.dataset.id!;
+    const style = parseStyle(button.dataset.variant);
+    const control = { id, card, toggle, preview, tool, button, selecting: false, style: style as Style };
     toggle.addEventListener('pressedchange', (event) => {
       const add = event.detail.value;
       if (add) popMark(tool, selecting);
       if (selecting) {
-        if (add) selection.add(id);
-        else selection.delete(id);
+        if (add) selection.add(control);
+        else selection.delete(control);
         updateBar();
       } else {
         save({ type: 'favorite', ids: [id], add });
       }
     });
-    return { id, toggle, preview, tool, button, selecting: false, style: 'outline' as Style };
+    return control;
+  }
+
+  for (const card of gallery.querySelectorAll<HTMLElement>('.icon-card')) {
+    const control = bindCard(card);
+    tiles.set(control.style + '/' + control.id, control);
+  }
+
+  function tile(id: string, style: Style) {
+    const control = tiles.get(style + '/' + id);
+    if (!control) throw new Error(`Missing tile: ${style}/${id}`);
+    return control.card;
   }
 
   function syncGrid() {
-    shown = [];
     // Keep Select all and ZIP order independent of the search ranking.
-    for (const { id } of ordered) {
-      const card = tiles.get(id);
-      if (card?.parentElement !== gallery || card.hidden) continue;
-      let control = bound.get(id);
-      if (!control) {
-        control = bindCard(id, card);
-        bound.set(id, control);
-      }
-      shown.push(control);
-    }
+    shown = [...tiles.values()].filter(({ card }) => !card.hidden);
     refresh();
   }
 
   function refresh() {
-    const current = selecting ? selection : new Set(library.favorites);
+    const favorites = new Set(library.favorites);
     const style = getStyle();
     for (const control of shown) {
       const { id, toggle, preview, tool, button } = control;
-      if (control.style !== style) {
+      // Only the featured grid reuses the same tile across styles.
+      if (style !== 'all' && control.style !== style) {
         required('[data-icon]', button).innerHTML = getIcon(id, style);
+        button.dataset.variant = style;
         button.setAttribute('aria-label', `Preview ${id} (${variants[style]})`);
         control.style = style;
       }
       if (control.selecting !== selecting) {
         preview.inert = selecting;
-        tool.setAttribute('aria-label', selecting ? `Select ${id}` : `Favorite ${id}`);
+        tool.setAttribute(
+          'aria-label',
+          selecting ? `Select ${id} (${variants[control.style]})` : `Favorite ${id}`,
+        );
         control.selecting = selecting;
       }
-      const pressed = current.has(id);
+      const pressed = selecting ? selection.has(control) : favorites.has(id);
       if (toggle.pressed !== pressed) toggle.pressed = pressed;
     }
     updateBar();
@@ -138,7 +146,7 @@ export function bindCards(
     action('#exitDesktop', exit);
     mode.addEventListener('pressedchange', (event) => setMode(event.detail.value));
     const all = action('#selectAll', () => {
-      for (const { id } of shown) selection.add(id);
+      for (const control of shown) selection.add(control);
       refresh();
       if (all.disabled) required('#clearSelection').focus({ preventScroll: true });
     });
@@ -147,13 +155,16 @@ export function bindCards(
       refresh();
       (all.disabled ? selectModeButton : required('#selectAll')).focus({ preventScroll: true });
     });
+    function selectedStyle() {
+      const styles = new Set([...selection].map((control) => control.style));
+      return styles.size > 1 ? 'mixed' : styles.values().next().value ?? getStyle();
+    }
     const download = action('#exportSelection', () => {
       if (!selection.size) return;
       try {
-        const style = getStyle();
         downloadZip(
-          selectionZip([...selection], style, getSettings()),
-          `galaicons-${style}-${selection.size}.zip`,
+          variantZip([...selection], getSettings()),
+          `galaicons-${selectedStyle()}-${selection.size}.zip`,
         );
       } catch {
         toast.error('Could not export these icons. Try a smaller selection.');
@@ -163,8 +174,10 @@ export function bindCards(
     updateBar = () => {
       if (!selecting) return;
       count.textContent = `${selection.size.toLocaleString('en-US')} selected`;
-      style.textContent = `${variants[getStyle()]} SVG`;
-      all.disabled = shown.every(({ id }) => selection.has(id));
+      const type = selectedStyle();
+      style.textContent =
+        type === 'mixed' ? 'Mixed styles' : type === 'all' ? catalogTypes.all : `${variants[type]} SVG`;
+      all.disabled = shown.every((control) => selection.has(control));
       clear.disabled = download.disabled = add.disabled = selection.size === 0;
       required('#selectAll').setAttribute(
         'aria-label',
@@ -188,9 +201,10 @@ export function bindCards(
     });
   }
   return {
+    tile,
     syncGrid,
     refresh,
-    selected: () => [...selection],
+    selected: () => [...new Set([...selection].map(({ id }) => id))],
     first: () =>
       gallery.querySelector<HTMLButtonElement>(
         '.icon-card:not([hidden]) ' + (selecting ? '.card-tool' : '.tile'),

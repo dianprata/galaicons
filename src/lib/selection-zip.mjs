@@ -40,6 +40,29 @@ export function createIconZips(license) {
     return writeZip([...files, entry('LICENSE.txt', license)]);
   }
 
+  /**
+   * @param {readonly {id: string, style: string}[]} picks
+   * @param {IconOptions} [options]
+   */
+  function variantZip(picks, options) {
+    if (!Array.isArray(picks) || !picks.length) throw new RangeError('Select at least one icon.');
+    const firstStyle = picks[0]?.style;
+    if (picks.every((pick) => pick?.style === firstStyle)) {
+      return selectionZip(picks.map((pick) => pick?.id), firstStyle, options);
+    }
+
+    // Preserve selection order while keeping different versions of one icon in separate folders.
+    const files = new Map();
+    for (const pick of picks) {
+      if (typeof pick?.id !== 'string' || !styles.includes(pick.style))
+        throw new RangeError('Invalid icon variant.');
+      const { id, style } = pick;
+      const key = style + '/' + id;
+      if (!files.has(key)) files.set(key, svgEntry(id, style, options, style + '/'));
+    }
+    return writeZip([...files.values(), entry('LICENSE.txt', license)]);
+  }
+
   /** @param {IconOptions} [options] */
   function catalogZip(options) {
     const files = styles.flatMap((style) =>
@@ -48,7 +71,7 @@ export function createIconZips(license) {
     return writeZip([...files, entry('LICENSE.txt', license)]);
   }
 
-  return { selectionZip, catalogZip };
+  return { selectionZip, variantZip, catalogZip };
 }
 
 function writeZip(files) {

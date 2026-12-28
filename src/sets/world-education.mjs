@@ -21,6 +21,7 @@ const scope = 'M3 17V13A9 9 0 0 1 21 13V17Z';
 const bulb = 'M9 17C9 14 5 14 5 9A7 7 0 0 1 19 9C19 14 15 14 15 17Z';
 const divDots = [dot(12, 6, 2), dot(12, 18, 2)];
 const blackboard = r(3, 4, 18, 13, 1.5);
+const audiobook = r(8.5, 9, 7, 11.5, 1);
 
 export default [
   learn(
@@ -97,9 +98,9 @@ export default [
     plate(
       protractor,
       part('M7 17V15A5 5 0 0 1 17 15V17', 'M7 15A5 5 0 0 1 17 15Z'),
-      line(12, 6, 12, 8, 1.7),
-      line(6, 8, 7.5, 9.5, 1.7),
-      line(18, 8, 16.5, 9.5, 1.7),
+      part('M12 6L12 8', line(12, 6.5, 12, 8.5, 1.7).solid),
+      part('M6 8L7.5 9.5', line(6.5, 8.5, 7.75, 10, 1.7).solid),
+      part('M18 8L16.5 9.5', line(17.5, 8.5, 16.25, 10, 1.7).solid),
     ),
   ),
   learn(
@@ -212,11 +213,11 @@ export default [
   learn(
     'book-audio',
     'buku audio dengar narasi cerita audiobook headphones listen',
-    r(8, 6, 8, 13, 1),
-    plate(r(8, 6, 8, 13, 1), line(11, 10, 13, 10)),
-    part('M3 13V11A9 9 0 0 1 21 11V13', 'M2 13V11A10 10 0 0 1 22 11V13H20V11A8 8 0 0 0 4 11V13Z'),
-    part(r(2, 13, 3, 6, 1.5)),
-    part(r(19, 13, 3, 6, 1.5)),
+    audiobook,
+    plate(audiobook, part('', r(10, 12.5, 4, 2, 1), r(10.75, 12.75, 2.5, 1.5, 0.75))),
+    part('M3 14.5V12A9 9 0 0 1 21 12V14.5', 'M2 14.5V12A10 10 0 0 1 22 12V14.5H20V12A8 8 0 0 0 4 12V14.5Z'),
+    part(r(2.5, 14.5, 2, 6, 1), r(2, 14.5, 3, 6, 1.5)),
+    part(r(19.5, 14.5, 2, 6, 1), r(19, 14.5, 3, 6, 1.5)),
   ),
   learn(
     'spell-check',

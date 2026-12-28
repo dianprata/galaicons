@@ -307,6 +307,9 @@ export default [
     'high-tide',
     'ombak besar gelombang air pasang laut pantai sea ocean wave surf',
     tide,
-    plate(tide, part('M6 15Q7 11 10 9', 'M5 15Q6 11 10 8Q12 8 11 10Q8 12 7 16Z')),
+    part(
+      tide + 'M6 15Q7 11 10 9',
+      'M3 19C3 10 9 3 16 4Q21 4 21 11Q16 7 13 11C8 16 16 18 21 19ZM5 15Q6 11 10 8Q12 8 11 10Q8 12 7 16Z',
+    ),
   ),
 ];

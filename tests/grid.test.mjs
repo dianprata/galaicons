@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { styles } from '../src/index.mjs';
 import { featured, ordered, searchCatalog } from '../src/lib/catalog.mjs';
 import { arrangeCards } from '../src/lib/grid.mjs';
 
@@ -78,21 +79,23 @@ for (const dir of ['dist', 'offline']) {
   for (const [page, icons] of [['index.html', featured], ['catalog/index.html', ordered]]) {
     const file = dir + '/' + page;
     const html = readFileSync(file, 'utf8');
+    const types = icons === featured ? ['outline'] : styles;
 
     test('Favorite buttons share the library heart in ' + file, () => {
       const shape = html.match(/<g id="favorite-heart"[^>]*>([\s\S]*?)<\/g>/)?.[1];
       const heart = ordered.find(({ id }) => id === 'heart');
       assert.ok(shape?.includes(`d="${heart.outline}"`));
       const references = html.match(/<use href="#favorite-heart"/g);
-      assert.equal(references?.length, icons.length);
+      assert.equal(references?.length, icons.length * types.length);
     });
 
     test('The static grid contains only cards for ' + file, () => {
       assert.doesNotMatch(html, /id="deferred-icons"/);
       const grid = html.split('id="tiles"')[1].split('</section>')[0];
       assert.deepEqual(
-        [...grid.matchAll(/<button\b[^>]*\sdata-id="([^"]+)"/g)].map(([, id]) => id),
-        icons.map(({ id }) => id),
+        [...grid.matchAll(/<button\b[^>]*\sdata-id="([^"]+)" data-variant="([^"]+)"/g)]
+          .map(([, id, style]) => [id, style]),
+        icons.flatMap(({ id }) => types.map((style) => [id, style])),
       );
     });
   }

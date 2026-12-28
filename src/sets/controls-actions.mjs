@@ -122,7 +122,7 @@ export default [
   act(
     'check-check',
     'double check read centang dua dibaca',
-    'M2 12L7 17L16 7M11 15L13 17L22 7',
+    'M2 13L6.5 17.5L14 6.5M12.75 15.75L14.5 17.5L22 6.5',
     [
       'M1 13C-.2 11.5 1.7 9.7 3 11L7 15L15 6C16.3 4.5 18.4 6.5 17 8L8 18Q7 19 6 18Z',
       'M10.5 16L12.8 18Q13.5 18.6 14.2 17.8L23 8C24 6.5 21.9 4.8 20.8 6.2L13.3 14.9L12.3 14Z',
@@ -166,9 +166,9 @@ export default [
   act(
     'more-vertical',
     'options kebab menu opsi lainnya tegak',
-    [5, 12, 19].map((y) => c(12, y, 0.85)).join(''),
-    [5, 12, 19].map((y) => c(12, y, 2.45)).join(''),
-    r(7, 1, 10, 22, 5),
+    [5, 12, 19].map((y) => c(12, y, 1)),
+    [5, 12, 19].map((y) => c(12, y, 2.35)),
+    r(8.4, 1.8, 7.2, 20.4, 3.6),
   ),
   grip('vertical', 'tegak', [5.5, 12, 18.5], [8.75, 15.25]),
   grip('horizontal', 'mendatar', [8.75, 15.25], [5.5, 12, 18.5]),

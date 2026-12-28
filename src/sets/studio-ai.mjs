@@ -214,9 +214,9 @@ export default [
   magic(
     'magnifier',
     'smart search find pencarian pintar telusuri',
-    'M10 4a8 8 0 1 0 8 9M16 17l5 5',
+    'M9.5 4A8 8 0 1 0 17.5 15M16 17l5 5',
     ['M10 2.75a9.25 9.25 0 1 0 9.25 10.5h-2.5a6.75 6.75 0 1 1-6.75-8Z', diagonal(16, 17, 21, 21.5, 1.5)],
-    'M10 4a8 8 0 1 0 8 9Q11 13 10 4Z',
+    'M9.5 4A8 8 0 1 0 17.5 15Q10 14 9.5 4Z',
   ),
   ai(
     'magic-wand',

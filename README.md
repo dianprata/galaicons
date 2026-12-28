@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.1.0-beta.6](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
+[v0.1.0-beta.7](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
@@ -97,9 +97,11 @@ Unknown IDs, unsupported styles, and out-of-range option values throw a `RangeEr
 
 ### Find an icon
 
-Choose **Browse icons** or **View all** on the home page to open the catalog with your selected style. **All icons** groups icons by category and places each base icon before its variants. For example, **Photography** starts with `camera`, `camera-plus`, `camera-flash`, and `camera-timer`.
+The catalog opens in **All types** with 3,000 SVGs. Each of the 1,000 designs appears in Outline, Solid, and Two-tone, side by side. Choose a single style to show one result per design. If you choose a style on the home page, **Browse icons** and **View all** open the catalog in that style.
 
-Select a category to narrow the results. Search ranks exact names and their variants first. Try `home` or `rumah`, `coffee` or `kopi`, or mix languages with `pengguna invite` to find `user-plus`. Your chosen style stays active.
+**All icons** groups icons by category and places each base icon before its variants. For example, **Photography** starts with `camera`, `camera-plus`, `camera-flash`, and `camera-timer`.
+
+Select a category to narrow the results. Search covers all categories, even from Favorites or a collection. Clear the search to return to your previous view. Search ranks exact names and their variants first. Try `home` or `rumah`, `coffee` or `kopi`, or mix languages with `pengguna invite` to find `user-plus`. Your chosen style stays active.
 
 | Shortcut | Action |
 | --- | --- |
@@ -115,18 +117,18 @@ Choose **Light**, **Dark**, or **System** in the header. The theme affects the i
 
 - **Auto** follows the interface color in the grid, preserves `currentColor` in ZIPs, and starts individual previews at `#172B26`.
 - **Reset** in the global panel restores 24 px, Auto, a 1.8 stroke width, and 100% opacity. The current style stays selected.
-- **Reset** inside a preview restores the global settings and catalog style. The chosen code format stays selected. Opening a different icon starts fresh.
+- **Reset** inside a preview restores the global settings and the style you opened. The chosen code format stays selected. Opening a different icon starts fresh.
 
 | To get | Choose |
 | --- | --- |
 | Code for one icon | Pick SVG, JSX, Vue, Astro, or HTML, then **Copy**. Use **Show code** for manual copying if clipboard access is blocked. |
 | One customized file | **Download SVG** in the preview, regardless of the code format. |
-| A set in one style | **Select** → pick icons → **Export ZIP**. Current global settings apply. |
+| A set in one or more styles | **Select** → pick icons → **Export ZIP**. Current global settings apply. Mixed selections use one folder per style. |
 | All three styles | **Download all**. Reset global settings first for the original collection. |
 
 ### Favorites and collections
 
-Use the heart on a card or preview to save a favorite. Use the folder button in a preview to add or remove an icon. Open **Collections** to browse, rename, or delete a collection. Deleting one leaves favorites and other collections intact.
+Favorites and collections keep all three styles of each design. Use the heart on a card or preview to save a favorite. Use the folder button in a preview to add or remove an icon. Open **Collections** to browse, rename, or delete a collection. Deleting one leaves favorites and other collections intact.
 
 Selections persist across searches and filters, including picks outside the current results. **Select all** adds all matching icons. **Save to collection** stores the selection. **Clear** empties it and **Done** exits selection mode. To export just one collection, clear the selection, open the collection, and choose **Select all** → **Export ZIP**.
 

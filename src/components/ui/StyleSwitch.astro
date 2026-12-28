@@ -1,18 +1,25 @@
 ---
 import Glyph from './Glyph.astro';
-import { variants } from '../../lib/catalog.mjs';
+import { catalogTypes, variants } from '../../lib/catalog.mjs';
 interface Props {
   id: string;
   label: string;
   compact?: boolean;
+  includeAll?: boolean;
 }
-const { id, label, compact = false } = Astro.props;
+const { id, label, compact = false, includeAll = false } = Astro.props;
+const options = includeAll ? catalogTypes : variants;
+const iconClass = includeAll
+  ? 'size-4.25 max-[560px]:hidden sm:size-5'
+  : compact
+    ? 'size-4.25 max-[391px]:hidden sm:size-5'
+    : 'size-4.25 sm:size-5';
 ---
 
 <ui-segmented-control
   id={id}
   aria-label={label}
-  default-value="outline"
+  default-value={includeAll ? 'all' : 'outline'}
   class:list={[
     'flex items-stretch justify-center gap-1 rounded-control bg-subtle p-[.25rem]',
     !compact && 'min-h-toolbar',
@@ -20,23 +27,25 @@ const { id, label, compact = false } = Astro.props;
 >
   <ui-segmented-control-indicator></ui-segmented-control-indicator>
   {
-    Object.entries(variants).map(([style, name]) => (
+    Object.entries(options).map(([style, name]) => (
       <ui-segmented-control-item
         value={style}
         data-style={style}
         lang="en"
         class:list={[
-          'flex min-h-[2.5rem] flex-1 items-center justify-center gap-1 rounded-field px-1.25 py-1.75 text-[.8125rem] font-semibold whitespace-nowrap text-muted select-none min-[391px]:gap-1.5 min-[391px]:text-sm sm:gap-2',
+          'flex min-h-[2.5rem] flex-1 items-center justify-center gap-1 rounded-field py-1.75 text-[.8125rem] font-semibold whitespace-nowrap text-muted select-none min-[391px]:gap-1.5 min-[391px]:text-sm sm:gap-2',
           'data-unchecked:hover:bg-hover data-checked:bg-choice data-checked:font-[720] data-checked:text-ink data-checked:shadow-choice data-checked:[&>span]:text-accent',
-          compact
-            ? 'sm:px-2 sm:text-sm'
-            : 'sm:px-2.75 sm:text-label wide:px-4.25',
+          includeAll
+            ? 'px-0.5 max-[370px]:flex-auto min-[391px]:px-1.25 sm:px-2 sm:text-label wide:px-3'
+            : compact
+              ? 'px-1.25 sm:px-2 sm:text-sm'
+              : 'px-1.25 sm:px-2.75 sm:text-label wide:px-4.25',
         ]}
       >
         <Glyph
-          name="heart"
-          variant={style}
-          class={compact ? 'size-4.25 max-[391px]:hidden sm:size-5' : 'size-4.25 sm:size-5'}
+          name={style === 'all' ? 'layers' : 'heart'}
+          variant={style === 'all' ? 'outline' : style}
+          class={iconClass}
         />
         {name}
       </ui-segmented-control-item>

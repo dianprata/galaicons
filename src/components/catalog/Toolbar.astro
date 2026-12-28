@@ -27,7 +27,7 @@ const { featured = false } = Astro.props;
       />
     )}
     <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:gap-3 catalog:flex">
-      <StyleSwitch id="mainstyles" label="Icon style" />
+      <StyleSwitch id="mainstyles" label="Icon style" includeAll={!featured} />
       <ui-collapsible-trigger>
         <button
           type="button"

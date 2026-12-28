@@ -20,7 +20,7 @@ import { popMark } from './motion';
 
 type Style = ReturnType<typeof parseStyle>;
 
-export function bindPreview(getStyle: () => Style, getSettings: () => IconSettings) {
+export function bindPreview(getSettings: () => IconSettings) {
   const dialog = required<UiDialogElement<string>>('#detail');
   const content = required('ui-dialog-content', dialog);
   const title = required('#iconTitle', content);
@@ -36,7 +36,8 @@ export function bindPreview(getStyle: () => Style, getSettings: () => IconSettin
   const download = required<HTMLAnchorElement>('#download', content);
   const favorite = required<UiToggleElement>('#previewFavorite');
   let icon = '';
-  let style = getStyle();
+  let initialStyle: Style = 'outline';
+  let style: Style = initialStyle;
   let settings = previewSettings(getSettings());
   const controls = bindIconSettings('', (next) => {
     settings = next;
@@ -62,7 +63,7 @@ export function bindPreview(getStyle: () => Style, getSettings: () => IconSettin
 
   function render() {
     if (!icon) return;
-    reset.disabled = style === getStyle() && sameSettings(settings, previewSettings(getSettings()));
+    reset.disabled = style === initialStyle && sameSettings(settings, previewSettings(getSettings()));
     controls.setSolid(style === 'solid');
     const { svg, code: snippet } = iconCode(icon, style, settings, selected);
     preview.innerHTML = svg;
@@ -90,7 +91,7 @@ export function bindPreview(getStyle: () => Style, getSettings: () => IconSettin
   });
 
   function restoreGlobal() {
-    style = getStyle();
+    style = initialStyle;
     styles.value = style;
     settings = previewSettings(getSettings());
     controls.set(settings, style === 'solid');
@@ -160,6 +161,9 @@ export function bindPreview(getStyle: () => Style, getSettings: () => IconSettin
       clearConfirmation();
       return;
     }
+    const target = event.detail.event?.target;
+    const tile = target instanceof Element ? target.closest<HTMLElement>('.tile') : null;
+    initialStyle = parseStyle(tile?.dataset.variant);
     queueMicrotask(() => {
       const id = dialog.api.getPayload();
       if (!dialog.open || !id) return;

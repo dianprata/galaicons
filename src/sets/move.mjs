@@ -58,7 +58,7 @@ export default [
   ...point('arrow', 'arrow direction panah arah', arrow),
   icon('arrow-up-right', 'navigation', 'arrow northeast diagonal external open panah kanan atas serong keluar',
     'M5.5 18.5L18.5 5.5M7.75 5.5H17.6Q18.5 5.5 18.5 6.4V16.25',
-    'M7.5 3.9H18.15Q20.1 3.9 20.1 5.85V16.5C20.1 18.6 16.9 18.6 16.9 16.5V9.4L6.65 19.65C5.1 21.2 2.8 18.9 4.35 17.35L14.6 7.1H7.5C5.4 7.1 5.4 3.9 7.5 3.9Z',
+    'M4.5 17.5L15 7L7.75 7C5.75 7 5.75 4 7.75 4L18.5 4Q20 4 20 5.5L20 16.25C20 18.25 17 18.25 17 16.25L17 9L6.5 19.5C5.1 20.9 3.1 18.9 4.5 17.5Z',
     'M7.75 5.5H18.5V16.25L7.75 5.5Z'),
   ...point('chevron', 'chevron caret dropdown menu panah arah', chevron),
   icon('expand', 'navigation', 'maximize fullscreen enlarge resize perbesar layar penuh luas',

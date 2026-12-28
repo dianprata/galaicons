@@ -6,7 +6,7 @@ import { getIcon, names, styles } from '../src/index.mjs';
 import { createIconZips } from '../src/lib/selection-zip.mjs';
 
 const license = readFileSync('icons/LICENSE.txt', 'utf8');
-const { catalogZip, selectionZip } = createIconZips(license);
+const { catalogZip, selectionZip, variantZip } = createIconZips(license);
 const custom = Object.freeze({ size: 48, color: '#805bee', strokeWidth: 2.3, opacity: 0.68 });
 
 function selectedFiles(ids, style, options) {
@@ -73,6 +73,52 @@ test('Selection ZIP applies global settings to every selected icon in the active
   }
 });
 
+test('Selecting variants of one style preserves the flat selection ZIP exactly', () => {
+  const ids = ['camera', 'folder-check', 'camera'];
+  for (const style of styles) {
+    const picks = Object.freeze(ids.map((id) => ({ id, style })));
+    assert.deepEqual(variantZip(picks, custom), selectionZip(ids, style, custom));
+  }
+});
+
+test('Mixed selections preserve pick order, custom settings and each distinct SVG once', () => {
+  const picks = Object.freeze([
+    { id: 'home', style: 'solid' },
+    { id: 'home', style: 'outline' },
+    { id: 'home', style: 'solid' },
+    { id: 'coffee', style: 'two-tone' },
+    { id: 'coffee', style: 'outline' },
+  ]);
+  for (const options of [undefined, custom]) {
+    verifyZip(variantZip(picks, options), [
+      ['solid/home.svg', getIcon('home', 'solid', options) + '\n'],
+      ['outline/home.svg', getIcon('home', 'outline', options) + '\n'],
+      ['two-tone/coffee.svg', getIcon('coffee', 'two-tone', options) + '\n'],
+      ['outline/coffee.svg', getIcon('coffee', 'outline', options) + '\n'],
+    ]);
+  }
+});
+
+test('Selecting every variant exports all SVGs in icon order with one license', () => {
+  const picks = names.flatMap((id) => styles.map((style) => ({ id, style })));
+  const files = picks.map(({ id, style }) => [style + '/' + id + '.svg', getIcon(id, style) + '\n']);
+  verifyZip(variantZip(picks), files);
+});
+
+test('Variant ZIP rejects empty selections, invalid icons and filter values', () => {
+  for (const picks of [null, [], 'home', [null], ['home']]) {
+    assert.throws(() => variantZip(picks), RangeError);
+  }
+  for (const pick of [
+    null, {}, { id: 'home' }, { style: 'outline' },
+    { id: 'home', style: 'all' }, { id: 'home', style: '../solid' },
+    { id: '../home', style: 'solid' }, { id: 'missing', style: 'solid' },
+  ]) {
+    assert.throws(() => variantZip([pick]), RangeError);
+    assert.throws(() => variantZip([{ id: 'home', style: 'outline' }, pick]), RangeError);
+  }
+});
+
 test('Download all keeps the three style folders with original or customized SVGs', () => {
   for (const options of [undefined, custom]) {
     const files = ['outline', 'solid', 'two-tone'].flatMap((style) =>
@@ -82,7 +128,7 @@ test('Download all keeps the three style folders with original or customized SVG
   }
 });
 
-test('Both ZIP exports reject invalid global settings', () => {
+test('All ZIP exports reject invalid global settings', () => {
   for (const options of [
     { size: 0 },
     { color: 'url(#paint)' },
@@ -90,6 +136,9 @@ test('Both ZIP exports reject invalid global settings', () => {
     { opacity: -1 },
   ]) {
     assert.throws(() => selectionZip(['home'], 'outline', options), RangeError);
+    assert.throws(() => variantZip([
+      { id: 'home', style: 'outline' }, { id: 'home', style: 'solid' },
+    ], options), RangeError);
     assert.throws(() => catalogZip(options), RangeError);
   }
 });

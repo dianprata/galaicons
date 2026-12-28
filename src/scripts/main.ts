@@ -16,7 +16,7 @@ import '@ui-sdk/web/preferences';
 import { toast, type UiToastRegionElement } from '@ui-sdk/web/toast';
 import type { UiDialogElement } from '@ui-sdk/web/dialog';
 import type { UiSegmentedControlElement } from '@ui-sdk/web/segmented-control';
-import { parseStyle, variants } from '../lib/catalog.mjs';
+import { catalogTypes, ordered, parseCatalogType, parseStyle } from '../lib/catalog.mjs';
 import { bindCatalog, bindGalleryNavigation } from './catalog';
 import { required } from './dom';
 import { bindPreview } from './preview';
@@ -34,43 +34,43 @@ for (const dialog of document.querySelectorAll('ui-dialog')) bindDialogBackdrop(
 const guide = required<UiDialogElement>('#guide');
 
 const styleControl = required<UiSegmentedControlElement>('#mainstyles');
-const gallery = required('#tiles');
-const tiles = new Map<string, HTMLElement>();
-let style: keyof typeof variants = 'outline';
+const search = document.querySelector<HTMLInputElement>('#search');
+const params = new URLSearchParams(location.search);
+const initialStyle = params.get('style') ?? params.get('gaya');
+const parseType = search ? parseCatalogType : parseStyle;
+let style: keyof typeof catalogTypes = parseType(initialStyle);
 
-for (const trigger of gallery.querySelectorAll<HTMLElement>('ui-dialog-trigger[for="detail"]')) {
-  const id = trigger.getAttribute('payload');
-  if (id) tiles.set(id, trigger.parentElement!);
-}
+styleControl.value = style;
 required<UiToastRegionElement>('ui-toast-region').toaster = toast;
 const customizer = bindCustomizer();
-bindPreview(() => style, customizer.getSettings);
-const search = document.querySelector<HTMLInputElement>('#search');
-const cards = bindCards(tiles, () => style, customizer.getSettings);
-const catalog = search ? bindCatalog(search, tiles, () => style, cards) : null;
-if (!catalog) cards.syncGrid();
+customizer.setSolid(style === 'solid');
+bindPreview(customizer.getSettings);
+const cards = bindCards(() => style, customizer.getSettings);
+const catalog = search ? bindCatalog(search, () => style, cards) : null;
+if (!catalog) {
+  cards.syncGrid();
+  if (initialStyle && initialStyle === style) linkToStyle();
+}
 bindCollections(catalog);
 
-function changeStyle(next: keyof typeof variants) {
+// Browse all types until the visitor explicitly picks a style on the home page.
+function linkToStyle() {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-catalog]')) {
+    link.search = '?style=' + style;
+  }
+  required('[data-catalog-count]').textContent = ordered.length.toLocaleString('en-US');
+}
+
+styleControl.addEventListener('valuechange', (event) => {
+  const next: keyof typeof catalogTypes = parseType(event.detail.value);
   if (style === next) return;
   style = next;
   customizer.setSolid(next === 'solid');
-  cards.refresh();
-  catalog?.updateStatus();
-  // Keep native links usable with the selected style, including in a new tab or offline.
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-catalog]')) {
-    link.search = style === 'outline' ? '' : '?style=' + style;
+  if (catalog) catalog.changeStyle();
+  else {
+    cards.refresh();
+    linkToStyle();
   }
-}
-
-styleControl.addEventListener('valuechange', (event) =>
-  changeStyle(parseStyle(event.detail.value)),
-);
-const params = new URLSearchParams(location.search);
-const initialStyle = parseStyle(params.get('style') ?? params.get('gaya'));
-if (initialStyle !== 'outline') {
-  styleControl.value = initialStyle;
-  changeStyle(initialStyle);
-}
+});
 bindGalleryNavigation(search, guide);
 bindIndicators();

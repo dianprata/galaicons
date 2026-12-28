@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { icons, styles } from '../src/index.mjs';
+import { getIcon, icons, styles } from '../src/index.mjs';
 import { featured, ordered } from '../src/lib/catalog.mjs';
 
 for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
@@ -11,7 +11,10 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
   const catalog = dir.endsWith('/catalog');
   const offline = dir.startsWith('offline');
   const root = offline ? (catalog ? '../' : '') : '/';
-  const cards = catalog ? ordered : featured;
+  const total = (icons.length * styles.length).toLocaleString('en-US');
+  const cards = (catalog ? ordered : featured).flatMap(({ id }) =>
+    (catalog ? styles : ['outline']).map((style) => ({ id, style })),
+  );
   const source = readFileSync(file, 'utf8');
   const html = source.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
 
@@ -43,7 +46,8 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
       assert.doesNotMatch(html, /Browse icons|View all [\d,]+ icons/);
     } else {
       assert.equal(href('Browse icons'), library);
-      assert.equal(href('View all ' + icons.length.toLocaleString('en-US') + ' icons'), library);
+      assert.equal(href('data-catalog-count'), library);
+      assert.ok(html.includes(`View all <span data-catalog-count>${total}</span> icons`));
       for (const path of ['katalog', 'katalog.html']) {
         assert.equal(existsSync(resolve(dir, path)), false, path);
       }
@@ -56,11 +60,12 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     const classes = banner.match(/class="([^"]+)"/)[1].split(/\s+/);
     assert.ok(classes.includes(catalog ? 'intro' : 'hero'));
     assert.ok(!classes.includes(catalog ? 'hero' : 'intro'));
+    assert.ok(banner.includes(total + ' SVG icons'));
     assert.match(banner, /<svg\b[^>]*aria-hidden="true"/);
     if (catalog) {
       assert.match(banner, /<h1\b[^>]*id="title"[^>]*>\s*Icon catalog\s*<\/h1>/);
       assert.doesNotMatch(banner, /<h1\b[^>]*\bsr-only\b/);
-      assert.ok(banner.includes(`${icons.length.toLocaleString('en-US')} icons in ${styles.length} styles`));
+      assert.ok(banner.includes(`${icons.length.toLocaleString('en-US')} designs in ${styles.length} styles`));
       assert.ok(html.indexOf(banner) < html.indexOf('id="catalogControls"'));
     }
   });
@@ -129,14 +134,28 @@ for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
   });
 
   test('Static icon order and available variants in ' + file, () => {
-    const keys = [...html.matchAll(/\sdata-id="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(
-      keys,
-      cards.map((i) => i.id),
-    );
+    const tiles = [...html.matchAll(
+      /\sdata-id="([^"]+)" data-variant="([^"]+)"[^>]*>\s*<span[^>]*>(<svg\b[\s\S]*?<\/svg>)/g,
+    )];
+    const keys = tiles.map(([, id, style]) => style + '/' + id);
+    assert.deepEqual(keys, cards.map(({ id, style }) => style + '/' + id));
     assert.equal(new Set(keys).size, cards.length);
-    assert.ok(keys.every((key) => icons.some((i) => i.id === key)));
-    assert.equal(keys.length, catalog ? icons.length : featured.length);
+    for (const [, id, style, svg] of tiles) assert.equal(svg, getIcon(id, style));
+    assert.equal(keys.length, catalog ? icons.length * styles.length : featured.length);
+    assert.equal((html.match(/data-style="all"/g) || []).length, catalog ? 1 : 0);
+    const main = html.match(
+      /<ui-segmented-control\b[^>]*id="mainstyles"[^>]*>[\s\S]+?<\/ui-segmented-control>/,
+    )[0];
+    assert.ok(main.includes(`default-value="${catalog ? 'all' : 'outline'}"`));
+    assert.deepEqual(
+      [...main.matchAll(/data-style="([^"]+)"/g)].map((m) => m[1]),
+      catalog ? ['all', ...styles] : styles,
+    );
+    if (catalog) {
+      assert.ok(html.includes(`data-selected-count>(${total})</span>`));
+      assert.ok(html.includes('data-option-count="mobilecategory-all"'));
+      assert.match(main, /All types/);
+    }
     assert.equal((html.match(/data-style="(outline|solid|two-tone)"/g) || []).length, 6);
     assert.match(html, /id="detail"/);
     assert.match(html, /id="copy"/);

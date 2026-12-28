@@ -128,7 +128,7 @@ export default [
     'pipet ambil warna pemilih sampel tetes ukur color picker sample dropper drop',
     pipette + bulb + 'M10.5 4.5 19.5 13.5M6 12.5H14.75',
     [
-      pipette + 'M6 13 12.25 6.75 16.25 10.75 14 13Z',
+      pipette + 'M8 13 12.5 8.5 15.5 11.5 14 13Z',
       'M9.75 5.25Q9.25 3.25 11.25 3.75L14 6.5 17.75 2.75A2.5 2.5 0 1 1 21.25 6.25L17.5 10 20.25 12.75Q20.75 14.75 18.75 14.25Z',
     ],
     'M6 12.5H14.75L10.5 19Q9.45 20.05 7.25 19.75L4.5 21Q2.25 22 3 19.5L4.25 16.75Q3.95 14.55 5 13.5Z',

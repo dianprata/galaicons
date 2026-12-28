@@ -2,7 +2,7 @@ import type { UiDialogElement } from '@ui-sdk/web/dialog';
 import type { UiInputElement } from '@ui-sdk/web/input';
 import type { UiSelectElement } from '@ui-sdk/web/select';
 import type { UiRadioGroupElement } from '@ui-sdk/web/radio';
-import { groups, searchCatalog, searchShortcut, variants } from '../lib/catalog.mjs';
+import { catalogTypes, groups, searchCatalog, searchShortcut, stylesFor } from '../lib/catalog.mjs';
 import { arrangeCards } from '../lib/grid.mjs';
 import { required, action } from './dom';
 import { library, onLibraryChange } from './library-store';
@@ -113,8 +113,7 @@ function bindCatalogScroll(toolbar: HTMLElement) {
 
 export function bindCatalog(
   search: HTMLInputElement,
-  tiles: Map<string, HTMLElement>,
-  getStyle: () => keyof typeof variants,
+  getStyle: () => keyof typeof catalogTypes,
   cards: ReturnType<typeof bindCards>,
 ) {
   const filters = required<UiRadioGroupElement>('#filters');
@@ -136,7 +135,12 @@ export function bindCatalog(
     count: required(`ui-radio[data-group="${key}"] small`, filters),
     optionCount: required(`[data-option-count="${mobile.id}-${key}"]`),
   }));
-  let category = categories[0];
+  // Keep the browsing choices intact while the controls show global search results.
+  const all = categories[0];
+  let category = all;
+  let searching = false;
+  let categoryScroll = 0;
+  const shownCategory = () => (searching ? all : category);
   const browse = required('#browse');
   const favorites = required('#favorites');
   const favoriteCount = required('#favoriteCount');
@@ -144,7 +148,6 @@ export function bindCatalog(
   let onlyFavorites = false;
   let collectionId: string | null = null;
   const currentCollection = () => library.collections.find((item) => item.id === collectionId);
-  const scopeName = () => (onlyFavorites ? 'Favorites' : currentCollection()?.name);
 
   const formatCount = new Intl.NumberFormat('en-US').format;
   const plurals = new Intl.PluralRules('en');
@@ -152,51 +155,53 @@ export function bindCatalog(
   function updateStatus() {
     const count = visible.length;
     const noun = plurals.select(count) === 'one' ? 'icon' : 'icons';
-    const filters = [scopeName(), category.label, variants[getStyle()]].filter(Boolean);
-    status.textContent = `${formatCount(count)} ${noun}. ${filters.join(', ')}.`;
+    const scope = onlyFavorites ? 'Favorites' : currentCollection()?.name;
+    const labels = [!searching && scope, shownCategory().label, catalogTypes[getStyle()]].filter(Boolean);
+    status.textContent = `${formatCount(count)} ${noun}. ${labels.join(', ')}.`;
   }
 
   function render() {
     const collection = currentCollection();
     const saved = onlyFavorites ? library.favorites : collection?.icons;
-    const { items, counts } = searchCatalog(
+    const { items, counts, searching: hasQuery } = searchCatalog(
       search.value,
       category.key,
       saved ? new Set(saved) : null,
     );
-    selectedCount.textContent = `(${formatCount(counts[category.key])})`;
-    for (const { key, count, optionCount } of categories) {
-      count.textContent = optionCount.textContent = formatCount(counts[key]);
+    if (searching !== hasQuery) {
+      searching = hasQuery;
+      if (searching) categoryScroll = filters.parentElement?.scrollTop ?? 0;
+      filters.value = mobile.value = shownCategory().key;
+      filters.parentElement?.scrollTo(0, searching ? 0 : categoryScroll);
+      updateLibraryBar();
     }
-    const matches = items.map((item) => {
-      const tile = item && tiles.get(item.id);
-      if (!tile) throw new Error('Missing tile: ' + item?.id);
-      return tile;
-    });
+    const styles = stylesFor(getStyle());
+    gallery.toggleAttribute('data-all-types', getStyle() === 'all');
+    const countFor = (key: string) => formatCount(counts[key] * styles.length);
+    selectedCount.textContent = `(${countFor(shownCategory().key)})`;
+    for (const { key, count, optionCount } of categories) {
+      count.textContent = optionCount.textContent = countFor(key);
+    }
+    const matches = items.flatMap(({ id }) => styles.map((style) => cards.tile(id, style)));
     const active = document.activeElement;
     const previous = active?.closest('.icon-card');
     const position = previous ? visible.indexOf(previous) : -1;
-    arrangeCards(gallery, visible, matches, search.value ? 'ranked' : 'catalog');
+    arrangeCards(gallery, visible, matches, searching ? 'ranked' : 'catalog');
     visible = matches;
     cards.syncGrid();
     empty.hidden = items.length !== 0;
     if (!empty.hidden) {
-      const query = search.value.trim();
-      if (saved?.length === 0) {
+      if (searching) {
+        emptyTitle.textContent = `No results for “${search.value.trim()}”`;
+        hint.textContent = 'Try another word in English or Indonesian.';
+      } else if (saved?.length === 0) {
         emptyTitle.textContent = onlyFavorites ? 'No favorites yet' : 'This collection is empty';
         hint.textContent = onlyFavorites
           ? 'Select the heart on an icon to save it here.'
           : 'Browse icons, choose Select, then save your picks to this collection.';
       } else {
-        emptyTitle.textContent = query
-          ? `No results for “${query}”`
-          : `No icons in ${category.label}`;
-        hint.textContent =
-          category.key !== 'all'
-            ? 'Try a different category.'
-            : saved
-              ? 'Try a different word or search all icons.'
-              : 'Try another word in English or Indonesian.';
+        emptyTitle.textContent = `No icons in ${category.label}`;
+        hint.textContent = 'Try a different category.';
       }
     }
     const removed = previous?.hasAttribute('hidden');
@@ -223,10 +228,9 @@ export function bindCatalog(
   }
 
   function updateLibraryBar() {
-    const collection = currentCollection();
-    if (!collection) collectionId = null;
-    browse.setAttribute('aria-pressed', String(!onlyFavorites && !collection));
-    favorites.setAttribute('aria-pressed', String(onlyFavorites));
+    const collection = searching ? undefined : currentCollection();
+    browse.setAttribute('aria-pressed', String(searching || (!onlyFavorites && !collection)));
+    favorites.setAttribute('aria-pressed', String(!searching && onlyFavorites));
     favoriteCount.hidden = !library.favorites.length;
     favoriteCount.textContent = formatCount(library.favorites.length);
     required('#openCollections').toggleAttribute('data-active', !!collection);
@@ -237,27 +241,35 @@ export function bindCatalog(
   function view(id: string | null, favoritesOnly = false) {
     collectionId = id;
     onlyFavorites = favoritesOnly;
-    category = categories[0];
+    category = all;
+    categoryScroll = 0;
     filters.value = mobile.value = category.key;
     filters.parentElement?.scrollTo(0, 0);
     updateLibraryBar();
     if (!input.api.clear()) renderFromStart();
   }
   action('#browse', () => view(null));
-  action('#favorites', () => view(null, !onlyFavorites));
+  action('#favorites', () => view(null, searching || !onlyFavorites));
   onLibraryChange(() => {
     const filtered = onlyFavorites || collectionId !== null;
+    if (!currentCollection()) collectionId = null;
     updateLibraryBar();
-    if (filtered) render();
+    if (filtered && !searching) render();
   });
 
   function changeGroup(key: unknown, source: UiSelectElement | UiRadioGroupElement) {
     const next = categories.find((item) => item.key === key);
-    if (!next || next === category) return;
+    if (!next || next === shownCategory()) return;
+    // Choosing a category explicitly leaves global search, just like the library tabs.
+    if (searching) {
+      onlyFavorites = false;
+      collectionId = null;
+      categoryScroll = filters.parentElement?.scrollTop ?? 0;
+    }
     category = next;
     if (source === mobile) filters.value = next.key;
     else mobile.value = next.key;
-    renderFromStart();
+    if (!input.api.clear()) renderFromStart();
   }
 
   filters.addEventListener('valuechange', (event) => changeGroup(event.detail.value, filters));
@@ -279,5 +291,5 @@ export function bindCatalog(
 
   updateLibraryBar();
   render();
-  return { updateStatus, selected: cards.selected, collectionId: () => collectionId, view };
+  return { changeStyle: renderFromStart, selected: cards.selected, collectionId: () => collectionId, view };
 }

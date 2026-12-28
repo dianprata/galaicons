@@ -1,12 +1,13 @@
 ---
 import { getIcon } from '../../index.mjs';
-import { featured as picks, ordered } from '../../lib/catalog.mjs';
+import { featured as picks, ordered, stylesFor, variants } from '../../lib/catalog.mjs';
 
 interface Props {
   featured?: boolean;
 }
 const { featured = false } = Astro.props;
 const items = featured ? picks : ordered;
+const types = stylesFor(featured ? 'outline' : 'all');
 const heart = ordered.find(({ id }) => id === 'heart')!;
 ---
 
@@ -18,21 +19,23 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
   </defs>
 </svg>
 
-<div id="tiles" class="grid grid-cols-2 gap-2.25">
+<div id="tiles" data-all-types={!featured ? '' : undefined} class="grid grid-cols-2 gap-2.25">
   {
-    items.map(({ id }, position) => (
+    items.flatMap(({ id }, position) => types.map((style) => (
       <div class="icon-card" data-pick={featured ? position + 1 : undefined}>
         <ui-dialog-trigger for="detail" payload={id} class="contents">
           <button
             type="button"
             class="tile"
             data-id={id}
+            data-variant={style}
             aria-haspopup="dialog"
-            aria-label={`Preview ${id} (Outline)`}
+            aria-label={`Preview ${id} (${variants[style]})`}
           >
-            <span data-icon={id} aria-hidden="true" set:html={getIcon(id)} />
+            <span data-icon={id} aria-hidden="true" set:html={getIcon(id, style)} />
             <span lang="en" class="name">
               {id}
+              {!featured && <span class="type">{variants[style]}</span>}
             </span>
           </button>
         </ui-dialog-trigger>
@@ -45,7 +48,7 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
           </button>
         </ui-toggle>
       </div>
-    ))
+    )))
   }
 </div>
 
@@ -166,11 +169,19 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
     @apply @[300px]:grid-cols-3 @[427px]:grid-cols-4 @[427px]:gap-gutter @[566px]:grid-cols-5
            @[680px]:grid-cols-6 @[797px]:grid-cols-7 @[900px]:grid-cols-8 @[1010px]:grid-cols-9 @[1120px]:grid-cols-10;
   }
+  /* Skip layout and paint for offscreen artwork, keeping all cards searchable and focusable. */
+  html:not([data-featured]) #tiles .icon-card {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 6.25rem;
+  }
+  html:not([data-featured]) #tiles[data-all-types] .icon-card {
+    contain-intrinsic-block-size: auto 6.875rem;
+  }
   html:not([data-featured]) #tiles .tile > [data-icon] {
     @apply mt-1 @[427px]:mt-[clamp(4px,.9cqw,10px)];
   }
   html:not([data-featured]) #tiles .tile {
-    @apply min-h-24.5 gap-2.75 pt-4 pb-3
+    @apply min-h-24.5 gap-2.75 pt-4 pb-3 focus-visible:-outline-offset-3
            @[427px]:min-h-[clamp(98px,10.9cqw,118px)] @[427px]:gap-3.25 @[427px]:pt-4.25 @[427px]:pb-3.25;
     @variant wide {
       min-height: 6.25rem;
@@ -178,6 +189,19 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
   }
   html:not([data-featured]) #tiles .name {
     @apply text-[.76rem] @[427px]:text-caption;
+  }
+  /* Keep the three styles of each design together even at phone widths. */
+  html:not([data-featured]) #tiles[data-all-types] {
+    @apply grid-cols-3 @[624px]:grid-cols-6 @[945px]:grid-cols-9;
+  }
+  #tiles .type {
+    display: none;
+  }
+  #tiles[data-all-types] .name {
+    @apply font-semibold text-ink;
+  }
+  #tiles[data-all-types] .type {
+    @apply mt-0.5 block text-[.71875rem] font-medium text-muted;
   }
 
   [data-featured] #tiles .tile {

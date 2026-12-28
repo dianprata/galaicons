@@ -67,9 +67,12 @@ const grin = 'M7 14Q12 21 17 14Q16.5 12.5 15 13.5Q12 17 9 13.5Q7.5 12.5 7 14Z';
 export default [
   user('minus', 'remove member hapus anggota', sign(minus, 18.5, 8, 0.82)),
   user('x', 'block reject tolak blokir', cross(18, 8, 0.96)),
-  user('heart', 'favorite friend teman favorit', sign(favorite, 18.5, 8, 0.74)),
+  user('heart', 'favorite friend teman favorit', [
+    sign(favorite, 18.75, 8, 0.6)[0],
+    sign(favorite, 18.5, 8, 0.74)[1],
+  ]),
   user('edit', 'edit pencil sunting ubah', sign(pen, 18.5, 8, 0.66)),
-  user('alert', 'notice warning peringatan', sign(warning, 18, 8, 0.96)),
+  user('alert', 'notice warning peringatan', sign(warning, 20.25, 8.5, 1.125)),
   talk(
     'user-circle',
     'account avatar profile akun profil pengguna',
@@ -82,12 +85,24 @@ export default [
   chat('x', 'close end tutup akhiri', cross(12, 10.5, 1.1)),
   chat('check', 'read sent dibaca terkirim', sign(tick, 12, 10.5, 1.1)),
   chat('heart', 'like love suka cinta', sign(favorite, 12, 10.5)),
-  chat('bolt', 'quick instant cepat kilat', sign(bolt, 12, 10.5)),
+  // Solid inset marks keep both tips and lobes clear when the frame thickens.
+  chat('bolt', 'quick instant cepat kilat', [
+    '',
+    sign(bolt, 12, 10.5)[1],
+    sign(bolt, 12, 10.5, 0.9)[0],
+  ]),
   chat('alert', 'report warning laporan peringatan', sign(warning, 12, 10.5)),
   mail('check', 'sent verified terkirim terverifikasi', sign(tick, 12, 15.25, 0.72)),
-  mail('plus', 'add subscribe tambah langganan', sign(plus, 12, 15.25, 0.62)),
+  mail('plus', 'add subscribe tambah langganan', [
+    sign(plus, 12, 15.25, 0.62)[0],
+    'M11.2 14.05a.8 .8 0 0 1 1.6 0v1.25h1.25a.8 .8 0 0 1 0 1.6H12.8v1.25a.8 .8 0 0 1-1.6 0V16.9H9.95a.8 .8 0 0 1 0-1.6h1.25Z',
+  ]),
   mail('x', 'delete cancel hapus batal', cross(12, 15.25, 0.68)),
-  mail('heart', 'love favorite cinta favorit', sign(favorite, 12, 15.25, 0.65)),
+  mail('heart', 'love favorite cinta favorit', [
+    '',
+    sign(favorite, 12, 16.125, 0.6)[1],
+    sign(favorite, 12, 15.25, 0.59)[0],
+  ]),
   mail('more', 'pending draft tertunda konsep', sign(dots, 12, 15.5)),
   talk(
     'mail-unread',

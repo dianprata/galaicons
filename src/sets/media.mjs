@@ -95,16 +95,10 @@ const media = [
   icon('repeat', 'media', 'loop again cycle replay arrows sync ulangi putar ulang siklus sinkron',
     wrapTop + wrapBottom,
     ['M1.9 12v-1q0-6.1 6.1-6.1h10v2.2H8q-3.9 0-3.9 3.9v1a1.1 1.1 0 0 1-2.2 0Z','M22.1 12v1q0 6.1-6.1 6.1H6v-2.2h10q3.9 0 3.9-3.9v-1a1.1 1.1 0 0 1 2.2 0Z','M15 3.1q0-2 1.6-.8l3.3 2.8q1.1.9 0 1.8l-3.3 2.8Q15 10.9 15 8.9ZM9 20.9q0 2-1.6.8l-3.3-2.8q-1.1-.9 0-1.8l3.3-2.8q1.6-1.2 1.6.8Z'],
-    'M16 3l3 3-3 3ZM8 15l-3 3 3 3Z'),
+    r(3,6,18,12,5)),
 ];
 
-// Files use the same folded corner, raised tab, and arch as their relatives.
 const folder = 'M3 7.5Q3 4 6.5 4h2q1.2 0 2 1l1.7 2h5.3Q21 7 21 10.5v6q0 3.5-3.5 3.5h-11Q3 20 3 16.5Z';
-const doc = 'M5 6.5Q5 3 8.5 3h5.8L19 7.7v9.8q0 3.5-3.5 3.5h-7Q5 21 5 17.5Z';
-const crease = 'M13.5 3.1v3.4q0 2 2 2h3.4';
-const corner = 'M14.5 3l4.8 4.8h-3.1q-1.7 0-1.7-1.7Z';
-const page = 'M4.3 6.3q0-4 4-4h4.5v3.8q0 3.4 3.4 3.4h3.5v8.2q0 4-4 4H8.3q-4 0-4-4Z'+corner;
-const cross = (x,y) => `M${x-1} ${y-2.5}a1 1 0 0 1 2 0v1.5h1.5a1 1 0 0 1 0 2H${x+1}v1.5a1 1 0 0 1-2 0V${y+1}h-1.5a1 1 0 0 1 0-2H${x-1}Z`;
 const cloud = 'M7.5 19a4.8 4.8 0 0 1-.9-9.5 6.1 6.1 0 0 1 12 .6A4.6 4.6 0 0 1 17 19Z';
 const cloudOpen = 'M6 18.8a4.8 4.8 0 0 1 .6-9.3 6.1 6.1 0 0 1 12 .6 4.6 4.6 0 0 1-.6 8.8';
 const clip = r(8,3,8,4,1.8);
@@ -122,16 +116,6 @@ const files = [
     'M3 16.5v-9Q3 4 6.5 4h2q1.2 0 2 1l1.7 2H16q3 0 3 3.5M3 17l1.2-4q.7-2.5 3-2.5h12.1q2.7 0 2 2.6L20 17.6q-.7 2.4-3.3 2.4H6.5Q3 20 3 17Z',
     'M2.3 12V7q0-3.6 3.6-3.6h2.4q1.6 0 2.6 1.1l1.6 1.9h4.1q2.7 0 3.1 2.3H7.2q-3.6 0-4.9 3.3ZM2.7 17.3l1.5-4.5q.7-2.3 3-2.3h12.7q2.8 0 2 2.8l-1.4 4.8q-.8 2.6-3.6 2.6H5.5q-3.9 0-2.8-3.4Z',
     'M3 17l1.2-4q.7-2.5 3-2.5h12.1q2.7 0 2 2.6L20 17.6q-.7 2.4-3.3 2.4H6.5Q3 20 3 17Z'),
-  icon('folder-plus', 'files', 'add new create directory map folder baru tambah buat',
-    folder+'M12 11v5m-2.5-2.5h5',folder+cross(12,13.5),folder),
-  icon('file', 'files', 'document sheet page paper lembar halaman berkas dokumen kertas',
-    doc + crease, page, doc),
-  icon('file-text', 'files', 'document note article report berkas teks kertas dokumen artikel laporan',
-    doc + crease+'M9 12.5h6M9 16h4',
-    page+r(8,11.7,8,1.8,.9)+r(8,15.4,5.5,1.8,.9),
-    doc),
-  icon('file-plus', 'files', 'add create document new file baru berkas buat tambah dokumen',
-    doc + crease+'M9.5 14h5M12 11.5v5',page+cross(12,14),doc),
   icon('files', 'files', 'documents papers multiple stack pages copy beberapa berkas dokumen halaman salin',
     r(7,3,13,14,3)+'M4 7v10q0 4 4 4h8',
     r(7.3,2.2,13.5,14.5,3.5)+'M3 7a1.1 1.1 0 0 1 2.2 0v10q0 2.7 2.8 2.7h8a1.1 1.1 0 0 1 0 2.2H8q-5 0-5-4.9Z',

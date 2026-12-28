@@ -10,7 +10,7 @@ const camper = 'M3 16V11A7 7 0 0 1 10 4H13Q19 4 19 10V17H12.5M7.5 17H4Q3 17 3 16
 const rotor = 'M9 11Q9 7 13 7H15Q21 7 21 13Q21 16 18 16H13Q9 16 9 11Z';
 const canopy = 'M2.5 12A9.5 9.5 0 0 1 21.5 12Q18 9 15 12Q12 9 9 12Q6 9 2.5 12Z';
 const sub = r(6, 9, 15.5, 9, 4.5);
-const speedboat = 'M3 12H21L18 16Q17 18 14 18H7Q5 18 4 16Z';
+const speedboat = 'M3 10H21L18 14Q17 16 14 16H7Q5 16 4 14Z';
 const kayak = 'M12 2Q22 11 12 22Q2 11 12 2Z';
 const bridge = 'M2.5 12Q5 9 6 5Q12 16 18 5Q19 9 21.5 12';
 const tunnel = 'M3 20V12A9 9 0 0 1 21 12V20H17V12A5 5 0 0 0 7 12V20Z';
@@ -123,9 +123,9 @@ export default [
     'perahu cepat kapal motor laut speed motorboat marine',
     speedboat,
     part(speedboat),
-    part('M11 12L9 7H14L18 12', 'M10 10L8 6H14L17 10Z'),
-    line(3, 9, 6, 9),
-    line(3, 21, 12, 21),
+    part('M11 10L9.5 5H14.5L18 10', 'M10 8L8.5 4H14.5L17 8Z'),
+    line(3, 6, 5.5, 6),
+    line(3, 20.5, 12, 20.5),
   ),
   vehicle(
     'kayak',
@@ -193,10 +193,10 @@ export default [
     c(12, 12, 9.5) + c(12, 12, 5),
     plate(
       c(12, 12, 9.5) + c(12, 12, 5),
-      line(10.5, 3, 13, 6, 1.6),
-      line(21, 10.5, 18, 13, 1.6),
-      line(13.5, 21, 11, 18, 1.6),
-      line(3, 13.5, 6, 11, 1.6),
+      part('M10.5 3L13 6', line(11.25, 4.25, 13, 5.5, 1.6).solid),
+      part('M21 10.5L18 13', line(19.75, 11.25, 18.5, 13, 1.6).solid),
+      part('M13.5 21L11 18', line(12.75, 19.75, 11, 18.5, 1.6).solid),
+      part('M3 13.5L6 11', line(4.25, 12.75, 5.5, 11, 1.6).solid),
     ),
   ),
   vehicle(

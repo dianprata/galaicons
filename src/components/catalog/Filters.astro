@@ -2,8 +2,9 @@
 import Field from '../ui/Field.astro';
 import Glyph from '../ui/Glyph.astro';
 import Select from '../ui/Select.astro';
-import { groups, searchCatalog } from '../../lib/catalog.mjs';
+import { groups, searchCatalog, stylesFor } from '../../lib/catalog.mjs';
 const { counts } = searchCatalog();
+const multiplier = stylesFor('all').length;
 const options = Object.entries(groups);
 ---
 
@@ -28,7 +29,7 @@ const options = Object.entries(groups);
             <Glyph name={symbol} />
             <span class="wrap-anywhere">{label}</span>
           </>
-          <small class="ms-auto text-sm tabular-nums">{counts[key].toLocaleString('en-US')}</small>
+          <small class="ms-auto text-sm tabular-nums">{(counts[key] * multiplier).toLocaleString('en-US')}</small>
         </ui-radio>
       ))
     }
@@ -39,7 +40,7 @@ const options = Object.entries(groups);
       value="all"
       icon="filter"
       class="min-h-target px-3.5 font-[620]"
-      options={options.map(([key, [label]]) => ({ value: key, label, count: counts[key] }))}
+      options={options.map(([key, [label]]) => ({ value: key, label, count: counts[key] * multiplier }))}
     />
   </Field>
 </aside>

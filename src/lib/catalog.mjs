@@ -1,6 +1,8 @@
-import { icons, categories } from '../index.mjs';
+import { icons, categories, styles } from '../index.mjs';
 
 export const variants = { outline: 'Outline', solid: 'Solid', 'two-tone': 'Two-tone' };
+export const catalogTypes = { all: 'All types', ...variants };
+export const svgCount = (icons.length * styles.length).toLocaleString('en-US');
 export const groups = { all: ['All icons', 'grid'], ...categories };
 
 export const ordered = icons;
@@ -34,6 +36,19 @@ export const featured = [
 /** @param {unknown} value */
 export function parseStyle(value) {
   return value === 'solid' || value === 'two-tone' ? value : 'outline';
+}
+
+/** @param {unknown} value */
+export function parseCatalogType(value) {
+  return value === 'all' || value == null || value === '' ? 'all' : parseStyle(value);
+}
+
+/**
+ * @param {keyof typeof catalogTypes} type
+ * @returns {readonly (keyof typeof variants)[]}
+ */
+export function stylesFor(type) {
+  return type === 'all' ? /** @type {(keyof typeof variants)[]} */ (styles) : [type];
 }
 
 export function searchShortcut(platform) {
@@ -99,24 +114,25 @@ function rank({ item, name, keywords, words }, query, primary) {
 /** @param {string} query @param {string} group @param {ReadonlySet<string> | null} visible */
 export function searchCatalog(query = '', group = 'all', visible = null) {
   const text = normalize(query);
-  const words = text.split(' ');
-  const matches = index.filter(
-    ({ item, terms }) =>
-      (!visible || visible.has(item.id)) && words.every((word) => terms.includes(word)),
-  );
+  // Search the full index. Saved lists and categories only narrow browsing.
+  let matches = index;
   if (text) {
+    const words = text.split(' ');
+    matches = index.filter(({ terms }) => words.every((word) => terms.includes(word)));
     const primary = primaryNames.get(text);
     matches.sort((a, b) => rank(a, text, primary) - rank(b, text, primary));
+  } else if (visible) {
+    matches = index.filter(({ item }) => visible.has(item.id));
   }
 
-  // Counts reflect the query across the whole catalog, before applying the selected group.
+  // Count all matches before applying the browsing category.
   const counts = Object.fromEntries(Object.keys(groups).map((key) => [key, 0]));
   counts.all = matches.length;
-  const category = Object.hasOwn(categories, group) ? group : 'all';
+  const category = !text && Object.hasOwn(categories, group) ? group : 'all';
   const items = [];
   for (const { item } of matches) {
     counts[item.group]++;
     if (category === 'all' || item.group === category) items.push(item);
   }
-  return { items, counts };
+  return { items, counts, searching: Boolean(text) };
 }

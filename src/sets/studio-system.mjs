@@ -261,7 +261,7 @@ export default [
   sys(
     'wireless-charger',
     'induction battery charging dock isi daya nirkabel induksi',
-    wireless + 'M12 11v2M4 15h16q2 0 2 2v1q0 2-2 2H4q-2 0-2-2v-1q0-2 2-2Z',
+    wireless + 'M12 10.25V11M4 15h16q2 0 2 2v1q0 2-2 2H4q-2 0-2-2v-1q0-2 2-2Z',
     [
       r(1.5, 14.5, 21, 6.5, 2.5) + h(9.5, 17.75, 5, 1.75),
       c(12, 11.5, 1.75),

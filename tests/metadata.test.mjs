@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { icons } from '../src/index.mjs';
+import { icons, styles } from '../src/index.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
 const home = 'https://galaicons.dev/';
@@ -44,7 +44,7 @@ function checkStructuredData(head, meta, url) {
 
 function checkPreviews(head, meta) {
   const title = head.match(/<title>([^<]+)<\/title>/)[1];
-  assert.ok(title.includes(icons.length.toLocaleString('en-US')));
+  assert.ok(title.includes((icons.length * styles.length).toLocaleString('en-US')));
   assert.equal(meta.get('twitter:card'), 'summary_large_image');
   for (const prefix of ['og:', 'twitter:']) {
     assert.equal(meta.get(prefix + 'title'), title);

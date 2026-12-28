@@ -1,6 +1,7 @@
 ---
 import art from '../../assets/catalog.svg?raw';
 import { icons, styles } from '../../index.mjs';
+import { svgCount } from '../../lib/catalog.mjs';
 ---
 
 <section
@@ -23,7 +24,7 @@ import { icons, styles } from '../../index.mjs';
       class="mt-2 max-w-[21ch] text-sm leading-normal font-[480] text-pretty text-hero-copy min-[391px]:text-[.875rem]
              min-[641px]:mt-2.75 min-[641px]:max-w-[36ch] min-[641px]:text-[clamp(.95rem,1.22vw,1.08rem)] min-[1041px]:max-w-none"
     >
-      {icons.length.toLocaleString('en-US')} icons in {styles.length} styles. Copy code or download SVGs.
+      {svgCount} SVG icons. <span class="max-[641px]:block">{icons.length.toLocaleString('en-US')} designs in {styles.length} styles.</span>
     </p>
   </div>
   <Fragment set:html={art} />

@@ -171,17 +171,13 @@ export default [
   dev(
     'server-rack',
     'host data storage hardware rak peladen pusat data',
-    r(5, 2.5, 14, 19, 3) + 'M5 9h14M5 15h14M12 5.75h3M12 12h3M12 18.25h3',
-    [5.75, 12, 18.25].map((y) => r(4, y - 2.5, 16, 5, 1.5) + c(8, y, 1) + h(11, y, 5, 1.75)),
-    r(5, 9, 14, 6),
-    dots(
-      [
-        [8, 5.75],
-        [8, 12],
-        [8, 18.25],
-      ],
-      1,
-    ),
+    r(4.5, 2.125, 15, 19.75, 3),
+    [4.25, 12, 19.75].map((y) => r(4, y - 3, 16, 6, 1.5) + c(7.5, y, 1.5) + h(11, y, 5.5, 2.25)),
+    r(4.5, 8.625, 15, 6.75),
+    // Keep dividers and indicators separate even at the thickest frame setting.
+    r(4.5, 7.75, 15, 1.75) +
+      r(4.5, 14.5, 15, 1.75) +
+      [5.5, 12, 18.5].map((y) => c(8.25, y, 1.0625) + h(11, y, 5, 1.875)).join(''),
   ),
   server('check', 'online available healthy aktif terhubung berhasil', 'M13.5 17.5l2.75 2.75L21.5 15', [
     diagonal(13.5, 17.5, 16.25, 20.25),

@@ -8,12 +8,12 @@ import Layout from '../layouts/Layout.astro';
 import Toolbar from '../components/catalog/Toolbar.astro';
 import Glyph from '../components/ui/Glyph.astro';
 import IconGrid from '../components/catalog/IconGrid.astro';
-import { icons } from '../index.mjs';
+import { svgCount } from '../lib/catalog.mjs';
 ---
 
 <Layout
   catalog
-  title={`Icon catalog · ${icons.length.toLocaleString('en-US')} SVG icons`}
+  title={`Icon catalog · ${svgCount} SVG icons`}
   description="Browse the icon catalog by category or search in English and Indonesian. Customize and download SVGs in Outline, Solid, and Two-tone styles."
 >
   <CatalogIntro />
