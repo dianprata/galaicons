@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.1.0-beta.1](CHANGELOG.md) · 1,000 icons · 20 categories · 3,000 SVGs
+[v0.1.0-beta.2](CHANGELOG.md) · 1,000 icons · 20 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
@@ -134,11 +134,15 @@ The browser stores favorites, collections, theme, and global settings locally. N
 
 The gallery and icon library share one [semantic version](package.json). Read it with `npm pkg get version`. See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
-**During beta**, use `npm run version:beta` for both fixes and new features. It increments the last number, for example from `0.1.0-beta.1` to `0.1.0-beta.2`. The `0.1.0` part identifies the target release.
+**Each local commit with changes advances the version once.** During beta, `0.1.0-beta.2` becomes `0.1.0-beta.3`. After beta, the default is a patch release. Pushing the same commit again keeps its version.
 
-1. Add user-facing changes under **Unreleased** in the changelog. Include migration instructions for breaking changes.
-2. Run `npm run verify`, then choose one version command for the intended release.
-3. Review the new entry, then run `npm run verify` again to build and test the new version.
+1. Add release notes under **Unreleased** in the changelog. Include migration instructions for breaking changes.
+2. Stage your changes with `git add`, then run `git commit` without file paths. The [commit hook](tools/commit-version.mjs) includes the version, lockfile, README summary and dated changelog entry in that commit.
+3. Run `npm run verify` and push the commit. Cloudflare deploys the version recorded on `main`.
+
+`npm ci` enables [Git hooks](.githooks/) in a local clone unless you already have custom hooks. Run `npm run prepare` to enable them in an existing checkout. To keep custom hooks, call `.githooks/pre-commit` from your own pre-commit and pre-merge-commit scripts. GitHub web edits and clones without the hooks skip the automatic increment.
+
+For a specific release, run one command below **before** committing. Stage `package.json`, `package-lock.json`, `README.md` and `CHANGELOG.md` together. The hook validates the new version and keeps it. If any of those files have unstaged changes, the hook stops so you can stage or stash them.
 
 | Command | Use it for | Example |
 | --- | --- | --- |
@@ -148,7 +152,7 @@ The gallery and icon library share one [semantic version](package.json). Read it
 | `npm run version:minor` | Add icons or compatible features after beta | `0.1.0` → `0.2.0` |
 | `npm run version:major` | Declare the first stable API or introduce a later breaking change | `0.2.0` → `1.0.0` |
 
-npm updates `package.json` and `package-lock.json`. [The version script](tools/version.mjs) refreshes the README summary and moves pending notes under a dated heading with the new catalog counts. The commands leave Git history and tags untouched. Publishing and deployment are separate steps.
+The version commands update the same four files without creating commits or tags.
 
 The next build embeds the version in the `galaicons-version` meta tag on every hosted and offline page. You can check it in the page source without opening the project files.
 

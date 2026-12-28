@@ -1,7 +1,7 @@
 {
   "name": "galaicons",
   "private": true,
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "description": "SVG icons for websites and apps in Outline, Solid, and Two-tone styles.",
@@ -13,6 +13,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "prepare": "node tools/install-hooks.mjs",
     "build:icons": "node tools/build.mjs",
     "dev": "npm run build:icons && astro dev",
     "build": "npm run build:icons && astro build && node tools/offline.mjs",

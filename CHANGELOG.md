@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.0-beta.2 - 2026-12-28
+
+1,000 icons · 20 categories · 3,000 SVGs
+
+- Advance the version once per local commit and keep the same version on push.
 - Add 600 icons across 20 categories. Each category now has 50 icons in three styles.
 - Keep icon controls connected during filtering so clearing a search restores the grid faster.
 - Include the visible version label in the accessible name of the home link.
