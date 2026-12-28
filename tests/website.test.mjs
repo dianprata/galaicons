@@ -6,38 +6,58 @@ import { runInNewContext } from 'node:vm';
 import { icons } from '../src/index.mjs';
 import { featured, ordered } from '../src/lib/catalog.mjs';
 
-for (const dir of ['dist', 'offline']) {
+for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
   const file = dir + '/index.html';
+  const catalog = dir.endsWith('/catalog');
+  const offline = dir.startsWith('offline');
+  const root = offline ? (catalog ? '../' : '') : '/';
+  const cards = catalog ? ordered : featured;
   const source = readFileSync(file, 'utf8');
   const html = source.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
 
   test('The guide links to the original icon and code licenses in ' + file, () => {
     for (const [link, original] of [['icons/LICENSE.txt', 'icons/LICENSE.txt'], ['LICENSE.txt', 'LICENSE']]) {
-      assert.ok(html.includes(`href="${link}"`), link);
-      assert.deepEqual(readFileSync(resolve(dir, link)), readFileSync(original));
+      assert.ok(html.includes(`href="${root}${link}"`), link);
+      assert.deepEqual(readFileSync(resolve(offline ? 'offline' : 'dist', link)), readFileSync(original));
     }
   });
 
-  test('All icon links stay on the home page in ' + file, () => {
-    for (const route of ['catalog', 'katalog']) {
-      assert.equal(existsSync(resolve(dir, route, 'index.html')), false, route);
-    }
-    assert.doesNotMatch(html, /\shref="[^"]*\b(?:catalog|katalog)(?:[/?#"])/i);
+  test('Home and catalog navigation in ' + file, () => {
+    assert.doesNotMatch(html, /\shref="[^"]*\bkatalog(?:[/?#".])/i);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
     assert.equal(new Set(ids).size, ids.length, 'Element IDs must be unique');
-    assert.ok(ids.includes('search') && ids.includes('tiles') && ids.includes('picks-title'));
-    const links = [...html.matchAll(/<a\b[^>]*\shref="#search"[^>]*>([\s\S]*?)<\/a>/g)];
-    assert.ok(links.some(([, body]) => body.includes('Browse icons')));
-    assert.ok(links.some(([, body]) => body.includes('View all ' + icons.length.toLocaleString('en-US') + ' icons')));
+    assert.ok(ids.includes('tiles') && ids.includes('mainstyles'));
+    assert.equal(ids.includes('picks-title'), !catalog);
+    assert.equal(/<html\b[^>]*\sdata-featured\b/.test(html), !catalog);
+    for (const id of ['search', 'filters', 'mobilecategory', 'empty', 'reset']) {
+      assert.equal(ids.includes(id), catalog, id);
+    }
+    const links = [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)];
+    const href = (part) => links.find(([link]) => link.includes(part))?.[1];
+    assert.equal(href('id="skip"'), catalog ? '#search' : '#main');
+    assert.equal(href('id="brand"'), root + (offline ? 'index.html' : ''));
+    assert.equal(href('id="all"'), root + 'galaicons-svg.zip');
+    const library = offline ? 'catalog/index.html' : '/catalog/';
+    assert.equal(href('id="guideSearch"'), catalog ? '#search' : library + '#search');
+    if (catalog) {
+      assert.doesNotMatch(html, /class="[^"]*\bhero\b|Browse icons|View all [\d,]+ icons/);
+    } else {
+      assert.match(html, /class="[^"]*\bhero\b/);
+      assert.equal(href('Browse icons'), library);
+      assert.equal(href('View all ' + icons.length.toLocaleString('en-US') + ' icons'), library);
+      for (const path of ['katalog', 'katalog.html']) {
+        assert.equal(existsSync(resolve(dir, path)), false, path);
+      }
+    }
   });
 
-  test('Featured icons use the same cards as the full library in ' + file, () => {
+  test('Only the home page marks featured cards in ' + file, () => {
     const picks = [...html.matchAll(
       /<div\b[^>]*\sdata-pick="(\d+)"[^>]*>\s*<ui-dialog-trigger\b[^>]*\spayload="([^"]+)"/g,
     )];
     assert.deepEqual(
-      picks.map(([, rank, id]) => [Number(rank), id]).sort(([a], [b]) => a - b),
-      featured.map(({ id }, index) => [index + 1, id]),
+      picks.map(([, rank, id]) => [Number(rank), id]),
+      catalog ? [] : featured.map(({ id }, index) => [index + 1, id]),
     );
   });
 
@@ -85,9 +105,8 @@ for (const dir of ['dist', 'offline']) {
     assert.ok(html.includes('aria-label="SVG code"'));
     assert.ok(html.includes('English or Indonesian'));
     assert.ok(html.includes('lang="id">rumah</span>'));
-    assert.ok(html.includes('id="search"'));
-    assert.ok(html.includes('placeholder="Search in English or Indonesian"'));
-    assert.ok(html.includes('No icons found'));
+    assert.equal(html.includes('placeholder="Search in English or Indonesian"'), catalog);
+    assert.equal(html.includes('No icons found'), catalog);
     assert.ok(
       !/\b(?:ikon|unduh|salin|panduan|pratinjau|ukuran|warna|ketebalan|opasitas|tutup|pencarian|kategori)\b/i.test(
         html,
@@ -99,11 +118,11 @@ for (const dir of ['dist', 'offline']) {
     const keys = [...html.matchAll(/\sdata-id="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(
       keys,
-      ordered.map((i) => i.id),
+      cards.map((i) => i.id),
     );
-    assert.equal(new Set(keys).size, ordered.length);
+    assert.equal(new Set(keys).size, cards.length);
     assert.ok(keys.every((key) => icons.some((i) => i.id === key)));
-    assert.equal(keys.length, icons.length);
+    assert.equal(keys.length, catalog ? icons.length : featured.length);
     assert.equal((html.match(/data-style="(outline|solid|two-tone)"/g) || []).length, 6);
     assert.match(html, /id="detail"/);
     assert.match(html, /id="copy"/);
@@ -111,7 +130,7 @@ for (const dir of ['dist', 'offline']) {
     assert.equal((html.match(/<ui-dialog\s/g) || []).length, 3);
     assert.equal((html.match(/<ui-dialog\s[^>]*>\s*<ui-dialog-backdrop\s[^>]*\bhidden\b/g) || []).length, 3);
     assert.match(html, /<ui-collapsible\s/);
-    assert.match(html, /<ui-radio-group\s/);
+    assert.equal(/<ui-radio-group\s/.test(html), catalog);
   });
 
   test('SDK triggers open exactly the displayed icons in ' + file, () => {
@@ -122,7 +141,7 @@ for (const dir of ['dist', 'offline']) {
     ];
     assert.deepEqual(
       triggers.map(([, payload, id]) => [payload, id]),
-      ordered.map(({ id }) => [id, id]),
+      cards.map(({ id }) => [id, id]),
     );
   });
 
@@ -179,9 +198,9 @@ for (const dir of ['dist', 'offline']) {
       ['svg', 'jsx', 'vue', 'astro', 'html'],
     );
     assert.equal(count('ui-field'), count('ui-field-label'));
-    assert.equal(count('ui-tooltip'), 10);
+    assert.equal(count('ui-tooltip'), catalog ? 10 : 7);
     assert.equal(count('ui-preferences'), 1);
-    assert.equal(count('ui-select'), 4);
+    assert.equal(count('ui-select'), catalog ? 4 : 3);
     assert.equal(count('select'), 0);
     assert.match(
       html,
@@ -191,9 +210,9 @@ for (const dir of ['dist', 'offline']) {
     assert.ok(/<ui-button[^>]*>\s*<button[^>]*id="copy"/.test(html));
     assert.ok(/<a [^>]*id="download"[^>]*\bdownload\b/.test(html));
     assert.ok(/<ui-textarea>\s*<textarea [^>]*\breadonly\b/.test(html));
-    assert.equal(count('ui-input'), 2);
-    for (const tag of ['ui-input-group', 'ui-input-clear']) assert.equal(count(tag), 1, tag);
-    assert.ok(/<ui-button[^>]*>\s*<button[^>]*id="reset"/.test(html));
+    assert.equal(count('ui-input'), catalog ? 2 : 1);
+    for (const tag of ['ui-input-group', 'ui-input-clear']) assert.equal(count(tag), catalog ? 1 : 0, tag);
+    assert.equal(/<ui-button[^>]*>\s*<button[^>]*id="reset"/.test(html), catalog);
   });
 
   test('Global and individual icon controls have separate IDs in ' + file, () => {
@@ -228,14 +247,18 @@ for (const dir of ['dist', 'offline']) {
     }
   });
 
-  test('Sticky controls follow the home page banner in ' + file, () => {
-    assert.doesNotMatch(html, /<html\b[^>]*class="catalog-page"/);
-    assert.ok(html.includes('id="catalogControls"'));
-    // The banner scrolls away. The selection bar and sidebar stay outside the top controls.
+  test('Only the catalog has sticky controls and a sidebar in ' + file, () => {
     const start = html.indexOf('id="catalogControls"');
     const end = html.indexOf('id="selectionBar"');
+    if (!catalog) {
+      assert.equal(start, -1);
+      assert.equal(end, -1);
+      assert.doesNotMatch(html, /<aside\b/);
+      return;
+    }
+    assert.ok(start >= 0 && end > start);
     const controls = html.slice(start, end);
-    assert.match(html.slice(0, start), /<header\b[\s\S]*<h1\b/);
+    assert.match(html.slice(0, start), /<header\b[\s\S]*<h1\b[^>]*class="[^"]*\bsr-only\b/);
     for (const id of [
       'search',
       'mainstyles',
@@ -264,7 +287,7 @@ for (const dir of ['dist', 'offline']) {
     const labels = [...html.matchAll(/aria-label="Favorite ([a-z0-9-]+)"/g)].map((m) => m[1]);
     assert.deepEqual(
       labels,
-      ordered.map((item) => item.id),
+      cards.map((item) => item.id),
     );
     for (const id of [
       'favorites',
@@ -275,13 +298,12 @@ for (const dir of ['dist', 'offline']) {
       'saveSelection',
       'exportSelection',
     ]) {
-      assert.equal(html.includes(`id="${id}"`), true, id);
+      assert.equal(html.includes(`id="${id}"`), catalog, id);
     }
   });
 }
 
-test('Offline page has portable links and embedded assets', () => {
-  const page = resolve('offline', 'index.html');
+function checkOfflinePage(page) {
   const html = readFileSync(page, 'utf8');
   assert.match(html, /id="resetIcon"/);
   assert.doesNotMatch(html, /<script[^>]+\bsrc=|<link[^>]+rel="stylesheet"/i);
@@ -289,11 +311,15 @@ test('Offline page has portable links and embedded assets', () => {
   assert.doesNotMatch(html, /\bimport\s*\(|\bfrom\s*["'`][./]/);
   assert.match(html, /data:font\/woff2;base64,/);
   const links = [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(links.includes('index.html') && links.includes('galaicons-svg.zip'));
   for (const href of links.filter((x) => !x.startsWith('#'))) {
     assert.doesNotMatch(href, /^(\/|\w+:)/);
     assert.ok(statSync(resolve(dirname(page), href.split(/[?#]/)[0])).isFile());
   }
+}
+
+test('Both offline pages have portable links and embedded assets', () => {
+  checkOfflinePage(resolve('offline', 'index.html'));
+  checkOfflinePage(resolve('offline', 'catalog', 'index.html'));
   assert.deepEqual(
     readFileSync('offline/galaicons-svg.zip'),
     readFileSync('dist/galaicons-svg.zip'),

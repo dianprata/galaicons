@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.1.0-beta.4](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
+[v0.1.0-beta.5](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
@@ -19,7 +19,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL Astro prints. The home page is at `/`. Link directly to the full icon library with `/#search`.
+Open the URL Astro prints. The home page is at `/` and the full icon catalog is at `/catalog/`. Use `/catalog/#search` to focus the search field.
 
 **Have the SVG files already?** Pick a file from [outline](icons/outline/), [solid](icons/solid/), or [two-tone](icons/two-tone/). You can use it directly without running Astro.
 
@@ -43,7 +43,7 @@ npm run preview
 ### Build outputs
 
 - **Static site** · Serve the contents of `dist/` at the domain root. The host only needs to serve files.
-- **Offline gallery** · After building, open `offline/index.html` directly in a browser. Keep the entire `offline/` folder together for downloads and license files.
+- **Offline gallery** · Open `offline/index.html` or `offline/catalog/index.html` directly in a browser. Keep the entire `offline/` folder together for navigation, downloads, and license files.
 - **SVG archive** · `galaicons-svg.zip` contains the SVG files grouped by style and the icon license. The gallery is distributed separately.
 
 ### Production deployment
@@ -97,13 +97,13 @@ Unknown IDs, unsupported styles, and out-of-range option values throw a `RangeEr
 
 ### Find an icon
 
-Choose **Browse icons** or **View all** to expand the featured grid. **All icons** groups icons by category and places each base icon before its variants. For example, **Photography** starts with `camera`, `camera-plus`, `camera-flash`, and `camera-timer`.
+Choose **Browse icons** or **View all** on the home page to open the catalog with your selected style. **All icons** groups icons by category and places each base icon before its variants. For example, **Photography** starts with `camera`, `camera-plus`, `camera-flash`, and `camera-timer`.
 
 Select a category to narrow the results. Search ranks exact names and their variants first. Try `home` or `rumah`, `coffee` or `kopi`, or mix languages with `pengguna invite` to find `user-plus`. Your chosen style stays active.
 
 | Shortcut | Action |
 | --- | --- |
-| `⌘ K` on macOS or `Ctrl K` on Windows | Expand the grid, focus search, and select any existing query. |
+| `⌘ K` on macOS or `Ctrl K` on Windows | Focus catalog search from either page and select any existing query. |
 | `Enter` in search | Open the first result or toggle it in selection mode. |
 | `Esc` | Close the active preview or exit selection mode. |
 
@@ -167,7 +167,7 @@ The next build embeds the version in the `galaicons-version` meta tag on every h
 
 ## Project map
 
-Astro renders a single static page. Tailwind CSS 4 supplies the design tokens and utilities. UI SDK Web Components from Vercel Labs handle interactive controls without a React runtime.
+Astro renders the home page and catalog as static HTML. Tailwind CSS 4 supplies the design tokens and utilities. UI SDK Web Components from Vercel Labs handle interactive controls without a React runtime.
 
 | Path | Responsibility |
 | --- | --- |

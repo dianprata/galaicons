@@ -1,4 +1,4 @@
-/* Both views share the same controls and icon grid on the home page. */
+/* The home page and catalog share controls and icon cards. */
 @custom-variant featured (&:where([data-featured] *));
 @custom-variant all-icons (&:where(html:not([data-featured]) *));
 

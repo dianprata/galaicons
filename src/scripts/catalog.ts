@@ -8,45 +8,46 @@ import { required, action } from './dom';
 import { library, onLibraryChange } from './library-store';
 import type { bindCards } from './cards';
 
-export function bindGalleryNavigation(
-  search: HTMLInputElement,
-  guide: UiDialogElement,
-  gallery: ReturnType<typeof bindCatalog>,
-) {
+export function bindGalleryNavigation(search: HTMLInputElement | null, guide: UiDialogElement) {
   const detail = required<UiDialogElement>('#detail');
   const collections = required<UiDialogElement>('#collections');
   const menus = document.querySelectorAll<UiSelectElement>('ui-select');
   const shortcut = searchShortcut(navigator.platform || navigator.userAgent);
-  const root = document.documentElement;
-  search.setAttribute('aria-keyshortcuts', shortcut.aria);
-  required('[data-search-shortcut]').textContent = shortcut.label;
+  const guideLink = required<HTMLAnchorElement>('#guideSearch', guide);
+  if (search) {
+    search.setAttribute('aria-keyshortcuts', shortcut.aria);
+    required('[data-search-shortcut]').textContent = shortcut.label;
+  } else {
+    guideLink.setAttribute('aria-keyshortcuts', shortcut.aria);
+  }
 
-  function focusSearch(block: ScrollLogicalPosition) {
+  function openSearch() {
+    if (!search) {
+      location.assign(guideLink.href);
+      return;
+    }
     search.focus({ preventScroll: true });
     search.select();
-    search.scrollIntoView({ block });
+    search.scrollIntoView({ block: 'nearest' });
   }
 
-  // Anchors work in both builds. Back restores the original featured grid.
-  function syncView() {
-    const expanded = location.hash === '#search' || location.hash === '#cari';
-    const wasFeatured = root.hasAttribute('data-featured');
-    root.toggleAttribute('data-featured', !expanded);
-    if (wasFeatured && expanded) gallery.view(null);
-    else gallery.render();
-    const skip = required<HTMLAnchorElement>('#skip');
-    skip.href = expanded ? '#search' : '#main';
-    skip.textContent = expanded ? 'Skip to search' : 'Skip to content';
-    if (expanded) focusSearch('start');
+  // Bookmarks from the single-page gallery should skip the old address on Back.
+  function followSearchHash() {
+    if (location.hash !== '#search' && location.hash !== '#cari') return;
+    if (!search) {
+      location.replace(guideLink.href);
+      return;
+    }
+    // Let the browser finish its fragment jump and the sticky toolbar settle first.
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      openSearch();
+    });
   }
-  function openSearch() {
-    if (root.hasAttribute('data-featured')) location.hash = 'search';
-    else focusSearch('nearest');
-  }
-  window.addEventListener('hashchange', syncView);
-  syncView();
+  window.addEventListener('hashchange', followSearchHash);
+  followSearchHash();
 
-  required('a[href="#search"]', guide).addEventListener('click', (event) => {
+  guideLink.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     guide.addEventListener('openchangecomplete', openSearch, { once: true });
@@ -78,11 +79,6 @@ function bindCatalogScroll(toolbar: HTMLElement) {
   // On narrow screens the wrapper is display: contents. Only the toolbar sticks.
   // Measure the actual rows so opening Customize or a collection moves the sidebar too.
   function measure() {
-    if (root.hasAttribute('data-featured')) {
-      root.style.removeProperty('--catalog-nav');
-      root.style.removeProperty('--catalog-top');
-      return;
-    }
     const desktop = controls.offsetHeight > 0;
     const nav = desktop ? header.offsetHeight : 0;
     const top = nav + (desktop ? controls : toolbar).offsetHeight;
@@ -114,9 +110,6 @@ export function bindCatalog(
   const showStart = bindCatalogScroll(toolbar);
   const input = required<UiInputElement>('ui-input', toolbar);
   const gallery = required('#tiles');
-  const picks = Array.from(gallery.querySelectorAll<HTMLElement>('[data-pick]')).sort(
-    (a, b) => Number(a.dataset.pick) - Number(b.dataset.pick),
-  );
   const status = required('#status');
   const empty = required('#empty');
   const emptyTitle = required('h2', empty);
@@ -143,10 +136,6 @@ export function bindCatalog(
   const plurals = new Intl.PluralRules('en');
   let visible = Array.from(gallery.children);
   function updateStatus() {
-    if (document.documentElement.hasAttribute('data-featured')) {
-      status.textContent = '';
-      return;
-    }
     const count = visible.length;
     const noun = plurals.select(count) === 'one' ? 'icon' : 'icons';
     const filters = [scopeName(), category.label, variants[getStyle()]].filter(Boolean);
@@ -154,15 +143,6 @@ export function bindCatalog(
   }
 
   function render() {
-    if (document.documentElement.hasAttribute('data-featured')) {
-      cards.endSelection();
-      arrangeCards(gallery, visible, picks, 'featured');
-      visible = picks;
-      cards.syncGrid();
-      empty.hidden = true;
-      updateStatus();
-      return;
-    }
     const collection = currentCollection();
     const saved = onlyFavorites ? library.favorites : collection?.icons;
     const { items, counts } = searchCatalog(
@@ -253,7 +233,7 @@ export function bindCatalog(
   onLibraryChange(() => {
     const filtered = onlyFavorites || collectionId !== null;
     updateLibraryBar();
-    if (filtered && !document.documentElement.hasAttribute('data-featured')) render();
+    if (filtered) render();
   });
 
   function changeGroup(key: unknown, source: UiSelectElement | UiRadioGroupElement) {
@@ -283,5 +263,6 @@ export function bindCatalog(
   });
 
   updateLibraryBar();
-  return { render, updateStatus, selected: cards.selected, collectionId: () => collectionId, view };
+  render();
+  return { updateStatus, selected: cards.selected, collectionId: () => collectionId, view };
 }

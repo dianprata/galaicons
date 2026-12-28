@@ -4,19 +4,13 @@
  * @param {HTMLElement} gallery
  * @param {Element[]} visible
  * @param {HTMLElement[]} matches
- * @param {'featured' | 'ranked' | 'catalog'} order
+ * @param {'ranked' | 'catalog'} order
  */
 export function arrangeCards(gallery, visible, matches, order) {
-  const featured = order === 'featured';
   const restore = order === 'catalog';
   /** @type {Set<Element>} */
   const keep = new Set(matches);
-  if (featured) {
-    // The landing page uses nth-child and only mounts the featured cards.
-    for (const card of Array.from(gallery.children)) if (!keep.has(card)) card.remove();
-  } else {
-    for (const card of visible) if (!keep.has(card)) card.setAttribute('hidden', '');
-  }
+  for (const card of visible) if (!keep.has(card)) card.setAttribute('hidden', '');
   for (const card of matches) if (card.hidden) card.hidden = false;
 
   // Search promotes a few hits to the front. Restore from the end on clear

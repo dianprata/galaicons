@@ -1,8 +1,4 @@
 ---
-import Button from '../components/ui/Button.astro';
-import Filters from '../components/catalog/Filters.astro';
-import LibraryBar from '../components/catalog/LibraryBar.astro';
-import SelectionBar from '../components/catalog/SelectionBar.astro';
 import ButtonLink from '../components/ui/ButtonLink.astro';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/site/Hero.astro';
@@ -21,111 +17,41 @@ import { icons } from '../index.mjs';
     >Enable JavaScript to search and customize icons. You can still use Download all to get the full SVG
     collection.</noscript
   >
-  <div
-    id="catalogControls"
-    class="featured:mt-7 featured:min-[701px]:mt-[clamp(30px,3vw,49px)]
-           all-icons:contents all-icons:catalog:block all-icons:catalog:mt-3.5 all-icons:wide:mt-5"
-  >
-    <Toolbar />
-    <LibraryBar />
-  </div>
-  <SelectionBar />
-  <div
-    class="items-start gap-5 all-icons:catalog:grid catalog:grid-cols-[175px_minmax(0,1fr)] wide:grid-cols-[210px_minmax(0,1fr)] wide:gap-[2rem]"
-  >
-    <Filters />
-    <section
-      id="results"
-      class="@container min-w-0 featured:mb-[clamp(42px,4.5vw,72px)] all-icons:pb-12.5"
-      aria-label="Icons"
-    >
-      <p id="status" class="sr-only" role="status" aria-atomic="true"></p>
-      <IconGrid />
-      <script is:inline>
-        // Register before first paint. Without JavaScript the cards stay visible.
-        if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-          const reveal = new IntersectionObserver((entries, observer) => {
-            let delay = 0;
-            for (const { target, isIntersecting } of entries) {
-              if (!isIntersecting) continue;
-              observer.unobserve(target);
-              target.style.setProperty('--stagger', delay + 'ms');
-              target.removeAttribute('data-waiting');
-              delay += 20;
-            }
-          });
-          for (const card of document.querySelectorAll('[data-featured] #tiles > .icon-card[data-pick]')) {
-            card.setAttribute('data-waiting', '');
-            reveal.observe(card);
-          }
-        }
-      </script>
-      <div class="mt-5.5 flex justify-center @min-[461px]:mt-8 all-icons:hidden">
-        <ButtonLink variant="secondary" class="min-h-12.5 px-5.25" href="#search">
+  <section class="mt-7 mb-[clamp(42px,4.5vw,72px)] min-[701px]:mt-[clamp(30px,3vw,49px)]" aria-labelledby="picks-title">
+    <Toolbar featured />
+    <div id="results" class="@container min-w-0">
+      <IconGrid featured />
+      <div class="mt-5.5 flex justify-center @min-[461px]:mt-8">
+        <ButtonLink variant="secondary" class="min-h-12.5 px-5.25" href="/catalog/" data-catalog>
           <Glyph name="grid" />View all {icons.length.toLocaleString('en-US')} icons
         </ButtonLink>
       </div>
-      <div id="empty" hidden class="px-3.5 py-14 text-center">
-        <Glyph name="search" class="mb-3.5 size-9 text-muted" />
-        <h2 class="font-display text-dialog wrap-anywhere">No icons found</h2>
-        <p id="hint" class="mt-2.5 mb-5.5 text-muted"></p>
-        <Button id="reset" variant="secondary">Show all icons</Button>
-      </div>
-    </section>
-  </div>
+    </div>
+    <script is:inline>
+      // Register before first paint. Without JavaScript the cards stay visible.
+      if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const reveal = new IntersectionObserver((entries, observer) => {
+          let delay = 0;
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            observer.unobserve(target);
+            target.style.setProperty('--stagger', delay + 'ms');
+            target.removeAttribute('data-waiting');
+            delay += 20;
+          }
+        });
+        for (const card of document.querySelectorAll('[data-featured] #tiles > .icon-card[data-pick]')) {
+          card.setAttribute('data-waiting', '');
+          reveal.observe(card);
+        }
+      }
+    </script>
+  </section>
 </Layout>
 
 <style is:global>
   @reference "../styles/global.css";
 
-  html:not([data-featured]) {
-    --catalog-nav: 0px;
-    --catalog-top: 8.125rem;
-    --catalog-bottom: 0px;
-    --controls-limit: max(5rem, 100dvh - var(--catalog-nav) - var(--catalog-bottom) - 9rem);
-    scroll-padding-top: 0;
-    @variant catalog {
-      --catalog-nav: var(--spacing-nav);
-      --catalog-top: calc(var(--spacing-nav) + var(--spacing-toolbar) + 5.25rem);
-    }
-  }
-
-  html:not([data-featured]) > body > header {
-    @apply catalog:sticky catalog:top-0 catalog:z-5 catalog:bg-paper;
-  }
-
-  /* On phones only search and style controls stick. Keep the focus rings inside
-     the scrollable area when tall controls need their own scroll on short screens. */
-  @variant catalog {
-    html:not([data-featured]) #catalogControls {
-      @apply sticky top-(--catalog-nav) z-4 -mx-2 max-h-(--controls-limit) overflow-y-auto bg-paper px-2;
-    }
-  }
-  @variant max-catalog {
-    html:not([data-featured]) #catalogControls > .toolbar {
-      @apply sticky top-0 z-4 -mx-(--page-gutter) max-h-(--controls-limit) overflow-y-auto bg-paper px-(--page-gutter);
-      /* Cover the top edge even when scrolling lands between device pixels. */
-      box-shadow: 0 -2px 0 var(--color-paper);
-    }
-    .library button,
-    #mobilecategory button {
-      scroll-margin-top: calc(var(--catalog-top) + 0.5rem);
-    }
-  }
-
-  /* Keep the current row in view when Customize expands, even with one result. */
-  html:not([data-featured]) main {
-    overflow-anchor: none;
-  }
-  html:not([data-featured]) #results {
-    min-height: calc(100dvh - var(--catalog-top));
-  }
-  #search {
-    scroll-margin-top: calc(var(--catalog-nav) + 0.75rem);
-  }
-  html:not([data-featured]) #results :is(button, a) {
-    scroll-margin-top: calc(var(--catalog-top) + 0.5rem);
-  }
   @media (prefers-reduced-motion: no-preference) {
     [data-featured] .icon-card[data-pick][data-waiting]:not(:focus-within) {
       opacity: 0;

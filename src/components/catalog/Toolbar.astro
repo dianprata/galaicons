@@ -4,6 +4,11 @@ import StyleSwitch from '../ui/StyleSwitch.astro';
 import Glyph from '../ui/Glyph.astro';
 import Button from '../ui/Button.astro';
 import IconSettings from './IconSettings.astro';
+
+interface Props {
+  featured?: boolean;
+}
+const { featured = false } = Astro.props;
 ---
 
 <ui-collapsible
@@ -11,13 +16,16 @@ import IconSettings from './IconSettings.astro';
   class="toolbar block featured:mb-4 featured:sm:mb-6 all-icons:py-3 all-icons:catalog:pt-2"
 >
   <div class="grid grid-cols-1 gap-3 sm:gap-3.5 catalog:flex catalog:items-stretch wide:gap-4.5">
-    <h2 id="picks-title" class="me-auto self-center font-display text-section all-icons:hidden">Featured icons</h2>
-    <SearchInput
-      id="search"
-      label="Search icons"
-      placeholder="Search in English or Indonesian"
-      controls="results"
-    />
+    {featured ? (
+      <h2 id="picks-title" class="me-auto self-center font-display text-section">Featured icons</h2>
+    ) : (
+      <SearchInput
+        id="search"
+        label="Search icons"
+        placeholder="Search in English or Indonesian"
+        controls="results"
+      />
+    )}
     <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:gap-3 catalog:flex">
       <StyleSwitch id="mainstyles" label="Icon style" />
       <ui-collapsible-trigger>

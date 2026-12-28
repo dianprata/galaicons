@@ -35,23 +35,20 @@ const guide = required<UiDialogElement>('#guide');
 
 const styleControl = required<UiSegmentedControlElement>('#mainstyles');
 const gallery = required('#tiles');
-const deferred = required<HTMLTemplateElement>('#deferred-icons');
 const tiles = new Map<string, HTMLElement>();
 let style: keyof typeof variants = 'outline';
 
-for (const grid of [gallery, deferred.content]) {
-  for (const trigger of grid.querySelectorAll<HTMLElement>('ui-dialog-trigger[for="detail"]')) {
-    const id = trigger.getAttribute('payload');
-    if (id) tiles.set(id, trigger.parentElement!);
-  }
+for (const trigger of gallery.querySelectorAll<HTMLElement>('ui-dialog-trigger[for="detail"]')) {
+  const id = trigger.getAttribute('payload');
+  if (id) tiles.set(id, trigger.parentElement!);
 }
 required<UiToastRegionElement>('ui-toast-region').toaster = toast;
 const customizer = bindCustomizer();
 bindPreview(() => style, customizer.getSettings);
-const search = required<HTMLInputElement>('#search');
+const search = document.querySelector<HTMLInputElement>('#search');
 const cards = bindCards(tiles, () => style, customizer.getSettings);
-const catalog = bindCatalog(search, tiles, () => style, cards);
-bindGalleryNavigation(search, guide, catalog);
+const catalog = search ? bindCatalog(search, tiles, () => style, cards) : null;
+if (!catalog) cards.syncGrid();
 bindCollections(catalog);
 
 function changeStyle(next: keyof typeof variants) {
@@ -59,7 +56,11 @@ function changeStyle(next: keyof typeof variants) {
   style = next;
   customizer.setSolid(next === 'solid');
   cards.refresh();
-  catalog.updateStatus();
+  catalog?.updateStatus();
+  // Keep native links usable with the selected style, including in a new tab or offline.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-catalog]')) {
+    link.search = style === 'outline' ? '' : '?style=' + style;
+  }
 }
 
 styleControl.addEventListener('valuechange', (event) =>
@@ -71,4 +72,5 @@ if (initialStyle !== 'outline') {
   styleControl.value = initialStyle;
   changeStyle(initialStyle);
 }
+bindGalleryNavigation(search, guide);
 bindIndicators();

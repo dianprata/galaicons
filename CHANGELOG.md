@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.0-beta.5 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Restore the full gallery at `/catalog/`. Home page links keep the selected style and existing `/#search` bookmarks open catalog search.
+
 ## 0.1.0-beta.4 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

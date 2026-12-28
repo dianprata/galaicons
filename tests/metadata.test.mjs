@@ -4,13 +4,11 @@ import { readFileSync } from 'node:fs';
 import { icons } from '../src/index.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
-const head = read('dist/index.html').split('</head>')[0];
 const home = 'https://galaicons.dev/';
-const meta = new Map(
-  [...head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)].map(
-    ([, key, value]) => [key, value],
-  ),
-);
+const pages = [
+  ['index.html', home],
+  ['catalog/index.html', home + 'catalog/'],
+];
 
 function pngSize(path) {
   const bytes = readFileSync(path);
@@ -18,41 +16,35 @@ function pngSize(path) {
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 }
 
-test('The sitemap and robots file point to the single canonical site', () => {
-  const canonical = [...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
-  assert.deepEqual(
-    canonical.map((m) => m[1]),
-    [home],
-  );
+test('The sitemap lists only the home page and the English catalog route', () => {
   const locations = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)];
   assert.deepEqual(
     locations.map((m) => m[1]),
-    [home],
+    pages.map(([, url]) => url),
   );
   const robots = read('dist/robots.txt');
   assert.match(robots, /^User-agent: \*\s+Allow: \/$/m);
   assert.ok(robots.includes('Sitemap: ' + home + 'sitemap.xml'));
 });
 
-test('Structured data identifies the gallery and its current build', () => {
+function checkStructuredData(head, meta, url) {
   const data = JSON.parse(
     head.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1],
   );
   assert.equal(data['@context'], 'https://schema.org');
-  assert.equal(data['@type'], 'WebSite');
-  assert.equal(data.name, 'galaicons');
-  assert.equal(data.url, home);
+  assert.equal(data['@type'], url === home ? 'WebSite' : 'CollectionPage');
+  assert.equal(data.name, url === home ? 'galaicons' : meta.get('og:title'));
+  assert.equal(data.url, url);
   assert.ok(data.description && data.description === meta.get('description'));
   assert.equal(data.image, meta.get('og:image'));
   assert.equal(data.mainEntity['@type'], 'WebApplication');
-  assert.equal(data.mainEntity.url, home);
+  assert.equal(data.mainEntity.url, url);
   assert.equal(data.mainEntity.softwareVersion, JSON.parse(read('package.json')).version);
-});
+}
 
-test('Link previews match the gallery and the published image dimensions', () => {
+function checkPreviews(head, meta) {
   const title = head.match(/<title>([^<]+)<\/title>/)[1];
   assert.ok(title.includes(icons.length.toLocaleString('en-US')));
-  assert.equal(meta.get('og:url'), home);
   assert.equal(meta.get('twitter:card'), 'summary_large_image');
   for (const prefix of ['og:', 'twitter:']) {
     assert.equal(meta.get(prefix + 'title'), title);
@@ -67,10 +59,9 @@ test('Link previews match the gallery and the published image dimensions', () =>
     ['width', 'height'].map((key) => Number(meta.get('og:image:' + key))),
   );
   assert.deepEqual(pngSize('.github/social-preview.png'), [1280, 640]);
-});
+}
 
-test('Browser icons cover desktops and home screens and are embedded offline', () => {
-  const offline = read('offline/index.html').split('</head>')[0];
+function checkBrowserIcons(head, offline) {
   for (const [name, size] of [
     ['favicon-96.png', 96],
     ['apple-touch-icon.png', 180],
@@ -86,17 +77,39 @@ test('Browser icons cover desktops and home screens and are embedded offline', (
     Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + 16 * i]),
     [16, 32, 48],
   );
-});
+}
 
-test('Icon data loads with the entry and stays bundled offline', () => {
-  const chunk = head.match(/rel="modulepreload" href="\/_astro\/(icons\.[\w-]+\.js)"/)?.[1];
-  const entry = head.match(/<script type="module" src="([^"]+)"/)?.[1];
-  assert.ok(chunk && entry);
-  assert.ok(read('dist' + entry).includes('./' + chunk));
-  assert.ok(read('dist/_astro/' + chunk).length);
-  assert.match(
-    read('dist/_headers'),
-    /^\/_astro\/\*\s+Cache-Control: public, max-age=31536000, immutable$/m,
+for (const [file, url] of pages) {
+  const hosted = read('dist/' + file).split('</head>')[0];
+  const portable = read('offline/' + file).split('</head>')[0];
+  const meta = new Map(
+    [...hosted.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)].map(
+      ([, key, value]) => [key, value],
+    ),
   );
-  assert.doesNotMatch(read('offline/index.html'), /<link rel="modulepreload"/);
-});
+
+  test('Canonical and social links identify ' + url, () => {
+    for (const markup of [hosted, portable]) {
+      const canonical = [...markup.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+      assert.deepEqual(canonical.map((m) => m[1]), [url]);
+      assert.ok(markup.includes(`property="og:url" content="${url}"`));
+    }
+  });
+
+  test('Structured data and build version for ' + file, () => checkStructuredData(hosted, meta, url));
+  test('Link previews and image dimensions for ' + file, () => checkPreviews(hosted, meta));
+  test('Hosted and embedded browser icons for ' + file, () => checkBrowserIcons(hosted, portable));
+
+  test('Icon data loads with the entry and stays bundled offline for ' + file, () => {
+    const chunk = hosted.match(/rel="modulepreload" href="\/_astro\/(icons\.[\w-]+\.js)"/)?.[1];
+    const entry = hosted.match(/<script type="module" src="([^"]+)"/)?.[1];
+    assert.ok(chunk && entry);
+    assert.ok(read('dist' + entry).includes('./' + chunk));
+    assert.ok(read('dist/_astro/' + chunk).length);
+    assert.match(
+      read('dist/_headers'),
+      /^\/_astro\/\*\s+Cache-Control: public, max-age=31536000, immutable$/m,
+    );
+    assert.doesNotMatch(portable, /<link rel="modulepreload"/);
+  });
+}

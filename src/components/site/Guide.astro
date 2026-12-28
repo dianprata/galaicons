@@ -1,6 +1,10 @@
 ---
 import Modal from '../ui/Modal.astro';
 import { icons, styles } from '../../index.mjs';
+interface Props {
+  catalog: boolean;
+}
+const { catalog } = Astro.props;
 const total = (icons.length * styles.length).toLocaleString('en-US');
 ---
 
@@ -10,7 +14,9 @@ const total = (icons.length * styles.length).toLocaleString('en-US');
       <h3>Find an icon</h3>
       <p>
         <a
-          href="#search"
+          id="guideSearch"
+          href={catalog ? '#search' : '/catalog/#search'}
+          data-catalog={catalog ? undefined : ''}
           class="font-semibold text-accent underline underline-offset-2">Search icons</a
         > in English or Indonesian. Try “home” or “<span lang="id">rumah</span>”.
       </p>
@@ -63,8 +69,8 @@ const total = (icons.length * styles.length).toLocaleString('en-US');
         them as an icon pack, even if you modify them.
       </p>
       <p class="mt-2 flex flex-wrap gap-x-4 font-semibold text-accent underline underline-offset-2">
-        <a href="icons/LICENSE.txt">Icon license</a>
-        <a href="LICENSE.txt">MIT license for code</a>
+        <a href="/icons/LICENSE.txt">Icon license</a>
+        <a href="/LICENSE.txt">MIT license for code</a>
       </p>
     </section>
   </div>

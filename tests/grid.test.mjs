@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
 import { featured, ordered, searchCatalog } from '../src/lib/catalog.mjs';
 import { arrangeCards } from '../src/lib/grid.mjs';
 
@@ -58,9 +57,8 @@ test('Filtering keeps controls connected and restores keyboard order with minima
       visible().map((card) => card.id),
       items.map((item) => item.id),
     );
-    assert.equal(children.length, order === 'featured' ? featured.length : ordered.length);
+    assert.equal(children.length, ordered.length);
   }
-  display(featured, 'featured');
   display(ordered, 'catalog');
   for (const term of ['mail', 'cat', 'opacity', 'user', 'not-a-real-icon']) {
     const { items } = searchCatalog(term);
@@ -73,54 +71,29 @@ test('Filtering keeps controls connected and restores keyboard order with minima
     assert.ok(items.some((item) => item.id === 'cat'));
     display(items, term ? 'ranked' : 'catalog');
   }
-  display(featured, 'featured');
   display(ordered, 'catalog');
 });
 
 for (const dir of ['dist', 'offline']) {
-  const html = readFileSync(dir + '/index.html', 'utf8');
+  for (const [page, icons] of [['index.html', featured], ['catalog/index.html', ordered]]) {
+    const file = dir + '/' + page;
+    const html = readFileSync(file, 'utf8');
 
-  test('Favorite buttons share the library heart in ' + dir, () => {
-    const shape = html.match(/<g id="favorite-heart"[^>]*>([\s\S]*?)<\/g>/)?.[1];
-    const heart = ordered.find(({ id }) => id === 'heart');
-    assert.ok(shape?.includes(`d="${heart.outline}"`));
-    const references = html.match(/<use href="#favorite-heart"/g);
-    assert.equal(references?.length, ordered.length);
-  });
+    test('Favorite buttons share the library heart in ' + file, () => {
+      const shape = html.match(/<g id="favorite-heart"[^>]*>([\s\S]*?)<\/g>/)?.[1];
+      const heart = ordered.find(({ id }) => id === 'heart');
+      assert.ok(shape?.includes(`d="${heart.outline}"`));
+      const references = html.match(/<use href="#favorite-heart"/g);
+      assert.equal(references?.length, icons.length);
+    });
 
-  test('Only the landing page defers the non-featured controls in ' + dir, () => {
-    const script = html.match(
-      /<template id="deferred-icons"><\/template>\s*<script>([\s\S]*?)<\/script>/,
-    )?.[1];
-    assert.ok(script);
-    const ranks = new Map(featured.map(({ id }, index) => [id, String(index + 1)]));
-    const cards = ordered.map(({ id }) => ({ id, dataset: { pick: ranks.get(id) } }));
-    for (const landing of [true, false]) {
-      const parked = [];
-      const grid = {
-        children: cards.slice(),
-        replaceChildren(...items) {
-          this.children = items;
-        },
-      };
-      const deferred = {
-        content: {
-          append(card) {
-            parked.push(card);
-            grid.children.splice(grid.children.indexOf(card), 1);
-          },
-        },
-      };
-      const document = {
-        documentElement: { hasAttribute: (name) => name === 'data-featured' && landing },
-        getElementById: (id) => ({ tiles: grid, 'deferred-icons': deferred })[id],
-      };
-      runInNewContext(script, { document });
-      assert.deepEqual(parked, landing ? cards.filter((c) => !c.dataset.pick) : []);
+    test('The static grid contains only cards for ' + file, () => {
+      assert.doesNotMatch(html, /id="deferred-icons"/);
+      const grid = html.split('id="tiles"')[1].split('</section>')[0];
       assert.deepEqual(
-        grid.children.map((c) => c.id),
-        (landing ? featured : ordered).map((c) => c.id),
+        [...grid.matchAll(/<button\b[^>]*\sdata-id="([^"]+)"/g)].map(([, id]) => id),
+        icons.map(({ id }) => id),
       );
-    }
-  });
+    });
+  }
 }

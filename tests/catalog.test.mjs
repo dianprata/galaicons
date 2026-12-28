@@ -198,7 +198,7 @@ test('English and Indonesian queries find the same top icon after regrouping', (
   }
 });
 
-test('Expanded sets are searchable in Indonesian and English, including on the home page', () => {
+test('Featured categories support Indonesian and English searches in the catalog', () => {
   for (const [group, id, query] of [
     ['transport', 'plane', 'pesawat terbang'],
     ['food', 'coffee', 'kopi'],

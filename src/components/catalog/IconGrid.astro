@@ -1,9 +1,13 @@
 ---
 import { getIcon } from '../../index.mjs';
-import { featured, ordered } from '../../lib/catalog.mjs';
+import { featured as picks, ordered } from '../../lib/catalog.mjs';
 
+interface Props {
+  featured?: boolean;
+}
+const { featured = false } = Astro.props;
+const items = featured ? picks : ordered;
 const heart = ordered.find(({ id }) => id === 'heart')!;
-const picks = new Map(featured.map(({ id }, position) => [id, position + 1]));
 ---
 
 <svg width="0" height="0" aria-hidden="true" class="absolute">
@@ -16,8 +20,8 @@ const picks = new Map(featured.map(({ id }, position) => [id, position + 1]));
 
 <div id="tiles" class="grid grid-cols-2 gap-2.25">
   {
-    ordered.map(({ id }) => (
-      <div class="icon-card" data-pick={picks.get(id)}>
+    items.map(({ id }, position) => (
+      <div class="icon-card" data-pick={featured ? position + 1 : undefined}>
         <ui-dialog-trigger for="detail" payload={id} class="contents">
           <button
             type="button"
@@ -44,23 +48,6 @@ const picks = new Map(featured.map(({ id }, position) => [id, position + 1]));
     ))
   }
 </div>
-
-<template id="deferred-icons"></template>
-<script is:inline>
-  // Park the other cards before the SDK registers its custom elements.
-  // A direct catalog link or a browser without JS keeps the complete static grid.
-  if (document.documentElement.hasAttribute('data-featured')) {
-    const grid = document.getElementById('tiles');
-    const reserve = document.getElementById('deferred-icons').content;
-    // Paint the final featured order even if the main module arrives late.
-    const picks = [];
-    for (const card of Array.from(grid.children)) {
-      if (card.dataset.pick) picks[Number(card.dataset.pick) - 1] = card;
-      else reserve.append(card);
-    }
-    grid.replaceChildren(...picks);
-  }
-</script>
 
 <style is:global>
   @reference "../../styles/global.css";
@@ -199,9 +186,6 @@ const picks = new Map(featured.map(({ id }, position) => [id, position + 1]));
   }
   [data-featured] #tiles .name {
     @apply text-[.76rem] @[626px]:text-label;
-  }
-  [data-featured] #tiles .icon-card:not([data-pick]) {
-    display: none;
   }
   [data-featured] #tiles .icon-card:nth-child(n + 9) {
     @apply @max-[321px]:hidden;

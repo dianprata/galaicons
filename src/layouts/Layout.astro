@@ -12,16 +12,17 @@ import CollectionsDialog from '../components/catalog/CollectionsDialog.astro';
 interface Props {
   title: string;
   description: string;
+  catalog?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, catalog = false } = Astro.props;
 const pageTitle = 'galaicons · ' + title;
-const canonical = new URL('/', Astro.site).href;
+const canonical = new URL(catalog ? '/catalog/' : '/', Astro.site).href;
 const image = new URL('/galaicons.png', canonical).href;
 const imageAlt = 'The galaicons mascot beside a heart in Outline, Solid, and Two-tone styles.';
 const website = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'galaicons',
+  '@type': catalog ? 'CollectionPage' : 'WebSite',
+  name: catalog ? pageTitle : 'galaicons',
   url: canonical,
   inLanguage: 'en',
   description,
@@ -39,7 +40,7 @@ const website = {
 ---
 
 <!doctype html>
-<html lang="en" data-color-scheme={theme.defaultValue}>
+<html lang="en" data-color-scheme={theme.defaultValue} data-featured={catalog ? undefined : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="galaicons-version" content={version} />
@@ -53,10 +54,6 @@ const website = {
     </script>
     <script is:inline set:html={preferencesScript([theme])}></script>
     <script is:inline>
-      // Without JavaScript the complete grid and the SVG download remain available.
-      if (!['#search', '#cari'].includes(location.hash)) {
-        document.documentElement.setAttribute('data-featured', '');
-      }
       if (document.referrer.startsWith(location.origin + '/')) {
         document.documentElement.dataset.internal = '';
       }
@@ -88,11 +85,11 @@ const website = {
     <a
       id="skip"
       class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-paper focus:p-3"
-      href="#main">Skip to content</a
+      href={catalog ? '#search' : '#main'}>{catalog ? 'Skip to search' : 'Skip to content'}</a
     >
     <Header version={version} />
     <Container as="main" id="main"><slot /></Container>
-    <Guide />
+    <Guide catalog={catalog} />
     <IconPreview />
     <CollectionsDialog />
     <Toast />

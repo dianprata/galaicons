@@ -9,7 +9,7 @@ const read = (file) => readFileSync(file, 'utf8');
 const { version } = JSON.parse(read('package.json'));
 
 test('The hosted and offline pages identify the same project version', () => {
-  for (const dir of ['dist', 'offline']) {
+  for (const dir of ['dist', 'dist/catalog', 'offline', 'offline/catalog']) {
     const file = join(dir, 'index.html');
     const html = read(file);
     const tags = [...html.matchAll(/<meta name="galaicons-version" content="([^"]+)"/g)];

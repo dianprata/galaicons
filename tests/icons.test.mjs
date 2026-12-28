@@ -102,9 +102,9 @@ function checkCss(css, base) {
   }
 }
 
-test('Astro renders static content and valid local links on the home page', () => {
-  const base = new URL('/', site);
-  const html = readFileSync('dist/index.html', 'utf8');
+function checkPage(pathname) {
+  const base = new URL(pathname, site);
+  const html = readFileSync(join('dist', pathname, 'index.html'), 'utf8');
   const markup = html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
   for (const [, css] of markup.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) checkCss(css, base);
   const page = markup.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
@@ -124,7 +124,11 @@ test('Astro renders static content and valid local links on the home page', () =
   for (const [, ref] of markup.matchAll(/\s(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
     paths.add(checkAsset(ref, base));
   }
-  assert.ok(paths.has('/galaicons-svg.zip'), 'The home page must link to the ZIP download');
+  assert.ok(paths.has('/galaicons-svg.zip'), pathname + ' must link to the ZIP download');
   for (const [, ref] of html.matchAll(/<script\b[^>]*?\ssrc=["']([^"']+)["']/gi))
     checkAsset(ref, base);
-});
+}
+
+for (const pathname of ['/', '/catalog/']) {
+  test('Astro renders static content and valid local links at ' + pathname, () => checkPage(pathname));
+}

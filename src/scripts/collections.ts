@@ -10,7 +10,7 @@ interface CatalogActions {
   view(id: string | null): void;
 }
 
-export function bindCollections(catalog: CatalogActions) {
+export function bindCollections(catalog: CatalogActions | null) {
   const dialog = required<UiDialogElement<string>>('#collections');
   const detail = required<UiDialogElement<string>>('#detail');
   const title = required('#collectionsTitle');
@@ -74,7 +74,7 @@ export function bindCollections(catalog: CatalogActions) {
       button.addEventListener('action', () => {
         if (!ids.length) {
           dialog.open = false;
-          catalog.view(id);
+          catalog?.view(id);
           return;
         }
         apply(() =>
@@ -141,7 +141,7 @@ export function bindCollections(catalog: CatalogActions) {
           ids.length ? `Added to “${name}”.` : `Created “${name}”.`,
         ),
       );
-      if (!dialog.open && !ids.length) catalog.view(id);
+      if (!dialog.open && !ids.length) catalog?.view(id);
     }
   });
   input.addEventListener('input', () => {
@@ -157,10 +157,10 @@ export function bindCollections(catalog: CatalogActions) {
       if (!dialog.open) return;
       const mode = dialog.api.getPayload();
       const icon = detail.api.getPayload();
-      ids = mode === 'icon' && icon ? [icon] : mode === 'selection' ? catalog.selected() : [];
+      ids = mode === 'icon' && icon ? [icon] : mode === 'selection' && catalog ? catalog.selected() : [];
       target = null;
       if (mode === 'rename' || mode === 'delete') {
-        const collection = library.collections.find(({ id }) => id === catalog.collectionId());
+        const collection = library.collections.find(({ id }) => id === catalog?.collectionId());
         if (!collection) {
           dialog.open = false;
           return;

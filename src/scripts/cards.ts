@@ -46,8 +46,7 @@ export function bindCards(
   const mode = document.querySelector<UiToggleElement>('#selectionMode');
   let selecting = false;
   let updateBar = () => {};
-  let endSelection = () => {};
-  // Cards in the inert template do not have SDK properties until their first mount.
+  // Reuse SDK controls when a filtered card becomes visible again.
   const bound = new Map<string, ReturnType<typeof bindCard>>();
   let shown: ReturnType<typeof bindCard>[] = [];
   function bindCard(id: string, card: HTMLElement) {
@@ -131,11 +130,8 @@ export function bindCards(
       measureBar();
     }
 
-    endSelection = () => {
-      if (selecting) setMode(false);
-    };
     function exit() {
-      endSelection();
+      setMode(false);
       selectModeButton.focus();
     }
     action('#exitSelection', exit);
@@ -194,7 +190,6 @@ export function bindCards(
   return {
     syncGrid,
     refresh,
-    endSelection,
     selected: () => [...selection],
     first: () =>
       gallery.querySelector<HTMLButtonElement>(

@@ -1,4 +1,4 @@
-// Bundle the home page for use without a server. Run after "astro build".
+// Bundle the home page and catalog for use without a server. Run after "astro build".
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { posix as path } from 'node:path';
 import { build } from 'rolldown';
@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const dist = new URL('../dist/', import.meta.url);
 const out = new URL('../offline/', import.meta.url);
-const page = 'index.html';
+const pages = ['index.html', 'catalog/index.html'];
 const archive = 'galaicons-svg.zip';
 const files = new Map([[archive, readFileSync(new URL(archive, dist))]]);
 const types = {
@@ -83,9 +83,11 @@ function portable(html, page) {
     }
     return tag.replace(/\s((?:data-)?(?:href|url|src|action))=["'](\/[^"']*)["']/gi, (_, key, ref) => {
       const { pathname, search, hash } = resource(ref, page);
-      const target = pathname.slice(dist.pathname.length) || 'index.html';
+      // file:// does not resolve directory links to index.html.
+      let target = pathname.slice(dist.pathname.length);
+      if (!path.extname(target)) target = path.join(target, 'index.html');
       const href =
-        target === page || target === archive
+        pages.includes(target) || files.has(target)
           ? path.relative(path.dirname(page), target) + search + hash
           : embed(ref, page);
       return ' ' + key + '="' + href + '"';
@@ -93,19 +95,21 @@ function portable(html, page) {
   });
 }
 
-const html = readFileSync(new URL(page, dist), 'utf8');
-for (const [, src] of html.matchAll(/<script\b[^>]*?\ssrc=["']([^"']+)["']/gi)) {
-  await bundleScript(src, page);
-}
-files.set(page, portable(html, page));
 for (const file of readdirSync(dist, { recursive: true })) {
   const url = new URL(file, dist);
   if (/(?:OFL|LICEN[CS]E|COPYRIGHT)[^/]*$/i.test(file) && statSync(url).isFile())
     files.set(file, readFileSync(url));
+}
+for (const page of pages) {
+  const html = readFileSync(new URL(page, dist), 'utf8');
+  for (const [, src] of html.matchAll(/<script\b[^>]*?\ssrc=["']([^"']+)["']/gi)) {
+    await bundleScript(src, page);
+  }
+  files.set(page, portable(html, page));
 }
 for (const [file, data] of files) {
   const url = new URL(file, out);
   mkdirSync(new URL('.', url), { recursive: true });
   writeFileSync(url, data);
 }
-console.log('Offline gallery ready: offline/index.html');
+console.log('Offline gallery ready:', pages.map((page) => 'offline/' + page).join(', '));
