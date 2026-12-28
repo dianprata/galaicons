@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.10.0 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Change the heart icon’s style, color and size in the Guide, then copy the matching HTML, React, Vue or Astro code. The table of contents follows you as you scroll.
+- Find the Gala Smile in three icons on the About page. Compare the camera in Outline, Solid and Two-tone with the 24 × 24 grid on or off.
+
 ## 0.9.0 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

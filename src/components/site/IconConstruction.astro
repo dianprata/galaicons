@@ -1,0 +1,67 @@
+---
+import Glyph from '../ui/Glyph.astro';
+import { strokeRange } from '../../index.mjs';
+import { variants } from '../../lib/catalog.mjs';
+
+const details = {
+  outline: `Rounded ${strokeRange.initial} px strokes`,
+  solid: 'A ring cut out of the body',
+  'two-tone': 'A solid lens on a 40% fill',
+};
+---
+
+<fieldset class="construction mt-5 grid min-w-0 items-center gap-4 rounded-panel border border-line bg-surface p-4 sm:gap-6 sm:p-6">
+  <legend class="sr-only">Compare camera styles</legend>
+  <div class="grid justify-items-center gap-2">
+    <div class="board relative aspect-square w-full max-w-[13.5rem] text-ink" aria-hidden="true">
+      <svg class="absolute inset-0 size-full text-brand" viewBox="0 0 24 24" fill="none">
+        <defs>
+          <pattern id="unit-grid" width="1" height="1" patternUnits="userSpaceOnUse">
+            <path d="M0 1V0H1" stroke="currentColor" stroke-width=".16" opacity=".36" />
+          </pattern>
+        </defs>
+        <rect width="24" height="24" fill="url(#unit-grid)" />
+        <path d="M0 0H24V24H0ZM12 0V24M0 12H24" stroke="currentColor" stroke-width=".16" opacity=".65" />
+      </svg>
+      {Object.keys(variants).map((variant) => (
+        <div data-camera={variant} class="absolute inset-0">
+          <Glyph name="camera" variant={variant} class="block size-full" />
+        </div>
+      ))}
+    </div>
+    <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded-field px-3 text-sm font-semibold text-ink hover:bg-quiet">
+      <input type="checkbox" name="show-grid" checked class="size-4 cursor-pointer accent-brand" />
+      Show grid
+    </label>
+  </div>
+  <div class="grid gap-2">
+    {Object.entries(variants).map(([style, name], i) => (
+      <label class="choice relative flex cursor-pointer items-center gap-3 rounded-control border border-line p-3
+                    hover:bg-quiet has-checked:border-brand has-checked:bg-selected">
+        <input type="radio" name="camera-style" value={style} checked={i === 0} class="sr-only" />
+        <Glyph name="camera" variant={style} class="size-8 text-ink" />
+        <span class="grow text-sm leading-snug">
+          <strong class="block text-[1rem]">{name}</strong>
+          {details[style as keyof typeof details]}
+        </span>
+        <Glyph name="check" class="size-5 text-accent" />
+      </label>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  @media (min-width: 35rem) {
+    .construction { grid-template-columns: 1fr 1.25fr; }
+  }
+  .choice:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .choice:not(:has(:checked)) :global([data-icon="check"]) { visibility: hidden; }
+  .construction:not(:has([name="show-grid"]:checked)) .board > svg,
+  [data-camera] { opacity: 0; }
+  .construction:has([value="outline"]:checked) [data-camera="outline"],
+  .construction:has([value="solid"]:checked) [data-camera="solid"],
+  .construction:has([value="two-tone"]:checked) [data-camera="two-tone"] { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .board > svg, [data-camera] { transition: opacity var(--motion-smooth) var(--motion-out); }
+  }
+</style>

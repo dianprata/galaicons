@@ -57,6 +57,8 @@ if (iconPage) {
 bindGalleryNavigation(search);
 const playground = document.querySelector<HTMLElement>('#playground');
 if (playground) bindHome(playground);
+const guide = document.querySelector<HTMLElement>('#guideExample');
+if (guide) void import('./guide').then(({ bindGuide }) => bindGuide(guide));
 bindIndicators();
 
 function bindGallery() {

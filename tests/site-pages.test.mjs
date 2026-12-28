@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { categories, icons, getIcon, styles } from '../src/index.mjs';
 import { variants } from '../src/lib/catalog.mjs';
+import { iconCode } from '../src/lib/icon-code.mjs';
 import { infoPaths, categoryPaths } from '../src/lib/site-pages.mjs';
 import { assertGlobalSearch } from './global-search.mjs';
 
@@ -34,12 +35,38 @@ for (const root of ['dist', 'offline']) {
 
   test(`Guide has bilingual search, export actions and framework examples in ${root}`, () => {
     const html = page('/guide/');
-    assert.ok(html.includes('English or Indonesian') && html.includes('lang="id">rumah</span>'));
+    assert.ok(html.includes('English or Indonesian'));
+    assert.match(html, /<span\b[^>]*lang="id"[^>]*>rumah<\/span>/);
     assert.ok(html.includes(root === 'dist' ? 'href="/icons/#search"' : 'href="../icons/index.html#search"'));
     for (const text of ['⌘ K', 'Ctrl + K', 'Copy SVG', 'Download SVG', 'Copy as PNG', 'Download PNG',
       'Export ZIP', 'HeartIcon.jsx', 'HeartIcon.vue', 'HeartIcon.astro']) assert.ok(html.includes(text), text);
-    assert.equal(html.match(/<pre\b/g)?.length, 3);
     assert.ok(!html.includes('<script setup>'));
+    assert.equal(html.match(/<details\b/g)?.length, 3);
+  });
+
+  test(`Guide contents link to each topic in reading order in ${root}`, () => {
+    const html = page('/guide/');
+    const contents = html.match(/<nav\b[^>]*id="guideContents"[\s\S]*?<\/nav>/)?.[0];
+    const targets = [...contents.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(targets.length, 6);
+    assert.deepEqual(targets, [...html.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map((m) => m[1]));
+    assert.equal(contents.match(/aria-current="location"/g)?.length, 1);
+  });
+
+  test(`The Guide preview and all four copyable snippets use the same icon settings in ${root}`, () => {
+    const html = page('/guide/');
+    const formats = ['html', 'jsx', 'vue', 'astro'];
+    const tabs = [...html.matchAll(/<ui-tabs-tab\b[^>]*value="([^"]+)"/g)];
+    const panels = [...html.matchAll(/<ui-tabs-panel\b[^>]*value="([^"]+)"[^>]*>[\s\S]*?<code\b[^>]*data-source[^>]*>([\s\S]*?)<\/code>/g)];
+    assert.deepEqual(tabs.map((m) => m[1]), formats);
+    assert.deepEqual(panels.map((m) => m[1]), formats);
+    assert.ok(html.includes('id="guideCopy"') && html.includes('id="guideManual"'));
+    for (const [, format, text] of panels) {
+      const { svg, code } = iconCode('heart', 'two-tone', { color: '#CE3567', size: 64 }, format);
+      assert.ok(html.includes(svg));
+      const decoded = text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'");
+      assert.equal(decoded, code);
+    }
   });
 
   test(`License links to unmodified icon and code licenses in ${root}`, () => {

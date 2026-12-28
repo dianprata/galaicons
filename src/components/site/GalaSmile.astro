@@ -1,0 +1,90 @@
+---
+import Glyph from '../ui/Glyph.astro';
+import mark from '../../assets/mark.svg?raw';
+
+// Quadratic segments from the actual outline paths, in their 24-unit viewBox.
+const examples = [
+  { id: 'chat', name: 'Chat', arc: 'M8 11Q12 15.5 16 11', caption: 'A smile sits inside the bubble.' },
+  { id: 'coffee', name: 'Coffee', arc: 'M4.3 8.8Q9.5 10.9 14.7 8.8', caption: 'The rim dips in the middle.' },
+  { id: 'camera', name: 'Camera', arc: 'M18 19.6Q12 21.3 6 19.6', caption: 'The base curves up at each corner.' },
+];
+---
+
+<fieldset class="smile mt-5 min-w-0 rounded-panel border border-line bg-surface">
+  <legend class="sr-only">Find the Gala Smile in an icon</legend>
+  <div class="relative grid place-items-center rounded-t-[inherit] bg-hero" aria-hidden="true">
+    <div class="scene relative w-full max-w-[35rem]">
+      <svg viewBox="0 0 560 200" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round" stroke-width="2.5" class="w-full text-ink">
+        <path d="M195 120C226 135 275 51 289 79C304 113 251 107 270 85Q300 52 356 99"
+          stroke-dasharray="4 7" />
+        <path d="M341 99L359 102L355 84M193 45L201 30M207 57L222 50M503 157v16m-8-8h16M54 134v14m-7-7h14"/>
+        <g stroke="#102d26">
+          <path fill="#ffcf48" d="M34 40Q36 61 54 63Q36 65 34 86Q32 65 14 63Q32 61 34 40Z"/>
+          <path fill="#bcacff" d="M513 22Q515 41 532 43Q515 45 513 64Q511 45 494 43Q511 41 513 22Z"/>
+        </g>
+      </svg>
+      <div class="flower absolute" set:html={mark} />
+      {examples.map(({ id, arc }) => (
+        <div class="drawing absolute aspect-square text-ink" data-smile={id}>
+          <Glyph name={id} class="block size-full" />
+          <svg viewBox="0 0 24 24" fill="none" class="absolute inset-0 size-full">
+            <marker id={`point-${id}`} markerWidth="3" markerHeight="3" refX="1.5" refY="1.5" markerUnits="userSpaceOnUse">
+              <circle cx="1.5" cy="1.5" r="1" fill="white" stroke="#7450d5" stroke-width=".5" />
+            </marker>
+            <path d={arc} stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+              marker-start={`url(#point-${id})`} marker-end={`url(#point-${id})`}
+              pathLength="1" class="trace" />
+          </svg>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="mx-auto mt-4 grid w-[calc(100%-1.5rem)] max-w-[23rem] grid-cols-3 gap-1 rounded-control bg-subtle p-1 dark:bg-paper">
+    {examples.map(({ id, name }, i) => (
+      <label class="relative flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-field text-sm font-semibold
+                    hover:text-ink has-checked:bg-choice has-checked:font-bold has-checked:text-accent has-checked:shadow-choice">
+        <input type="radio" name="smile" value={id} checked={i === 0} class="sr-only" />
+        <Glyph name={id} class="size-5 max-[375px]:hidden" />
+        {name}
+      </label>
+    ))}
+  </div>
+  <div aria-live="polite" class="px-3 pt-3 pb-4 text-center text-[.9375rem]">
+    {examples.map(({ id, name, caption }) => (
+      <div data-smile={id}><p><a href={`/icons/${id}/`}>{name}</a> · {caption}</p></div>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  @reference "../../styles/global.css";
+
+  .scene { aspect-ratio: 560 / 200; }
+  .flower { left: 10%; top: 12%; width: 27%; }
+  .drawing { left: 66%; top: 14%; width: 25.7%; }
+  .trace {
+    color: #7450d5;
+    @variant dark { color: #bcacff; }
+  }
+  label:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  [data-smile] { display: none; }
+  .smile:has([value="chat"]:checked) [data-smile="chat"],
+  .smile:has([value="coffee"]:checked) [data-smile="coffee"],
+  .smile:has([value="camera"]:checked) [data-smile="camera"] { display: block; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .flower { transition: rotate var(--motion-smooth) var(--motion-out); }
+    .smile:has([value="coffee"]:checked) .flower { rotate: 12deg; }
+    .smile:has([value="camera"]:checked) .flower { rotate: 24deg; }
+    .trace {
+      stroke-dasharray: 1;
+      transition: stroke-dashoffset var(--motion-slow) var(--motion-out);
+      @starting-style { stroke-dashoffset: 1; }
+    }
+  }
+  @media (forced-colors: active) {
+    label:has(:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+    .trace { stroke: Highlight; }
+  }
+</style>

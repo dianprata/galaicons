@@ -1,0 +1,143 @@
+---
+import Button from '../ui/Button.astro';
+import CopyMark from '../ui/CopyMark.astro';
+import Glyph from '../ui/Glyph.astro';
+import Slider from '../ui/Slider.astro';
+import StyleSwitch from '../ui/StyleSwitch.astro';
+import { iconCode } from '../../lib/icon-code.mjs';
+
+const colors = [
+  ['Pink', '#CE3567'], ['Violet', '#7152DC'], ['Blue', '#2563D8'],
+  ['Green', '#00764F'], ['Orange', '#C45210'], ['Ink', '#152B25'],
+];
+const settings = { size: 64, color: colors[0][1] };
+const examples = [
+  ['HTML', 'html', ''],
+  ['React', 'jsx', "import HeartIcon from './HeartIcon.jsx'\n\nexport default function Favorite() {\n  return <button><HeartIcon aria-hidden=\"true\" /> Favorite</button>\n}"],
+  ['Vue', 'vue', '<script setup>\nimport HeartIcon from "./HeartIcon.vue"\n</script>\n\n<template>\n  <button><HeartIcon aria-hidden="true" /> Favorite</button>\n</template>'],
+  ['Astro', 'astro', '---\nimport HeartIcon from "./HeartIcon.astro"\n---\n\n<button><HeartIcon aria-hidden="true" /> Favorite</button>'],
+].map(([name, format, usage]) => ({
+  name, format, usage, ...iconCode('heart', 'two-tone', settings, format),
+}));
+---
+
+<div id="guideExample" class="mt-5 rounded-panel border border-line bg-surface text-ink">
+  <div class="customize grid gap-5 p-4 sm:gap-6 sm:p-6">
+    <div class="stage relative grid place-items-center rounded-control">
+      <svg aria-hidden="true" class="absolute h-full w-full" viewBox="0 0 240 180" fill="none">
+        <g stroke="#102d26" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M39 14Q41 31 57 33Q41 35 39 52Q37 35 21 33Q37 31 39 14Z" fill="#ffcf48" />
+          <path d="M203 116Q205 130 218 131Q205 133 203 147Q201 133 188 131Q201 130 203 116Z" fill="#51e8ad" />
+          <path d="M188 26l7-12m3 24 14-4M47 130l-13 3m20 8-6 12" />
+        </g>
+      </svg>
+      <div id="guideArtwork" role="img" aria-label={'Heart, two-tone, ' + settings.size + ' px, ' + settings.color}
+        class="relative grid size-30 place-items-center rounded-[1.75rem] border-[2.5px] border-[#102d26] bg-white shadow-[4px_4px_0_#102d26]"
+        set:html={examples[0].svg} />
+    </div>
+    <div class="grid min-w-0 gap-4 dark:[&_ui-segmented-control]:bg-paper">
+      <StyleSwitch id="guideStyle" label="Heart style" initial="two-tone" compact />
+      <fieldset class="min-w-0">
+        <legend class="mb-1 flex w-full justify-between text-sm font-[620]">
+          Color <span id="guideHex" class="font-mono text-caption text-muted">{settings.color}</span>
+        </legend>
+        <div class="grid grid-cols-6">
+          {colors.map(([name, hex], index) => (
+            <label class="relative grid min-h-target cursor-pointer place-items-center">
+              <input type="radio" class="peer sr-only" name="guide-color" value={hex} checked={index === 0} />
+              <span class="sr-only">{name}</span>
+              <span style={{ background: hex }}
+                class="grid size-8 place-items-center rounded-full border border-white/40 text-white outline-offset-2
+                  peer-checked:outline-2 peer-checked:outline-ink peer-focus-visible:outline-3 peer-focus-visible:outline-focus
+                  peer-not-checked:[&>*]:invisible motion-safe:transition-transform motion-safe:hover:scale-110">
+                <Glyph name="check" class="size-5" />
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <Slider id="guideSize" label="Size (px)" min={16} max={96} step={1} initial={settings.size} />
+    </div>
+  </div>
+  <ui-tabs id="guideFormats" default-value="html">
+    <div class="toolbar flex items-center justify-between gap-1 border-t border-line px-3 py-2 sm:px-5">
+      <ui-tabs-list aria-label="Code format" class="flex items-center">
+        {examples.map(({ name, format }) => (
+          <ui-tabs-tab value={format}>
+            <button type="button" class="min-h-target rounded-field px-3 text-sm font-semibold text-muted
+              hover:text-ink aria-selected:bg-selected aria-selected:text-accent motion-safe:transition-colors">{name}</button>
+          </ui-tabs-tab>
+        ))}
+      </ui-tabs-list>
+      <Button id="guideCopy" class="px-3 text-sm" pendingLabel="Copying code">
+        <CopyMark size="size-4">Copy</CopyMark>
+      </Button>
+    </div>
+    <span id="guideStatus" role="status" class="sr-only"></span>
+    <p id="guideManual" role="status" class="px-4 pb-3 text-sm font-semibold" hidden>Copy the selected code manually.</p>
+    {examples.map(({ name, format, code, usage }) => (
+      <ui-tabs-panel value={format} keep-mounted>
+        <pre tabindex="0" role="region" aria-label={name + ' code'} class="source"><code data-source>{code}</code></pre>
+        {usage ? (
+          <details class="group px-4 py-1 sm:px-6">
+            <summary class="flex min-h-target cursor-pointer list-none items-center justify-between gap-2 rounded-sm text-sm font-semibold hover:text-accent [&::-webkit-details-marker]:hidden">
+              How to use HeartIcon.{format}
+              <Glyph name="chevron-down" class="size-4 text-accent group-open:rotate-180" />
+            </summary>
+            <p class="text-sm">Save the code as <code>HeartIcon.{format}</code>. Import it from a second component in the same folder.</p>
+            <pre class="my-3 rounded-field bg-quiet p-3"><code>{usage}</code></pre>
+          </details>
+        ) : (
+          <p class="px-4 py-4 text-sm text-muted sm:px-6">Paste the SVG into your HTML where you want the icon to appear.</p>
+        )}
+      </ui-tabs-panel>
+    ))}
+  </ui-tabs>
+</div>
+
+<style>
+  @reference "../../styles/global.css";
+
+  #guideExample { container-type: inline-size; }
+  .stage {
+    min-height: 10.5rem;
+    background: radial-gradient(#aaa1c9 1px, transparent 1.2px) center / 16px 16px, #ede9ff;
+    @variant dark {
+      background: radial-gradient(#726492 1px, transparent 1.2px) center / 16px 16px, #443c5e;
+    }
+  }
+  @container (min-width: 36rem) {
+    .customize { grid-template-columns: minmax(0, 1fr) minmax(19.5rem, 1.4fr); }
+  }
+  @container (max-width: 26rem) {
+    .toolbar { padding-inline: .5rem; }
+    ui-tabs-list { flex: 1; justify-content: start; }
+    ui-tabs-tab button { padding-inline: clamp(.35rem, 2.8cqi, .7rem); }
+    .toolbar :global(#guideCopy) { padding-inline: .5rem; gap: .3rem; }
+  }
+  @container (max-width: 22rem) {
+    .customize { padding-inline: .65rem; }
+    .customize :global(ui-segmented-control-item [data-icon]) { display: none; }
+    ui-tabs-tab button { padding-inline: clamp(.3rem, 6cqi - .7rem, .6rem); }
+  }
+  ui-tabs:not(:defined) ui-tabs-panel:not(:first-of-type) { display: none; }
+  pre {
+    font-size: .8125rem;
+    line-height: 1.625;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #guideExample pre code { display: block; color: inherit; padding: 0; background: none; font: inherit; }
+  .source {
+    height: 13rem;
+    padding: 1rem 1.25rem;
+    overflow: auto;
+    scrollbar-color: #62887c transparent;
+    color: #e7f2ed;
+    background: #132e27;
+    outline-offset: -3px;
+    outline-color: #76f1bc;
+  }
+  .source :global(.tag) { color: #74f0bb; }
+  .source :global(.literal) { color: #ffdc92; }
+</style>

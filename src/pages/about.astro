@@ -1,6 +1,7 @@
 ---
 import InfoPage from '../layouts/InfoPage.astro';
-import Glyph from '../components/ui/Glyph.astro';
+import GalaSmile from '../components/site/GalaSmile.astro';
+import IconConstruction from '../components/site/IconConstruction.astro';
 import { categories, icons, styles } from '../index.mjs';
 import { svgCount } from '../lib/catalog.mjs';
 ---
@@ -8,20 +9,16 @@ import { svgCount } from '../lib/catalog.mjs';
 <InfoPage page="about" description="Dian Pratama created galaicons, a family of customizable icons for websites, apps and design projects.">
   <section>
     <h2>The Gala Smile</h2>
-    <p>Look at the curve of the coffee cup or the soft corners of the camera. These small details give galaicons its signature shape, the Gala Smile.</p>
-    <div class="my-5 grid grid-cols-3 gap-2 sm:gap-3">
-      {['coffee', 'camera', 'chat'].map((id) => (
-        <a href={`/icons/${id}/`} class="flex min-w-0 flex-col items-center gap-3 rounded-control border border-line py-5 text-sm font-semibold text-ink hover:border-tint-border hover:bg-tint hover:text-accent sm:py-7 sm:text-base">
-          <Glyph name={id} variant="two-tone" class="size-10 sm:size-14" />
-          {id}
-        </a>
-      ))}
-    </div>
-    <p>Each design starts on a 24 × 24 grid. Rounded ends and open spaces help the details stay clear at small sizes.</p>
+    <p>Our mascot is the green flower in the galaicons logo. Its smile gives the icons their signature curve. Pick an icon to see where the smile appears.</p>
+    <GalaSmile />
   </section>
   <section>
     <h2>One family in three styles</h2>
-    <p>Outline keeps the drawing light. Solid gives it more weight. Two-tone pairs a softer shade with bold details, like the camera body and its lens.</p>
+    <p>Each icon starts on a 24 × 24 grid. Rounded ends and open spaces keep details clear at small sizes. Switch styles to see how the lens stays centered as the camera changes.</p>
+    <IconConstruction />
+  </section>
+  <section>
+    <h2>Find your icon</h2>
     <p>Explore <a href="/icons/">{icons.length.toLocaleString('en-US')} designs in {Object.keys(categories).length} categories</a>. With {styles.length} styles per design, the collection includes {svgCount} SVGs.</p>
     <p>Search in English or Indonesian. The <a href="/guide/">guide</a> explains how to customize an icon and use it in your project.</p>
   </section>

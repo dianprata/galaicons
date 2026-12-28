@@ -1,17 +1,50 @@
 ---
 import InfoPage from '../layouts/InfoPage.astro';
+import GuideExample from '../components/site/GuideExample.astro';
 import Glyph from '../components/ui/Glyph.astro';
 import { svgCount, variants } from '../lib/catalog.mjs';
 
-const examples = [
-  ['React', 'JSX', 'jsx', "import HeartIcon from './HeartIcon.jsx'\n\nexport default function Favorite() {\n  return <button><HeartIcon aria-hidden=\"true\" /> Favorite</button>\n}"],
-  ['Vue', 'Vue', 'vue', '<script setup>\nimport HeartIcon from "./HeartIcon.vue"\n</script>\n\n<template>\n  <button><HeartIcon aria-hidden="true" /> Favorite</button>\n</template>'],
-  ['Astro', 'Astro', 'astro', '---\nimport HeartIcon from "./HeartIcon.astro"\n---\n\n<button><HeartIcon aria-hidden="true" /> Favorite</button>'],
+const topics = [
+  ['guide-code', 'Code examples'],
+  ['find-an-icon', 'Find an icon'],
+  ['choose-a-style', 'Style and size'],
+  ['export', 'SVG and PNG'],
+  ['save-icons', 'Favorites and collections'],
+  ['download-a-set', 'Download a set'],
 ];
 ---
 
-<InfoPage page="guide" description="Find an icon, customize it and use it in your project as SVG, PNG or code.">
-  <section>
+<InfoPage page="guide" description="Try an icon in your code, export an image or save a set for later.">
+  <nav slot="contents" id="guideContents" aria-label="On this page"
+    class="sticky top-0 z-10 bg-paper py-2 catalog:top-5 catalog:mt-7 catalog:py-0">
+    <div class="hidden border-t border-line px-4 pt-6 pb-2 text-sm font-bold catalog:block">On this page</div>
+    <button type="button" aria-controls="guideTopics" aria-expanded="false"
+      class="group flex min-h-target w-full items-center gap-2 rounded-button bg-quiet px-3 text-start text-sm font-semibold catalog:hidden">
+      <Glyph name="list" class="size-5" />
+      <span class="sr-only">On this page</span>
+      <span data-current-topic>{topics[0][1]}</span>
+      <Glyph name="chevron-down" class="ms-auto size-4 group-aria-expanded:rotate-180" />
+    </button>
+    <div id="guideTopics" class="grid overflow-y-auto overscroll-contain catalog:ms-4">
+      {topics.map(([id, label], index) => (
+        <a href={'#' + id} aria-current={index === 0 ? 'location' : undefined}
+          class="flex min-h-target items-center px-3 py-1.5 text-sm leading-snug font-medium text-muted
+                 hover:text-ink aria-[current]:font-bold aria-[current]:text-accent focus-visible:-outline-offset-3
+                 max-catalog:rounded-field max-catalog:aria-[current]:bg-selected
+                 catalog:border-s-2 catalog:border-line catalog:aria-[current]:border-brand">
+          {label}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <section id="guide-code">
+    <h2>Use an icon in code</h2>
+    <p>Change the heart’s style, color or size to see the code update. Choose a format, then copy the code into your project.</p>
+    <GuideExample />
+    <p class="mt-4">For other icons, open the preview and choose a format. Select <b>Show code</b> to inspect the markup before copying it.</p>
+  </section>
+  <section id="find-an-icon">
     <h2>Find an icon</h2>
     <p>
       <a id="guideSearch" href="/icons/#search">Search the catalog</a> in English or Indonesian.
@@ -24,10 +57,10 @@ const examples = [
       icon, or choose <b>View all results</b> to see every match in the catalog.
     </p>
   </section>
-  <section>
-    <h2>Choose a style</h2>
+  <section id="choose-a-style">
+    <h2>Choose a style and size</h2>
     <p>Open an icon to preview it. Try the <a href="/icons/heart/">heart icon</a> in all three styles.</p>
-    <div class="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+    <div class="my-5 grid grid-cols-3 gap-2 sm:gap-3">
       {Object.entries(variants).map(([style, label]) => (
         <div class="flex flex-col items-center gap-3 rounded-control bg-hero py-5 text-sm font-semibold text-ink sm:py-7 sm:text-base">
           <Glyph name="heart" variant={style} class="size-10 sm:size-14" />
@@ -35,44 +68,51 @@ const examples = [
         </div>
       ))}
     </div>
-    <p class="mt-5">
+    <p>
       Use <b>Customize</b> in the catalog to set size, color and opacity for all icons.
       Stroke width adjusts lines in Outline and Two-tone. It leaves filled shapes unchanged. <b>Reset</b> restores the defaults.
     </p>
     <p>To change one icon, edit it in the preview. Use <b>Reset</b> there to restore your catalog settings.</p>
   </section>
-  <section>
+  <section id="export">
     <h2>Export SVG or PNG</h2>
     <p>For a scalable image, choose <b>SVG</b>. Use <b>Copy SVG</b> to paste the markup into your editor or <b>Download SVG</b> to save the file.</p>
     <p>For a transparent image, choose <b>PNG</b> and set the size from 16 to 1024 px. Use <b>Copy as PNG</b> to paste it into another app. If your browser blocks copying, choose <b>Download PNG</b>.</p>
   </section>
-  <section>
-    <h2>Use an icon in code</h2>
-    <p>For a web page, choose <b>HTML</b> and paste the copied markup into the page. Use <b>Show code</b> to inspect or select the code manually.</p>
-    <p>For a component, open the <a href="/icons/heart/">heart icon</a>, choose a style and follow the steps for your framework.</p>
-    <div class="mt-5 divide-y divide-line border-y border-line">
-      {examples.map(([framework, format, ext, code]) => (
-        <details class="group">
-          <summary class="flex min-h-target cursor-pointer list-none items-center justify-between gap-3 rounded-sm py-3 font-bold text-ink hover:text-accent [&::-webkit-details-marker]:hidden">
-            {framework}
-            <Glyph name="chevron-down" class="size-5 text-accent group-open:rotate-180" />
-          </summary>
-          <div class="pb-5">
-            <p>Choose <b>{format}</b> and click <b>Copy {format}</b>. Save the result as <code>HeartIcon.{ext}</code>. Use it in a second component in the same folder.</p>
-            <pre class="mt-3 rounded-control bg-quiet p-4 leading-relaxed whitespace-pre-wrap wrap-anywhere"><code>{code}</code></pre>
-          </div>
-        </details>
-      ))}
-    </div>
-  </section>
-  <section>
+  <section id="save-icons">
     <h2>Save favorites and collections</h2>
     <p>Tap the heart to save a favorite. In the preview, use the folder button to add or remove an icon from a collection. Both keep all three styles in this browser on this device.</p>
   </section>
-  <section>
+  <section id="download-a-set">
     <h2>Download a set</h2>
     <p>Choose <b>Select</b> to pick icons across searches. <b>Select all</b> adds the current results. <b>Export ZIP</b> downloads the exact styles you selected.</p>
     <p><b>Download all</b> saves all {svgCount} SVGs. Both ZIP options use your catalog settings. With <b>Auto</b>, inline SVGs from a ZIP inherit the text color.</p>
     <p>Check the <a href="/license/">icon license</a> before sharing a collection.</p>
   </section>
 </InfoPage>
+
+<style>
+  @reference "../styles/global.css";
+
+  #guideTopics { max-height: calc(100dvh - 6rem); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(#guideContents):not([data-keyboard])) { scroll-behavior: smooth; }
+  }
+  :global(html:has(#guideContents)) {
+    @variant max-catalog { scroll-padding-top: 4.25rem; }
+  }
+  @variant max-catalog {
+    #guideContents { margin-block: calc(-4 * var(--spacing)); }
+    #guideContents::before {
+      content: '';
+      position: absolute;
+      inset: -2px calc(-1 * var(--page-gutter)) 0;
+      background: var(--color-paper);
+      z-index: -1;
+    }
+    #guideContents button[aria-expanded="false"] + #guideTopics { display: none; }
+    #guideTopics {
+      @apply absolute inset-x-0 top-full rounded-control border border-line bg-surface p-1 shadow-panel;
+    }
+  }
+</style>
