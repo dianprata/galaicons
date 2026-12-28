@@ -10,9 +10,28 @@ import Modal from '../ui/Modal.astro';
 import { formats } from '../../lib/icon-code.mjs';
 import StyleSwitch from '../ui/StyleSwitch.astro';
 import Textarea from '../ui/Textarea.astro';
+
+interface Props {
+  showDetails: boolean;
+}
+const { showDetails } = Astro.props;
 ---
 
 <Modal id="detail" titleId="iconTitle" closeLabel="Close preview">
+  <Fragment slot="titleLink">
+    {showDetails && (
+      <a
+        id="viewDetails"
+        data-icon-base="/icons/"
+        target="_blank"
+        rel="noopener"
+        aria-label="View details (opens in a new tab)"
+        class="inline-flex min-h-9 items-center gap-0.5 rounded-md text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-offset-1"
+      >
+        View details<Glyph name="arrow-up-right" class="size-4" />
+      </a>
+    )}
+  </Fragment>
   <Button
     slot="actions"
     id="resetIcon"

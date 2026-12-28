@@ -16,21 +16,58 @@ function pngSize(path) {
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 }
 
-test('The sitemap lists only the home page and the English catalog route', () => {
+test('The sitemap lists home, the English catalog and every icon exactly once', () => {
   const locations = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)];
   assert.deepEqual(
     locations.map((m) => m[1]),
-    pages.map(([, url]) => url),
+    [...pages.map(([, url]) => url), ...icons.map(({ id }) => `${home}icons/${id}/`)],
   );
   const robots = read('dist/robots.txt');
   assert.match(robots, /^User-agent: \*\s+Allow: \/$/m);
   assert.ok(robots.includes('Sitemap: ' + home + 'sitemap.xml'));
 });
 
-function checkStructuredData(head, meta, url) {
-  const data = JSON.parse(
+function checkCanonical(head, url) {
+  const canonical = [...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+  assert.deepEqual(canonical.map((m) => m[1]), [url]);
+  assert.ok(head.includes(`property="og:url" content="${url}"`), url);
+}
+
+function structuredData(head) {
+  return JSON.parse(
     head.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1],
   );
+}
+
+test('Each hosted and offline icon has distinct metadata and identifies the licensed artwork', () => {
+  for (const root of ['dist', 'offline']) {
+    const titles = new Set();
+    const descriptions = new Set();
+    for (const { id } of icons) {
+      const url = `${home}icons/${id}/`;
+      const file = `${root}/icons/${id}/index.html`;
+      const head = read(file).split('</head>', 1)[0];
+      checkCanonical(head, url);
+      const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
+      const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1];
+      const name = id.replaceAll('-', ' ');
+      assert.ok(title?.toLowerCase().includes(name), file);
+      assert.ok(description?.toLowerCase().includes(name), file);
+      titles.add(title);
+      descriptions.add(description);
+      const page = structuredData(head);
+      assert.equal(page['@type'], 'WebPage', file);
+      assert.equal(page.url, url, file);
+      assert.equal(page.mainEntity['@type'], 'ImageObject', file);
+      assert.equal(page.mainEntity.license, home + 'icons/LICENSE.txt', file);
+    }
+    assert.equal(titles.size, icons.length, root);
+    assert.equal(descriptions.size, icons.length, root);
+  }
+});
+
+function checkStructuredData(head, meta, url) {
+  const data = structuredData(head);
   assert.equal(data['@context'], 'https://schema.org');
   assert.equal(data['@type'], url === home ? 'WebSite' : 'CollectionPage');
   assert.equal(data.name, url === home ? 'galaicons' : meta.get('og:title'));
@@ -89,11 +126,7 @@ for (const [file, url] of pages) {
   );
 
   test('Canonical and social links identify ' + url, () => {
-    for (const markup of [hosted, portable]) {
-      const canonical = [...markup.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
-      assert.deepEqual(canonical.map((m) => m[1]), [url]);
-      assert.ok(markup.includes(`property="og:url" content="${url}"`));
-    }
+    for (const markup of [hosted, portable]) checkCanonical(markup, url);
   });
 
   test('Structured data and build version for ' + file, () => checkStructuredData(hosted, meta, url));

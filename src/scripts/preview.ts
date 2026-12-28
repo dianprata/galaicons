@@ -24,6 +24,7 @@ export function bindPreview(getSettings: () => IconSettings) {
   const dialog = required<UiDialogElement<string>>('#detail');
   const content = required('ui-dialog-content', dialog);
   const title = required('#iconTitle', content);
+  const details = content.querySelector<HTMLAnchorElement>('#viewDetails');
   const preview = required('#preview', content);
   const reset = required<UiButtonElement>('ui-button:has(> #resetIcon)', content);
   const styles = required<UiSegmentedControlElement>('#detailstyles', content);
@@ -170,6 +171,10 @@ export function bindPreview(getSettings: () => IconSettings) {
       icon = id;
       syncFavorite();
       title.textContent = id;
+      if (details) {
+        const file = details.hasAttribute('data-offline') ? 'index.html' : '';
+        details.href = details.dataset.iconBase + id + '/' + file;
+      }
       code.open = false;
       restoreGlobal();
       content.scrollTop = 0;

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Open **View details** from a preview to compare all three styles, explore six related icons, and copy a link without losing your search.
+- Each of the 1,000 icons has a dedicated page in the online and offline galleries. The sitemap includes every icon page.
+
 ## 0.2.2 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

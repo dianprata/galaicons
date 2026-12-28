@@ -21,7 +21,8 @@ import { bindCatalog, bindGalleryNavigation } from './catalog';
 import { required } from './dom';
 import { bindPreview } from './preview';
 import { bindCollections } from './collections';
-import { bindCards } from './cards';
+import { bindCards, bindDownloadAll } from './cards';
+import { bindCopyLink, savedSettings } from './icon-page';
 import { bindTheme } from './theme';
 import { bindCustomizer } from './customizer';
 import { bindMotion } from './motion';
@@ -33,41 +34,53 @@ bindTheme();
 for (const dialog of document.querySelectorAll('ui-dialog')) bindDialogBackdrop(dialog);
 const guide = required<UiDialogElement>('#guide');
 
-const styleControl = required<UiSegmentedControlElement>('#mainstyles');
 const search = document.querySelector<HTMLInputElement>('#search');
-const params = new URLSearchParams(location.search);
-const initialStyle = params.get('style') ?? params.get('gaya');
-const parseType = search ? parseCatalogType : parseStyle;
-let style: keyof typeof catalogTypes = parseType(initialStyle);
-
-styleControl.value = style;
 required<UiToastRegionElement>('ui-toast-region').toaster = toast;
-const customizer = bindCustomizer();
-customizer.setSolid(style === 'solid');
-bindPreview(customizer.getSettings);
-const cards = bindCards(() => style, customizer.getSettings);
-const catalog = search ? bindCatalog(search, () => style, cards) : null;
-if (!catalog && initialStyle && initialStyle === style) linkToStyle();
-bindCollections(catalog);
-
-// Browse all types until the visitor explicitly picks a style on the home page.
-function linkToStyle() {
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-catalog]')) {
-    link.search = '?style=' + style;
-  }
-  required('[data-catalog-count]').textContent = ordered.length.toLocaleString('en-US');
-}
-
-styleControl.addEventListener('valuechange', (event) => {
-  const next: keyof typeof catalogTypes = parseType(event.detail.value);
-  if (style === next) return;
-  style = next;
-  customizer.setSolid(next === 'solid');
-  if (catalog) catalog.changeStyle();
-  else {
-    cards.refresh();
-    linkToStyle();
-  }
-});
+const getSettings = document.querySelector('[data-icon-page]') ? bindIconPage() : bindGallery();
+bindDownloadAll(getSettings);
+bindPreview(getSettings);
 bindGalleryNavigation(search, guide);
 bindIndicators();
+
+function bindIconPage() {
+  bindCopyLink();
+  bindCollections(null);
+  return savedSettings;
+}
+
+function bindGallery() {
+  const styleControl = required<UiSegmentedControlElement>('#mainstyles');
+  const params = new URLSearchParams(location.search);
+  const initialStyle = params.get('style') ?? params.get('gaya');
+  const parseType = search ? parseCatalogType : parseStyle;
+  let style: keyof typeof catalogTypes = parseType(initialStyle);
+
+  styleControl.value = style;
+  const customizer = bindCustomizer();
+  customizer.setSolid(style === 'solid');
+  const cards = bindCards(() => style, customizer.getSettings);
+  const catalog = search ? bindCatalog(search, () => style, cards) : null;
+  if (!catalog && initialStyle && initialStyle === style) linkToStyle();
+  bindCollections(catalog);
+
+  // Browse all types until the visitor explicitly picks a style on the home page.
+  function linkToStyle() {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-catalog]')) {
+      link.search = '?style=' + style;
+    }
+    required('[data-catalog-count]').textContent = ordered.length.toLocaleString('en-US');
+  }
+
+  styleControl.addEventListener('valuechange', (event) => {
+    const next: keyof typeof catalogTypes = parseType(event.detail.value);
+    if (style === next) return;
+    style = next;
+    customizer.setSolid(next === 'solid');
+    if (catalog) catalog.changeStyle();
+    else {
+      cards.refresh();
+      linkToStyle();
+    }
+  });
+  return customizer.getSettings;
+}

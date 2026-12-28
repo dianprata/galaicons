@@ -26,10 +26,7 @@ function downloadZip(archive: ArrayBuffer, filename: string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
 
-export function bindCards(
-  getStyle: () => keyof typeof catalogTypes,
-  getSettings: () => IconSettings,
-) {
+export function bindDownloadAll(getSettings: () => IconSettings) {
   // Keep the static download for the original collection and for browsers without JavaScript.
   required('#all').addEventListener('click', (event) => {
     const settings = getSettings();
@@ -41,6 +38,12 @@ export function bindCards(
       toast.error('Could not export all icons. Try a smaller selection.');
     }
   });
+}
+
+export function bindCards(
+  getStyle: () => keyof typeof catalogTypes,
+  getSettings: () => IconSettings,
+) {
   const gallery = required('#tiles');
   // Favorites and collections store icon names. A ZIP selection stores exact SVGs.
   const selection = new Set<Tile>();

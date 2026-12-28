@@ -13,21 +13,31 @@ interface Props {
   title: string;
   description: string;
   catalog?: boolean;
+  iconId?: string;
 }
-const { title, description, catalog = false } = Astro.props;
-const pageTitle = 'galaicons · ' + title;
-const canonical = new URL(catalog ? '/catalog/' : '/', Astro.site).href;
+const { title, description, catalog = false, iconId } = Astro.props;
+const pageTitle = iconId ? title + ' · galaicons' : 'galaicons · ' + title;
+const path = iconId ? `/icons/${iconId}/` : catalog ? '/catalog/' : '/';
+const canonical = new URL(path, Astro.site).href;
 const image = new URL('/galaicons.png', canonical).href;
 const imageAlt = 'The galaicons mascot beside a heart in Outline, Solid, and Two-tone styles.';
 const website = {
   '@context': 'https://schema.org',
-  '@type': catalog ? 'CollectionPage' : 'WebSite',
-  name: catalog ? pageTitle : 'galaicons',
+  '@type': iconId ? 'WebPage' : catalog ? 'CollectionPage' : 'WebSite',
+  name: iconId || catalog ? pageTitle : 'galaicons',
   url: canonical,
   inLanguage: 'en',
   description,
   image,
-  mainEntity: {
+  mainEntity: iconId ? {
+    '@type': 'ImageObject',
+    name: title,
+    identifier: iconId,
+    url: canonical,
+    encodingFormat: 'image/svg+xml',
+    license: new URL('/icons/LICENSE.txt', canonical).href,
+    isAccessibleForFree: true,
+  } : {
     '@type': 'WebApplication',
     name: 'galaicons',
     url: canonical,
@@ -40,7 +50,7 @@ const website = {
 ---
 
 <!doctype html>
-<html lang="en" data-color-scheme={theme.defaultValue} data-featured={catalog ? undefined : ''}>
+<html lang="en" data-color-scheme={theme.defaultValue} data-featured={catalog || iconId ? undefined : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="galaicons-version" content={version} />
@@ -90,7 +100,7 @@ const website = {
     <Header version={version} />
     <Container as="main" id="main"><slot /></Container>
     <Guide catalog={catalog} />
-    <IconPreview />
+    <IconPreview showDetails={!iconId} />
     <CollectionsDialog />
     <Toast />
   </body>

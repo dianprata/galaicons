@@ -1,0 +1,114 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/ui/Button.astro';
+import Glyph from '../../components/ui/Glyph.astro';
+import Field from '../../components/ui/Field.astro';
+import Input from '../../components/ui/Input.astro';
+import { categories, icons } from '../../index.mjs';
+import { variants } from '../../lib/catalog.mjs';
+import { relatedIcons } from '../../lib/related.mjs';
+
+export function getStaticPaths() {
+  return icons.map(({ id, group }) => ({ params: { id }, props: { group } }));
+}
+
+const { id }: { id: string } = Astro.params;
+const { group } = Astro.props;
+const [category] = categories[group];
+const name = id.replaceAll('-', ' ')
+  .replace(/\b(ai|api|cpu|dna|qr|sim|usb(?: c)?)\b|^[a-z]/g, (part) => part.toUpperCase());
+---
+
+<Layout
+  iconId={id}
+  title={`${name} SVG icon`}
+  description={`Compare the ${name} icon in Outline, Solid, and Two-tone. Customize it, copy the code, or download the SVG. Explore related icons in ${category}.`}
+>
+  <article
+    data-icon-page={id}
+    class="@container mx-auto max-w-[72rem] pt-2 pb-12 sm:pt-6 wide:pt-10"
+    aria-labelledby="title"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-muted wrap-anywhere">
+      <a
+        href="/catalog/"
+        class="inline-flex min-h-target shrink-0 items-center rounded-md text-accent underline-offset-4 hover:underline"
+      >Catalog</a>
+      <Glyph name="chevron-right" class="size-4" />
+      <span>{category}</span>
+    </div>
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-7">
+      <h1 id="title" class="font-display text-section wrap-anywhere @[40rem]:text-[3rem]">{id}</h1>
+      <Button
+        id="copyLink"
+        variant="secondary"
+        pendingLabel="Copying link"
+        class="gap-1.5 px-3 text-sm sm:gap-2 sm:px-4 sm:text-label"
+      >
+        <Glyph name="link" />Copy link
+      </Button>
+    </div>
+    <div hidden id="linkFallback" class="mb-5">
+      <Field label="Copy the selected link">
+        <div class="field"><Input id="iconUrl" type="url" readonly /></div>
+      </Field>
+    </div>
+    <div class="grid grid-cols-1 gap-2 @[17rem]:grid-cols-3 @[40rem]:gap-4 @[60rem]:gap-5">
+      {Object.entries(variants).map(([style, label]) => (
+        <ui-dialog-trigger for="detail" payload={id} class="contents">
+          <button
+            type="button"
+            class="tile group flex min-w-0 flex-col items-stretch rounded-control text-start sm:rounded-panel"
+            data-variant={style}
+            aria-label={`Customize ${id} (${label})`}
+            aria-haspopup="dialog"
+          >
+            <span class="art grid place-items-center rounded-control bg-hero group-hover:bg-selected sm:rounded-panel">
+              <Glyph
+                name={id}
+                variant={style}
+                class="size-[clamp(2.625rem,12vw,8.5rem)] motion-safe:transition-transform motion-safe:duration-(--motion-normal) motion-safe:group-hover:scale-105"
+              />
+            </span>
+            <span class="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-sm font-bold
+                         @[40rem]:mt-3 @[40rem]:justify-between @[40rem]:gap-3 @[40rem]:text-lg">
+              {label}
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent group-hover:underline underline-offset-4">
+                <Glyph name="sliders" class="size-3.5 @[20rem]:size-4 @[40rem]:size-4.5" />
+                <span class="hidden @[40rem]:inline">Customize</span>
+              </span>
+            </span>
+          </button>
+        </ui-dialog-trigger>
+      ))}
+    </div>
+    <section class="mt-10 sm:mt-14" aria-labelledby="related">
+      <h2 id="related" class="mb-4 font-display text-dialog sm:mb-5">Related icons</h2>
+      <div class="grid grid-cols-2 gap-2 @[20.5rem]:grid-cols-3 @[36rem]:gap-gutter @[50rem]:grid-cols-6">
+        {relatedIcons(id).map((item) => (
+          <a
+            href={`/icons/${item.id}/`}
+            class="group flex min-h-26 flex-col items-center justify-center gap-3 rounded-control border border-line
+                   bg-surface px-2 py-4 text-center text-caption font-medium wrap-anywhere hover:border-tint-border
+                   hover:bg-tint hover:text-accent focus-visible:bg-tint sm:min-h-31 sm:text-label"
+          >
+            <Glyph name={item.id} class="size-glyph motion-safe:transition-transform motion-safe:group-hover:scale-110" />
+            <span class="text-muted group-hover:text-inherit">{item.id}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .art {
+    height: clamp(7rem, 28vw, 20rem);
+    background-image: radial-gradient(color-mix(in srgb, var(--color-dots) 55%, transparent) 1px, transparent 1.1px);
+    background-size: 1rem 1rem;
+    background-position: center;
+  }
+  @media (forced-colors: active) {
+    .art { background: Canvas; }
+  }
+</style>

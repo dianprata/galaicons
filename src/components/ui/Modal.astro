@@ -22,9 +22,12 @@ const { id, titleId, title, closeLabel, wide = false } = Astro.props;
     ]}
   >
     <div class="mb-4 flex items-center justify-between gap-3">
-      <ui-dialog-title id={titleId} class="me-auto font-display text-dialog wrap-anywhere"
-        >{title}</ui-dialog-title
-      >
+      <div class="me-auto flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+        <ui-dialog-title id={titleId} class="font-display text-dialog wrap-anywhere"
+          >{title}</ui-dialog-title
+        >
+        <slot name="titleLink" />
+      </div>
       <slot name="actions" />
       <Tooltip text={closeLabel}>
         <ui-dialog-close>
