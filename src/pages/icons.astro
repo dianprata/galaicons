@@ -32,7 +32,25 @@ import { svgCount } from '../lib/catalog.mjs';
     <Filters />
     <section id="results" class="@container min-w-0 pb-12.5" aria-label="Icons">
       <p id="status" class="sr-only" role="status" aria-atomic="true"></p>
+      <p id="quickStatus" class="sr-only" role="status" aria-atomic="true"></p>
       <IconGrid />
+      <dialog
+        id="quickFallback"
+        aria-labelledby="quickTitle"
+        aria-describedby="quickHint"
+        closedby="any"
+        class="m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel bg-surface p-5 text-ink shadow-panel backdrop:bg-veil"
+      >
+        <form method="dialog" class="mb-2 flex items-center justify-between gap-3">
+          <h2 id="quickTitle" class="font-display text-dialog">Copy SVG</h2>
+          <button type="submit" class="action action-icon bg-quiet" aria-label="Close">
+            <Glyph name="close" />
+          </button>
+        </form>
+        <p id="quickHint" class="mb-3 text-sm text-muted">Clipboard unavailable. Copy the selected code manually.</p>
+        <textarea id="quickSource" aria-label="SVG to copy" readonly spellcheck="false" rows="5"
+          class="block w-full resize-none rounded-field border border-border bg-quiet p-3 font-mono text-sm"></textarea>
+      </dialog>
       <div id="empty" hidden class="px-3.5 py-14 text-center">
         <Glyph name="search" class="mb-3.5 size-9 text-muted" />
         <h2 class="font-display text-dialog wrap-anywhere">No icons found</h2>

@@ -1,13 +1,14 @@
 ---
 interface Props {
+  id?: string;
   text: string;
   side?: 'top' | 'bottom' | 'left' | 'right';
 }
-const { text, side = 'top' } = Astro.props;
+const { id, text, side = 'top' } = Astro.props;
 ---
 
-<ui-tooltip delay="420">
-  <ui-tooltip-trigger><slot /></ui-tooltip-trigger>
+<ui-tooltip id={id} delay="420">
+  {Astro.slots.has('default') && <ui-tooltip-trigger><slot /></ui-tooltip-trigger>}
   <ui-tooltip-content
     hidden
     side={side}

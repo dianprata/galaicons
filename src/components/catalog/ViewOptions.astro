@@ -1,0 +1,61 @@
+---
+import Glyph from '../ui/Glyph.astro';
+import Popover from '../ui/Popover.astro';
+import { defaultView } from '../../lib/catalog-view.mjs';
+
+const groups = [
+  { key: 'layout', label: 'Layout', items: { grid: 'Grid', list: 'List' } },
+  { key: 'density', label: 'Density', items: { compact: 'Compact', default: 'Default', spacious: 'Spacious' } },
+  { key: 'sort', label: 'Sort by', items: { default: 'Default', asc: 'A–Z', desc: 'Z–A' } },
+] as const;
+---
+
+<Popover label="View options" align="end" class="w-[20rem]">
+  <button
+    slot="trigger"
+    type="button"
+    id="viewOptions"
+    aria-label="View options"
+    title="View options"
+    class="action action-secondary group h-[2.5rem] min-h-[2.5rem] min-w-[2.5rem] gap-1.5 px-0 text-sm font-bold
+           aria-expanded:border-brand aria-expanded:bg-selected aria-expanded:text-accent
+           data-active:border-brand data-active:text-accent sm:px-3.5"
+  >
+    <Glyph name="layout-dashboard" class="size-5 group-data-list:hidden" />
+    <Glyph name="list" class="size-5 group-not-data-list:hidden" />
+    <span class="max-sm:hidden">View</span>
+    <Glyph name="chevron-down" class="size-4 group-aria-expanded:rotate-180 max-sm:hidden" />
+  </button>
+  <div class="grid gap-4.5">
+    {groups.map(({ key, label, items }) => (
+      <div class="grid gap-2">
+        <span id={`view-${key}-label`} class="text-sm font-bold">{label}</span>
+        <ui-segmented-control
+          id={`view-${key}`}
+          aria-labelledby={`view-${key}-label`}
+          default-value={defaultView[key]}
+          class="flex gap-1 rounded-control bg-subtle p-1"
+        >
+          <ui-segmented-control-indicator />
+          {Object.entries(items).map(([value, name]) => (
+            <ui-segmented-control-item
+              value={value}
+              class="flex min-h-[2.5rem] flex-1 items-center justify-center gap-2 rounded-field text-sm
+                     font-semibold text-muted select-none data-unchecked:hover:bg-hover
+                     data-checked:bg-choice data-checked:font-[720] data-checked:text-ink
+                     data-checked:shadow-choice data-checked:[&>span]:text-accent"
+            >
+              {key === 'layout' && <Glyph name={value} class="size-4.5" />}
+              {name}
+            </ui-segmented-control-item>
+          ))}
+        </ui-segmented-control>
+        {key === 'sort' && (
+          <p id="view-relevance" hidden class="rounded-control bg-quiet p-3.5 text-sm text-muted">
+            Search results are sorted by relevance.
+          </p>
+        )}
+      </div>
+    ))}
+  </div>
+</Popover>

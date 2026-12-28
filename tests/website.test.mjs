@@ -245,7 +245,7 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     assert.equal((html.match(/data-style="(outline|solid|two-tone)"/g) || []).length, catalog ? 6 : 9);
     assert.match(html, /id="detail"/);
     assert.match(html, /id="copy"/);
-    assert.equal((html.match(/<ui-segmented-control\s/g) || []).length, catalog ? 3 : 4);
+    assert.equal((html.match(/<ui-segmented-control\s/g) || []).length, catalog ? 6 : 4);
     assert.equal((html.match(/<ui-dialog\s/g) || []).length, 3);
     assert.equal((html.match(/<ui-dialog\s[^>]*>\s*<ui-dialog-backdrop\s[^>]*\bhidden\b/g) || []).length, 3);
     assert.match(html, /<ui-collapsible\s/);
@@ -272,7 +272,7 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     const segments = [
       ...html.matchAll(/<ui-segmented-control\s[^>]*>([\s\S]*?)<\/ui-segmented-control>/g),
     ];
-    assert.equal(segments.length, catalog ? 3 : 4);
+    assert.equal(segments.length, catalog ? 6 : 4);
     for (const [, group] of segments) {
       assert.equal((group.match(/<ui-segmented-control-indicator\b/g) ?? []).length, 1);
     }
@@ -293,10 +293,10 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
       'ui-collapsible',
       'ui-color-picker',
       'ui-color-picker-input',
-      'ui-popover',
     ]) {
       assert.equal(count(tag), 2, tag);
     }
+    assert.equal(count('ui-popover'), catalog ? 3 : 2);
     for (const tag of [
       'ui-slider',
       'ui-slider-value',
@@ -319,7 +319,7 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
       ['svg', 'png', 'jsx', 'vue', 'astro', 'html'],
     );
     assert.equal(count('ui-field'), count('ui-field-label'));
-    assert.equal(count('ui-tooltip'), catalog ? 12 : 9);
+    assert.equal(count('ui-tooltip'), catalog ? 14 : 10);
     assert.equal(count('ui-preferences'), 1);
     assert.equal(count('ui-select'), catalog ? 3 : 2);
     assert.equal(count('select'), 0);
@@ -401,12 +401,44 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
       'browse',
       'favorites',
       'openCollections',
+      'viewOptions',
     ])
       assert.ok(controls.includes(`id="${id}"`), id);
     assert.match(
       html.slice(end),
       /<aside\b[\s\S]*id="filters"[\s\S]*<\/aside>\s*<section id="results"/,
     );
+  });
+
+  test('Only Icons provides view options and a quick copy button for each exact SVG in ' + file, () => {
+    const labels = [...html.matchAll(/aria-label="Copy SVG for ([\w-]+) \(([^)]+)\)"/g)];
+    const names = { outline: 'Outline', solid: 'Solid', 'two-tone': 'Two-tone' };
+    assert.deepEqual(labels.map(([, id, label]) => [id, label]),
+      catalog ? cards.map(({ id, style }) => [id, names[style]]) : []);
+    for (const id of ['viewOptions', 'view-sort', 'view-layout', 'view-density', 'quickStatus',
+      'quick-copy-icon', 'quick-check-icon', 'quickFallback', 'quickSource', 'quickCopyTip']) {
+      assert.equal(html.includes(`id="${id}"`), catalog, id);
+    }
+    if (!catalog) return;
+    assert.match(html, /<template id="tile-template">[\s\S]*?class="quick-copy"[\s\S]*?<\/template>/);
+    assert.match(html, /<ui-tooltip id="quickCopyTip"[^>]*>\s*<ui-tooltip-content\b[^>]*>\s*Copy SVG\s*<\/ui-tooltip-content>/);
+    const triggers = [...html.matchAll(/<ui-tooltip-trigger for="quickCopyTip">\s*<button\b[^>]*class="quick-copy"[^>]*>/g)];
+    assert.equal(triggers.length, cards.length + 1, 'Initial cards and the lazy template share one tooltip');
+    for (const [trigger] of triggers) assert.doesNotMatch(trigger, /\btitle=/);
+    for (const code of ['copy', 'check']) {
+      assert.equal(html.split(`<use href="#quick-${code}-icon"`).length - 1, cards.length + 1);
+    }
+    for (const [key, values] of [
+      ['layout', ['grid', 'list']],
+      ['density', ['compact', 'default', 'spacious']],
+      ['sort', ['default', 'asc', 'desc']],
+    ]) {
+      const group = html.split(`id="view-${key}"`)[1].split('</ui-segmented-control>')[0];
+      assert.ok(group.includes(`aria-labelledby="view-${key}-label"`));
+      assert.ok(group.includes(`default-value="${key === 'layout' ? 'grid' : 'default'}"`));
+      assert.deepEqual([...group.matchAll(/<ui-segmented-control-item\b[^>]* value="([^"]+)"/g)]
+        .map(([, value]) => value), values);
+    }
   });
 
   test('Library controls are available in ' + file, () => {

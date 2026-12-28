@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.9.0 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Copy an SVG directly from its card using your current settings. A check mark confirms the copy.
+- Open View to switch between Grid and List, choose a density and sort by name. The browser remembers your choices. Search results stay ranked by relevance.
+- Hover over the copy or favorite button, or focus it with the keyboard, to see what it does. Both buttons sit inside the card edges.
+
 ## 0.8.0 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

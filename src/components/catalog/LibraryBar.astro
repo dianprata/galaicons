@@ -3,11 +3,12 @@ import Button from '../ui/Button.astro';
 import Glyph from '../ui/Glyph.astro';
 import IconButton from '../ui/IconButton.astro';
 import Tooltip from '../ui/Tooltip.astro';
+import ViewOptions from './ViewOptions.astro';
 ---
 
 <div class="library pb-4 sm:pb-5 catalog:pb-3.5 featured:hidden">
   <div class="flex flex-wrap items-center justify-between gap-1 border-b border-line">
-    <div role="group" aria-label="Icon library" class="library-tabs flex gap-2 min-[370px]:gap-4 sm:gap-7">
+    <div role="group" aria-label="Icon library" class="library-tabs flex gap-2 min-[370px]:gap-4 min-[680px]:gap-7">
       <Button id="browse" variant="plain" class="library-link" aria-pressed="true">
         <Glyph name="grid" class="size-4.5 max-[460px]:hidden" /> Browse
       </Button>
@@ -25,16 +26,19 @@ import Tooltip from '../ui/Tooltip.astro';
         </button>
       </ui-dialog-trigger>
     </div>
-    <ui-toggle id="selectionMode">
-      <button
-        type="button"
-        class="action action-secondary min-h-[2.5rem] gap-1.5 px-2 py-1.5 text-sm font-bold
-        aria-pressed:border-brand aria-pressed:bg-selected aria-pressed:text-accent sm:px-3.5"
-      >
-        <Glyph name="check-circle" class="size-4.5 max-[370px]:hidden" />
-        <span id="selectLabel">Select</span>
-      </button>
-    </ui-toggle>
+    <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <ViewOptions />
+      <ui-toggle id="selectionMode">
+        <button
+          type="button"
+          class="action action-secondary min-h-[2.5rem] gap-1.5 px-1.5 py-1.5 text-sm font-bold min-[340px]:px-2
+          aria-pressed:border-brand aria-pressed:bg-selected aria-pressed:text-accent sm:px-3.5"
+        >
+          <Glyph name="check-circle" class="size-4.5 max-[370px]:hidden" />
+          <span id="selectLabel">Select</span>
+        </button>
+      </ui-toggle>
+    </div>
   </div>
   <div
     id="collectionInfo"

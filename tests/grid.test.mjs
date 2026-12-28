@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { styles } from '../src/index.mjs';
 import { featured, ordered, searchCatalog } from '../src/lib/catalog.mjs';
+import { sortedDesigns } from '../src/lib/catalog-view.mjs';
 import { arrangeCards, deferredTiles, initialDesigns } from '../src/lib/grid.mjs';
 
 test('Initial cards and unvisited slots together cover every selection exactly once', () => {
@@ -19,7 +20,7 @@ test('Initial cards and unvisited slots together cover every selection exactly o
   }
 });
 
-test('Filtering keeps controls connected and restores keyboard order with minimal moves', () => {
+function mockGrid(entries) {
   const children = [];
   let moves = 0;
   const grid = {
@@ -38,7 +39,7 @@ test('Filtering keeps controls connected and restores keyboard order with minima
     },
   };
   const cards = new Map(
-    ordered.map(({ id }) => [
+    entries.map(({ id }) => [
       id,
       {
         id,
@@ -63,7 +64,7 @@ test('Filtering keeps controls connected and restores keyboard order with minima
       },
     ]),
   );
-  function display(items, order) {
+  return function display(items, order) {
     moves = 0;
     const visible = () => children.filter((card) => !card.hidden);
     const matches = items.map(({ id }) => cards.get(id));
@@ -72,13 +73,18 @@ test('Filtering keeps controls connected and restores keyboard order with minima
       visible().map((card) => card.id),
       items.map((item) => item.id),
     );
-    assert.equal(children.length, ordered.length);
-  }
+    assert.equal(children.length, entries.length);
+    return moves;
+  };
+}
+
+test('Filtering keeps controls connected and restores keyboard order with minimal moves', () => {
+  const display = mockGrid(ordered);
   display(ordered, 'catalog');
   for (const term of ['mail', 'cat', 'opacity', 'user', 'not-a-real-icon']) {
     const { items } = searchCatalog(term);
     display(items, 'ranked');
-    display(ordered, 'catalog');
+    const moves = display(ordered, 'catalog');
     assert.ok(moves <= items.length, term + ' reconnected unrelated controls');
   }
   for (const term of ['c', 'ca', 'cat', 'kucing', 'kucing pet', '']) {
@@ -87,6 +93,30 @@ test('Filtering keeps controls connected and restores keyboard order with minima
     display(items, term ? 'ranked' : 'catalog');
   }
   display(ordered, 'catalog');
+});
+
+test('Changing sort keeps variants together and restores filtered order after a ranked search', () => {
+  const cards = (items, types = styles) =>
+    items.flatMap(({ id }) => types.map((style) => ({ id: style + '/' + id })));
+  const original = cards(ordered);
+  const display = mockGrid(original);
+  const alphabetical = sortedDesigns(ordered, 'asc', false);
+  const descending = sortedDesigns(ordered, 'desc', false);
+  const favorites = new Set(['home', 'camera', 'wallet', 'cat']);
+  const saved = descending.filter(({ id }) => favorites.has(id));
+  const ranked = searchCatalog('panah', 'all', favorites).items;
+  assert.equal(ranked[0].id, 'arrow-left');
+
+  display(original, 'catalog');
+  display(cards(alphabetical), 'catalog');
+  display(cards(descending), 'catalog');
+  display(cards(saved, ['solid']), 'catalog');
+  display(cards(ranked, ['solid']), 'ranked');
+  display(cards(saved, ['solid']), 'catalog');
+  display(cards(saved), 'catalog');
+  display(cards(descending), 'catalog');
+  assert.equal(display(cards(descending), 'catalog'), 0);
+  display(original, 'catalog');
 });
 
 for (const dir of ['dist', 'offline']) {
@@ -103,7 +133,11 @@ for (const dir of ['dist', 'offline']) {
       const template = html.match(/<template id="tile-template">([\s\S]*?)<\/template>/)?.[1];
       assert.equal(Boolean(template), icons !== featured);
       assert.equal(references?.length, icons.length * types.length + Number(Boolean(template)));
+      assert.match(html, /<ui-tooltip id="cardFavoriteTip"[^>]*>\s*<ui-tooltip-content\b[^>]*>\s*Add to favorites\s*<\/ui-tooltip-content>/);
+      const triggers = [...html.matchAll(/<ui-tooltip-trigger for="cardFavoriteTip" payload="([\w-]+)">\s*<ui-toggle>/g)];
+      assert.deepEqual(triggers.map((match) => match[1]), icons.flatMap(({ id }) => types.map(() => id)));
       if (template) {
+        assert.match(template, /<ui-tooltip-trigger for="cardFavoriteTip">\s*<ui-toggle>/);
         assert.match(template, /<ui-dialog-trigger for="detail"/);
         assert.match(template, /<ui-toggle>/);
         assert.match(template, /class="type"/);

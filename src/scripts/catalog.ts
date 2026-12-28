@@ -4,6 +4,8 @@ import type { UiSelectElement } from '@ui-sdk/web/select';
 import type { UiRadioGroupElement } from '@ui-sdk/web/radio';
 import { catalogTypes, groups, searchCatalog, stylesFor } from '../lib/catalog.mjs';
 import { arrangeCards } from '../lib/grid.mjs';
+import { sortedDesigns } from '../lib/catalog-view.mjs';
+import { bindCatalogView } from './catalog-view';
 import { required, action } from './dom';
 import { library, onLibraryChange } from './library-store';
 import type { bindCards } from './cards';
@@ -134,6 +136,11 @@ export function bindCatalog(
   const formatCount = new Intl.NumberFormat('en-US').format;
   const plurals = new Intl.PluralRules('en');
   let visible = Array.from(gallery.children);
+  const preferences = bindCatalogView(gallery, (reorder) => {
+    if (reorder) render();
+    showStart();
+  });
+
   function updateStatus() {
     const count = visible.length;
     const noun = plurals.select(count) === 'one' ? 'icon' : 'icons';
@@ -143,6 +150,7 @@ export function bindCatalog(
   }
 
   function render() {
+    cards.clearCopy();
     const collection = currentCollection();
     const saved = onlyFavorites ? library.favorites : collection?.icons;
     const { items, counts, searching: hasQuery } = searchCatalog(
@@ -152,6 +160,7 @@ export function bindCatalog(
     );
     if (searching !== hasQuery) {
       searching = hasQuery;
+      preferences.setSearching(searching);
       if (searching) categoryScroll = filters.parentElement?.scrollTop ?? 0;
       filters.value = mobile.value = shownCategory().key;
       filters.parentElement?.scrollTo(0, searching ? 0 : categoryScroll);
@@ -166,7 +175,8 @@ export function bindCatalog(
       const value = countFor(key);
       if (count.textContent !== value) count.textContent = optionCount.textContent = value;
     }
-    const matches = items.flatMap(({ id }) => styles.map((style) => cards.tile(id, style)));
+    const designs = sortedDesigns(items, preferences.sort, searching);
+    const matches = designs.flatMap(({ id }) => styles.map((style) => cards.tile(id, style)));
     const active = document.activeElement;
     const previous = active?.closest('.icon-card');
     const position = previous ? visible.indexOf(previous) : -1;
@@ -197,7 +207,7 @@ export function bindCatalog(
       const next = matches[Math.min(position, matches.length - 1)];
       if (next && removed) cards.mount(next);
       const fallback = next?.querySelector<HTMLElement>(
-        active.matches('.card-tool') ? '.card-tool' : '.tile',
+        active.matches('.card-tool') ? '.card-tool' : active.matches('.quick-copy') ? '.quick-copy' : '.tile',
       );
       (removed ? (fallback ?? required('#reset')) : active).focus({
         preventScroll: true,

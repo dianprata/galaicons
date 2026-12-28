@@ -1,6 +1,7 @@
 ---
 import { featured as picks, ordered, stylesFor } from '../../lib/catalog.mjs';
 import { initialDesigns } from '../../lib/grid.mjs';
+import Tooltip from '../ui/Tooltip.astro';
 import IconCard from './IconCard.astro';
 import StaticTiles from './StaticTiles.astro';
 
@@ -18,10 +19,21 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
     <g id="favorite-heart" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
       {[heart.outline].flat().map((d) => <path d={d} />)}
     </g>
+    {!featured && ['copy', 'check'].map((name) => (
+      <g id={`quick-${name}-icon`} stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        {[ordered.find(({ id }) => id === name)!.outline].flat().map((d) => <path d={d} />)}
+      </g>
+    ))}
   </defs>
 </svg>
 
-{!featured && <template id="tile-template"><IconCard /></template>}
+<Tooltip id="cardFavoriteTip" text="Add to favorites" />
+{!featured && (
+  <>
+    <Tooltip id="quickCopyTip" text="Copy SVG" />
+    <template id="tile-template"><IconCard /></template>
+  </>
+)}
 <div id="tiles" data-all-types={!featured ? '' : undefined} class="grid grid-cols-2 gap-2.25">
   {
     items.flatMap(({ id }, position) => types.map((style) => (
@@ -37,26 +49,80 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
   @reference "../../styles/global.css";
 
   /* Scope to the grid once instead of emitting Astro scope attributes on every card node. */
+  :where(#tiles) {
+    --glyph-size: calc(var(--glyph-base, var(--spacing-glyph)) * var(--glyph-zoom, 1));
+    --tool-inset: 4px;
+    --tool-size: 2rem;
+    /* Reserve the same space even when Select replaces the corner actions. */
+    --card-top: calc(var(--tool-inset) + var(--tool-size));
+  }
+  #tiles:is([data-view='list'], [data-selecting]) :is(.card-tool, .quick-copy) {
+    --tool-inset: 0px;
+  }
   :where(#tiles) .icon-card {
     @apply relative grid min-w-0;
   }
-  :where(#tiles) .card-tool {
-    @apply absolute top-0 end-0 grid size-[2rem] place-items-center rounded-field text-muted
+  :where(#tiles) :is(.card-tool, .quick-copy) {
+    @apply absolute grid size-(--tool-size) place-items-center text-muted
            hover:text-accent focus-visible:-outline-offset-2 aria-pressed:text-brand;
+    top: var(--tool-inset);
+    border-radius: calc(var(--radius-control) - var(--tool-inset));
+  }
+  :where(#tiles) .card-tool {
+    inset-inline-end: var(--tool-inset);
+  }
+  :where(#tiles) .quick-copy {
+    inset-inline-start: var(--tool-inset);
+  }
+  #tiles .quick-copy svg {
+    grid-area: 1 / 1;
+  }
+  #tiles .quick-copy[data-copied] {
+    @apply bg-selected text-accent;
+  }
+  #tiles .quick-copy:not([data-copied]) [data-icon="check"],
+  #tiles .quick-copy[data-copied] [data-icon="copy"] {
+    opacity: 0;
+    --soften: blur(2px);
+    --mark-scale: .9;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-keyboard]) #tiles .quick-copy svg {
+      --swap: var(--motion-panel) cubic-bezier(.4, 0, .2, 1);
+      filter: var(--soften, none);
+      scale: var(--mark-scale, 1);
+      transition: opacity var(--swap), filter var(--swap), scale var(--swap);
+    }
+  }
+  @media (scripting: none) {
+    #tiles .quick-copy, #viewOptions {
+      display: none;
+    }
   }
   :where(#tiles) .card-tool[aria-pressed='true'] svg {
     fill: currentColor;
   }
   @media (hover: hover) and (pointer: fine) {
-    #tiles:not([data-selecting])
-      .icon-card:not(:hover, :focus-within)
-      .card-tool:not([aria-pressed='true']) {
+    [data-featured] #tiles .icon-card:not(:hover, :focus-within) .card-tool:not([aria-pressed='true']) {
       opacity: 0;
+    }
+    /* Phones and hybrid devices need both actions visible without a hover. */
+    @media (width >= 40rem) and (not (any-pointer: coarse)) {
+      #tiles[data-view='grid']:not([data-selecting]) .icon-card:not(:hover, :focus-within)
+        :is(.card-tool:not([aria-pressed='true']), .quick-copy:not([data-copied])) {
+        opacity: 0;
+      }
+    }
+    #tiles:not([data-selecting]) :is(.card-tool, .quick-copy:not([data-copied])):hover {
+      @apply bg-hover/75;
     }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    :where(#tiles) .icon-card:is(:hover, :focus-within) .card-tool {
-      transition: opacity var(--motion-instant) ease;
+    :where(#tiles:not([data-selecting])) :is(.card-tool, .quick-copy) {
+      transition:
+        opacity var(--motion-instant) ease,
+        background-color var(--motion-fast) ease,
+        color var(--motion-fast) ease;
     }
     :where(#tiles) .tile > [data-icon] {
       transition: scale var(--motion-fast) var(--motion-out);
@@ -66,11 +132,12 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
     }
   }
   :where(#tiles) .check,
+  #tiles[data-selecting] .quick-copy,
   #tiles[data-selecting] .card-tool [data-icon] {
     display: none;
   }
   #tiles[data-selecting] .card-tool {
-    @apply inset-0 size-full rounded-control hover:bg-brand/5;
+    @apply inset-0 size-full hover:bg-brand/5;
   }
   #tiles[data-selecting] .check {
     @apply absolute top-2 end-2 grid size-4 place-items-center rounded-[5px] border-[1.5px] border-muted bg-paper;
@@ -102,7 +169,7 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
     @apply inline-block shrink-0;
     position: relative;
     color: var(--glyph-color, currentColor);
-    width: calc(var(--glyph-base, var(--spacing-glyph)) * var(--glyph-zoom, 1));
+    width: var(--glyph-size);
     height: auto;
     aspect-ratio: 1;
     max-width: 78%;
@@ -149,39 +216,56 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
   html:not([data-featured]) #tiles {
     @apply @[300px]:grid-cols-3 @[427px]:grid-cols-4 @[427px]:gap-gutter @[566px]:grid-cols-5
            @[680px]:grid-cols-6 @[797px]:grid-cols-7 @[900px]:grid-cols-8 @[1010px]:grid-cols-9 @[1120px]:grid-cols-10;
+    --card-height: 6.25rem;
+    --card-gap: .625rem;
+    --caption-space: 1.75rem;
+    --row-size: max(var(--card-height), calc(var(--card-top) + var(--glyph-size) + var(--card-gap) + var(--caption-space)));
   }
-  /* Skip layout and paint for offscreen artwork, keeping all cards searchable and focusable. */
+  html:not([data-featured]) #tiles[data-all-types] {
+    --card-height: 6.875rem;
+    --caption-space: 2.75rem;
+    @apply grid-cols-3 @[624px]:grid-cols-6 @[945px]:grid-cols-9;
+  }
+  /* Use multiples of three to keep each design together in All types. */
+  html:not([data-featured]) #tiles[data-density='compact'] {
+    @apply gap-1.5;
+    --card-height: 5rem;
+    --card-gap: .375rem;
+    --glyph-base: 1.375rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.25rem), 1fr));
+    &[data-all-types] {
+      --card-height: 6rem;
+      @apply grid-cols-3 @[540px]:grid-cols-6 @[810px]:grid-cols-9 @[1080px]:grid-cols-12;
+    }
+  }
+  html:not([data-featured]) #tiles[data-density='spacious'] {
+    @apply gap-3 @[427px]:gap-4;
+    --card-height: 7.875rem;
+    --card-gap: .9375rem;
+    --glyph-base: 2.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.25rem), 1fr));
+    &[data-all-types] {
+      --card-height: 8.75rem;
+      @apply grid-cols-3 @[810px]:grid-cols-6;
+    }
+  }
+  /* Keep lazy placeholders and offscreen cards the same size as the active layout. */
   html:not([data-featured]) #tiles .icon-card {
     content-visibility: auto;
-    contain-intrinsic-block-size: auto 6.25rem;
+    contain-intrinsic-block-size: auto var(--row-size);
   }
-  html:not([data-featured]) #tiles[data-all-types] .icon-card {
-    contain-intrinsic-block-size: auto 6.875rem;
-  }
-  /* Reserve the same space before the offscreen controls are connected. */
   #tiles .icon-card[tabindex] {
     @apply place-items-center rounded-control border border-line bg-surface text-caption text-muted wrap-anywhere;
-    min-height: 6.25rem;
-  }
-  #tiles[data-all-types] .icon-card[tabindex] {
-    min-height: 6.875rem;
-  }
-  html:not([data-featured]) #tiles .tile > [data-icon] {
-    @apply mt-1 @[427px]:mt-[clamp(4px,.9cqw,10px)];
+    height: var(--row-size);
   }
   html:not([data-featured]) #tiles .tile {
-    @apply min-h-24.5 gap-2.75 pt-4 pb-3 focus-visible:-outline-offset-3
-           @[427px]:min-h-[clamp(98px,10.9cqw,118px)] @[427px]:gap-3.25 @[427px]:pt-4.25 @[427px]:pb-3.25;
-    @variant wide {
-      min-height: 6.25rem;
-    }
+    @apply pb-2.5 focus-visible:-outline-offset-3;
+    min-height: var(--row-size);
+    gap: var(--card-gap);
+    padding-top: var(--card-top);
   }
   html:not([data-featured]) #tiles .name {
     @apply text-[.76rem] @[427px]:text-caption;
-  }
-  /* Keep the three styles of each design together even at phone widths. */
-  html:not([data-featured]) #tiles[data-all-types] {
-    @apply grid-cols-3 @[624px]:grid-cols-6 @[945px]:grid-cols-9;
   }
   #tiles .type {
     display: none;
@@ -193,9 +277,51 @@ const heart = ordered.find(({ id }) => id === 'heart')!;
     @apply mt-0.5 block text-[.71875rem] font-medium text-muted;
   }
 
+  html:not([data-featured]) #tiles[data-view='list'][data-density] {
+    @apply grid-cols-1 gap-1.5;
+    --card-height: 4rem;
+    --glyph-base: 1.625rem;
+    --row-size: max(var(--card-height), calc(var(--glyph-size) + 1rem));
+    &[data-density='compact'] {
+      --card-height: 3.25rem;
+      --glyph-base: 1.25rem;
+      @apply gap-1;
+    }
+    &[data-density='spacious'] {
+      --card-height: 5rem;
+      --glyph-base: 2rem;
+      @apply gap-2.5;
+    }
+    .tile {
+      @apply flex-row gap-4 py-1.5 ps-4 pe-[6rem] text-start;
+    }
+    .name {
+      @apply min-w-0 flex-1 text-sm font-semibold text-ink @[430px]:flex @[430px]:items-center @[430px]:gap-3;
+    }
+    .type {
+      @apply text-caption @[430px]:mt-0 @[430px]:ms-auto @[430px]:shrink-0;
+    }
+    &:not([data-selecting]) :is(.card-tool, .quick-copy) {
+      @apply inset-y-0 my-auto size-[2.5rem];
+    }
+    .quick-copy {
+      @apply start-auto end-2;
+    }
+    &:not([data-selecting]) .card-tool {
+      inset-inline-end: calc(2.5rem + var(--spacing) * 2);
+    }
+    &[data-selecting] .tile {
+      @apply pe-12;
+    }
+    &[data-selecting] .check {
+      @apply inset-y-0 end-4 my-auto;
+    }
+  }
+
   [data-featured] #tiles .tile {
-    @apply min-h-27 justify-center gap-3 pt-4 pb-3.25
-           @[626px]:min-h-30 @[626px]:gap-3.75 @[626px]:pt-5 @[626px]:pb-3.75;
+    @apply min-h-27 justify-center gap-3 pb-3.25
+           @[626px]:min-h-30 @[626px]:gap-3.75 @[626px]:pb-3.75;
+    padding-top: var(--card-top);
   }
   [data-featured] #tiles .name {
     @apply text-[.76rem] @[626px]:text-label;

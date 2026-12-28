@@ -1,4 +1,5 @@
 import type { UiToggleElement } from '@ui-sdk/web/toggle';
+import type { UiTooltipElement } from '@ui-sdk/web/tooltip';
 import { toast } from '@ui-sdk/web/toast';
 import { getIcon } from '../index.mjs';
 import { catalogTypes, variants } from '../lib/catalog.mjs';
@@ -9,6 +10,7 @@ import { action, downloadBlob, required } from './dom';
 import { library, onLibraryChange, save } from './library-store';
 import { createGrid, type Tile } from './grid';
 import { popMark } from './motion';
+import { bindQuickCopy } from './quick-copy';
 
 type Style = keyof typeof variants;
 
@@ -40,10 +42,18 @@ export function bindCards(
   // Favorites and collections store icon names. A ZIP selection stores exact SVGs.
   const selection = new Set<Tile>();
   const mode = document.querySelector<UiToggleElement>('#selectionMode');
+  const clearCopy = mode ? bindQuickCopy(gallery, getSettings) : () => {};
   let selecting = false;
   let updateBar = () => {};
   const controls: ReturnType<typeof bindCard>[] = [];
   let favorites = new Set(library.favorites);
+
+  const favoriteTip = required<UiTooltipElement<string>>('#cardFavoriteTip');
+  const favoriteLabel = required('ui-tooltip-content', favoriteTip);
+  function updateFavoriteTip(id: string | undefined) {
+    if (id) favoriteLabel.textContent = favorites.has(id) ? 'Remove from favorites' : 'Add to favorites';
+  }
+  favoriteTip.addEventListener('payloadchange', (event) => updateFavoriteTip(event.detail.value));
 
   function bindCard(tile: Tile) {
     const { id, card } = tile;
@@ -108,6 +118,7 @@ export function bindCards(
 
   function refresh() {
     favorites = new Set(library.favorites);
+    updateFavoriteTip(favoriteTip.api.getPayload());
     for (const control of controls) syncControl(control);
     updateBar();
   }
@@ -126,7 +137,9 @@ export function bindCards(
     }
 
     function setMode(active: boolean) {
+      clearCopy();
       selecting = active;
+      favoriteTip.disabled = active;
       mode!.pressed = active;
       if (!active) selection.clear();
       bar.hidden = !active;
@@ -204,6 +217,7 @@ export function bindCards(
   return {
     tile,
     syncGrid,
+    clearCopy,
     mount,
     refresh,
     selected: () => [...new Set([...selection].map(({ id }) => id))],

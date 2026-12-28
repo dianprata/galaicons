@@ -38,6 +38,7 @@ export function createGrid(gallery: HTMLElement, bind: (tile: Tile) => void) {
     const button = required('.tile', fragment);
     const glyph = required('[data-icon]', button);
     required('ui-dialog-trigger', fragment).setAttribute('payload', id);
+    required('ui-tooltip-trigger[for="cardFavoriteTip"]', fragment).setAttribute('payload', id);
     button.dataset.id = glyph.dataset.icon = id;
     button.dataset.variant = style;
     button.setAttribute('aria-label', `Preview ${id} (${variants[style]})`);
@@ -45,6 +46,7 @@ export function createGrid(gallery: HTMLElement, bind: (tile: Tile) => void) {
     required('.name', button).prepend(id);
     required('.type', button).textContent = variants[style];
     required('.card-tool', fragment).setAttribute('aria-label', `Favorite ${id}`);
+    required('.quick-copy', fragment).setAttribute('aria-label', `Copy SVG for ${id} (${variants[style]})`);
     card.removeAttribute('tabindex');
     card.removeAttribute('aria-label');
     card.removeAttribute('role');

@@ -28,11 +28,29 @@ const label = variant && variants[variant];
     </span>
   </button>
 </ui-dialog-trigger>
-<ui-toggle>
-  <button type="button" class="card-tool" aria-label={id && `Favorite ${id}`}>
-    <svg class="size-4" data-icon="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-      <use href="#favorite-heart" />
-    </svg>
-    <span class="check" aria-hidden="true" />
-  </button>
-</ui-toggle>
+<ui-tooltip-trigger for="cardFavoriteTip" payload={id}>
+  <ui-toggle>
+    <button type="button" class="card-tool" aria-label={id && `Favorite ${id}`}>
+      <svg class="size-4" data-icon="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+        <use href="#favorite-heart" />
+      </svg>
+      <span class="check" aria-hidden="true" />
+    </button>
+  </ui-toggle>
+</ui-tooltip-trigger>
+{!featured && (
+  <ui-tooltip-trigger for="quickCopyTip">
+    <button
+      type="button"
+      class="quick-copy"
+      aria-label={id && `Copy SVG for ${id} (${label})`}
+    >
+      <svg class="size-4.5" data-icon="copy" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+        <use href="#quick-copy-icon" />
+      </svg>
+      <svg class="size-4.5" data-icon="check" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+        <use href="#quick-check-icon" />
+      </svg>
+    </button>
+  </ui-tooltip-trigger>
+)}
