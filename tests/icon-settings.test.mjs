@@ -66,9 +66,9 @@ test('Individual previews resolve automatic ink and keep local edits out of glob
 test('Restored settings produce matching previews, snippets and SVG downloads in all styles', () => {
   const settings = restore();
   for (const style of styles) {
-    const expected = getIcon('home', style, custom);
+    const expected = getIcon('share', style, custom);
     for (const format of Object.keys(formats)) {
-      const { svg, code } = iconCode('home', style, previewSettings(settings), format);
+      const { svg, code } = iconCode('share', style, previewSettings(settings), format);
       assert.equal(svg, expected);
       assert.match(code, /="#6a41dc"/);
       assert.match(code, /width(?:=|: )"64"/);

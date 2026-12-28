@@ -40,19 +40,19 @@ export function bindIconSettings(
     opacity.addEventListener('valuecommit', onCommit);
   }
 
-  function setSolid(solid: boolean) {
-    if (stroke.disabled !== solid) stroke.disabled = solid;
+  function setStrokeDisabled(disabled: boolean) {
+    if (stroke.disabled !== disabled) stroke.disabled = disabled;
   }
 
-  function set(next: IconSettings, solid: boolean) {
+  function set(next: IconSettings, disabled: boolean) {
     // Property writes update SDK controls without emitting user change events.
     value = next;
     size.value = String(next.size);
     setColor(next.color);
-    setSolid(false);
+    setStrokeDisabled(false);
     stroke.value = next.strokeWidth;
     opacity.value = Math.round(next.opacity * 100);
-    setSolid(solid);
+    setStrokeDisabled(disabled);
   }
-  return { set, setSolid, focus: () => required('button', size).focus() };
+  return { set, setStrokeDisabled, focus: () => required('button', size).focus() };
 }

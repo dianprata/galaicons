@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.6.1](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
+[v0.6.2](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
@@ -74,7 +74,7 @@ Import the local ES module from a file in the project root. `getIcon()` returns 
 ```js
 import { getIcon, names, styles } from './src/index.mjs';
 
-const svg = getIcon('heart', 'two-tone', {
+const svg = getIcon('share', 'two-tone', {
   size: 32,
   color: '#00734f',
   strokeWidth: 2.1,
@@ -90,7 +90,7 @@ console.log(names.length, styles, svg);
 | `style` | `'outline'` | `'outline'`, `'solid'`, `'two-tone'` |
 | `options.size` | `24` | Integer from 1 through 4,096 px |
 | `options.color` | `'currentColor'` | `currentColor`, `#RGB`, or `#RRGGBB` |
-| `options.strokeWidth` | `1.8` | 0.5 to 3 on the 24 × 24 grid. Solid has no stroke. |
+| `options.strokeWidth` | `1.8` | 0.5 to 3 on the 24 × 24 grid. Applies to lines in Outline and Two-tone. Filled shapes are unaffected. |
 | `options.opacity` | `1` | 0 to 1 for the entire icon, preserving Two-tone shading |
 
 Unknown IDs, unsupported styles, and out-of-range option values throw a `RangeError`.
@@ -175,7 +175,7 @@ The next build embeds the version in the `galaicons-version` meta tag on every h
 ## Add icons
 
 1. Add a record in [src/sets/](src/sets/). Use a unique lowercase ID starting with a letter. Digits and hyphens are allowed after the first letter. Include English and Indonesian keywords.
-2. Draw on a 24 × 24 grid with about two units of padding. [The drawing helpers](src/draw.mjs) accept SVG path data. Outline uses round joins and caps, Solid uses filled paths with even-odd cutouts, and Two-tone adds a 22% fill beneath the outline.
+2. Draw on a 24 × 24 grid with about two units of padding. [The drawing helpers](src/draw.mjs) accept SVG path data. Outline uses round joins and caps, Solid uses filled paths with even-odd cutouts, and [Two-tone](src/sets/two-tone/) pairs a 40% secondary layer with full-strength details. Assign strokes and fills to each layer separately. Use rounded 1.8 strokes for lines and leave filled shapes free of extra borders.
 3. Import any new artwork set in [src/index.mjs](src/index.mjs). Place each ID once in [the category list](src/sets/categories.mjs), next to its family. Start with the base icon and keep opposite actions together. For a new category, choose a label and an icon from that category.
 4. Update the total in [the icon tests](tests/icons.test.mjs) and cover any new category in [the search tests](tests/catalog.test.mjs). Category counts are calculated automatically. Run `npm run verify` and inspect the icon in all three styles, both themes, and a downloaded SVG.
 

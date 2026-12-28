@@ -74,12 +74,13 @@ export function bindPreview(getSettings: () => IconSettings) {
   function render() {
     if (!icon) return;
     reset.disabled = style === initialStyle && sameSettings(settings, previewSettings(getSettings()));
-    controls.setSolid(style === 'solid');
     revision++;
     const png = selected === 'png';
     const { svg, code: snippet } = iconCode(icon, style, settings, png ? 'svg' : selected);
     artwork = svg;
     preview.innerHTML = svg;
+    // A filled Two-tone icon such as camera has no line width to edit.
+    controls.setStrokeDisabled(!preview.querySelector('path[stroke]'));
     const scale = Math.min(0.86, 0.52 * Math.sqrt(settings.size / 24));
     preview.style.setProperty('--icon-scale', String(scale));
     preview.toggleAttribute('data-light', luminance(settings.color) > 0.35);

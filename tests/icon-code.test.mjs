@@ -10,18 +10,18 @@ test('Every variant keeps its original SVG by default and accepts a custom opaci
     for (const style of styles) {
       const original = getIcon(name, style);
       assert.equal(original, getIcon(name, style, { strokeWidth: 1.8, opacity: 1 }));
-      assert.doesNotMatch(original, / opacity=/);
+      assert.doesNotMatch(original, /^<svg [^>]* opacity=/);
       const svg = getIcon(name, style, options);
       assert.match(svg, /^<svg [^>]+width="48" height="48" [^>]+opacity="0.7">/);
       assert.match(svg, /="#047c54"/);
       assert.doesNotMatch(svg, /currentColor/);
-      if (style === 'solid') {
+      if (style === 'solid' || (style === 'two-tone' && !original.includes('stroke='))) {
         assert.doesNotMatch(svg, /stroke/);
         assert.equal(svg, getIcon(name, style, { ...options, strokeWidth: strokeRange.min }));
       } else {
         assert.match(svg, /stroke-width="2.3"/);
       }
-      if (style === 'two-tone') assert.match(svg, /fill-opacity=".22"/);
+      if (style === 'two-tone') assert.match(svg, /<g opacity="\.4">/);
       for (const format of Object.keys(formats)) {
         const result = iconCode(name, style, options, format);
         assert.equal(result.svg, svg);
@@ -66,9 +66,10 @@ test('Code uses native SVG attributes except for JSX and respects each component
   const jsx = render('jsx');
   assert.match(jsx, /^export default function CloudSunIcon\(props\)/);
   assert.match(jsx, /\{\.\.\.props\}>/);
-  for (const attr of ['fillOpacity', 'fillRule', 'strokeWidth', 'strokeLinecap', 'strokeLinejoin']) {
+  for (const attr of ['fillRule', 'strokeWidth', 'strokeLinecap', 'strokeLinejoin']) {
     assert.ok(jsx.includes(attr + '='), attr);
   }
+  assert.match(jsx, /<g opacity="\.4">\s+<path .*\s+<\/g>/);
   assert.doesNotMatch(jsx, /(?:fill|stroke)-/);
   assert.match(render('vue'), /^<template>\s*<svg [\s\S]*<\/svg>\s*<\/template>$/);
   assert.match(render('astro'), /^---\n[\s\S]*?\n---\s*<svg \{\.\.\.attrs\}>/);
@@ -76,6 +77,6 @@ test('Code uses native SVG attributes except for JSX and respects each component
   assert.match(render('html'), /^<svg role="img" aria-label="cloud sun"/);
   for (const type of ['svg', 'vue', 'astro', 'html']) {
     assert.match(render(type), /stroke-width="2.3"/);
-    assert.match(render(type), /fill-opacity=".22"/);
+    assert.match(render(type), /<g opacity="\.4">/);
   }
 });

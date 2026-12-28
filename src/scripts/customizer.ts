@@ -93,7 +93,7 @@ export function bindCustomizer() {
     getSettings: () => settings,
     setSolid(value: boolean) {
       solid = value;
-      controls.setSolid(solid);
+      controls.setStrokeDisabled(solid);
     },
   };
 }

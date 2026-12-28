@@ -19,6 +19,7 @@ import studio from './sets/studio.mjs';
 import world from './sets/world.mjs';
 import life from './sets/life.mjs';
 import sections from './sets/categories.mjs';
+import { twoTone } from './sets/two-tone/index.mjs';
 
 export const styles = ['outline', 'solid', 'two-tone'];
 export const categories = Object.fromEntries(
@@ -64,9 +65,17 @@ export function drawIcon(item, style, size, color, { strokeWidth = strokeRange.i
   }
   const fill = 'fill="'+color+'" fill-rule="evenodd"';
   const stroke = 'fill="none" stroke="'+color+'" stroke-width="'+strokeWidth+'" stroke-linejoin="round" stroke-linecap="round"';
-  const artwork = style === 'solid' ? paths(item.solid, fill) :
-    (style === 'two-tone' ? paths(item.tone, fill+' fill-opacity=".22"') : '') +
-    paths(item.outline, stroke) + paths(item.ink, fill);
+  let artwork;
+  if (style === 'two-tone') {
+    const { light, lightStroke, dark, darkStroke } = twoTone(item);
+    // Composite once so meeting lines and overlapping fills stay at 40%.
+    const secondary = paths(light, fill) + paths(lightStroke, stroke);
+    const primary = paths(dark, fill) + paths(darkStroke, stroke);
+    artwork = '<g opacity=".4">' + secondary + '</g>' + primary;
+  } else {
+    artwork = style === 'solid' ? paths(item.solid, fill) :
+      paths(item.outline, stroke) + paths(item.ink, fill);
+  }
   // Apply opacity once to the composite. Two-tone keeps its relative shading.
   const alpha = opacity === 1 ? '' : ' opacity="' + opacity + '"';
   return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 24 24"'+alpha+'>'+artwork+'</svg>';

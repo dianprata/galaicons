@@ -14,7 +14,11 @@ export function iconCode(id, style, options, format) {
   const svg = getIcon(id, style, options);
   if (format === 'svg') return { svg, code: svg };
 
-  const markup = svg.replaceAll('<path ', '\n  <path ').replace('</svg>', '\n</svg>');
+  const markup = svg
+    .replaceAll('<path ', '\n  <path ')
+    .replace(/(<g [^>]+>)(.*?)<\/g>/s, (_, group, paths) =>
+      '\n  ' + group + paths.replaceAll('\n', '\n  ') + '\n  </g>')
+    .replace('</svg>', '\n</svg>');
   let code;
   switch (format) {
     case 'html':

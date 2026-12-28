@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.6.2 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- All 1,000 Two-tone icons now pair full-strength details with a softer layer at 40% opacity. Lines default to 1.8 px on the 24 px grid.
+- The preview disables the stroke width control for icons made entirely of filled shapes.
+
 ## 0.6.1 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { getIcon, icons, names, styles, categories, strokeRange } from '../src/index.mjs';
 import { pack } from '../tools/pack.mjs';
+import { twoTone } from '../src/sets/two-tone/index.mjs';
 
 test('Catalog IDs, categories and search keywords', () => {
   assert.equal(icons.length, 1000);
@@ -48,13 +49,17 @@ test('Badged icons keep the silhouette of their base icon', () => {
   }
 });
 
-test('Arrow caps stay behind the rounded tip and tints follow the head', () => {
+test('Arrow caps stay behind the rounded tip and only the shaft is shaded', () => {
   const arrows = icons.filter(({ id }) =>
     /^(arrow|corner)-(up|down|left|right)(-(up|down|left|right))?$/.test(id));
   assert.equal(arrows.length, 12);
-  for (const { id, outline, tone } of arrows) {
+  for (const arrow of arrows) {
+    const { id, outline } = arrow;
     const [shaft, head] = outline.match(/M[^M]+/g);
-    assert.equal(tone, head + 'Z', id);
+    const layers = twoTone(arrow);
+    assert.equal(layers.lightStroke, shaft, id);
+    assert.equal([layers.darkStroke].flat().join(''), head, id);
+    assert.ok(!layers.light && !layers.dark, id);
     // For a symmetric quadratic head the tip is the midpoint of the curve,
     // not the control point. The shaft must meet it from the inside.
     const [x, y] = shaft.split('L').at(-1).split(' ').map(Number);
@@ -128,8 +133,9 @@ test('All SVGs correspond to the source and have distinct variants', () => {
       assert.equal(readFileSync(path, 'utf8'), xml + '\n', path);
       assert.match(xml, /viewBox="0 0 24 24"/);
       assert.ok(xml.includes('currentColor'));
-      assert.equal(xml.includes('stroke-width="1.8"'), style !== 'solid');
-      assert.equal(xml.includes('fill-opacity=".22"'), style === 'two-tone');
+      if (style === 'outline') assert.ok(xml.includes('stroke-width="1.8"'), path);
+      if (style === 'solid') assert.doesNotMatch(xml, /stroke=/, path);
+      assert.equal(xml.includes('<g opacity=".4">'), style === 'two-tone', path);
       variants.add(xml);
     }
   }
