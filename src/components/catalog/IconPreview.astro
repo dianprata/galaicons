@@ -21,7 +21,7 @@ const { showDetails } = Astro.props;
   id="detail"
   titleId="iconTitle"
   closeLabel="Close preview"
-  class="@container/preview sm:max-w-[39rem] [@media(max-height:32rem)]:py-3"
+  class="@container/preview sm:max-w-[39rem] [@media(max-height:32rem)]:py-3 dark:[&_ui-segmented-control]:bg-paper"
 >
   <Fragment slot="titleLink">
     {showDetails && (

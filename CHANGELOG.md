@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.5.1 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- In dark mode, the style and format tabs in the icon preview now have a darker background so each group stands out from the dialog.
+
 ## 0.5.0 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs
