@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Refine 326 icons across 671 SVGs. Arrow shafts now meet the rounded tips cleanly, and connectors in `share` stop at the rings. Other fixes align Two-tone shading with outlines and clean up small gaps in Solid icons.
+
 ## 0.2.0 - 2026-12-28
 
 1,000 icons · 33 categories · 3,000 SVGs

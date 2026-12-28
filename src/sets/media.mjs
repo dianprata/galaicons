@@ -6,7 +6,7 @@ import { camera, folder, folderFill } from './smile-forms.mjs';
 
 // The negative space in the solid landscape is the sky, not a second outline.
 const picture = r(3, 3.5, 18, 17, 5.25);
-const hills = 'M3 16L6.53 12.47Q8.5 10.5 10.47 12.47L12.86 14.86Q13.5 15.5 14.09 14.91L15.17 13.83Q17 12 18.83 13.83L21 16';
+const hills = 'M3.048 15.952L6.53 12.47Q8.5 10.5 10.47 12.47L12.86 14.86Q13.5 15.5 14.09 14.91L15.17 13.83Q17 12 18.83 13.83L20.952 15.952';
 const cameraBody = camera + c(12,12.75,3.75);
 const lens = 'M15.9 9.9L19.5 7.5Q21 6.5 21 8.3V15.7Q21 17.5 19.5 16.5L15.9 14.1Q15 13.5 15 12.42V11.58Q15 10.5 15.9 9.9Z';
 const triangle = 'M5 6.5Q5 2 9 4.25L19 9.75Q22.75 12 19 14.25L9 19.75Q5 22 5 17.5Z';
@@ -23,14 +23,14 @@ const photos = r(3, 7, 14, 14, 4.75);
 const palette = 'M12 3A9 9 0 0 0 12 21Q14.6 21 14.6 18.9C14.6 17.39 12.73 16.42 13.7 14.8C14.56 13.29 16.57 14.23 18.3 13.8C20.46 13.26 21.34 12.07 20.8 9.8C19.83 5.59 16.64 3 12 3Z';
 const paints = size=>c(7, 9.8, size)+c(11, 6.9, size)+c(16, 8.2, size)+c(7.4, 15, size);
 const knobs = c(8, 5, 2.5)+c(16, 12, 2.5)+c(8, 19, 2.5);
-const wrapTop = 'M3 12V11Q3 6 8 6H19M16 3L18.22 5.22Q19 6 18.22 6.78L16 9';
-const wrapBottom = 'M21 12V13Q21 18 16 18H5M8 15L5.78 17.22Q5 18 5.78 18.78L8 21';
+const wrapTop = 'M3 12V11Q3 6 8 6H18.5M16 3L18.22 5.22Q19 6 18.22 6.78L16 9';
+const wrapBottom = 'M21 12V13Q21 18 16 18H5.5M8 15L5.78 17.22Q5 18 5.78 18.78L8 21';
 
 const media = [
   icon('image', 'media', 'photo picture mountain sun landscape foto gambar pemandangan',
     picture + hills,
     r(2.3,2.8,19.4,18.4,5.65) + 'M4.5 12.95V8.45Q4.5 5 7.95 5H16.05Q19.5 5 19.5 8.45V13.38Q19.5 13.9 19.17 13.57L18.59 12.99Q17 11.4 15.41 12.99L14.18 14.22Q13.5 14.9 12.72 14.12L9.8 11.2Q8.5 9.9 7.2 11.2L5.36 13.11Q4.5 14 4.5 12.95Z' + c(15.5,8.5,1.5),
-    hills + 'v.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z', c(15.5,8.5,1.5)),
+    hills + 'A5.25 5.25 0 0 1 15.75 20.5H8.25A5.25 5.25 0 0 1 3.048 15.952Z', c(15.5,8.5,1.5)),
 
   icon('camera', 'media', 'photograph capture lens shutter kamera foto potret jepret lensa',
     cameraBody,
@@ -64,9 +64,9 @@ const media = [
     speaker + 'M15.9 10.5A1 1 0 0 1 17.3 9.1L18.26 10.06Q18.8 10.6 19.34 10.06L20.3 9.1A1 1 0 0 1 21.7 10.5L20.74 11.46Q20.2 12 20.74 12.54L21.7 13.5A1 1 0 0 1 20.3 14.9L19.34 13.94Q18.8 13.4 18.26 13.94L17.3 14.9A1 1 0 0 1 15.9 13.5L16.86 12.54Q17.4 12 16.86 11.46Z',
     speaker),
   icon('music', 'media', 'song tune melody note sound audio musik nada lagu melodi',
-    note + 'M8.5 9.9v8.35M19.5 7.6V16' + c(5.75,18.25,3) + c(16.75,16,3),
+    note + 'M8.5 8.86V18.25M19.5 6.66V16' + c(5.5,18.25,3) + c(16.5,16,3),
     ['M7.5 17.58V7Q7.4 4.42 10 4L18 2.4Q20.6 1.78 20.5 4.4V15.28Q20.5 16 19.78 16H19.22Q18.5 16 18.5 15.28V9.6Q18.5 8.5 17.42 8.72L10.58 10.08Q9.5 10.3 9.5 11.4V17.58Q9.5 18.3 8.78 18.3H8.22Q7.5 18.3 7.5 17.58Z',c(5.9,18.2,3.875),c(16.9,16,3.875)],
-    note + c(5.75,18.25,3) + c(16.75,16,3)),
+    note + c(5.5,18.25,3) + c(16.5,16,3)),
   icon('headphones', 'media', 'headset listen music audio earphone dengar musik telinga',
     'M3 13.5V12a9 9 0 0 1 18 0v1.5' + leftPad + rightPad,
     ['M2 15v-3a10 10 0 0 1 20 0v3h-2.3v-3a7.7 7.7 0 0 0-15.4 0v3Z',
@@ -78,7 +78,7 @@ const media = [
     [r(7.5,1.75,9,12.5,4.5),'M4 11a1 1 0 0 1 2 0 6 6 0 0 0 12 0 1 1 0 0 1 2 0 8 8 0 0 1-16 0Z',r(10.8,17.6,2.4,4.4,1.2)],
     r(8,2.5,8,11.5,4)),
   icon('radio', 'media', 'fm speaker broadcast wave antena siaran stasiun frekuensi',
-    receiver+'M5.5 7l11-4M15 12h2.5M15 15.5h1'+c(8.5,13.7,3.25),
+    receiver+'M5.75 7.43L16.5 3M15 12h2.5M15 15.5h1'+c(8.5,13.7,3.25),
     [r(2.2,6.3,19.6,15,5.25)+c(8.5,13.7,3.75)+c(8.5,13.7,1.625)+r(14,10.8,5,1.8,.9)+r(14,14.7,3.5,1.8,.9),'M5.89 5.95L16.2 2.2A1 1 0 0 1 16.9 4.1L6.59 7.85Q5.9 8.1 5.65 7.42L5.45 6.88Q5.2 6.2 5.89 5.95Z'],
     c(8.5,13.7,3.25)),
   icon('film', 'media', 'reel frames strip movie cinema video layar bioskop sinema bingkai',
@@ -86,7 +86,7 @@ const media = [
     r(2.3,2.8,19.4,18.4,4.75)+filmHoles+r(4.5,9,15,6,1.925),
     r(3,3.5,18,17,4.25)+'M4.1 8H19.9Q21 8 21 9.1V14.9Q21 16 19.9 16H4.1Q3 16 3 14.9V9.1Q3 8 4.1 8Z'),
   icon('gallery', 'media', 'images pictures album collection photos stack galeri koleksi gambar foto',
-    photos+'M7 3H16.05Q21 3 21 7.95V17M3 17L5.45 14.55Q7.2 12.8 8.95 14.55L10.29 15.89Q10.7 16.3 11.11 15.89L11.84 15.16Q13.4 13.6 14.96 15.16L17 17.2',
+    photos+'M7 3H16.05Q21 3 21 7.95V17M3.06 16.94L5.45 14.55Q7.2 12.8 8.95 14.55L10.29 15.89Q10.7 16.3 11.11 15.89L11.84 15.16Q13.4 13.6 14.96 15.16L16.92 17.12',
     r(2.3,6.3,15.4,15.4,5.25)+'M4.3 14.44V11.25Q4.3 8.3 7.25 8.3H12.75Q15.7 8.3 15.7 11.25V14.65Q15.7 15.1 15.4 14.8L14.86 14.26Q13.4 12.8 11.94 14.26L11.14 15.06Q10.7 15.5 10.16 14.96L8.4 13.2Q7.2 12 6 13.2L4.91 14.48Q4.3 15.2 4.3 14.44Z'+c(12.3,11,1.375)+'M7 4.2A1 1 0 0 1 7 2.2H16.05Q21.8 2.2 21.8 7.95V17A1 1 0 0 1 19.8 17V7.95Q19.8 4.2 16.05 4.2Z',
     photos, c(12.3,11,1.375)),
   icon('crop', 'media', 'resize transform trim frame edit pangkas potong ubah ukuran',
@@ -96,7 +96,7 @@ const media = [
   icon('palette', 'media', 'paint artist art color theme design brush warna palet cat seni desain',
     palette, palette + paints(1.42), palette, paints(1.28)),
   icon('sliders', 'media', 'control adjust filter settings tune preferences mixer pengaturan kontrol setel penyesuaian',
-    knobs+'M3 5h2.7m4.6 0H21M3 12h10.7m4.6 0H21M3 19h2.7m4.6 0H21',
+    knobs+'M3 5H5.5M10.5 5H21M3 12H13.5M18.5 12H21M3 19H5.5M10.5 19H21',
     [r(2,4,20,2,1)+r(2,11,20,2,1)+r(2,18,20,2,1),c(8,5,3.25)+c(16,12,3.25)+c(8,19,3.25)],
     knobs),
   icon('repeat', 'media', 'loop again cycle replay arrows sync ulangi putar ulang siklus sinkron',

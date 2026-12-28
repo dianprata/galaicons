@@ -74,7 +74,7 @@ export default [
   talk(
     'user-circle',
     'account avatar profile akun profil pengguna',
-    face + c(12, 9.125, 2.75) + 'M6 18.875C7.5 13.875 16.5 13.875 18 18.875',
+    face + c(12, 9.125, 2.75) + 'M5.91 19.19C7.32 13.77 16.68 13.77 18.09 19.19',
     faceFill + c(12, 9.25, 3.375) + 'M6.5 17.75C7.7 13 16.3 13 17.5 17.75Q12 22.4 6.5 17.75Z',
     face,
   ),

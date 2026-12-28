@@ -9,10 +9,10 @@ const revision = (x, y) => c(x, y, 2.75);
 const commit = (x, y) => c(x, y, 3.5) + c(x, y, 1.25);
 const trunk = revision(6, 5.25) + revision(6, 18.75);
 const trunkFill = [commit(6, 5.25), commit(6, 18.75), r(4.875, 7, 2.25, 10)];
-const connector = 'M2.5 12H6M18 12H21.5M9.5 6V9.5M14.5 6V9.5';
+const connector = 'M2.5 12H6M18 12H21.5M9.5 6V9.67M14.5 6V9.67';
 const plug = 'M7.5 9.25Q12 10.5 16.5 9.25Q18 9 18 11V12A6 6 0 0 1 6 12V11Q6 9 7.5 9.25Z';
 const shell = r(5.75, 6.75, 12.5, 14.25, 6.25);
-const leg = 'M6 14H2.5M18 14H21.5M7.4 9L3.25 6M16.6 9L20.75 6M7.1 18.5L3.25 21M16.9 18.5L20.75 21';
+const leg = 'M5.75 14H2.5M18.25 14H21.5M7.27 8.9L3.25 6M16.73 8.9L20.75 6M7.03 18.55L3.25 21M16.97 18.55L20.75 21';
 const fuselage = 'M6.69 12.76Q11.15 3.23 20 2.75Q21.35 2.65 21.25 4Q20.77 12.85 11.24 17.31Q10.25 17.75 9.47 16.97L7.03 14.53Q6.25 13.75 6.69 12.76Z';
 const sourceMark =
   'M9.25 11.75a1 1 0 0 1 1.5 1.5L9 15l1.75 1.75a1 1 0 0 1-1.5 1.5l-2.5-2.5q-.75-.75 0-1.5ZM14.75 11.75a1 1 0 0 0-1.5 1.5L15 15l-1.75 1.75a1 1 0 0 0 1.5 1.5l2.5-2.5q.75-.75 0-1.5Z';
@@ -47,7 +47,7 @@ export default [
   dev(
     'git-branch',
     'cabang kode versi repositori pengembangan kendali git repository source control branch fork',
-    trunk + revision(18, 6) + 'M6 7.75V16.25M6 15C8.16 10.14 18 15.4 18 8.5',
+    trunk + revision(18, 6) + 'M6 8V16M6 15C8.16 10.14 18 15.4 18 8.75',
     [...trunkFill, commit(18, 6), 'M5.28 14.29C7.52 9.66 15.91 13.43 16.74 8.79Q16.8 8 17.66 8H18.34Q19.2 8 19.16 8.82C18.53 15.53 9.96 12.01 7.39 15.34Q7 16 6.28 15.64L5.72 15.36Q5 15 5.28 14.29Z'],
     trunk + revision(18, 6),
   ),
@@ -68,7 +68,7 @@ export default [
   dev(
     'git-commit',
     'simpan riwayat perubahan kode versi titik git revision history snapshot update',
-    c(12, 12, 5) + 'M2.5 12h4.75M16.75 12h4.75',
+    c(12, 12, 5) + 'M2.5 12H7M17 12H21.5',
     [
       c(12, 12, 6) + c(12, 12, 2.5),
       r(1.5, 10.625, 6, 2.75, 1.375),
@@ -79,7 +79,7 @@ export default [
   dev(
     'git-merge',
     'gabung gabungkan cabang kode versi penggabungan git combine join source branch',
-    trunk + revision(18, 18.75) + 'M6 7.75V16.25M6 8.5C7.07 14.89 18 9.1 18 16.25',
+    trunk + revision(18, 18.75) + 'M6 8V16M6 8.5C7.07 14.89 18 9.1 18 16',
     [
       ...trunkFill,
       commit(18, 18.75),
@@ -90,7 +90,7 @@ export default [
   dev(
     'git-pull-request',
     'permintaan gabung tinjauan kode cabang git review contribution branch pr',
-    trunk + revision(18, 18.75) + 'M6 7.75V16.25M18 16.25V9.91Q18 5.5 13.59 5.5H11.5M14.5 2.5L12.28 4.72Q11.5 5.5 12.28 6.28L14.5 8.5',
+    trunk + revision(18, 18.75) + 'M6 8V16M18 16V9.91Q18 5.5 13.59 5.5H12M14.5 2.5L12.28 4.72Q11.5 5.5 12.28 6.28L14.5 8.5',
     [
       ...trunkFill,
       commit(18, 18.75),
@@ -111,7 +111,7 @@ export default [
   dev(
     'bug',
     'galat kesalahan kutu serangga masalah pelacakan error issue debug testing defect',
-    shell + leg + 'M8.75 7.75V6a3.25 3.25 0 0 1 6.5 0v1.75M12 12v9',
+    shell + leg + 'M8.75 7.65V6a3.25 3.25 0 0 1 6.5 0v1.65M12 12v9',
     [
       r(5.5, 7, 13, 14.75, 6.5) + r(11, 11, 2, 8.75, 1),
       'M8.09 4.86Q8.62 2 12 2Q15.38 2 15.91 4.86Q16 6 14.85 5.63Q12 4.87 9.15 5.63Q8 6 8.09 4.86Z',
@@ -127,7 +127,7 @@ export default [
     'roket luncur rilis terbang penerapan peluncuran deployment release launch startup publish',
     fuselage +
       c(15.25, 8.75, 2) +
-      'M10.1 7.5H6.5L3.29 11.31Q2.5 12.25 3.64 12.71L6.25 13.75M16.5 13.9V17.5L12.69 20.71Q11.75 21.5 11.29 20.36L10.25 17.75M5.5 17.25L2.75 20M7 19.75L5.5 21.25',
+      'M10.1 7.5H6.5L3.29 11.31Q2.5 12.25 3.64 12.71L6.53 13.69M16.5 13.9V17.5L12.69 20.71Q11.75 21.5 11.29 20.36L10.31 17.47M5.5 17.25L2.75 20M7 19.75L5.5 21.25',
     [
       'M5.94 12.52C10.01 3.89 15.53 2.38 20.5 1.8Q22.4 1.6 22.2 3.5C21.62 8.47 20.11 13.99 11.48 18.06Q10.5 18.5 9.72 17.72L6.28 14.28Q5.5 13.5 5.94 12.52Z' +
         c(15.5, 8.5, 2.5),
@@ -229,10 +229,10 @@ export default [
     'sitemap',
     'peta situs hierarki struktur pohon halaman jaringan organisasi tree hierarchy architecture structure',
     box(9.5, 2.5) +
-      box(2.5, 16.5) +
+      box(2, 16.5) +
       box(9.5, 16.5) +
-      box(16.5, 16.5) +
-      'M12 7.5V16.5M5 16.5V14.6Q5 12 7.6 12H16.4Q19 12 19 14.6V16.5',
+      box(17, 16.5) +
+      'M12 7.5V16.5M4.5 16.5V14.6Q4.5 12 7.1 12H16.9Q19.5 12 19.5 14.6V16.5',
     [
       item(9, 2),
       item(2, 16),
@@ -241,6 +241,6 @@ export default [
       r(11, 7, 2, 10),
       'M4 16.45V14.72Q4 11 7.72 11H16.28Q20 11 20 14.72V16.45Q20 17 19.28 17H18.72Q18 17 18 16.42V14.6Q18 13 16.4 13H7.6Q6 13 6 14.6V16.42Q6 17 5.28 17H4.72Q4 17 4 16.45Z',
     ],
-    box(9.5, 2.5) + box(2.5, 16.5) + box(9.5, 16.5) + box(16.5, 16.5),
+    box(9.5, 2.5) + box(2, 16.5) + box(9.5, 16.5) + box(17, 16.5),
   ),
 ];

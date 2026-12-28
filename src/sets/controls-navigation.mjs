@@ -9,7 +9,7 @@ const dirs = [
   ['up', 'atas', 270],
 ];
 const diagonal = [
-  'M-6.5 6.5L6.5 -6.5M-4.25 -6.5L5.4 -6.5Q6.5 -6.5 6.5 -5.4L6.5 4.25',
+  'M-6.5 6.5L6.2 -6.2M-4.25 -6.5L5.4 -6.5Q6.5 -6.5 6.5 -5.4L6.5 4.25',
   'M-7.5 5.5L2.13 -4.13Q3 -5 1.77 -5L-4.25 -5C-6.41 -5 -6.41 -8 -4.25 -8L5.6 -8Q8 -8 8 -5.6L8 4.25C8 6.41 5 6.41 5 4.25L5 -1.77Q5 -3 4.13 -2.13L-5.5 7.5C-6.9 8.9 -8.9 6.9 -7.5 5.5Z',
 ];
 const chevron = [
@@ -17,7 +17,7 @@ const chevron = [
   'M-4 -5C-5.4 -6.4 -3.4 -8.4 -2 -7L3.4 -1.6Q5 0 3.4 1.6L-2 7C-3.4 8.4 -5.4 6.4 -4 5L0.22 0.78Q1 0 0.22 -0.78Z',
 ];
 const joint = [
-  'M-7.5 8L-7.5 -0.05Q-7.5 -3 -4.55 -3L8 -3M3 -8L7.22 -3.78Q8 -3 7.22 -2.22L3 2',
+  'M-7.5 8L-7.5 -0.05Q-7.5 -3 -4.55 -3L7.5 -3M3 -8L7.22 -3.78Q8 -3 7.22 -2.22L3 2',
   'M-9 8L-9 -0.05Q-9 -4.5 -4.55 -4.5L3.29 -4.5Q4.4 -4.5 3.55 -5.39L2 -7C0.6 -8.4 2.6 -10.4 4 -9L8.4 -4.6Q10 -3 8.4 -1.4L4 3C2.6 4.4 0.6 2.4 2 1L3.55 -0.61Q4.4 -1.5 3.17 -1.5L-5.5 -1.5Q-6 -1.5 -6 -1L-6 8C-6 10.16 -9 10.16 -9 8Z',
 ];
 const shift = (shape, offset, scale, deg) =>
@@ -77,7 +77,7 @@ const uturn = (id, word, d) => {
   const head = 'M2.5 2L5.72 5.22Q6.5 6 7.28 5.22L10.5 2';
   const rotate = (paths) => sign(paths, 12, 12, 0.94, d);
   const [a, b] = rotate([
-    'M-6.5 8L' + bend + 'L6.5 6' + head,
+    'M-6.5 8L' + bend + 'L6.5 5.5' + head,
     'M-8 8L-8 -1C-8 -12.4 8 -12.4 8 -1L8 1.66Q8 2.4 8.54 1.9L9.5 1C10.7 -0.2 12.4 1.6 11.3 2.8L7.5 7Q6.5 8 5.5 7L1.5 3C0 1.5 2 -0.5 3.5 1L4.46 1.9Q5 2.4 5 1.66L5 -1C5 -8.4 -5 -8.4 -5 -1L-5 8C-5 10.16 -8 10.16 -8 8Z',
   ]);
   const [tone] = rotate(['M' + bend + 'Z' + head + 'Z']);
@@ -87,12 +87,13 @@ const signpost = 'M4.6 4.5L17 4.5L20.22 7.72Q21 8.5 20.22 9.28L17 12.5L4.6 12.5Q
 
 export default [
   ...[
-    ['down-right', 'bawah kanan', 90],
-    ['down-left', 'bawah kiri', 180],
-    ['up-left', 'atas kiri', 270],
+    ['up-right', 'arrow northeast diagonal external open panah kanan atas serong keluar', 0],
+    ['down-right', 'diagonal panah bawah kanan', 90],
+    ['down-left', 'diagonal panah bawah kiri', 180],
+    ['up-left', 'diagonal panah atas kiri', 270],
   ].map(([id, word, d]) => {
     const [a, b] = sign(diagonal, 12, 12, 1, d);
-    return nav('arrow-' + id, 'diagonal panah ' + word, a, b, a.slice(a.lastIndexOf('M')) + 'Z');
+    return nav('arrow-' + id, word, a, b, a.slice(a.lastIndexOf('M')) + 'Z');
   }),
   ...dirs.map((args) => double(...args)),
   ...dirs.map((args) => end(...args)),
@@ -122,7 +123,7 @@ export default [
   nav(
     'swap-vertical',
     'opposite transfer tukar ganti arah vertikal',
-    'M7 21L7 3M3.5 6.5L6.22 3.78Q7 3 7.78 3.78L10.5 6.5M17 3L17 21M13.5 17.5L16.22 20.22Q17 21 17.78 20.22L20.5 17.5',
+    'M7 21L7 3.5M3.5 6.5L6.22 3.78Q7 3 7.78 3.78L10.5 6.5M17 3L17 20.5M13.5 17.5L16.22 20.22Q17 21 17.78 20.22L20.5 17.5',
     [
       'M5.5 21L5.5 7.11Q5.5 6.6 5.14 6.96L4.5 7.6C3.1 9 1 7 2.5 5.5L5.4 2.6Q7 1 8.6 2.6L11.5 5.5C13 7 11 9 9.5 7.5L8.86 6.86Q8.5 6.5 8.5 7.01L8.5 21Q7 24.24 5.5 21Z',
       'M15.5 3L15.5 16.89Q15.5 17.4 15.14 17.04L14.5 16.4C13.1 15 11 17 12.5 18.5L15.4 21.4Q17 23 18.6 21.4L21.5 18.5C23 17 21 15 19.5 16.5L18.86 17.14Q18.5 17.5 18.5 16.99L18.5 3Q17 -0.24 15.5 3Z',
@@ -132,7 +133,7 @@ export default [
   nav(
     'milestone',
     'distance marker kilometer penanda jarak',
-    'M5 20V9A7 7 0 0 1 19 9V20M2.5 20.5H21.5M5 9.5Q12 12 19 9.5M9.5 15.25H14.5',
+    'M5 20.5V9A7 7 0 0 1 19 9V20.5M2.5 20.5H21.5M5 9.5Q12 12 19 9.5M9.5 15.25H14.5',
     ['M4 20V9a8 8 0 0 1 16 0V20Z' + 'M6.75 8.5Q12 10.25 17.25 8.5a1 1 0 0 1 .5 2Q12 12.5 6.25 10.5a1 1 0 0 1 .5-2Z' + r(9, 14.5, 6, 2, 1), r(1.5, 19, 21, 3, 1.5)],
     'M5 9.5V9A7 7 0 0 1 19 9V9.5Q12 12 5 9.5Z',
   ),
@@ -144,7 +145,7 @@ export default [
   nav(
     'locate',
     'current gps position lokasi saat ini bidik',
-    c(12, 12, 7.875) + 'M12 2V4.5M12 19.5V22M2 12H4.5M19.5 12H22',
+    c(12, 12, 7.875) + 'M12 2V4.125M12 19.875V22M2 12H4.125M19.875 12H22',
     [
       c(12, 12, 8.875) + c(12, 12, 4.75),
       c(12, 12, 2.75),

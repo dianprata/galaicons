@@ -8,7 +8,7 @@ const officeLights = [6, 10.5]
   .join('');
 const apartments = 'M3.75 19.75V8Q3.75 6.6 5 6.1L12.5 3.1Q14 2.5 14 4.25V19.75Q14 21 12.75 21H5Q3.75 21 3.75 19.75Z';
 const wing = 'M14.95 10H17.05Q20.25 10 20.25 13.2V19.89Q20.25 21 19 21H15.25Q14 21 14 19.75V11.25Q14 10 14.95 10Z';
-const sofaBack = 'M5 10V8.48Q5 4 9.48 4H14.52Q19 4 19 8.48V10';
+const sofaBack = 'M5 9.76V8.48Q5 4 9.48 4H14.52Q19 4 19 8.48V9.76';
 const couch =
   'M2.5 12A2.25 2.25 0 0 1 7 12V13.28Q7 14 7.72 14H16.28Q17 14 17 13.28V12A2.25 2.25 0 0 1 21.5 12V14.66Q21.5 19 17.16 19H6.84Q2.5 19 2.5 14.66Z';
 const duvet = r(2.5, 11, 19, 7.5, 3.125);
@@ -20,18 +20,19 @@ const shed =
 const placard = r(9, 9, 12, 9, 2.875);
 const hinged = 'M6.23 3.78L13.5 2.5Q15 2.25 15 3.75V20.25Q15 21.75 13.5 21.5L6.23 20.22Q5 20 5 18.75V5.25Q5 4 6.23 3.78Z';
 const glass = r(4.25, 3, 15.5, 17.5, 3.5);
-const chair = 'M6 11L5.5 6.5Q4.78 2.82 8.75 3H15.25Q19.22 2.82 18.5 6.5L18 11';
+const chair = 'M5.95 10.54L5.5 6.5Q4.78 2.82 8.75 3H15.25Q19.22 2.82 18.5 6.5L18.05 10.54';
 const armrests = 'M3 13A2.5 2.5 0 0 1 8 13V14.28Q8 15 8.72 15H15.28Q16 15 16 14.28V13A2.5 2.5 0 0 1 21 13V14.52Q21 19 16.52 19H7.48Q3 19 3 14.52Z';
 const cabinet = r(4, 2.75, 16, 16.75, 3.75);
 const tabletop = r(2.5, 5, 19, 4, 2);
 const washer = r(4, 2.5, 16, 19, 3.75);
-const laundry = 'M7.5 14Q9.75 11.79 12 14Q14.25 16.21 16.5 14A4.5 4.5 0 0 1 7.5 14Z';
+const waterline = 'M7.25 14Q9.625 11.79 12 14Q14.375 16.21 16.75 14';
+const laundry = waterline + 'A4.75 4.75 0 0 1 7.25 14Z';
 const fridge = r(5, 2.5, 14, 17.5, 4);
-// Three broad vanes meet the central hub at tangents.
+// Each vane starts and ends on the hub. The tint follows the same arc back to the start.
 const vanes = [
-  'M10 10.5C7.79 7.19 9.05 2.5 13.75 2.5C19 2.5 19.47 7.77 14 10.5',
-  'M14.3 11C18.28 10.72 21.67 14.19 19.32 18.27C16.7 22.81 11.9 20.58 12.3 14.5',
-  'M11.7 14.5C9.93 18.09 5.27 19.31 2.93 15.23C0.3 10.69 4.63 7.65 9.7 11',
+  ['9.85 10.28', 'C7.79 7.19 9.05 2.5 13.75 2.5C19 2.5 19.47 7.77 14.23 10.38'],
+  ['14.56 10.98', 'C18.28 10.72 21.67 14.19 19.32 18.27C16.7 22.81 11.9 20.58 12.29 14.74'],
+  ['11.59 14.72', 'C9.93 18.09 5.27 19.31 2.93 15.23C0.3 10.69 4.63 7.65 9.49 10.86'],
 ];
 const balusters = [4.5, 12, 19.5].map((x) => 'M' + (x - 2) + ' 19V8Q' + (x - 2) + ' 7 ' + (x - 1) + ' 5l.25-.5q.75-1.5 1.5 0l.25.5q1 2 1 3v11q0 1-1 1h-2q-1 0-1-1Z');
 const fortress = 'M3 19.4V5.2Q3 4 4.25 4H5.75Q7 4 7 5.25V6.42Q7 7.5 8.08 7.5H8.92Q10 7.5 10 6.42V5.25Q10 4 11.25 4H12.75Q14 4 14 5.25V6.42Q14 7.5 15.08 7.5H15.92Q17 7.5 17 6.42V5.25Q17 4 18.25 4H19.75Q21 4 21 5.2V19.4Q21 21 19.4 21H4.6Q3 21 3 19.4Z';
@@ -66,7 +67,7 @@ export default [
   property(
     'sofa',
     'sofa kursi panjang ruang tamu perabot furnitur duduk couch living room lounge furniture',
-    sofaBack + 'M12 4.25v6.25' + couch + 'M5.5 19v2M18.5 19v2',
+    sofaBack + 'M12 4V10.5' + couch + 'M5.5 18.88V21M18.5 18.88V21',
     [
       'M4.5 8.1V7.5Q4.5 3.25 8.75 3.25H10.19Q11 3.25 11 4.06V11.35Q11 12.25 10.1 12.25H9.4Q8.5 12.25 8.39 11.4Q7.8 8.45 4.5 8.1ZM19.5 8.1V7.5Q19.5 3.25 15.25 3.25H13.81Q13 3.25 13 4.06V11.35Q13 12.25 13.9 12.25H14.6Q15.5 12.25 15.61 11.4Q16.2 8.45 19.5 8.1Z',
       'M1.75 12A2.5 2.5 0 0 1 6.75 12V13.28Q6.75 14 7.47 14H16.53Q17.25 14 17.25 13.28V12A2.5 2.5 0 0 1 22.25 12V14.66Q22.25 19.5 17.41 19.5H6.59Q1.75 19.5 1.75 14.66Z',
@@ -78,7 +79,7 @@ export default [
     'bed',
     'kasur ranjang bantal tempat tidur penginapan kamar hotel bedroom sleep double pillow lodging',
     duvet +
-      'M4 11V6.95Q4 3 7.95 3H16.05Q20 3 20 6.95V11M7 11V9.48Q7 7.5 8.98 7.5H15.02Q17 7.5 17 9.48V11M4 18.5V21M20 18.5V21M12 7.5V11',
+      'M4 11.45V6.95Q4 3 7.95 3H16.05Q20 3 20 6.95V11.45M7 11V9.48Q7 7.5 8.98 7.5H15.02Q17 7.5 17 9.48V11M4 18.05V21M20 18.05V21M12 7.5V11',
     [
       'M3 8.42V6Q3 2.25 7 2.25H17Q21 2.25 21 6V8.42Q21 9.5 19.92 9.5H18V8.5Q18 6.25 15.75 6.25H8.25Q6 6.25 6 8.5V9.5H4.08Q3 9.5 3 8.42Z',
       r(7.5, 7.75, 3.75, 2, 1) + r(12.75, 7.75, 3.75, 2, 1),
@@ -90,14 +91,14 @@ export default [
   property(
     'floor-lamp',
     'lampu berdiri lantai penerangan cahaya interior light lampshade reading lighting',
-    shade + 'M12 12V21M8 21H16M17 12V15.25',
+    shade + 'M12 12.5V21M8 21H16M17 11.94V15.25',
     [shade, r(10.75, 11, 2.5, 10, 1.25) + r(16, 11, 2, 5.5, 1), r(6.75, 19.75, 10.5, 2.25, 1.125)],
     shade,
   ),
   property(
     'bathtub',
     'bak mandi kamar mandi air keran rendam fasilitas bath bathroom tub water faucet spa',
-    tub + 'M2.25 11H21.75M5 11V6A3 3 0 0 1 11 6M9.5 6H12.5M7 19L6 21M17 19L18 21',
+    tub + 'M2.25 11H21.75M5 11V6A3 3 0 0 1 11 6M9.5 6H12.5M7.05 18.9L6 21M16.95 18.9L18 21',
     [
       'M4.5 10.25H19.5Q20.75 10.25 20.57 11.49L20 15.5Q19.41 19.71 15.5 19.5H8.5Q4.59 19.71 4 15.5L3.43 11.49Q3.25 10.25 4.5 10.25ZM6.5 13.85A1 1 0 0 1 8.5 13.6Q8.75 15 10 15A1 1 0 0 1 10 17Q6.87 17.17 6.5 13.85Z',
       r(1.5, 9.75, 21, 2.25, 1.125),
@@ -132,7 +133,7 @@ export default [
   property(
     'door',
     'pintu masuk keluar ruangan terbuka gagang door entrance open exit room doorway',
-    hinged + 'M5 4H17.75Q19 4 19 5.25V18.75Q19 20 17.75 20H15',
+    hinged + 'M15 4H17.75Q19 4 19 5.25V18.75Q19 20 17.75 20H15',
     [
       'M4 4.5Q4 3.5 5 3.25L14 1.75Q15.75 1.5 15.75 3.5V20.5Q15.75 22.5 14 22.25L5 20.75Q4 20.5 4 19.5Z' +
         c(12, 12, 1.375),
@@ -163,20 +164,20 @@ export default [
       'M2.5 13.5A2.75 2.75 0 0 1 8 13.5V14.46Q8 15 8.54 15H15.46Q16 15 16 14.46V13.5A2.75 2.75 0 0 1 21.5 13.5V14.64Q21.5 19.5 16.64 19.5H7.36Q2.5 19.5 2.5 14.64Z',
       'M7.22 18H8.01Q9 18 8.59 18.9L7.5 21.25A1.2 1.2 0 0 1 5.25 20.5L5.89 18.9Q6.25 18 7.22 18ZM16.78 18H15.99Q15 18 15.41 18.9L16.5 21.25A1.2 1.2 0 0 0 18.75 20.5L18.11 18.9Q17.75 18 16.78 18Z',
     ],
-    chair + 'Q16 11.25 16 13V15H8V13Q8 11.25 6 11Z',
+    chair + 'A2.5 2.5 0 0 0 16 13V14.28Q16 15 15.28 15H8.72Q8 15 8 14.28V13A2.5 2.5 0 0 0 5.95 10.54Z',
     c(10, 7, 1.125) + c(14, 7, 1.125),
   ),
   property(
     'wardrobe',
     'lemari pakaian baju laci penyimpanan furnitur kamar cupboard closet cabinet drawers clothing storage',
-    cabinet + 'M12 2.75V15M4 15H20M8.75 9V11M15.25 9V11M6 19.5V21.5M18 19.5V21.5',
+    cabinet + 'M12 2.75V15M4 15H20M8.75 9V11M15.25 9V11M6 19.06V21.5M18 19.06V21.5',
     [
       'M3.25 12.89V6.2Q3.25 2 7.45 2H10.01Q11 2 11 3.25V12.75Q11 14 9.75 14H4.5Q3.25 14 3.25 12.89Z' + r(7, 7.75, 2, 4.25, 1),
       'M20.75 12.89V6.2Q20.75 2 16.55 2H13.99Q13 2 13 3.25V12.75Q13 14 14.25 14H19.5Q20.75 14 20.75 12.89Z' + r(15, 7.75, 2, 4.25, 1),
       'M3.97 15.75H20.03Q20.75 15.75 20.75 16.3V17.27Q20.75 20.25 17.77 20.25H6.23Q3.25 20.25 3.25 17.27V16.3Q3.25 15.75 3.97 15.75Z',
       r(4.5, 19, 2.5, 3.25, 1.25) + r(17, 19, 2.5, 3.25, 1.25),
     ],
-    'M4.72 15H19.28Q20 15 20 15.55V16.52Q20 19.5 17.02 19.5H6.98Q4 19.5 4 16.52V15.55Q4 15 4.72 15Z',
+    'M4 15H20V15.75A3.75 3.75 0 0 1 16.25 19.5H7.75A3.75 3.75 0 0 1 4 15.75Z',
   ),
   property(
     'desk',
@@ -193,7 +194,7 @@ export default [
   property(
     'washing-machine',
     'mesin cuci pakaian penatu cucian pengering peralatan laundry washer clothes appliance',
-    washer + 'M4 7.25H20M14 5H16.5' + c(12, 14, 4.75) + 'M7.5 14Q9.75 11.79 12 14Q14.25 16.21 16.5 14',
+    washer + 'M4 7.25H20M14 5H16.5' + c(12, 14, 4.75) + waterline,
     [
       r(3.25, 1.75, 17.5, 20.5, 4.75) + c(7, 5.25, 1.25) + r(13, 4.25, 4.25, 2, 1) + c(12, 14.25, 5.5),
       'M8.5 14.5Q10.25 12.84 12 14.5Q13.75 16.16 15.5 14.5A3.5 3.5 0 0 1 8.5 14.5Z',
@@ -204,7 +205,7 @@ export default [
   property(
     'refrigerator',
     'kulkas lemari es pendingin dapur makanan peralatan fridge freezer kitchen appliance cold',
-    fridge + 'M5 10H19M9 6V7.25M9 13.25V15.5M7.5 20V21.5M16.5 20V21.5',
+    fridge + 'M5 10H19M9 6V7.25M9 13.25V15.5M7.5 19.71V21.5M16.5 19.71V21.5',
     [
       'M4.25 8.05V6.34Q4.25 1.75 8.84 1.75H15.16Q19.75 1.75 19.75 6.34V8.05Q19.75 9 18.5 9H5.5Q4.25 9 4.25 8.05Z' + r(8, 4, 2, 3.5, 1),
       'M5.5 10.75H18.5Q19.75 10.75 19.75 11.81V16.05Q19.75 20.75 15.05 20.75H8.95Q4.25 20.75 4.25 16.05V11.81Q4.25 10.75 5.5 10.75Z' + r(8, 12.75, 2, 4.25, 1),
@@ -215,14 +216,14 @@ export default [
   property(
     'fan',
     'kipas angin baling pendingin udara ventilasi peralatan electric air cooler ventilation breeze blades',
-    vanes.join('') + c(12, 12, 2.75),
+    vanes.map(([start, curves]) => 'M' + start + curves).join('') + c(12, 12, 2.75),
     [
       'M9.56 8.83C8.55 5.1 10.02 1.75 14 1.75C19.25 1.75 19.9 6.9 15.17 9.56A4 4 0 0 0 9.56 8.83Z',
       'M15.97 11.47C19.7 12.46 21.87 15.41 19.88 18.86C17.25 23.4 12.47 21.4 12.53 15.97A4 4 0 0 0 15.97 11.47Z',
       'M10.47 15.7C7.74 18.44 4.11 18.84 2.12 15.39C-0.5 10.85 3.63 7.71 8.3 10.47A4 4 0 0 0 10.47 15.7Z',
       c(12, 12, 2.375),
     ],
-    vanes.map((v) => v + 'Z'),
+    vanes.map(([start, curves]) => 'M' + start + curves + 'A2.75 2.75 0 0 0 ' + start + 'Z'),
   ),
   property(
     'fence',
@@ -243,7 +244,7 @@ export default [
   property(
     'factory',
     'pabrik industri manufaktur produksi gudang cerobong bangunan manufacturing industry production plant chimney',
-    plant + 'M17 7V4.08Q17 3 18.08 3H18.92Q20 3 20.13 4.07L21 11M7 15V17M12 15V17M17 15V17',
+    plant + 'M17 8.4V4.08Q17 3 18.08 3H18.92Q20 3 20.13 4.07L21 12.1M7 15V17M12 15V17M17 15V17',
     [
       'M2 17.8V11Q2 10.25 2.75 9.75L9.5 6Q10.75 5.4 10.75 6.75V8.51Q10.75 9.5 11.6 8.99L16.5 6Q17.75 5.4 17.75 6.75V8.83Q17.75 10 18.92 10H20.75Q22 10 22 11.11V17.8Q22 21.75 18.05 21.75H5.95Q2 21.75 2 17.8Z' +
         [6, 11, 16].map((x) => r(x, 13.75, 2, 4, 1)).join(''),
@@ -254,7 +255,7 @@ export default [
   property(
     'stairs',
     'tangga anak tangga naik lantai tingkat akses staircase steps upstairs level climb',
-    steps + 'M3 9L9 3M3.5 3H7.75Q9 3 9 4.25V8.5',
+    steps + 'M3 9L8.69 3.31M3.5 3H7.75Q9 3 9 4.25V8.5',
     [
       'M2 19.66V17.75Q2 15.75 4 15.75H5.6Q6.5 15.75 6.5 14.77V12.6Q6.5 11 8.1 11H9.96Q11 11 11 9.96V8.1Q11 6.5 12.6 6.5H14.77Q15.75 6.5 15.75 5.6V4Q15.75 2 17.75 2H19.66Q22 2 22 4.34V18.05Q22 22 18.05 22H4.34Q2 22 2 19.66Z',
       'M3.25 2H8.4Q10 2 10 3.6V8.75A1 1 0 0 1 8 8.75V6.67Q8 5.5 7.17 6.33L3.75 9.75A1.06 1.06 0 0 1 2.25 8.25L5.67 4.83Q6.5 4 5.33 4H3.25A1 1 0 0 1 3.25 2Z',

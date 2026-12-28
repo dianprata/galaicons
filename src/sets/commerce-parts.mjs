@@ -3,7 +3,7 @@ import { c, r } from '../draw.mjs';
 // Only the insert changes within each product family. Keep the outline and
 // its tint on the same curved seam, with extra clearance around solid marks.
 const shopper = 'M4 9.4Q4.3 6.5 7 6.9Q12 7.9 17 6.9Q19.7 6.5 20 9.4L20.75 16Q21.2 19.95 17 20.6Q12 21.4 7 20.6Q2.8 19.95 3.25 16Z';
-const shoppingHandle = 'M8.25 8V6.35C8.25 1.45 15.75 1.45 15.75 6.35V8';
+const shoppingHandle = 'M8.25 7.08V6.35C8.25 1.45 15.75 1.45 15.75 6.35V7.08';
 const fullShopper = 'M3 9.3Q3.4 5.55 7.25 6Q12 6.9 16.75 6Q20.6 5.55 21 9.3L21.75 15.9Q22.35 20.8 17.15 21.6Q12 22.4 6.85 21.6Q1.65 20.8 2.25 15.9Z';
 const fullHandle = 'M7.25 8V6.35C7.25 .1 16.75 .1 16.75 6.35V8H14.75V6.35C14.75 2.75 9.25 2.75 9.25 6.35V8Z';
 export const bagArt = (line, cut) => [shopper + shoppingHandle + line, [fullHandle, fullShopper + cut], shopper];
@@ -31,7 +31,7 @@ export const cardArt = (line, cut, ink = '') => [
   r(2.75, 4, 18.5, 16, 4) + band + line, [fullBand, fullCard + cut],
   band + 'A4 4 0 0 0 17.25 4H6.75A4 4 0 0 0 2.78 7.5Z', ink,
 ];
-const flap = 'M3 10.5V7Q3 4.8 5.75 4.35L15.5 2.75Q18 2.35 18 5V7.35';
+const flap = 'M3 10.5V7Q3 4.8 5.75 4.35L15.5 2.75Q18 2.35 18 5V6.96';
 const purseBody = 'M3 9.5Q3 6.6 6 7Q12 8.1 18 7Q21 6.6 21 9.5V16Q21 21 16 21H8Q3 21 3 16Z';
 const fullPurse = 'M2 9.5Q2 5.5 6.2 6Q12 7.1 17.8 6Q22 5.5 22 9.5V16Q22 22 16 22H8Q2 22 2 16Z';
 export const walletArt = (line, cut) => [
@@ -57,7 +57,7 @@ export const ticketArt = (x, line = '', cut = '') => [
 ];
 
 // Reflect the same softened line graph for losses.
-const trend = 'M3 17.75L7.5 13.25Q9 11.75 10.5 13.25L11 13.75Q13 15.75 15 13.75L20.55 8.2';
+const trend = 'M3 17.75L7.5 13.25Q9 11.75 10.5 13.25L11 13.75Q13 15.75 15 13.75L20.68 8.07';
 const solidTrend = 'M2 16.75L6.5 12.25Q9 9.75 11.5 12.25L12 12.75Q13 13.75 14 12.75L17.75 9L15.25 9C13.5 9 13.5 6.25 15.25 6.25L20 6.25Q22.25 6.25 22.25 8.5L22.25 13.25C22.25 15 19.5 15 19.5 13.25L19.5 11.25L16 14.75Q13 17.75 10 14.75L9.5 14.25Q9 13.75 8.5 14.25L4 18.75C2.65 20.1 .65 18.1 2 16.75Z';
 const reflect = d => d.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => x + ' ' + Number((24 - Number(y)).toFixed(2)));
 export const trendArt = descending => {

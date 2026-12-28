@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { getIcon, icons, names, styles, categories } from '../src/index.mjs';
+import { getIcon, icons, names, styles, categories, strokeRange } from '../src/index.mjs';
 import { pack } from '../tools/pack.mjs';
 
 test('Catalog IDs, categories and search keywords', () => {
@@ -45,6 +45,72 @@ test('Badged icons keep the silhouette of their base icon', () => {
     for (const variant of variants) {
       assert.ok(variant.outline.startsWith(contour), variant.id);
     }
+  }
+});
+
+test('Arrow caps stay behind the rounded tip and tints follow the head', () => {
+  const arrows = icons.filter(({ id }) =>
+    /^(arrow|corner)-(up|down|left|right)(-(up|down|left|right))?$/.test(id));
+  assert.equal(arrows.length, 12);
+  for (const { id, outline, tone } of arrows) {
+    const [shaft, head] = outline.match(/M[^M]+/g);
+    assert.equal(tone, head + 'Z', id);
+    // For a symmetric quadratic head the tip is the midpoint of the curve,
+    // not the control point. The shaft must meet it from the inside.
+    const [x, y] = shaft.split('L').at(-1).split(' ').map(Number);
+    const [a, b, cx, cy, u, v] = head.match(/L([^Q]+)Q([^L]+)/).slice(1)
+      .flatMap(pair => pair.split(' ').map(Number));
+    const dx = (a + 2 * cx + u) / 4 - x;
+    const dy = (b + 2 * cy + v) / 4 - y;
+    assert.ok(dx * (2 * cx - a - u) + dy * (2 * cy - b - v) >= 0, id);
+    assert.ok(Math.hypot(dx, dy) < 0.25, id);
+  }
+});
+
+test('Share connectors meet the rings without crossing their inner edges', () => {
+  const { outline, tone } = icons.find(icon => icon.id === 'share');
+  assert.ok(outline.startsWith(tone));
+  const links = outline.slice(tone.length).match(/M[^M]+/g);
+  assert.equal(links.length, 2);
+  for (const [i, link] of links.entries()) {
+    const [x1, y1, x2, y2] = link.match(/[\d.]+/g).map(Number);
+    const distances = [Math.hypot(x1 - 6, y1 - 12), Math.hypot(x2 - 18, y2 - [5.5, 18.5][i])];
+    for (const distance of distances) {
+      // A round cap and the ring extend equally far on either side of their paths.
+      assert.ok(distance >= 3.25 && distance <= 3.25 + strokeRange.min / 2, link);
+    }
+  }
+});
+
+test('Lens handles, alarm feet and route ends stop at the edges of their rings', () => {
+  const atEdge = (id, point, ring) => {
+    const [x, y] = point;
+    const [cx, cy, radius] = ring;
+    const gap = Math.hypot(x - cx, y - cy) - radius;
+    assert.ok(gap >= 0 && gap < strokeRange.min / 2, id + ' gap ' + gap);
+  };
+  const links = (id) => {
+    const { outline, tone } = icons.find(item => item.id === id);
+    assert.ok(outline.startsWith(tone), id);
+    return outline.slice(tone.length).match(/M[^M]+/g)
+      .map(path => path.match(/[\d.]+/g).map(Number));
+  };
+  for (const id of ['search', 'search-check', 'search-x', 'search-more', 'zoom-in', 'zoom-out']) {
+    atEdge(id, links(id)[0], [10.5, 10.5, 8]);
+  }
+  for (const id of ['alarm-clock', 'alarm-check', 'alarm-plus', 'alarm-x']) {
+    const [, , leftFoot, rightFoot] = links(id);
+    for (const foot of [leftFoot, rightFoot]) atEdge(id, foot, [12, 13, 8.375]);
+  }
+  const [route] = links('route');
+  atEdge('route start', route, [5.5, 5.5, 2.75]);
+  atEdge('route end', route.slice(-2), [18.5, 18.5, 2.75]);
+});
+
+test('Menu and grip dots have filled centers even at the thinnest stroke', () => {
+  for (const id of ['more', 'more-vertical', 'grip-horizontal', 'grip-vertical']) {
+    const { outline, ink } = icons.find(item => item.id === id);
+    assert.deepEqual(ink, outline, id);
   }
 });
 

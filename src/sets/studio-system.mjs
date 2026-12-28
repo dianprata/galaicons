@@ -31,7 +31,7 @@ const display = (name, terms, path, hole) =>
   sys(
     'monitor-' + name,
     'desktop display pc komputer layar ' + terms,
-    screen + 'M12 17v4M8 21h8' + path,
+    screen + 'M12 17.125V21M8 21h8' + path,
     [screenFill + hole, v(12, 16, 6, 3), h(6.75, 21, 10.5, 2.25)],
     screen,
   );
@@ -71,7 +71,7 @@ export default [
   guard(
     'keyhole',
     'private access encryption privasi akses lubang kunci',
-    c(12, 10, 2.25) + 'M12 12v3.5',
+    c(12, 10, 2.25) + 'M12 12.25V15.5',
     'M10.75 12.5a2.75 2.75 0 1 1 2.5 0v2.75a1.25 1.25 0 0 1-2.5 0Z',
   ),
   display(
@@ -101,7 +101,7 @@ export default [
   display(
     'split',
     'panes multitask window bagi jendela terpisah',
-    'M10 3v14M10 10h11.5',
+    'M10 3V17.05M10 10h11.5',
     'M9.72 4H10.28Q11 4 11 4.72V7.9Q11 9 12.1 9H19.28Q20 9 20 9.72V10.28Q20 11 19.28 11H12.1Q11 11 11 12.1V15.28Q11 16 10.28 16H9.72Q9 16 9 15.28V4.72Q9 4 9.72 4Z',
   ),
   sys(
@@ -122,7 +122,7 @@ export default [
   sys(
     'wifi-router',
     'wireless hub antenna jaringan nirkabel antena pemancar',
-    tray + 'M5 4v7.5M19 4v7.5M15 15.5h3',
+    tray + 'M5 4V11.6M19 4V11.6M15 15.5h3',
     [r(1.75, 10.75, 20.5, 9.5, 4.125) + indicators + h(14, 15.5, 5, 2), v(5, 3, 9), v(19, 3, 9)],
     tray,
     indicators,
@@ -251,7 +251,7 @@ export default [
   sys(
     'laptop-lock',
     'secure computer privacy laptop aman gembok privasi',
-    laptop + laptopBase + r(9, 9.5, 6, 3.5, 1.625) + 'M10.5 9.5V8a1.5 1.5 0 0 1 3 0v1.5',
+    laptop + laptopBase + r(9, 9.125, 6, 3.5, 1.5) + 'M10.5 9.125V7.875a1.5 1.5 0 0 1 3 0v1.25',
     [
       laptopFill + 'M9.5 9Q8 9 8 10.5V11.64Q8 13.5 9.86 13.5H14.14Q16 13.5 16 11.64V10.5Q16 9 14.5 9V8A2.5 2.5 0 0 0 9.5 8ZM11 9.25V8A1 1 0 1 1 13 8V9.25Z',
       laptopBaseFill,

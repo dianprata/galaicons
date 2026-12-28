@@ -1,9 +1,24 @@
 import { c, part, dot, line, plate, group } from './world-parts.mjs';
 
 const sky = group('weather');
+const stars = [
+  [4, 5],
+  [5, 14],
+  [17, 6],
+  [14, 16],
+  [20, 20],
+];
+// Trim both ends of each segment to the rims, leaving the stars hollow.
+const starLinks = stars.slice(1).map(([u, v], i) => {
+  const [x, y] = stars[i];
+  const f = 2.04 / Math.hypot(u - x, v - y);
+  const dx = f * (u - x);
+  const dy = f * (v - y);
+  return line(x + dx, y + dy, u - dx, v - dy);
+});
 const orb = c(12, 12, 9.75);
-const half = 'M12 3A9 9 0 0 1 12 21Z';
-const eclipse = 'M19 12A7 7 0 1 0 5 12Q12 19.98 19 12Z';
+const half = 'M12 2.25A9.75 9.75 0 0 1 12 21.75Z';
+const eclipse = 'M19.25 12A7.25 7.25 0 1 0 4.75 12Q12 19.98 19.25 12Z';
 const star = 'M15.72 4.44L16.28 5.57Q17 7 18.59 7.18L19.88 7.32Q21.5 7.5 20.35 8.65L19.13 9.87Q18 11 18.35 12.56L18.64 13.88Q19 15.5 17.59 14.62L16.36 13.85Q15 13 13.64 13.85L12.41 14.62Q11 15.5 11.36 13.88L11.65 12.56Q12 11 10.87 9.87L9.65 8.65Q8.5 7.5 10.12 7.32L11.41 7.18Q13 7 13.72 5.57L14.28 4.44Q15 3 15.72 4.44Z';
 const meteor = 'M14.88 4.4L13.12 6.6Q12 8 13.64 7.27L19.36 4.73Q21 4 19.96 5.46L17.04 9.54Q16 11 17.76 10.65L19.24 10.35Q21 10 19.81 11.34L13 19A6 6 0 1 1 5 10L14.49 3.96Q16 3 14.88 4.4Z';
 const lights = 'M4.61 9.5Q8.5 10.33 11 7Q15.31 1.82 19.63 3.35Q21 4 21 5.6V12.21Q21 14 19.46 13.29Q15.23 11.92 11 17Q8.45 20.41 4.44 19.46Q3 19 3 17.4V10.79Q3 9 4.61 9.5Z';
@@ -47,13 +62,13 @@ export default [
     'half-moon',
     'bulan separuh setengah fase perbani malam lunar phase quarter',
     half,
-    part(orb + 'M12 3V21', orb + 'M11 5A7 7 0 0 0 11 19Z'),
+    part(orb + 'M12 2.25V21.75', orb + 'M11 5A7 7 0 0 0 11 19Z'),
   ),
   sky(
     'solar-eclipse',
     'gerhana matahari bulan langit cahaya sun moon sky',
     eclipse,
-    plate(c(12, 12, 7.25), part('M5 12Q12 19.98 19 12', 'M7.71 13.18Q12 16.82 16.29 13.18Q17.5 12 16.64 13.45Q12 20.55 7.36 13.45Q6.5 12 7.71 13.18Z')),
+    plate(c(12, 12, 7.25), part('M4.75 12Q12 19.98 19.25 12', 'M7.71 13.18Q12 16.82 16.29 13.18Q17.5 12 16.64 13.45Q12 20.55 7.36 13.45Q6.5 12 7.71 13.18Z')),
     line(12, 2, 12, 3),
     line(3, 12, 2, 12),
     line(22, 12, 21, 12),
@@ -75,18 +90,9 @@ export default [
   sky(
     'constellation',
     'rasi bintang malam gugus langit zodiak stars pattern sky night zodiac',
-    'M6.49 13.01L15.51 6.99Q17 6 16.49 7.72L14.46 14.47Q14 16 12.44 15.65L6.75 14.39Q5 14 6.49 13.01Z',
-    line(4, 5, 5, 14),
-    line(5, 14, 17, 6),
-    line(17, 6, 14, 16),
-    line(14, 16, 20, 20),
-    ...[
-      [4, 5],
-      [5, 14],
-      [17, 6],
-      [14, 16],
-      [20, 20],
-    ].map(([x, y]) => part(c(x, y, 2), c(x, y, 2.25))),
+    stars.map(([x, y]) => c(x, y, 2)).join(''),
+    ...starLinks,
+    ...stars.map(([x, y]) => part(c(x, y, 2), c(x, y, 2.25))),
   ),
   sky(
     'aurora',
@@ -141,7 +147,7 @@ export default [
     'sun-rain',
     'hujan panas cerah matahari siang sunshower daytime shower',
     low,
-    part('M5 13A4.5 4.5 0 1 1 11 7', 'M4.5 12A4 4 0 1 1 10 6.5Q8.23 6.94 7.24 9.35Q7 10 6.33 10.06Q4.91 10.36 4.5 12Z'),
+    part('M5 13A4.5 4.5 0 1 1 10.65 6.41', 'M4.5 12A4 4 0 1 1 10 6.5Q8.23 6.94 7.24 9.35Q7 10 6.33 10.06Q4.91 10.36 4.5 12Z'),
     line(2.5, 4, 3, 4.5),
     line(8, 2, 8, 2.5),
     lowCloud,
@@ -151,7 +157,7 @@ export default [
     'moon-rain',
     'hujan malam bulan sabit awan gerimis night shower crescent',
     low,
-    part('M5 13Q0.95 6.7 6.62 3.24Q8 2.5 7.83 3.97Q7.9 7 12 7', 'M3.59 11.34Q0.71 6.25 6.79 2.66Q8 2 8.06 3.33Q8.3 5.48 9.34 6.21Q10 6.5 9.31 6.76Q8.03 7.43 7.24 9.35Q7 10 6.31 10.06Q5.15 10.3 4.39 11.34Q4 12 3.59 11.34Z'),
+    part('M5 13Q0.95 6.7 6.62 3.24Q8 2.5 7.83 3.97Q7.9 6.52 10.58 6.46', 'M3.59 11.34Q0.71 6.25 6.79 2.66Q8 2 8.06 3.33Q8.3 5.48 9.34 6.21Q10 6.5 9.31 6.76Q8.03 7.43 7.24 9.35Q7 10 6.31 10.06Q5.15 10.3 4.39 11.34Q4 12 3.59 11.34Z'),
     dot(17, 3, 1.2),
     lowCloud,
     ...shower,
@@ -276,7 +282,7 @@ export default [
     'banjir air rumah bencana genangan high water home disaster',
     house,
     part(
-      'M6 16V9M18 16V9M3 11L10.74 4.98Q12 4 13.26 4.98L21 11M11 16V12.72Q11 12 11.72 12H12.28Q13 12 13 12.72V16',
+      'M6 15.88V8.7M18 15.88V8.7M3 11L10.74 4.98Q12 4 13.26 4.98L21 11M10.5 16.85V13.5Q10.5 12 12 12Q13.5 12 13.5 13.5V16.85',
       'M5 14.98V11.02Q5 10 4.28 10.72L3.57 11.43Q3 12 2.64 11.28L2.36 10.72Q2 10 2.66 9.54L10.69 3.92Q12 3 13.31 3.92L21.34 9.54Q22 10 21.64 10.72L21.36 11.28Q21 12 20.43 11.43L19.72 10.72Q19 10 19 11.02V14.39Q19 16 17.56 15.28L15.97 14.48Q15 14 15 12.92V12.08Q15 11 13.92 11H11.44Q10 11 10 12.44V13.86Q10 15 8.92 14.64L7.97 14.32Q7 14 6.28 14.72L5.72 15.28Q5 16 5 14.98Z',
     ),
     swell(17),
@@ -296,7 +302,7 @@ export default [
     'water-level',
     'tinggi muka air pasang surut batas pengukur banjir gauge tide depth',
     'M3.38 16.94Q4.93 16.7 6.26 15.66Q7 15 7.8 15.59Q12 18.41 16.2 15.59Q17 15 17.74 15.66Q19.07 16.7 20.62 16.94Q21.5 17 21.5 17.9V19.56Q21.5 21 20.06 21H3.94Q2.5 21 2.5 19.56V17.9Q2.5 17 3.38 16.94Z',
-    line(10, 3, 10, 16),
+    line(10, 3, 10, 16.66),
     line(10, 4, 17, 4),
     line(10, 8, 14, 8),
     line(10, 12, 17, 12),

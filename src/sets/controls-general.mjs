@@ -37,8 +37,8 @@ const magnify = (id, words, [line, fill, ink = '']) =>
   general(
     'search-' + id,
     'find cari pencarian ' + words,
-    lens + 'M16 16L20.75 20.75' + line,
-    [lens + fill, 'M15.72 16.28L16.28 15.72Q17 15 17.72 15.72L22 20Q23 21 22 22Q21 23 20 22L15.72 17.72Q15 17 15.72 16.28Z'],
+    lens + 'M16.18 16.18L20.75 20.75' + line,
+    [lens + fill, 'M14.5 16.62L16.62 14.5L21.86 19.74A1.5 1.5 0 0 1 19.74 21.86Z'],
     lens,
     ink,
   );
@@ -47,7 +47,7 @@ const alarm = (id, words, [line, fill, ink = '']) =>
   general(
     id,
     'alarm jam pengingat ' + words,
-    dial + 'M3 6L6 3M18 3L21 6M7 19.5L5.5 21.5M17 19.5L18.5 21.5' + line,
+    dial + 'M3 6L6 3M18 3L21 6M6.87 19.67L5.5 21.5M17.13 19.67L18.5 21.5' + line,
     [
       dial + fill,
       'M2 5L5 2C6.6 .4 8.6 2.4 7 4L4 7C2.4 8.6 .4 6.6 2 5Z',

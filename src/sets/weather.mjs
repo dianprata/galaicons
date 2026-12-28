@@ -7,7 +7,7 @@ const sunCloud = 'M9.5 20C4.2 18.75 4.9 12.45 9.5 12.45C11.1 7.05 18.05 7.85 18.
 const lowCloud = sunCloud;
 const sunArc = 'M7.225 13.115A4.25 4.25 0 1 1 13.255 8.84';
 const shortRays = 'M9 2.5V3.3M4.25 4.25L4.95 4.95M2.5 9H3.3';
-const moonArc = 'M7.7 13.55A7 7 0 0 1 9.9 2.9Q9.02 9.6 16 9.85';
+const moonArc = 'M7.18 13.04A7 7 0 0 1 9.9 2.9Q9.6 8.33 13.36 8.81';
 const drizzle = 'M8 18.2 6.7 21M12.7 18.2 11.4 21M17.4 18.2 16.1 21';
 const gusts =
   'M3 7.75Q6 9.25 10 8.5a2.7 2.7 0 1 0-2.6-3.4M3 11.75Q10.5 13.75 18.3 12.5a2.9 2.9 0 1 0-2.8-3.65M6 16Q9 17.25 12 16.5a2.45 2.45 0 1 1-2.38 3.05';
@@ -24,7 +24,7 @@ const hook = 'M12 12.5V18C12 22.75 6 22.75 6 18.5';
 const tube = 'M6.6 12.2V6a3.2 3.2 0 0 1 6.4 0v6.2a5.1 5.1 0 1 1-6.4 0Z';
 const marks = 'M16.8 5.25h3.3M16.8 9h1.8M16.8 12.75h3.3';
 const outerBand = 'M2.5 18V14a9.5 9.5 0 0 1 19 0v4';
-const middleBand = 'M6.25 18V14a5.75 5.75 0 0 1 11.5 0v4';
+const middleBand = 'M6.25 18.75V14a5.75 5.75 0 0 1 11.5 0v4.75';
 const innerBand = 'M10 18V14a2 2 0 0 1 4 0v4';
 const arc = 'M6 16.5C6 9 18 9 18 16.5Z';
 const horizon = 'M2.5 16.5H21.5M6.25 20Q12 22 17.75 20M3.5 10.5L4.75 11.75M20.5 10.5L19.25 11.75';
@@ -62,14 +62,16 @@ const crystal = radial(
     `M${p(-1, -2.2)}L${p(-1, -5.1)} ${p(-3, -7.1)} ${p(-1.7, -8.5)} ${p(-1, -7.75)} ${p(-1, -9.1)}` +
     `Q${p(0, -11.1)} ${p(1, -9.1)}L${p(1, -7.75)} ${p(1.7, -8.5)} ${p(3, -7.1)} ${p(1, -5.1)} ${p(1, -2.2)}Z`,
 );
-const turbine = radial(
+const turbine = (tint = false) => radial(
   3,
   12,
   11,
   (p) =>
-    `M${p(-1.6, -1.65)}Q${p(-3.7, -5.2)} ${p(-0.65, -8.55)}Q${p(0, -9.35)} ${p(0.5, -8.3)}L${p(1.5, -1.75)}`,
+    `M${p(-1.77, -1.83)}Q${p(-3.7, -5.2)} ${p(-0.65, -8.55)}Q${p(0, -9.35)} ${p(0.5, -8.3)}L${p(1.65, -1.95)}` +
+    (tint ? `A2.55 2.55 0 0 0 ${p(-1.77, -1.83)}Z` : ''),
 );
-const blades = turbine.map((path) => path + 'Z');
+const rotors = turbine();
+const blades = rotors.map((path) => path + 'Z');
 
 export default [
   icon(
@@ -182,7 +184,7 @@ export default [
     'umbrella',
     'weather',
     'rain cover protection shelter parasol payung hujan pelindung teduh cuaca',
-    canopy + hook + 'M12 2.5V3.75M8.75 13Q8.75 7 12 3.75Q15.25 7 15.25 13',
+    canopy + hook + 'M12 2.5V3.53M8.75 13.33Q8.75 7 12 3.6Q15.25 7 15.25 13.33',
     [
       canopy + 'M5.5 9Q6.5 6.75 9 6.25A0.875 0.875 0 0 1 9.5 8Q7.75 8.5 7.25 9.75A0.96 0.96 0 0 1 5.5 9Z',
       'M11 12H13V18C13 24 5 24 5 18.5A1 1 0 0 1 7 18.5C7 21.5 11 21.5 11 18Z',
@@ -211,13 +213,13 @@ export default [
       'M1.75 17.26V14A10.25 10.25 0 0 1 22.25 14V17.26Q22.25 18.8 20.71 18.8H20.03Q19.65 18.8 19.65 18.3V14A7.65 7.65 0 0 0 4.35 14V18.3Q4.35 18.8 3.97 18.8H3.29Q1.75 18.8 1.75 17.26Z',
       'M6 17.86V14A6 6 0 0 1 18 14V17.86Q18 18.8 17.06 18.8H16.34Q15.4 18.8 15.4 17.86V14A3.4 3.4 0 0 0 8.6 14V17.86Q8.6 18.8 7.66 18.8H6.94Q6 18.8 6 17.86Z',
     ],
-    outerBand + 'H17.75V14a5.75 5.75 0 0 0-11.5 0v3.5Z',
+    outerBand + 'Q19.625 18.75 17.75 18.75V14a5.75 5.75 0 0 0-11.5 0v4.75Q4.375 18.75 2.5 18Z',
   ),
   icon(
     'sunrise',
     'weather',
     'dawn morning sun horizon up matahari terbit fajar pagi ufuk cuaca',
-    arc + horizon + 'M12 8.3V2.6M9.25 5.35L11.01 3.59Q12 2.6 12.99 3.59L14.75 5.35',
+    arc + horizon + 'M12 8.3V3.2M9.25 5.35L11.01 3.59Q12 2.6 12.99 3.59L14.75 5.35',
     [
       arc,
       horizonFill,
@@ -229,7 +231,7 @@ export default [
     'sunset',
     'weather',
     'dusk evening sun horizon down matahari terbenam senja sore ufuk cuaca',
-    arc + horizon + 'M12 2.6V8.3M9.25 5.55L11.01 7.31Q12 8.3 12.99 7.31L14.75 5.55',
+    arc + horizon + 'M12 2.6V7.7M9.25 5.55L11.01 7.31Q12 8.3 12.99 7.31L14.75 5.55',
     [
       arc,
       horizonFill,
@@ -280,8 +282,8 @@ export default [
     'wind-turbine',
     'weather',
     'windmill generator renewable electricity power green kincir turbin angin energi listrik cuaca',
-    turbine.join('') + c(12, 11, 2.5) + 'M12 13.3v8M8.5 21.3h7',
+    rotors.join('') + c(12, 11, 2.5) + 'M12 13.55V21.3M8.5 21.3h7',
     [...blades, c(12, 11, 3.125) + c(12, 11, 1.25), 'M11.79 13H12.21Q12.75 13 12.79 13.54L13.28 20.03Q13.35 21 12.38 21H11.62Q10.65 21 10.72 20.03L11.21 13.54Q11.25 13 11.79 13Z', r(7.5, 20.25, 9, 2, 1)],
-    [...blades, c(12, 11, 2.5)],
+    [...turbine(true), c(12, 11, 2.5)],
   ),
 ];

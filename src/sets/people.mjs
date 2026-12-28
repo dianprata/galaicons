@@ -117,7 +117,7 @@ export default [
     quoteLeft + quoteRight),
 
   icon('monitor', 'system', 'desktop screen computer display pc layar komputer perangkat meja',
-    screen + 'M12 17v4M8 21h8',
+    screen + 'M12 17.125V21M8 21h8',
     [screenFill + 'M9.5 12.75q2.5 1 5 0a1 1 0 0 1 .75 2q-3.25 1.25-6.5 0a1 1 0 0 1 .75-2Z', r(10.5, 16, 3, 6), r(6.75, 19.875, 10.5, 2.25, 1.125)],
     screen),
   icon('laptop', 'system', 'notebook computer device portable screen komputer jinjing layar perangkat',
