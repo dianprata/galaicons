@@ -18,38 +18,40 @@ import controls from './sets/controls.mjs';
 import studio from './sets/studio.mjs';
 import world from './sets/world.mjs';
 import life from './sets/life.mjs';
+import sections from './sets/categories.mjs';
 
 export const styles = ['outline', 'solid', 'two-tone'];
-export const categories = {
-  general: ['General', 'home'],
-  actions: ['Actions', 'edit'],
-  navigation: ['Navigation', 'compass'],
-  social: ['Chat & social', 'chat'],
-  files: ['Files', 'folder'],
-  media: ['Media', 'image'],
-  commerce: ['Business', 'shopping-bag'],
-  system: ['System', 'monitor'],
-  transport: ['Transport', 'car'],
-  food: ['Food & drink', 'coffee'],
-  education: ['Education', 'graduation-cap'],
-  weather: ['Weather', 'cloud-sun'],
-  developer: ['Developer', 'code'],
-  ai: ['AI & tech', 'robot'],
-  health: ['Health', 'heartbeat'],
-  finance: ['Finance', 'investment'],
-  property: ['Home & living', 'building'],
-  sports: ['Sports', 'football'],
-  nature: ['Nature', 'leaf'],
-  design: ['Design', 'pen-tool'],
-};
-const groupOrder = Object.keys(categories);
-export const icons = [
+export const categories = Object.fromEntries(
+  Object.entries(sections).map(([key, [label, symbol]]) => [key, [label, symbol]]),
+);
+
+// Artwork sets can span several categories. Require one placement per drawing
+// so an omitted or repeated ID never silently changes the library or its ZIP.
+function organize(artwork) {
+  /** @type {Map<string, ReturnType<typeof import('./draw.mjs').icon>>} */
+  const remaining = new Map();
+  for (const item of artwork) {
+    if (remaining.has(item.id)) throw new Error('Duplicate artwork: ' + item.id);
+    remaining.set(item.id, item);
+  }
+  const result = [];
+  for (const [group, [, , ids]] of Object.entries(sections)) {
+    for (const id of ids.trim().split(/\s+/)) {
+      const item = remaining.get(id);
+      if (!item) throw new Error('Unknown or repeated icon in ' + group + ': ' + id);
+      result.push({ ...item, group });
+      remaining.delete(id);
+    }
+  }
+  if (remaining.size) throw new Error('Missing category for: ' + [...remaining.keys()].join(', '));
+  return result;
+}
+
+export const icons = organize([
   core, move, people, media, transport, food, education, weather,
   developer, ai, health, finance, property, sports, nature, design,
   controls, studio, world, life,
-]
-  .flat()
-  .sort((a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group));
+].flat());
 export const names = icons.map(i => i.id);
 const byName = new Map(icons.map(i => [i.id, i]));
 

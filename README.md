@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.1.0-beta.2](CHANGELOG.md) · 1,000 icons · 20 categories · 3,000 SVGs
+[v0.1.0-beta.3](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
@@ -97,7 +97,9 @@ Unknown IDs, unsupported styles, and out-of-range option values throw a `RangeEr
 
 ### Find an icon
 
-Choose **Browse icons** or **View all** to expand the featured grid on the home page. Your chosen style stays active. Use a category to narrow the results. Try `home` or `rumah`, `coffee` or `kopi`, or mix languages with `pengguna invite` to find `user-plus`.
+Choose **Browse icons** or **View all** to expand the featured grid. **All icons** groups icons by category and places each base icon before its variants. For example, **Photography** starts with `camera`, `camera-plus`, `camera-flash`, and `camera-timer`.
+
+Select a category to narrow the results. Search ranks exact names and their variants first. Try `home` or `rumah`, `coffee` or `kopi`, or mix languages with `pengguna invite` to find `user-plus`. Your chosen style stays active.
 
 | Shortcut | Action |
 | --- | --- |
@@ -160,8 +162,8 @@ The next build embeds the version in the `galaicons-version` meta tag on every h
 
 1. Add a record in [src/sets/](src/sets/). Use a unique lowercase ID starting with a letter. Digits and hyphens are allowed after the first letter. Include English and Indonesian keywords.
 2. Draw on a 24 × 24 grid with about two units of padding. [The drawing helpers](src/draw.mjs) accept SVG path data. Outline uses round joins and caps, Solid uses filled paths with even-odd cutouts, and Two-tone adds a 22% fill beneath the outline.
-3. Register any new set in [src/index.mjs](src/index.mjs) by importing it and adding it to the `icons` array. Register new categories in `categories` with a label and a valid icon ID.
-4. Update the collection and per-category counts in [the icon tests](tests/icons.test.mjs). Run `npm run verify` and inspect the icon in all three styles, both themes, and a downloaded SVG.
+3. Import any new artwork set in [src/index.mjs](src/index.mjs). Place each ID once in [the category list](src/sets/categories.mjs), next to its family. Start with the base icon and keep opposite actions together. For a new category, choose a label and an icon from that category.
+4. Update the total in [the icon tests](tests/icons.test.mjs) and cover any new category in [the search tests](tests/catalog.test.mjs). Category counts are calculated automatically. Run `npm run verify` and inspect the icon in all three styles, both themes, and a downloaded SVG.
 
 ## Project map
 

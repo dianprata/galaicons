@@ -9,10 +9,10 @@ test('Catalog IDs, categories and search keywords', () => {
   assert.equal(icons.length, 1000);
   assert.equal(new Set(names).size, icons.length);
   assert.deepEqual(styles, ['outline', 'solid', 'two-tone']);
-  assert.equal(Object.keys(categories).length, 20);
   for (const [group, [label, symbol]] of Object.entries(categories)) {
-    assert.ok(label && names.includes(symbol));
-    assert.equal(icons.filter((record) => record.group === group).length, 50, group);
+    assert.ok(label.trim(), group);
+    assert.ok(icons.some((record) => record.group === group && record.id === symbol),
+      `${group} must contain its own category icon ${symbol}`);
   }
   for (const record of icons) {
     assert.match(record.id, /^[a-z][a-z0-9-]*$/);

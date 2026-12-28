@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.1.0-beta.3 - 2026-12-28
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Organize All icons by category and family. Keep base icons next to their variants and related pairs such as `trending-up` and `trending-down`.
+- Rank direct variants ahead of similar names in search. For example, `book-open` now appears before `bookmark` for `book`.
+- The `social`, `commerce`, and `system` category keys have been retired. If you filter by category in code, check each icon’s `group` in the exported `icons` array. Icon IDs and SVG filenames are unchanged.
+
 ## 0.1.0-beta.2 - 2026-12-28
 
 1,000 icons · 20 categories · 3,000 SVGs

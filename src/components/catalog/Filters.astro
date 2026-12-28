@@ -22,11 +22,11 @@ const options = Object.entries(groups);
         <ui-radio
           value={key}
           data-group={key}
-          class="relative flex min-h-12 items-center gap-2.5 rounded-button px-2.5 py-2.5 text-base font-[550] text-muted select-none wide:gap-3 wide:px-3.5 focus-visible:-outline-offset-3 data-checked:font-[730] data-checked:text-accent data-unchecked:hover:bg-hover"
+          class="relative flex min-h-12 items-center gap-1.5 rounded-button px-1.5 py-2.5 text-label font-[550] text-muted select-none wide:gap-3 wide:px-3.5 wide:text-base focus-visible:-outline-offset-3 data-checked:font-[730] data-checked:text-accent data-unchecked:hover:bg-hover"
         >
           <>
             <Glyph name={symbol} />
-            <span>{label}</span>
+            <span class="wrap-anywhere">{label}</span>
           </>
           <small class="ms-auto text-sm tabular-nums">{counts[key].toLocaleString('en-US')}</small>
         </ui-radio>

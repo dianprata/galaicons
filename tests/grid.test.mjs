@@ -69,7 +69,9 @@ test('Filtering keeps controls connected and restores keyboard order with minima
     assert.ok(moves <= items.length, term + ' reconnected unrelated controls');
   }
   for (const term of ['c', 'ca', 'cat', 'kucing', 'kucing pet', '']) {
-    display(searchCatalog(term, 'nature').items, term ? 'ranked' : 'catalog');
+    const { items } = searchCatalog(term, 'animals');
+    assert.ok(items.some((item) => item.id === 'cat'));
+    display(items, term ? 'ranked' : 'catalog');
   }
   display(featured, 'featured');
   display(ordered, 'catalog');
