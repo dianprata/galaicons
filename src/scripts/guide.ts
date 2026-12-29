@@ -7,6 +7,7 @@ import { parseStyle } from '../lib/catalog.mjs';
 import { iconCode } from '../lib/icon-code.mjs';
 import { createCopyFeedback } from './copy-feedback';
 import { required } from './dom';
+import { renderArtwork } from './motion';
 
 function bindContents() {
   const nav = required('#guideContents');
@@ -96,14 +97,14 @@ export function bindGuide(root: HTMLElement) {
   function source() {
     return required('ui-tabs-panel[value="' + format + '"] [data-source]', tabs);
   }
-  function render() {
+  function render(switchStyle = false) {
     const color = required<HTMLInputElement>('input[name="guide-color"]:checked', root).value;
     const { svg, code } = iconCode('heart', variant, { color, size: pixels }, format);
     revision++;
     feedback.clear();
     manual.hidden = true;
     hex.textContent = color;
-    preview.innerHTML = svg;
+    renderArtwork(preview, svg, switchStyle);
     preview.setAttribute('aria-label', 'Heart, ' + variant + ', ' + pixels + ' px, ' + color);
     highlight(source(), code);
   }
@@ -132,8 +133,10 @@ export function bindGuide(root: HTMLElement) {
     if (event.target instanceof HTMLInputElement && event.target.name === 'guide-color') render();
   });
   style.addEventListener('valuechange', (event) => {
-    variant = parseStyle(event.detail.value);
-    render();
+    const next = parseStyle(event.detail.value);
+    if (variant === next) return;
+    variant = next;
+    render(true);
   });
   size.addEventListener('valuechange', (event) => {
     pixels = Number(event.detail.value);

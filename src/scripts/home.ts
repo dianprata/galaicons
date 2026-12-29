@@ -5,17 +5,26 @@ import { toast } from '@ui-sdk/web/toast';
 import { getIcon } from '../index.mjs';
 import { parseStyle } from '../lib/catalog.mjs';
 import { required } from './dom';
-import { canAnimate } from './motion';
+import { canAnimate, renderArtwork } from './motion';
 
 function bindMascot() {
   const hero = required('.hero');
-  const art = required<SVGSVGElement>('.hero-art', hero);
+  const art = required('.illustration', hero);
+  const flower = required<HTMLButtonElement>('.mascot', art);
   const eyes = required<SVGGElement>('.mascot-eyes', art);
+  let restore: number | undefined;
+  flower.hidden = false;
+  flower.addEventListener('click', () => {
+    window.clearTimeout(restore);
+    art.dataset.laugh = canAnimate() ? 'bounce' : 'still';
+    restore = window.setTimeout(() => { delete art.dataset.laugh; }, 1100);
+  });
+
   hero.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse' || !canAnimate()) return;
-    const bounds = art.getBoundingClientRect();
-    const x = event.clientX - (bounds.left + bounds.width * 0.48);
-    const y = event.clientY - (bounds.top + bounds.height * 0.5);
+    const bounds = flower.getBoundingClientRect();
+    const x = event.clientX - (bounds.left + bounds.width / 2);
+    const y = event.clientY - (bounds.top + bounds.height * 0.43);
     const scale = Math.max(60, Math.hypot(x, y));
     eyes.style.setProperty('--look-x', (4 * x) / scale + 'px');
     eyes.style.setProperty('--look-y', (3 * y) / scale + 'px');
@@ -44,7 +53,7 @@ export function bindHome(root: HTMLElement) {
   let pixels = Number(size.value);
   let svg = '';
 
-  function render(animate = false) {
+  function render(change?: 'icon' | 'style') {
     const icon = picked('play-icon');
     const color = picked('play-color');
     const next = getIcon(icon, variant, { size: pixels, color });
@@ -54,11 +63,11 @@ export function bindHome(root: HTMLElement) {
     name.textContent = icon;
     colorLabel.textContent = color;
     root.style.setProperty('--play-ink', color);
-    preview.innerHTML = svg;
+    renderArtwork(preview, svg, change === 'style');
     preview.setAttribute('aria-label', icon + ', ' + variant + ', ' + pixels + ' px, ' + color);
     download.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     download.download = icon + '-' + variant + '.svg';
-    if (animate && canAnimate()) {
+    if (change === 'icon' && canAnimate()) {
       preview.animate(
         [{ transform: 'rotate(-6deg) scale(.84)' }, { transform: 'none' }],
         { duration: 250, easing: 'cubic-bezier(.2,.95,.35,1.3)' },
@@ -86,11 +95,11 @@ export function bindHome(root: HTMLElement) {
   copy.addEventListener('action', (event) => event.detail.waitUntil(copySvg()));
   root.addEventListener('change', (event) => {
     if (event.target instanceof HTMLInputElement && event.target.type === 'radio')
-      render(event.target.name === 'play-icon');
+      render(event.target.name === 'play-icon' ? 'icon' : undefined);
   });
   style.addEventListener('valuechange', (event) => {
     variant = parseStyle(event.detail.value);
-    render(true);
+    render('style');
   });
   size.addEventListener('valuechange', (event) => {
     pixels = Number(event.detail.value);

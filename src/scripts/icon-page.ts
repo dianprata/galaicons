@@ -2,7 +2,7 @@ import type { UiButtonElement } from '@ui-sdk/web/button';
 import { createCopyFeedback } from './copy-feedback';
 import { defaults, readSettings, SETTINGS_KEY, type IconSettings } from '../lib/icon-settings.mjs';
 import { getIcon } from '../index.mjs';
-import type { variants } from '../lib/catalog.mjs';
+import { variants } from '../lib/catalog.mjs';
 import { required } from './dom';
 
 // There is no global settings panel on an icon page. Read saved options on demand
@@ -48,12 +48,19 @@ export function bindExamples(root: HTMLElement, selectSize: (size: number) => vo
   const background = required('#background', root);
   const sizes = required('#sizes', root);
   const contexts = required('#contexts', root);
+  const toggle = required<HTMLButtonElement>('[data-context="button"] button', contexts);
+  const cardStyle = required('[data-card-style]', contexts);
+  const cardColor = required('[data-card-color]', contexts);
+  const cardSize = required('[data-card-size]', contexts);
   const buttons = sizes.querySelectorAll<HTMLButtonElement>('[data-size]');
   const samples = root.querySelectorAll<HTMLElement>('[data-sample]');
   const suggestions = root.querySelectorAll<HTMLAnchorElement>('[data-suggestion]');
   let lastStyle = 'outline';
   let manualBackground = false;
 
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-pressed', String(toggle.getAttribute('aria-pressed') !== 'true'));
+  });
   for (const button of buttons) {
     button.addEventListener('click', () => selectSize(Number(button.dataset.size)));
   }
@@ -72,6 +79,9 @@ export function bindExamples(root: HTMLElement, selectSize: (size: number) => vo
     }
     sizes.toggleAttribute('data-light', light);
     contexts.toggleAttribute('data-light', light);
+    cardStyle.textContent = variants[style];
+    cardColor.textContent = settings.color.toUpperCase();
+    cardSize.textContent = settings.size + ' px';
     // Keep example UI controls usable even when exporting a 1024 px image.
     contexts.style.setProperty('--sample-size', Math.min(settings.size, 32) + 'px');
     for (const sample of samples) sample.replaceChildren(drawing.cloneNode(true));

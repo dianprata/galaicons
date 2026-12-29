@@ -17,6 +17,17 @@
   }
 }
 
+/* Stack the drawings in the same cell without moving the canvas or its controls. */
+#playArtwork {
+  display: grid;
+  place-items: center;
+}
+:is(#preview, #playArtwork, #guideArtwork) > svg:not(:only-child) {
+  grid-area: 1 / 1;
+  transform-origin: center;
+  pointer-events: none;
+}
+
 /* Use document navigation so static and portable links keep their own lifecycle. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {

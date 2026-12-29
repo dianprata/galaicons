@@ -1,5 +1,6 @@
 ---
 import { getIcon } from '../../index.mjs';
+import { variants } from '../../lib/catalog.mjs';
 import { defaults, previewSettings } from '../../lib/icon-settings.mjs';
 import Glyph from '../ui/Glyph.astro';
 import Textarea from '../ui/Textarea.astro';
@@ -9,51 +10,77 @@ import FormatSwitch from './FormatSwitch.astro';
 
 interface Props { id: string; name: string }
 const { id, name } = Astro.props;
-const svg = getIcon(id, 'outline', previewSettings(defaults));
+const initial = previewSettings(defaults);
+const svg = getIcon(id, 'outline', initial);
+const navigation = [
+  id === 'home' ? { icon: 'compass', label: 'Compass' } : { icon: 'home', label: 'Home' },
+  { icon: id, label: name },
+  id === 'user' ? { icon: 'bell', label: 'Bell' } : { icon: 'user', label: 'User' },
+];
 ---
 
 <div class="mt-9 grid gap-9 catalog:mt-12 catalog:grid-cols-[1.1fr_1fr] catalog:gap-7">
   <section id="contexts" aria-labelledby="contextTitle" class="flex min-w-0 flex-col gap-4">
     <h2 id="contextTitle" class="flex min-h-target items-center font-display text-dialog">In context</h2>
-    <div class="grid grow grid-cols-2 gap-3">
+    <div class="grid grow grid-cols-2 gap-3 @min-[20rem]:auto-rows-fr @max-[20rem]:grid-cols-1">
       <figure data-context="button" class="bg-hero">
-        <div aria-hidden="true">
-          <span class="sample rounded-button px-4 py-2.5">
-            <span data-sample set:html={svg} />
+        <div>
+          <button type="button" aria-pressed="false" class="sample relative min-h-11 max-w-full rounded-button px-4 py-2.5">
+            <span data-sample aria-hidden="true" set:html={svg} />
             <span class="truncate">{name}</span>
-          </span>
+            <span class="tick absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-[#00764f] text-white">
+              <Glyph name="check" class="size-3.5" />
+            </span>
+          </button>
         </div>
         <figcaption>Button</figcaption>
       </figure>
       <figure data-context="navbar" class="bg-[#eeeaff] dark:bg-[#302c46]">
-        <div aria-hidden="true">
-          <span class="sample w-full max-w-52 justify-around rounded-full px-2 py-2.5">
-            <Glyph name="home" class="size-5 opacity-55" />
-            <span data-sample set:html={svg} />
-            <Glyph name="user" class="size-5 opacity-55" />
-          </span>
+        <div>
+          <fieldset class="sample w-full max-w-52 rounded-full p-1">
+            <legend class="sr-only">Navigation preview</legend>
+            <div class="track relative grid w-full grid-cols-3">
+              {navigation.map(({ icon, label }) => (
+                <label class="relative grid min-h-11 cursor-pointer place-items-center rounded-full">
+                  <input type="radio" name="sample-nav" value={icon} checked={icon === id} class="sr-only" />
+                  <span class="sr-only">{label}</span>
+                  {icon === id
+                    ? <span data-sample aria-hidden="true" set:html={svg} />
+                    : <Glyph name={icon} class="size-5" />}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </div>
         <figcaption>Navigation</figcaption>
       </figure>
       <figure data-context="card" class="bg-[#fff1d9] dark:bg-[#3e3325]">
-        <div aria-hidden="true">
-          <span class="sample w-full max-w-48 rounded-control p-3.5">
-            <span data-sample set:html={svg} />
-            <span class="grid min-w-0 grow gap-1.5 text-left">
-              <span class="truncate">{name}</span>
-              <span class="h-1.5 w-3/4 rounded-full bg-current opacity-20"></span>
-            </span>
-          </span>
+        <div>
+          <details class="sample w-full max-w-52 rounded-control">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-control p-3 text-left">
+              <span data-sample aria-hidden="true" set:html={svg} />
+              <span class="grid min-w-0 grow">
+                <span class="truncate">{name}</span>
+                <span data-card-style class="text-caption font-medium opacity-75">{variants.outline}</span>
+              </span>
+              <Glyph name="chevron-down" class="size-4" />
+            </summary>
+            <div class="mx-3 flex flex-wrap justify-between gap-x-1 border-t border-current/15 py-2 text-caption">
+              <span data-card-color>{initial.color.toUpperCase()}</span>
+              <span data-card-size>{initial.size} px</span>
+            </div>
+          </details>
         </div>
         <figcaption>Card</figcaption>
       </figure>
       <figure data-context="input" class="bg-[#e4f2ff] dark:bg-[#22384c]">
-        <div aria-hidden="true">
-          <span class="sample w-full max-w-55 rounded-field px-3 py-2.5 ring-1 ring-[#89ade2]">
-            <span data-sample set:html={svg} />
-            <span class="min-w-0 truncate font-medium opacity-80">{id}</span>
-            <span class="-ms-1 h-4 w-px shrink-0 bg-current"></span>
-          </span>
+        <div>
+          <label class="sample min-h-11 w-full max-w-55 cursor-text rounded-field px-3 py-2.5 ring-1 ring-[#6581af]">
+            <span data-sample aria-hidden="true" set:html={svg} />
+            <span class="sr-only">Input with {name} icon</span>
+            <input type="text" name="sample-input" placeholder={id} autocomplete="off"
+              class="min-w-0 grow bg-transparent font-medium placeholder:text-current/70" />
+          </label>
         </div>
         <figcaption>Input</figcaption>
       </figure>
@@ -84,17 +111,20 @@ const svg = getIcon(id, 'outline', previewSettings(defaults));
 <style>
   @reference "../../styles/global.css";
   figure {
-    @apply flex min-w-0 flex-col gap-2 rounded-control px-3 pt-5 pb-3 text-center;
+    @apply flex min-w-0 flex-col gap-1.5 rounded-control px-3 pt-4 pb-2.5 text-center;
   }
   figure > div {
     @apply flex min-h-16 min-w-0 grow items-center justify-center;
   }
+  /* Reserve the space for the specs so opening the card doesn't move the input. */
+  figure[data-context="card"] > div { min-height: 6.125rem; }
   figcaption {
     @apply text-sm font-semibold text-ink/75;
   }
   .sample {
-    @apply flex min-w-0 items-center gap-2.5 bg-white text-sm font-semibold text-[#152b25] shadow-choice;
+    @apply min-w-0 bg-white text-sm font-semibold text-[#152b25] shadow-choice;
   }
+  button.sample, label.sample { @apply flex items-center gap-2.5; }
   #contexts[data-light] .sample {
     background: #263b35;
     color: #fff;
@@ -107,9 +137,60 @@ const svg = getIcon(id, 'outline', previewSettings(defaults));
     width: 100%;
     height: auto;
   }
-  @media (width < 24rem) {
+  button[aria-pressed="true"] { box-shadow: 0 0 0 2px #008158; }
+  .tick { opacity: 0; pointer-events: none; }
+  [aria-pressed="true"] .tick { opacity: 1; }
+  .track::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: calc(100% / 3);
+    border-radius: 999px;
+    background: color-mix(in srgb, #8d71f6 19%, transparent);
+    box-shadow: inset 0 0 0 1.5px #8165dc;
+    translate: 100% 0;
+  }
+  .track:has(label:first-child :checked)::before { translate: 0 0; }
+  .track:has(label:last-child :checked)::before { translate: 200% 0; }
+  .track label:not(:has(:checked)) :global([data-icon]) { opacity: .65; }
+  #contexts[data-light] .track::before { box-shadow: inset 0 0 0 1.5px #c4b5fd; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] :global([data-icon="chevron-down"]) { rotate: 180deg; }
+  label.sample:focus-within {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  label.sample input:focus { outline: none; }
+  /* The sample surface follows the icon color independently of the site theme. */
+  .track label:has(:focus-visible), summary:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -3px;
+  }
+  @container (width < 28rem) {
     figure { @apply px-2; }
-    .sample { @apply gap-1.5 px-2; }
+    button.sample, label.sample, summary { @apply gap-1.5 px-2; }
+  }
+  @media (hover: hover) {
+    button[aria-pressed="false"]:hover, summary:hover, .track label:not(:has(:checked)):hover {
+      box-shadow: inset 0 0 0 1px currentColor;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-keyboard])) {
+      .track::before { transition: translate var(--motion-smooth) var(--motion-out); }
+      button.sample { transition: scale var(--motion-fast) var(--motion-out), box-shadow var(--motion-fast); }
+      button.sample:active { scale: .96; }
+      .tick {
+        transition: opacity var(--motion-fast), scale var(--motion-detail) var(--motion-out);
+      }
+      [aria-pressed="false"] .tick { scale: .6; }
+      summary :global([data-icon]) { transition: rotate var(--motion-detail) var(--motion-out); }
+    }
+  }
+  @media (forced-colors: active) {
+    .track label:has(:checked) { box-shadow: none; border: 2px solid Highlight; }
+    .track label:has(:focus-visible) { outline-offset: 2px; }
+    label.sample { border: 1px solid FieldText; }
   }
   #code :global(ui-textarea) {
     display: flex;

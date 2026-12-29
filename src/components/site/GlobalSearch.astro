@@ -1,6 +1,7 @@
 ---
 import Glyph from '../ui/Glyph.astro';
 import IconButton from '../ui/IconButton.astro';
+import Puzzled from '../../assets/puzzled.svg';
 ---
 
 <ui-dialog id="globalSearch">
@@ -42,7 +43,7 @@ import IconButton from '../ui/IconButton.astro';
       <p id="searchSummary" role="status" aria-atomic="true" class="px-2.5 pt-3.5 pb-2 text-sm font-semibold text-muted"></p>
       <div id="globalResults" role="listbox" aria-label="Icons" data-icon-base="/icons/"></div>
       <div id="searchEmpty" hidden class="grid justify-items-center gap-2 px-3 py-8 text-center">
-        <Glyph name="search-x" class="mb-1 size-9 text-muted" />
+        <Puzzled aria-hidden="true" class="mb-1 h-16 w-auto" />
         <p class="font-display text-lg font-bold">No icons found</p>
         <p class="text-label text-muted">Try another word in English or Indonesian.</p>
       </div>

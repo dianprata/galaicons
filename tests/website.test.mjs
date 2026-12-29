@@ -90,6 +90,19 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     }
   });
 
+  test('Mascot reactions stay separate from navigation and the search fallback in ' + file, () => {
+    if (catalog) {
+      const empty = html.match(/<div\b[^>]*id="empty"[\s\S]*?<h2\b/)?.[0];
+      assert.ok(empty?.includes('group-data-searching/empty:block'), file);
+      assert.ok(empty.includes('group-data-searching/empty:hidden') && empty.includes('data-icon="search"'), file);
+    } else {
+      const banner = html.match(/<section\b[^>]*aria-labelledby="title"[^>]*>[\s\S]*?<\/section>/)?.[0];
+      assert.match(banner, /class="mascot-eyes"/);
+      assert.match(banner, /class="mascot-laugh" opacity="0"/);
+      assert.match(banner, /<\/svg>\s*<button\b[^>]*type="button"[^>]*aria-label="Make the mascot laugh"/);
+    }
+  });
+
   if (!catalog) {
     const section = (id) => {
       const match = html.match(new RegExp('<section\\b[^>]*\\sid="' + id + '"[^>]*>[\\s\\S]*?</section>'));

@@ -60,6 +60,17 @@ function checkEditor(article, id, file) {
   assert.deepEqual(sizes.map(([, size]) => Number(size)), [16, 20, 24, 32, 48, 64], file);
   const contexts = [...article.matchAll(/\sdata-context="([^"]+)"/g)];
   assert.deepEqual(contexts.map(([, value]) => value).sort(), ['button', 'card', 'input', 'navbar'], file);
+  const examples = article.match(/<section\b[^>]*id="contexts"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(examples, file);
+  assert.equal((examples.match(/<span\b[^>]*data-sample\b[^>]*aria-hidden="true"/g) ?? []).length, 4, file);
+  assert.doesNotMatch(examples, /<(?:div|figure|fieldset|label|details|button)\b[^>]*aria-hidden="true"/, file);
+  assert.match(examples, /<button\b[^>]*type="button"[^>]*aria-pressed="false"/, file);
+  const options = [...examples.matchAll(/<input\b[^>]*type="radio"[^>]*name="sample-nav"[^>]*value="([^"]+)"[^>]*>/g)];
+  assert.equal(options.length, 3, file);
+  assert.equal(new Set(options.map(([, value]) => value)).size, 3, file);
+  assert.deepEqual(options.filter(([tag]) => /\schecked\b/.test(tag)).map(([, value]) => value), [id], file);
+  assert.match(examples, /<details\b[^>]*>\s*<summary\b[\s\S]*?data-card-style[\s\S]*?data-card-color[\s\S]*?data-card-size/, file);
+  assert.match(examples, /<label\b[^>]*>[\s\S]*?Input with [^<]+ icon<\/span>\s*<input type="text" name="sample-input"/, file);
 }
 
 for (const root of ['dist', 'offline']) {

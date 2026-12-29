@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.11.0 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Switch smoothly between Outline, Solid and Two-tone in the playground, Guide, icon previews and detail pages.
+- Try each icon in a working button, navigation bar, expandable card and text field. Open the card to see the selected color and size.
+- Tap the flower on the home page to make it laugh. Look for its puzzled expression when a search finds no icons.
+
 ## 0.10.0 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

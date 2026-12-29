@@ -54,7 +54,10 @@ import { svgCount } from '../../lib/catalog.mjs';
       </a>
     </div>
   </div>
-  <Fragment set:html={hero} />
+  <div class="illustration relative">
+    <Fragment set:html={hero} />
+    <button type="button" hidden class="mascot absolute rounded-full" aria-label="Make the mascot laugh"></button>
+  </div>
 </section>
 
 <style>
@@ -67,12 +70,23 @@ import { svgCount } from '../../lib/catalog.mjs';
     mask-image: linear-gradient(106deg, transparent 26%, #000b 85%);
   }
 
-  .hero > :global(.hero-art) {
-    display: block;
+  .illustration {
     width: 100%;
     max-width: min(42vw, 35rem);
     justify-self: center;
   }
+  .illustration :global(.hero-art) { width: 100%; display: block; }
+  /* Center the hit area on the flower at (299, 234) in the 620 × 450 illustration. */
+  .mascot {
+    left: 48.22%;
+    top: 52%;
+    width: 26%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .mascot:focus-visible { outline-color: #102d26; }
+  .illustration[data-laugh] :global(.mascot-face) { opacity: 0; }
+  .illustration[data-laugh] :global(.mascot-laugh) { opacity: 1; }
 
   @media (max-width: 1040px) {
     .hero {
@@ -105,7 +119,7 @@ import { svgCount } from '../../lib/catalog.mjs';
     .hero::before {
       mask-image: linear-gradient(transparent 33%, #000b 88%);
     }
-    .hero > :global(.hero-art) {
+    .illustration {
       max-width: min(95%, 347px);
       margin-inline: auto;
     }
@@ -156,6 +170,12 @@ import { svgCount } from '../../lib/catalog.mjs';
     }
   }
 
+  @keyframes laugh {
+    30% { translate: 0 -9px; rotate: 7deg; }
+    60% { translate: 0 2px; rotate: -3deg; }
+    80% { translate: 0 -2px; rotate: 1deg; }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     #title > span {
       animation: title-in 450ms var(--motion-out) backwards;
@@ -166,8 +186,11 @@ import { svgCount } from '../../lib/catalog.mjs';
     #title svg {
       animation: draw-stroke var(--motion-expressive) var(--motion-in-out) var(--motion-smooth) backwards;
     }
-    .hero > :global(.hero-art) {
+    .illustration {
       animation: art-in 550ms ease-out backwards;
+    }
+    .illustration[data-laugh="bounce"] :global(.mascot-flower) {
+      animation: laugh var(--motion-slow) ease-in-out;
     }
     .hero :global(.mascot-eyes) {
       transform-box: fill-box;

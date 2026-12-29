@@ -8,6 +8,7 @@ import Layout from '../layouts/Layout.astro';
 import Toolbar from '../components/catalog/Toolbar.astro';
 import Glyph from '../components/ui/Glyph.astro';
 import IconGrid from '../components/catalog/IconGrid.astro';
+import Puzzled from '../assets/puzzled.svg';
 import { svgCount } from '../lib/catalog.mjs';
 ---
 
@@ -51,8 +52,9 @@ import { svgCount } from '../lib/catalog.mjs';
         <textarea id="quickSource" aria-label="SVG to copy" readonly spellcheck="false" rows="5"
           class="block w-full resize-none rounded-field border border-border bg-quiet p-3 font-mono text-sm"></textarea>
       </dialog>
-      <div id="empty" hidden class="px-3.5 py-14 text-center">
-        <Glyph name="search" class="mb-3.5 size-9 text-muted" />
+      <div id="empty" hidden class="group/empty px-3.5 py-14 text-center">
+        <Puzzled aria-hidden="true" class="mx-auto mb-3.5 hidden h-20 w-auto group-data-searching/empty:block" />
+        <Glyph name="search" class="mb-3.5 size-9 text-muted group-data-searching/empty:hidden" />
         <h2 class="font-display text-dialog wrap-anywhere">No icons found</h2>
         <p id="hint" class="mt-2.5 mb-5.5 text-muted"></p>
         <Button id="reset" variant="secondary">Show all icons</Button>

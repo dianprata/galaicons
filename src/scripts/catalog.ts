@@ -160,6 +160,7 @@ export function bindCatalog(
     );
     if (searching !== hasQuery) {
       searching = hasQuery;
+      empty.toggleAttribute('data-searching', searching);
       preferences.setSearching(searching);
       if (searching) categoryScroll = filters.parentElement?.scrollTop ?? 0;
       filters.value = mobile.value = shownCategory().key;

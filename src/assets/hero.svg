@@ -18,14 +18,20 @@
         <g fill="#fff" stroke-width="3.3">
           <path d="M-99-99h16v16h-16zM83-99h16v16h-16zM-99 83h16v16h-16zM83 83h16v16H83z"/>
         </g>
-        <g transform="scale(1.72)" stroke-width="2.35">
+        <g class="mascot-flower" transform="scale(1.72)" stroke-width="2.35">
           <path d="M-14.54 -35.11 C-16.74 -50.29 16.67 -50.31 14.54 -35.11 C23.72 -47.4 47.36 -23.79 35.11 -14.54 C50.29 -16.74 50.31 16.67 35.11 14.54 C47.4 23.72 23.79 47.36 14.54 35.11 C16.74 50.29 -16.67 50.31 -14.54 35.11 C-23.72 47.4 -47.36 23.79 -35.11 14.54 C-50.29 16.74 -50.31 -16.67 -35.11 -14.54 C-47.4 -23.72 -23.79 -47.36 -14.54 -35.11Z" fill="#2ade94"/>
-          <g fill="#102d26" stroke="none">
+          <g class="mascot-face" fill="#102d26" stroke="none">
             <g class="mascot-eyes">
               <ellipse cx="-10.5" cy="-6.3" rx="3.7" ry="7.2"/>
               <ellipse cx="10.5" cy="-6.3" rx="3.7" ry="7.2"/>
             </g>
             <path d="M-15 8Q-1 25 15 8" fill="none" stroke="#102d26" stroke-width="4.6" stroke-linecap="round"/>
+          </g>
+          <g class="mascot-laugh" opacity="0">
+            <path d="M-17-4Q-11-15-5-4M5-4Q11-15 17-4" stroke-width="4.5"/>
+            <path d="M-14 7Q0 11 14 7C12 25-12 25-14 7Z" fill="#102d26"/>
+            <path d="M-7 16Q0 11 7 16Q0 22-7 16Z" fill="#ff9d97" stroke="none"/>
+            <path d="M-25 4h6M19 4h6" stroke="#ffad91" stroke-width="5"/>
           </g>
         </g>
       </g>

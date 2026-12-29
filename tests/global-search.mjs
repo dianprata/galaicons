@@ -16,6 +16,7 @@ export function assertGlobalSearch(html, file) {
   assert.ok(query?.includes('role="combobox"') && query.includes('aria-controls="globalResults"'), file);
   const list = dialog.match(/<[^>]*\sid="globalResults"[^>]*>/)?.[0];
   assert.ok(list?.includes('role="listbox"'), file);
+  assert.match(dialog, /id="searchEmpty"[^>]*\bhidden\b[^>]*>\s*<svg\b[^>]*aria-hidden="true"/, file);
   const base = list.match(/\sdata-icon-base="([^"]+)"/)?.[1];
   const link = dialog.match(/<a\b[^>]*\sid="searchCatalog"[^>]*>/)?.[0];
   const catalog = link?.match(/\shref="([^"]+)"/)?.[1];

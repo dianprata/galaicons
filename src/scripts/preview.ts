@@ -17,7 +17,7 @@ import { bindIconSettings } from './icon-settings';
 import { bindExamples } from './icon-page';
 import { createCopyFeedback } from './copy-feedback';
 import { downloadBlob, required } from './dom';
-import { popMark } from './motion';
+import { popMark, renderArtwork } from './motion';
 import { copyPng, renderPng } from './png';
 
 type Style = ReturnType<typeof parseStyle>;
@@ -80,9 +80,9 @@ export function bindPreview(getSettings: () => IconSettings, page?: HTMLElement)
     if (icon) save({ type: 'favorite', ids: [icon], add: event.detail.value });
   });
 
-  function draw(svg: string) {
+  function draw(svg: string, switchStyle: boolean) {
     artwork = svg;
-    preview.innerHTML = svg;
+    renderArtwork(preview, svg, switchStyle);
     const scale = Math.min(0.86, 0.52 * Math.sqrt(settings.size / 24));
     preview.style.setProperty('--icon-scale', String(scale));
     const light = luminance(settings.color) > 0.35;
@@ -90,7 +90,7 @@ export function bindPreview(getSettings: () => IconSettings, page?: HTMLElement)
     examples?.(required<SVGSVGElement>('svg', preview), style, settings, light);
   }
 
-  function render() {
+  function render(switchStyle = false) {
     if (!icon) return;
     reset.disabled = style === initialStyle && sameSettings(settings, previewSettings(getSettings()));
     revision++;
@@ -98,9 +98,9 @@ export function bindPreview(getSettings: () => IconSettings, page?: HTMLElement)
     // On detail pages the file type and code language are independent.
     const output = page ? language : png ? 'svg' : selected;
     const { svg, code: snippet } = iconCode(icon, style, settings, output);
-    if (svg !== artwork) draw(svg);
+    if (svg !== artwork) draw(svg, switchStyle);
     // Reapply after a reset even when the same fill-only artwork is already on screen.
-    controls.setStrokeDisabled(!preview.querySelector('path[stroke]'));
+    controls.setStrokeDisabled(!preview.querySelector('svg:first-child path[stroke]'));
     if (details) {
       const file = details.hasAttribute('data-offline') ? 'index.html' : '';
       details.href = details.dataset.iconBase + icon + '/' + file;
@@ -126,7 +126,7 @@ export function bindPreview(getSettings: () => IconSettings, page?: HTMLElement)
 
   styles.addEventListener('valuechange', (event) => {
     style = parseStyle(event.detail.value);
-    render();
+    render(true);
   });
   format.addEventListener('valuechange', (event) => {
     const value = event.detail.value;
