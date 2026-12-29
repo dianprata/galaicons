@@ -1,0 +1,73 @@
+---
+import Glyph from '../ui/Glyph.astro';
+
+interface Props {
+  versions: string[];
+}
+const { versions } = Astro.props;
+---
+
+<nav id="versionNav" aria-label="Versions"
+  class="sticky top-0 z-10 min-w-0 bg-paper py-2 catalog:top-5 catalog:mt-7 catalog:py-0">
+  <div class="flex flex-wrap items-center justify-between gap-2 catalog:border-t catalog:border-line catalog:pt-4 catalog:pb-2 catalog:ps-4">
+    <span class="hidden font-bold catalog:block">Versions</span>
+    <button type="button" id="versionToggle" aria-controls="versionLinks" aria-expanded="false" hidden
+      class="group flex min-h-target grow items-center gap-2 rounded-button bg-quiet px-3 text-sm font-semibold catalog:hidden">
+      <Glyph name="list" />
+      <span class="sr-only">Jump to version</span>
+      <span data-current-version>v{versions[0]}</span>
+      <Glyph name="chevron-down" class="ms-auto size-4 group-aria-expanded:rotate-180" />
+    </button>
+    <button type="button" hidden id="toggleReleases" aria-controls="releases"
+      class="min-h-target shrink-0 rounded-field px-2 text-sm font-semibold text-accent hover:bg-quiet">
+      Expand all
+    </button>
+  </div>
+  <div id="versionLinks" class="grid overflow-y-auto overscroll-contain catalog:ms-4">
+    {versions.map((version, index) => (
+      <a href={'#v' + version} aria-current={!index ? 'location' : undefined}
+        class="flex min-h-target items-center justify-between gap-1 px-3 py-1.5 text-sm leading-snug font-medium text-muted
+          hover:bg-quiet hover:text-ink aria-[current]:font-bold aria-[current]:text-accent focus-visible:-outline-offset-3
+          max-catalog:rounded-field max-catalog:aria-[current]:bg-selected
+          catalog:border-s-2 catalog:border-line catalog:aria-[current]:border-brand">
+        v{version}
+        {!index && <span class="text-caption font-medium">Latest</span>}
+      </a>
+    ))}
+  </div>
+</nav>
+
+<style>
+  @reference "../../styles/global.css";
+  #versionNav { container-type: inline-size; }
+  @container (width < 15rem) {
+    #versionToggle { min-width: 0; overflow-wrap: anywhere; }
+    #versionToggle > :global([data-icon]):first-child { display: none; }
+    #toggleReleases { min-height: 1.625rem; }
+  }
+  #versionLinks { max-height: min(29rem, 100dvh - 7rem); }
+  :global(html:has(#versionNav)) {
+    @variant max-catalog { scroll-padding-top: var(--versions-offset, 4.25rem); }
+  }
+  @variant max-catalog {
+    #versionNav { margin-block: calc(-4 * var(--spacing)); }
+    #versionNav::before {
+      content: '';
+      position: absolute;
+      inset: -2px calc(-1 * var(--page-gutter)) 0;
+      background: var(--color-paper);
+      z-index: -1;
+    }
+    /* Leave the links in the document when scripts are disabled. */
+    @media (scripting: enabled) {
+      #versionNav:has(#versionToggle[hidden]) { min-height: calc(var(--spacing-target) + 4 * var(--spacing)); }
+      #versionNav:has(#versionToggle[hidden]) #versionLinks { display: none; }
+    }
+    #versionNav:has(#versionToggle[hidden]) { position: static; }
+    #versionNav:has(#versionToggle[hidden])::before { display: none; }
+    #versionNav:has(#versionToggle:not([hidden])) #versionLinks {
+      @apply absolute inset-x-0 top-full rounded-control border border-line bg-surface p-1 shadow-panel;
+    }
+    #versionNav:has(#versionToggle[aria-expanded="false"]:not([hidden])) #versionLinks { display: none; }
+  }
+</style>

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.14.0 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Jump to any version in the changelog. The timeline highlights the release you’re reading. Expand or collapse notes individually or all at once.
+- Look for New, Improved and Fixed badges. Compare download sizes, try the 404 mascot, switch icon styles, customize a heart or copy a rocket SVG.
+
 ## 0.13.0 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

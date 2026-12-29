@@ -1,0 +1,89 @@
+---
+import Glyph from '../ui/Glyph.astro';
+
+// Historical v0.13.0 measurements, before and after the optimization (KB).
+const pages = [
+  ['Home', 395, 265],
+  ['Icons', 415, 411],
+  ['Icon details', 384, 257],
+  ['Category', 390, 249],
+  ['Guide', 388, 216],
+  ['About', 381, 188],
+  ['License', 379, 186],
+  ['Changelog', 381, 189],
+] as const;
+const [, before, after] = pages[0];
+---
+
+<figure id="downloadChart" class="text-sm font-semibold text-ink">
+  <figcaption class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+    <span class="font-display text-[1.25rem] leading-tight font-bold tracking-tight">Initial download</span>
+    <label class="relative block max-w-full">
+      <span class="sr-only">Compare downloads by page</span>
+      <select disabled class="min-h-target max-w-full cursor-pointer appearance-none rounded-field border border-border bg-choice ps-3 pe-9 text-base font-semibold">
+        {pages.map(([page, start, end]) => (
+          <option data-before={start} data-after={end}>{page}</option>
+        ))}
+      </select>
+      <Glyph name="chevron-down" class="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2" />
+    </label>
+  </figcaption>
+  <div class="bars mt-4 grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2.5 sm:gap-x-5">
+    {['Before', 'After'].map((label, index) => (
+      <>
+        <span>{label}</span>
+        <div aria-hidden="true" class="h-4 rounded-md bg-paper/80 sm:h-5">
+          <div class:list={['bar h-full rounded-md', index ? 'bg-mint' : 'bg-[#b6a4f9]']}
+            style={{ width: index ? (after / before) * 100 + '%' : '100%' }} />
+        </div>
+        <span class="text-end font-bold whitespace-nowrap" data-value>{index ? after : before} KB</span>
+      </>
+    ))}
+  </div>
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+    <span role="status" class="flex items-center gap-1.5 font-bold text-accent">
+      <Glyph name="trending-down" />
+      <span data-reduction>{Math.round(100 * (1 - after / before))}% smaller</span>
+    </span>
+    <span class="text-caption font-medium text-muted">Mobile simulation with an empty cache</span>
+  </div>
+</figure>
+
+<script>
+  import { required } from '../../scripts/dom';
+
+  const chart = required('#downloadChart');
+  const select = required<HTMLSelectElement>('select', chart);
+  const [before, after] = chart.querySelectorAll('[data-value]');
+  const bar = chart.querySelectorAll<HTMLElement>('.bar')[1];
+  const status = required('[role="status"]', chart);
+  function compare() {
+    const page = select.selectedOptions[0];
+    const start = Number(page.dataset.before);
+    const end = Number(page.dataset.after);
+    const change = Math.round(100 * (1 - end / start)) + '% smaller';
+    before.textContent = start + ' KB';
+    after.textContent = end + ' KB';
+    bar.style.width = (end / start) * 100 + '%';
+    required('[data-reduction]', status).textContent = change;
+    status.setAttribute('aria-label', page.label + ', ' + start + ' KB to ' + end + ' KB, ' + change);
+  }
+  select.disabled = false;
+  select.addEventListener('change', compare);
+  compare();
+</script>
+
+<style>
+  @container (width < 15rem) {
+    .bars { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+    .bars [aria-hidden] { grid-column: 1 / -1; }
+    .bars [data-value] { grid-column: 2; }
+    .bars [data-value]:nth-child(3) { grid-row: 1; }
+    .bars [data-value]:nth-child(6) { grid-row: 3; }
+    select { padding-inline: .25rem .875rem; font-size: .8rem; }
+    label > :global([data-icon]) { right: .15rem; width: .75rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar { transition: width var(--motion-nav) var(--motion-out); }
+  }
+</style>

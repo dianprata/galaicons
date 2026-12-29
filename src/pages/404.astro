@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ButtonLink from '../components/ui/ButtonLink.astro';
 import Glyph from '../components/ui/Glyph.astro';
-import illustration from '../assets/not-found.svg?raw';
+import NotFoundArt from '../components/site/NotFoundArt.astro';
 ---
 
 <Layout
@@ -12,16 +12,7 @@ import illustration from '../assets/not-found.svg?raw';
   noindex
 >
   <section data-not-found class="banner my-3 grid justify-items-center rounded-hero px-4 text-center sm:my-5">
-    <div class="illustration relative w-full text-ink">
-      <Fragment set:html={illustration} />
-      <button
-        class="mascot absolute rounded-full"
-        type="button"
-        hidden
-        aria-label="Make the mascot look closer"
-        aria-pressed="false"
-      ></button>
-    </div>
+    <div class="illustration w-full"><NotFoundArt /></div>
     <h1 class="font-display text-[clamp(1.95rem,5vw,3.75rem)] leading-[1.08] font-[780] tracking-[-.045em] text-balance">
       <span class="sr-only">404 </span>Page not found
     </h1>
@@ -41,14 +32,8 @@ import illustration from '../assets/not-found.svg?raw';
   <script>
     import { bindSite } from '../scripts/main';
     import { compactSearch } from '../scripts/compact-search';
-    import { required } from '../scripts/dom';
-    import { bindMascotEyes } from '../scripts/mascot';
 
     bindSite(compactSearch);
-    const mascot = bindMascotEyes(required('[data-not-found]'));
-    mascot.addEventListener('click', () => {
-      mascot.setAttribute('aria-pressed', String(mascot.getAttribute('aria-pressed') !== 'true'));
-    });
   </script>
 </Layout>
 
@@ -71,37 +56,6 @@ import illustration from '../assets/not-found.svg?raw';
   .illustration {
     max-width: min(42rem, 84svh);
     margin-bottom: clamp(.65rem, 2.5svh, 1.75rem);
-  }
-  .illustration :global(svg) { display: block; width: 100%; }
-  /* Match the flower at (360, 164) in the 720 × 310 artwork. */
-  .mascot {
-    left: 50%;
-    top: 52.9%;
-    width: 27%;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-  }
-  .mascot:focus-visible { outline-color: var(--color-ink); }
-  .illustration :global(.flower) { rotate: -9deg; }
-  .illustration :global(.glass), .illustration :global(.big-eye) { transform-origin: 13px -6px; }
-  .illustration:has([aria-pressed="true"]) {
-    :global(.flower) { rotate: 5deg; }
-    :global(.glass) { scale: 1.22; }
-    :global(.big-eye) { scale: 1.3; }
-    :global(.puzzled) { opacity: 0; }
-    :global(.found) { opacity: 1; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .illustration :global(.flower) { transition: rotate var(--motion-smooth) var(--motion-out); }
-    .illustration :global(.glass), .illustration :global(.big-eye) {
-      transition: scale var(--motion-smooth) var(--motion-out);
-    }
-    .illustration :global(.puzzled), .illustration :global(.found) {
-      transition: opacity var(--motion-fast) ease-out;
-    }
-    @media (hover: hover) {
-      .illustration:has(.mascot[aria-pressed="false"]:hover) :global(.flower) { rotate: -4deg; }
-    }
   }
   /* Until the search dialog is ready, the catalog link works without JavaScript. */
   ui-dialog-trigger:not(:defined), ui-dialog-trigger:defined + :global(.browse) { display: none; }

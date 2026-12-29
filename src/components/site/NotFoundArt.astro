@@ -1,0 +1,59 @@
+---
+import illustration from '../../assets/not-found.svg?raw';
+---
+
+<div data-missing-art class="illustration relative w-full text-ink">
+  <Fragment set:html={illustration} />
+  <button
+    class="mascot absolute rounded-full"
+    type="button"
+    hidden
+    aria-label="Make the mascot look closer"
+    aria-pressed="false"
+  ></button>
+</div>
+
+<script>
+  import { bindMascotEyes } from '../../scripts/mascot';
+
+  for (const area of document.querySelectorAll<HTMLElement>('[data-missing-art]')) {
+    const mascot = bindMascotEyes(area.closest<HTMLElement>('[data-not-found]') ?? area);
+    mascot.addEventListener('click', () => {
+      mascot.setAttribute('aria-pressed', String(mascot.getAttribute('aria-pressed') !== 'true'));
+    });
+  }
+</script>
+
+<style>
+  .illustration :global(svg) { display: block; width: 100%; }
+  /* Match the flower at (360, 164) in the 720 × 310 artwork. */
+  .mascot {
+    left: 50%;
+    top: 52.9%;
+    width: 27%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .mascot:focus-visible { outline-color: var(--color-ink); }
+  .illustration :global(.flower) { rotate: -9deg; }
+  .illustration :global(.glass), .illustration :global(.big-eye) { transform-origin: 13px -6px; }
+  .illustration:has([aria-pressed="true"]) {
+    :global(.flower) { rotate: 5deg; }
+    :global(.glass) { scale: 1.22; }
+    :global(.big-eye) { scale: 1.3; }
+    :global(.puzzled) { opacity: 0; }
+    :global(.found) { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .illustration :global(.flower) { transition: rotate var(--motion-smooth) var(--motion-out); }
+    .illustration :global(.glass), .illustration :global(.big-eye) {
+      transition: scale var(--motion-smooth) var(--motion-out);
+    }
+    .illustration :global(.puzzled), .illustration :global(.found) {
+      transition: opacity var(--motion-fast) ease-out;
+    }
+    @media (hover: hover) {
+      .illustration:has(.mascot[aria-pressed="false"]:hover) :global(.flower) { rotate: -4deg; }
+    }
+  }
+</style>

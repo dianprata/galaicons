@@ -1,0 +1,174 @@
+---
+import CopyMark from '../ui/CopyMark.astro';
+import Glyph from '../ui/Glyph.astro';
+import { getIcon } from '../../index.mjs';
+import { variants } from '../../lib/styles.mjs';
+
+interface Props { version: string }
+const { version } = Astro.props;
+const colors = [
+  ['Pink', '#CE3567'], ['Violet', '#7152DC'], ['Blue', '#2563D8'],
+  ['Green', '#00764F'], ['Orange', '#C45210'], ['Ink', '#152B25'],
+];
+const rocket = version === '0.9.0' ? getIcon('rocket', 'two-tone', { color: '#00764F', size: 64 }) : '';
+---
+
+<div class="icon-preview flex w-full flex-wrap items-center justify-center gap-y-5 text-sm font-semibold text-ink">
+  {version === '0.11.0' && (
+    <>
+      <div class="sticker camera" id="releaseCamera" role="img" aria-label="Camera, Outline"
+        set:html={getIcon('camera')} />
+      <fieldset class="styles flex min-w-0 gap-1 rounded-control bg-subtle p-1 dark:bg-paper">
+        <legend class="sr-only">Camera style</legend>
+        {Object.entries(variants).map(([style, label]) => (
+          <label class="relative flex min-h-target flex-auto cursor-pointer items-center justify-center gap-1.5 rounded-field
+            px-1 text-muted hover:bg-hover has-checked:bg-choice has-checked:font-bold has-checked:text-ink has-checked:shadow-choice">
+            <input type="radio" class="sr-only" name="release-style" value={style} checked={style === 'outline'} />
+            <span aria-hidden="true" class="sample text-accent" set:html={getIcon('camera', style)} />
+            {label}
+          </label>
+        ))}
+      </fieldset>
+    </>
+  )}
+  {version === '0.10.0' && (
+    <>
+      <div class="sticker" id="releaseHeart" role="img" aria-label="Heart, Pink, 64 px"
+        style={{ color: colors[0][1] }} set:html={getIcon('heart', 'two-tone', { size: 64 })} />
+      <div class="controls grid min-w-0 gap-2">
+        <fieldset class="min-w-0">
+          <legend class="flex w-full justify-between">
+            Color <span id="releaseHex" class="font-mono text-caption text-muted">{colors[0][1]}</span>
+          </legend>
+          <div class="flex justify-between">
+            {colors.map(([name, hex], index) => (
+              <label class="relative grid min-h-target w-10 cursor-pointer place-items-center rounded-full">
+                <input type="radio" class="sr-only" name="release-color" value={hex} aria-label={name} checked={index === 0} />
+                <span class="swatch grid place-items-center rounded-full border border-white/40 text-white" style={{ background: hex }}>
+                  <Glyph name="check" class="size-5" />
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="flex justify-between">
+          <label for="releaseSize">Size</label>
+          <span id="releasePixels" class="text-accent">64 px</span>
+        </div>
+        <input id="releaseSize" type="range" min="16" max="96" value="64" aria-valuetext="64 px"
+          class="h-target w-full min-w-0 cursor-pointer rounded-field accent-brand focus-visible:-outline-offset-2" />
+      </div>
+    </>
+  )}
+  {rocket && (
+    <>
+      <div class="sticker" role="img" aria-label="Rocket, Two-tone" set:html={rocket} />
+      <div class="copy-action grid min-w-0 justify-items-center">
+        <button type="button" id="releaseCopy" aria-label="Copy SVG for rocket (Two-tone)" class="action action-primary">
+          <CopyMark>Copy SVG</CopyMark>
+        </button>
+        <span role="status" id="releaseCopyStatus" class="sr-only"></span>
+        <label id="releaseManual" class="mt-3 w-full" hidden>
+          Copy the selected SVG manually.
+          <textarea id="releaseSource" readonly rows="3" class="field mt-1 w-full font-mono text-xs">{rocket}</textarea>
+        </label>
+      </div>
+    </>
+  )}
+</div>
+
+<script>
+  import { createCopyFeedback } from '../../scripts/copy-feedback';
+  import { required } from '../../scripts/dom';
+  import { renderArtwork } from '../../scripts/motion';
+
+  // Reuse the three static drawings in the selector instead of loading the catalog.
+  for (const option of document.querySelectorAll<HTMLInputElement>('input[name="release-style"]')) {
+    option.addEventListener('change', () => {
+      const choice = option.labels![0];
+      const camera = required('#releaseCamera');
+      renderArtwork(camera, required('.sample', choice).innerHTML, true);
+      camera.setAttribute('aria-label', 'Camera, ' + choice.textContent.trim());
+    });
+  }
+
+  const size = document.querySelector<HTMLInputElement>('#releaseSize');
+  if (size) {
+    const heart = required('#releaseHeart');
+    const svg = required<SVGSVGElement>('svg', heart);
+    const update = () => {
+      const color = required<HTMLInputElement>('input[name="release-color"]:checked');
+      const pixels = size.value + ' px';
+      heart.style.color = color.value;
+      svg.setAttribute('width', size.value);
+      svg.setAttribute('height', size.value);
+      heart.setAttribute('aria-label', 'Heart, ' + color.ariaLabel + ', ' + pixels);
+      required('#releaseHex').textContent = color.value;
+      required('#releasePixels').textContent = pixels;
+      size.setAttribute('aria-valuetext', pixels);
+    };
+    size.addEventListener('input', update);
+    for (const input of document.querySelectorAll('input[name="release-color"]')) input.addEventListener('change', update);
+  }
+
+  const copy = document.querySelector<HTMLButtonElement>('#releaseCopy');
+  if (copy) {
+    const feedback = createCopyFeedback(required('#releaseCopyStatus'));
+    const source = required<HTMLTextAreaElement>('#releaseSource');
+    const manual = required('#releaseManual');
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.value);
+        manual.hidden = true;
+        feedback.confirm(copy, 'Rocket SVG copied.');
+      } catch {
+        feedback.clear();
+        manual.hidden = false;
+        source.focus();
+        source.select();
+      }
+    });
+  }
+</script>
+
+<style>
+  .icon-preview { container-type: inline-size; column-gap: clamp(1.5rem, 5vw, 4rem); }
+  .sticker {
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    aspect-ratio: 1;
+    border: 2.5px solid #102d26;
+    border-radius: 1.5rem;
+    box-shadow: 4px 4px #102d26;
+    background: white;
+  }
+  .camera { color: #7152dc; }
+  .camera > :global(svg) { grid-area: 1 / 1; width: 4rem; height: 4rem; }
+  .styles { width: min(100%, 20rem); }
+  .sample :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .controls { width: min(100%, 17rem); }
+  .copy-action { max-width: min(100%, 17rem); }
+  .swatch { width: min(12cqi, 1.875rem); aspect-ratio: 1; }
+  label:has(:checked) .swatch { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  label:not(:has(:checked)) .swatch > :global(span) { visibility: hidden; }
+  label:has(input[type="radio"]:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  @container (width < 20rem) {
+    .sample { display: none; }
+  }
+  @container (width < 13rem) {
+    .styles { flex-direction: column; }
+    .controls > div, .controls legend, .controls fieldset > div { flex-wrap: wrap; }
+    .swatch { width: 1rem; }
+    #releaseCopy { max-width: 100%; padding-inline: .25rem; }
+    #releaseCopy :global(.state) { white-space: normal; }
+    .copy-action { width: 100%; }
+  }
+  @media (forced-colors: active) {
+    .swatch { forced-color-adjust: none; }
+    label:has(:checked) { box-shadow: inset 0 0 0 2px Highlight; text-decoration: underline; }
+  }
+  @media (scripting: none) {
+    .controls, .styles, .copy-action { display: none; }
+  }
+</style>
