@@ -1,10 +1,10 @@
 # galaicons
 
-[v0.14.0](CHANGELOG.md) · 1,000 icons · 33 categories · 3,000 SVGs
+[v0.15.0](CHANGELOG.md) · 1,500 icons · 33 categories · 4,500 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
-Find an icon in English or Indonesian and compare **Outline**, **Solid**, and **Two-tone**. Customize it in the browser, copy or download an SVG or transparent PNG, or copy code for React, Vue, Astro, or HTML.
+Every galaicons design comes in **Outline**, **Solid**, and **Two-tone**. Search in English or Indonesian, then adjust the size and color in your browser. Download an SVG or transparent PNG, or copy code for React, Vue, Astro, or HTML.
 
 [Browse icons](https://galaicons.dev/icons/) · [Guide](https://galaicons.dev/guide/) · [Changelog](https://galaicons.dev/changelog/) · [License](https://galaicons.dev/license/) · [About](https://galaicons.dev/about/)
 
@@ -23,7 +23,7 @@ npm run dev
 
 Open the URL Astro prints. The home page at `/` features 16 designs. Go to `/icons/` for the full collection or `/icons/#search` to focus the search field.
 
-**Have the SVG files already?** Pick a file from [outline](icons/outline/), [solid](icons/solid/), or [two-tone](icons/two-tone/). You can use it directly without running Astro.
+**Just need the SVGs?** Get the [complete ZIP](galaicons-svg.zip) or pick a file from [Outline](icons/outline/), [Solid](icons/solid/), or [Two-tone](icons/two-tone/). You can use the files without running Astro.
 
 ### Build and preview
 
@@ -56,12 +56,12 @@ Cloudflare Workers Builds watches the `main` branch of [dianprata/galaicons](htt
 
 ### SVG file
 
-Copy [download.svg](icons/outline/download.svg) to your site's assets folder. Use an empty `alt` when the adjacent text already names the action.
+Copy [chat-pin.svg](icons/outline/chat-pin.svg) to your site's assets folder. Use an empty `alt` when the adjacent text already names the action.
 
 ```html
 <button type="button">
-  <img src="/assets/download.svg" width="24" height="24" alt="">
-  Download
+  <img src="/assets/chat-pin.svg" width="24" height="24" alt="">
+  Pin message
 </button>
 ```
 
@@ -74,7 +74,7 @@ Import the local ES module from a file in the project root. `getIcon()` returns 
 ```js
 import { getIcon, names, styles } from './src/index.mjs';
 
-const svg = getIcon('share', 'two-tone', {
+const svg = getIcon('chat-pin', 'two-tone', {
   size: 32,
   color: '#00734f',
   strokeWidth: 2.1,
@@ -86,7 +86,7 @@ console.log(names.length, styles, svg);
 
 | Argument | Default | Accepted values |
 | --- | --- | --- |
-| `id` | Required | An exact icon ID such as `heart` or `user-plus` |
+| `id` | Required | An exact icon ID such as `chat-pin` or `map-layers` |
 | `style` | `'outline'` | `'outline'`, `'solid'`, `'two-tone'` |
 | `options.size` | `24` | Integer from 1 through 4,096 px |
 | `options.color` | `'currentColor'` | `currentColor`, `#RGB`, or `#RRGGBB` |
@@ -99,17 +99,24 @@ Unknown IDs, unsupported styles, and out-of-range option values throw a `RangeEr
 
 ### Browse by category or design
 
-The catalog opens in **All types** with 3,000 SVGs. Each of the 1,000 designs appears in Outline, Solid, and Two-tone, side by side. Choose a single style to show one result per design. If you choose a style under **Featured icons** on the home page, **Browse icons** and **View all** open the catalog in that style.
+The catalog opens in **All types**, with all three styles of each design side by side. Choose a single style to show one result per design. If you choose a style under **Featured icons** on the home page, **Browse icons** and **View all** open the catalog in that style.
 
 Use **Playground** on the home page to try six icons in different styles, colors and sizes. Copy or download the resulting SVG without changing your catalog settings.
 
-Open **33 categories** in the [catalog](https://galaicons.dev/icons/) banner to visit a category page. For example, [Photography](https://galaicons.dev/categories/photography/) groups `camera`, `camera-plus`, `camera-flash`, and `camera-timer` together. Choose a design to see its three styles and related icons.
+Open the category list in the [catalog](https://galaicons.dev/icons/) banner. For example, [Security](https://galaicons.dev/categories/security/) groups `passkey`, `security-key`, `two-factor`, and `recovery-codes` together. Choose a design to compare styles and see related icons.
 
 From the catalog grid, open a preview and choose **View details**. The [icon page](https://galaicons.dev/icons/camera/) opens in a new tab so your search and preview settings stay in place. **Copy link** shares the public URL of the design, even from the offline gallery. Choose a style on the detail page to customize it.
 
 ### Smart Search
 
-Search ranks exact names and their variants first. It recognizes English and Indonesian synonyms, mixed queries, and common typos. Try `rumah` for `home`, `pengguna invite` for `user-plus`, or `camra` for `camera`.
+Search ranks exact names and their variants first. You can use English or Indonesian, mix languages (`pengguna invite` for `user-plus`), or make a typo (`camra` for `camera`).
+
+| English search | Indonesian search | Icon ID | SVG files |
+| --- | --- | --- | --- |
+| Pin message | Sematkan pesan | `chat-pin` | [Outline](icons/outline/chat-pin.svg) · [Solid](icons/solid/chat-pin.svg) · [Two-tone](icons/two-tone/chat-pin.svg) |
+| AI agent | Agen AI | `ai-agent` | [Outline](icons/outline/ai-agent.svg) · [Solid](icons/solid/ai-agent.svg) · [Two-tone](icons/two-tone/ai-agent.svg) |
+| Map layers | Lapisan peta | `map-layers` | [Outline](icons/outline/map-layers.svg) · [Solid](icons/solid/map-layers.svg) · [Two-tone](icons/two-tone/map-layers.svg) |
+| Gamepad | Stik gim | `gamepad` | [Outline](icons/outline/gamepad.svg) · [Solid](icons/solid/gamepad.svg) · [Two-tone](icons/two-tone/gamepad.svg) |
 
 The search dialog previews each design in all three styles. In the catalog, search covers every category, even from Favorites or a collection. Your style stays active. Clear the query to return to the previous filter. Cards load as you scroll, and **Select all** includes every matching result.
 
@@ -179,7 +186,9 @@ The next build embeds the version in the `galaicons-version` meta tag on every h
 1. Add a record in [src/sets/](src/sets/). Use a unique lowercase ID starting with a letter. Digits and hyphens are allowed after the first letter. Include English and Indonesian keywords.
 2. Draw on a 24 × 24 grid with about two units of padding. [The drawing helpers](src/draw.mjs) accept SVG path data. Outline uses round joins and caps, Solid uses filled paths with even-odd cutouts, and [Two-tone](src/sets/two-tone/) pairs a 40% secondary layer with full-strength details. Assign strokes and fills to each layer separately. Use rounded 1.8 strokes for lines and leave filled shapes free of extra borders.
 3. Import any new artwork set in [src/index.mjs](src/index.mjs). Place each ID once in [the category list](src/sets/categories.mjs), next to its family. Start with the base icon and keep opposite actions together. For a new category, choose a label and an icon from that category.
-4. Update the total in [the icon tests](tests/icons.test.mjs) and cover any new category in [the search tests](tests/catalog.test.mjs). Category counts are calculated automatically. Run `npm run verify` and inspect the icon in all three styles, both themes, and a downloaded SVG.
+4. Update the total in [the icon tests](tests/icons.test.mjs) and cover new search terms in [the search tests](tests/catalog.test.mjs). The site calculates design, category, and SVG counts from the catalog. The version command updates the README summary and the new changelog entry.
+5. If the dev server is running, restart it with `npm run dev` after adding designs or changing keywords. The header search index loads at startup. Check both English and Indonesian results.
+6. Run `npm run verify` and inspect the icon in all three styles, both themes, and a downloaded SVG.
 
 ## Project map
 

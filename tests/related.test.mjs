@@ -45,14 +45,26 @@ test('Families include the current design and all its variants, even across cata
   assert.deepEqual(familyIds('folder-lock'), [
     'folder', 'folder-open', 'folder-plus', 'folder-minus', 'folder-check', 'folder-x',
     'folder-heart', 'folder-download', 'folder-upload', 'folder-lock',
+    'folder-key', 'folder-search', 'folder-edit', 'folder-share', 'folder-clock', 'folder-star',
+    'folder-link', 'folder-image', 'folder-code', 'folder-music', 'folder-cloud', 'folder-user',
+    'folder-move', 'folder-tree', 'folder-sync', 'folder-archive', 'folder-more',
+    'folder-video', 'folder-warning', 'folder-list',
   ]);
   assert.deepEqual(familyIds('arrow-up-circle'), [
     'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down',
     'arrow-up-left', 'arrow-up-right', 'arrow-down-left', 'arrow-down-right',
     'arrow-to-left', 'arrow-to-right', 'arrow-to-up', 'arrow-to-down',
     'arrow-left-circle', 'arrow-right-circle', 'arrow-up-circle', 'arrow-down-circle',
+    'arrow-up-left-circle', 'arrow-up-right-circle', 'arrow-down-left-circle', 'arrow-down-right-circle',
+    'arrow-left-square', 'arrow-right-square', 'arrow-up-square', 'arrow-down-square',
   ]);
   assert.deepEqual(familyIds('git-pull-request'), ['git-pull-request', 'git-pull-request-closed']);
+  assert.deepEqual(familyIds('git-pull'), ['git-push', 'git-pull']);
+  assert.deepEqual(familyIds('prompt-history'), ['prompt-ai', 'prompt-library', 'prompt-play', 'prompt-plus', 'prompt-history']);
+  assert.deepEqual(familyIds('map-pin-home'), [
+    'map-pin-check', 'map-pin-plus', 'map-pin-minus', 'map-pin-x', 'map-pin-heart', 'map-pin-star',
+    'map-pin-search', 'map-pin-home', 'map-pin-user', 'map-pin-clock', 'map-pin-flag',
+  ]);
   assert.deepEqual(familyIds('shopping-bag-add'), [
     'shopping-bag', 'shopping-bag-add', 'shopping-bag-remove', 'shopping-bag-check',
     'shopping-bag-favorite', 'shopping-bag-lock',
@@ -60,6 +72,21 @@ test('Families include the current design and all its variants, even across cata
 });
 
 test('Pairs and alternate names are grouped without merging nearby subjects', () => {
+  assert.deepEqual(familyIds('signal-off'), ['signal-bars', 'signal-low', 'signal-medium', 'signal-off']);
+  assert.deepEqual(familyIds('esim'), ['sim-card', 'dual-sim', 'esim']);
+  assert.deepEqual(familyIds('fingerprint-check'), ['fingerprint', 'fingerprint-check', 'fingerprint-off']);
+  assert.deepEqual(familyIds('wifi-router'), ['wifi-router']);
+  assert.ok(familyIds('wifi-lock').includes('wifi-off'));
+  assert.ok(familyIds('briefcase-lock').includes('briefcase'));
+  assert.ok(familyIds('chart-bar-stacked').includes('chart-radar'));
+  assert.deepEqual(familyIds('panel-left-close'), [
+    'panel-left-open', 'panel-left-close', 'panel-right-open', 'panel-right-close',
+  ]);
+  assert.deepEqual(familyIds('toggle-right'), ['toggle-left', 'toggle-right']);
+  assert.deepEqual(familyIds('redo-circle'), ['undo', 'undo-circle', 'redo', 'redo-circle']);
+  assert.deepEqual(familyIds('deselect'), ['select-all', 'deselect']);
+  assert.deepEqual(familyIds('shrink'), ['maximize', 'shrink']);
+  assert.deepEqual(familyIds('export'), ['import', 'export']);
   assert.deepEqual(familyIds('upload'), ['download', 'upload']);
   assert.deepEqual(familyIds('x-circle'), ['close', 'x-circle', 'x-square']);
   assert.deepEqual(familyIds('trending-down'), ['trending-up', 'trending-down']);

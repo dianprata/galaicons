@@ -113,8 +113,8 @@ test('A base icon leads its family within each category', () => {
   for (const key of Object.keys(categories)) {
     const list = ids('', key);
     for (const [position, base] of list.entries()) {
-      // Directional arrows come in sets of four, grouped by shape.
-      if (base.startsWith('arrow-')) continue;
+      // Directional arrows and chevrons come in sets of four, grouped by shape.
+      if (/^(arrow|chevron)-/.test(base)) continue;
       const variants = list.filter((id) => id.startsWith(base + '-'));
       if (!variants.length) continue;
       assert.deepEqual(list.slice(position + 1, position + 1 + variants.length), variants, base);
@@ -127,6 +127,11 @@ test('Base icons, variants and opposite directions stay together in the gallery 
   for (const [group, family] of [
     ['arrows', ['arrow-left', 'arrow-right', 'arrow-up', 'arrow-down']],
     ['arrows', ['arrow-up-left', 'arrow-up-right', 'arrow-down-left', 'arrow-down-right']],
+    ['arrows', ['arrow-left-circle', 'arrow-right-circle', 'arrow-up-circle', 'arrow-down-circle']],
+    ['arrows', ['arrow-up-left-circle', 'arrow-up-right-circle', 'arrow-down-left-circle', 'arrow-down-right-circle']],
+    ['arrows', ['arrow-left-square', 'arrow-right-square', 'arrow-up-square', 'arrow-down-square']],
+    ['navigation', ['chevron-left', 'chevron-right', 'chevron-up', 'chevron-down']],
+    ['navigation', ['chevron-left-circle', 'chevron-right-circle', 'chevron-up-circle', 'chevron-down-circle']],
     ['photography', ['camera', 'camera-plus', 'camera-flash', 'camera-timer']],
     ['files', [
       'folder', 'folder-open', 'folder-plus', 'folder-minus', 'folder-check', 'folder-x',
@@ -157,7 +162,9 @@ test('Search keeps direct variants ahead of similar prefixes and keyword matches
   assert.deepEqual(ids('dompet'), ['wallet', 'wallet-add', 'wallet-remove', 'wallet-send', 'wallet-receive']);
   assert.deepEqual(ids('MAIL'), [
     'mail', 'mail-open', 'mail-plus', 'mail-check', 'mail-x', 'mail-heart',
-    'mail-unread', 'mail-more', 'mailbox', 'paperclip', 'at-sign',
+    'mail-unread', 'mail-more', 'mail-minus', 'mail-alert', 'mail-star', 'mail-search',
+    'mail-lock', 'mail-clock', 'mail-send', 'mail-download', 'mail-edit', 'mail-off',
+    'mailbox', 'user-mail', 'paperclip', 'at-sign', 'voicemail',
   ]);
   assert.deepEqual(ids('  mail_OPEN '), ids('mail-open'));
   assert.equal(ids('rumah')[0], 'home');
@@ -184,15 +191,21 @@ test('Bilingual aliases work on their own and alongside other search terms', () 
   ]) assert.deepEqual(ids(query), ids(canonical), query);
   assert.deepEqual(ids('hp tambah'), ['smartphone-plus']);
   assert.deepEqual(ids('telpon masuk'), ['phone-incoming']);
-  assert.deepEqual(ids('hapus tong sampah'), ['trash']);
+  assert.deepEqual(ids('hapus tong sampah'), ['trash', 'trash-empty', 'trash-clock']);
 });
 
 test('Short terms do not match incidental fragments inside other words', () => {
   for (const query of ['Wi-Fi', 'WI_FI', 'wi‑fi', 'wi fi']) {
-    assert.deepEqual(ids(query), ['wifi', 'wifi-router'], query);
+    assert.deepEqual(ids(query), [
+      'wifi', 'wifi-low', 'wifi-medium', 'wifi-off', 'wifi-lock', 'wifi-check',
+      'wifi-x', 'wifi-plus', 'wifi-alert', 'wifi-search', 'wifi-router', 'smart-tv',
+    ], query);
   }
   assert.deepEqual(ids('wi fi router'), ['wifi-router']);
+  assert.deepEqual(ids('Wi-Fi TV'), ['smart-tv']);
   assert.ok(!ids('ai').includes('train'));
+  assert.deepEqual(ids('ram'), ['ram']);
+  assert.deepEqual(ids('tv'), ['smart-tv', 'remote-control', 'cast']);
   assert.ok(ids('ai').includes('robot'));
   assert.equal(ids('kam')[0], 'camera');
 });
@@ -213,9 +226,9 @@ test('Missing, repeated, swapped or mistyped letters recover names and translati
 });
 
 test('Spelling corrections keep all terms and search globally with matching counts', () => {
-  assert.deepEqual(ids('kamra add'), ['camera-plus']);
-  assert.deepEqual(ids('camra plsu'), ['camera-plus']);
-  assert.deepEqual(ids('tong smapah'), ['trash']);
+  assert.deepEqual(ids('kamra add'), ['camera-plus', 'video-plus']);
+  assert.deepEqual(ids('camra plsu'), ['camera-plus', 'video-plus']);
+  assert.deepEqual(ids('tong smapah'), ['trash', 'trash-restore', 'trash-x', 'trash-empty', 'trash-clock']);
   assert.deepEqual(searchCatalog('panha kiri', 'users', new Set()), searchCatalog('panah kiri'));
   // "filz" could be either file or film. Short and ambiguous words are not guessed.
   for (const query of ['filz', 'wfi', 'camra zz', 'camera no-such-word', 'z'.repeat(1000)]) {
@@ -234,16 +247,99 @@ test('Specific translations beat incidental keywords even outside the selected c
   ]) assert.equal(ids(term)[0], id, term);
 });
 
+test('Interface, editing, people and file searches work in English and Indonesian', () => {
+  for (const [english, indonesian, expected] of [
+    ['toggle on', 'sakelar aktif', 'toggle-right'],
+    ['open left panel', 'buka panel kiri', 'panel-left-open'],
+    ['numbered list', 'daftar bernomor', 'list-ordered'],
+    ['history', 'riwayat', 'history'],
+    ['duplicate', 'duplikat', 'duplicate'],
+    ['restore trash', 'pulihkan sampah', 'trash-restore'],
+    ['search user', 'cari pengguna', 'user-search'],
+    ['switch account', 'ganti akun', 'users-switch'],
+    ['pdf document', 'berkas pdf', 'file-pdf'],
+    ['signature', 'tanda tangan', 'file-signature'],
+    ['shared folder', 'folder bersama', 'folder-share'],
+  ]) {
+    for (const term of [english, indonesian]) assert.equal(ids(term)[0], expected, term);
+  }
+});
+
+test('Security, connectivity, business and chart terms work in both searches', () => {
+  for (const [id, ...terms] of [
+    ['passkey', 'pass key', 'kunci sandi'],
+    ['security-key', 'hardware token', 'kunci keamanan'],
+    ['otp', 'one time password', 'kode verifikasi'],
+    ['two-factor', '2FA', '2-FA', 'verifikasi dua langkah'],
+    ['password', 'kata sandi', 'sandi'],
+    ['password-reset', 'forgot password', 'lupa kata sandi'],
+    ['shield-lock', 'perisai gembok'],
+    ['lock-check', 'gembok centang'],
+    ['fingerprint-check', 'sidik jari terverifikasi'],
+    ['wifi-off', 'Wi-Fi off', 'wifi mati'],
+    ['bluetooth-off', 'bluetooth mati'],
+    ['signal-low', 'sinyal lemah'],
+    ['network', 'jaringan'],
+    ['cable', 'kabel'],
+    ['esim', 'e-SIM', 'kartu digital'],
+    ['screen-share', 'berbagi layar'],
+    ['contract', 'kontrak'],
+    ['kanban', 'kanban board', 'papan tugas'],
+    ['gantt', 'Gantt chart', 'diagram Gantt'],
+    ['chart-bar-stacked', 'stacked bar chart', 'diagram batang bertumpuk'],
+    ['chart-radar', 'radar chart', 'grafik radar'],
+    ['chart-heatmap', 'peta panas'],
+  ]) {
+    for (const query of [id, ...terms]) {
+      assert.equal(ids(query)[0], id, query);
+      assert.equal(searchSuggestions(query).items[0]?.id, id, query);
+    }
+  }
+});
+
+test('Catalog and global search agree on new subjects in English and Indonesian', () => {
+  for (const [id, english, indonesian] of [
+    ['home-search', 'search home', 'cari beranda'],
+    ['database-lock', 'database lock', 'kunci basis data'],
+    ['user-mail', 'user mail', 'surel pengguna'],
+    ['office-chair', 'office chair', 'kursi kantor'],
+    ['chart-histogram', 'histogram', 'grafik histogram'],
+    ['chat-pin', 'pin message', 'sematkan pesan'],
+    ['phone-missed', 'missed call', 'panggilan tak terjawab'],
+    ['microphone-off', 'muted microphone', 'mikrofon mati'],
+    ['map-layers', 'map layers', 'lapisan peta'],
+    ['map-search', 'map search', 'cari peta'],
+    ['plane-takeoff', 'flight departure', 'pesawat lepas landas'],
+    ['train-ticket', 'train ticket', 'tiket kereta'],
+    ['ai-agent', 'AI agent', 'agen AI'],
+    ['robot-thinking', 'robot thinking', 'robot berpikir'],
+    ['gamepad', 'game controller', 'stik game'],
+    ['accessibility', 'accessibility', 'aksesibilitas'],
+    ['text-to-speech', 'screen reader', 'teks ke suara'],
+    ['calendar-month', 'monthly calendar', 'kalender bulanan'],
+    ['face-love', 'heart eyes', 'emoji cinta'],
+    ['t-shirt', 'shirt', 'baju kaos'],
+  ]) {
+    for (const query of [english, indonesian]) {
+      assert.equal(ids(query)[0], id, query);
+      assert.equal(searchSuggestions(query).items[0]?.id, id, query);
+    }
+  }
+});
+
 test('Search spans every category and preserves global ranking and counts', () => {
   const { items, counts } = searchCatalog('kirim', 'actions');
   assert.deepEqual(items.map((item) => item.id), ids('kirim'));
   assert.equal(items.length, counts.all);
   assert.deepEqual(counts, searchCatalog('kirim').counts);
-  assert.equal(counts.communication, 3);
-  assert.equal(counts.actions, 2);
+  assert.equal(counts.communication, 5);
+  assert.equal(counts.actions, 3);
   assert.equal(counts.shopping, 5);
   assert.equal(counts.finance, 3);
-  assert.equal(counts.all, 13);
+  assert.equal(counts.maps, 1);
+  assert.equal(counts.business, 1);
+  assert.equal(counts.developer, 1);
+  assert.equal(counts.all, 19);
   assert.deepEqual(ids('kirim', 'unknown'), ids('kirim'));
   assert.deepEqual(ids('kirim', 'constructor'), ids('kirim'));
 });

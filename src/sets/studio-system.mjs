@@ -196,7 +196,7 @@ export default [
   ),
   sys(
     'password',
-    'passcode enter login hidden sandi masuk rahasia',
+    'passcode enter login hidden kata sandi masuk rahasia',
     r(2.5, 6, 19, 12, 4.25),
     r(1.75, 5.25, 20.5, 13.5, 5) +
       dots(

@@ -11,7 +11,7 @@ const cache = new WeakMap();
 export function twoTone(item) {
   const cached = cache.get(item);
   if (cached) return cached;
-  const layers = controls(item) ?? media(item) ?? tech(item) ?? living(item);
+  const layers = item.layers ?? controls(item) ?? media(item) ?? tech(item) ?? living(item);
   if (!layers) throw new Error('Missing Two-tone artwork: ' + item.id);
   // All line subpaths on a layer use the same pen. A single path avoids
   // repeating the stroke attributes in SVGs, code snippets and grid cells.

@@ -37,6 +37,10 @@ for (const root of ['dist', 'offline']) {
     const html = page('/guide/');
     assert.ok(html.includes('English or Indonesian'));
     assert.match(html, /<span\b[^>]*lang="id"[^>]*>rumah<\/span>/);
+    assert.ok(html.includes(root === 'dist' ? 'href="/icons/chat-pin/"' : 'href="../icons/chat-pin/index.html"'));
+    const designs = icons.length.toLocaleString('en-US');
+    const total = (icons.length * styles.length).toLocaleString('en-US');
+    assert.ok(html.includes(`${designs} designs, ${total} SVGs`));
     assert.ok(html.includes(root === 'dist' ? 'href="/icons/#search"' : 'href="../icons/index.html#search"'));
     for (const text of ['⌘ K', 'Ctrl + K', 'Copy SVG', 'Download SVG', 'Copy as PNG', 'Download PNG',
       'Export ZIP', 'HeartIcon.jsx', 'HeartIcon.vue', 'HeartIcon.astro']) assert.ok(html.includes(text), text);

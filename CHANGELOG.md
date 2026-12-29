@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.15.0 - 2026-12-29
+
+1,500 icons · 33 categories · 4,500 SVGs
+
+- Added 500 designs across 26 categories, including passkeys, chat controls, AI agents, map layers, game controllers, and accessibility tools. Each design comes in Outline, Solid, and Two-tone, bringing the library to 1,500 designs and 4,500 SVGs.
+- Find the new icons in English or Indonesian. For example, “pin message” and “sematkan pesan” both find `chat-pin`.
+
 ## 0.14.0 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

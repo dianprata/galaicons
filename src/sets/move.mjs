@@ -43,6 +43,7 @@ const rotate = [
   'M19.25 5.08L19.25 4.25C19.25 2.52 21.9 2.52 21.9 4.25L21.9 9.1Q21.9 11.5 19.5 11.5L14.8 11.5C13 11.5 13 8.8 14.8 8.8L17.1 8.8Q17.98 8.8 17.55 8.04C16.39 6.27 14.42 5.15 12 5.15C7.92 5.15 5.15 7.92 5.15 12C5.15 16.08 7.92 18.85 12 18.85C15.08 18.85 16.95 17.47 18.16 14.93C19.07 13.01 21.94 14.14 20.96 16.29C19.31 19.91 16.35 21.88 12 21.88C6.15 21.88 2.12 17.85 2.12 12C2.12 6.15 6.15 2.12 12 2.12C14.8 2.12 17.16 3.21 18.95 5.2Q19.25 5.55 19.25 5.08Z',
   'M12 10.9L12 4.6Q12 3.5 10.92 3.57C6.73 4.1 3.5 7.67 3.5 12C3.5 17.08 6.92 20.5 12 20.5C16.33 20.5 19.9 17.27 20.43 13.08Q20.5 12 19.4 12L13.1 12Q12 12 12 10.9Z',
 ];
+export const rotateLeft = rotate.map(d => turn(d, 0, true));
 const map = 'M3 7.15Q3 5.5 4.6 5.05L9 3.5L15 6L19.65 4.05Q21 3.25 21 5.75V16.85Q21 18.5 19.4 18.95L15 20.5L9 18L4.35 19.95Q3 20.75 3 18.25Z';
 const needle = 'M18.75 3.25Q22 2 20.75 5.25L14.5 20Q13.5 22.5 12.25 20L10 15.75Q9.4 14.6 8.25 14L4 11.75Q1.5 10.5 4 9.5Z';
 const compassPoint = 'M16.15 7.85Q15.8 10.6 14.45 13.25Q14 14 13.25 14.45Q10.6 15.8 7.85 16.15Q8.2 13.4 9.55 10.75Q10 10 10.75 9.55Q13.4 8.2 16.15 7.85Z';
@@ -82,7 +83,7 @@ export default [
     pair('M3 7.5L20.5 7.5M17.5 4L20.22 6.72Q21 7.5 20.22 8.28L17.5 11'),
     pair('M3.65 6L16.69 6Q17.25 6 16.85 5.6L16.15 4.9C14.9 3.65 16.75 1.8 18 3.05L20.87 5.92Q22.45 7.5 20.87 9.08L18 11.95C16.75 13.2 14.9 11.35 16.15 10.1L16.85 9.4Q17.25 9 16.69 9L3.65 9C1.49 9 1.49 6 3.65 6Z'),
     pair('M18.28 4.78L20.22 6.72Q21 7.5 20.22 8.28L18.28 10.22Q17.5 11 16.43 10.74L4.2 7.79Q3 7.5 4.2 7.21L16.43 4.26Q17.5 4 18.28 4.78Z')),
-  icon('rotate-left', 'navigation', 'counterclockwise undo restore left putar kiri batal urungkan kembali', ...rotate.map(d => turn(d, 0, true))),
+  icon('rotate-left', 'navigation', 'counterclockwise undo restore left putar kiri batal urungkan kembali', ...rotateLeft),
   icon('rotate-right', 'navigation', 'clockwise redo rotate right putar kanan ulang lakukan lagi', ...rotate),
   icon('map', 'navigation', 'atlas travel directions location peta denah lokasi perjalanan petunjuk',
     map + 'M9 3.5V18M15 6V20.5',

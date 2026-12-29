@@ -23,3 +23,11 @@ export function contours(data) {
 export function icon(id, group, keywords, outline, solid, tone, ink='') {
   return { id, group, keywords, outline, solid, tone, ink };
 }
+
+// Keep the two layers with their source geometry when a family draws its own marks.
+export function layeredIcon(id, group, keywords, outline, solid, layers, ink = '') {
+  return {
+    ...icon(id, group, keywords, outline, solid, layers.light || layers.lightStroke, ink),
+    layers,
+  };
+}

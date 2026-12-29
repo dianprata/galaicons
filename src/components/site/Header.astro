@@ -6,7 +6,7 @@ import Glyph from '../ui/Glyph.astro';
 import IconButton from '../ui/IconButton.astro';
 import GitHubMark from '../../assets/github.svg';
 import mark from '../../assets/mark.svg?raw';
-import { icons, styles } from '../../index.mjs';
+import { svgCount } from '../../lib/catalog.mjs';
 
 interface Props {
   version: string;
@@ -94,7 +94,7 @@ const current = Astro.url.pathname.replace(/\/$/, '');
       id="all"
       download="galaicons-svg.zip"
       href="/galaicons-svg.zip"
-      aria-label={`Download all ${(icons.length * styles.length).toLocaleString('en-US')} SVG files as a ZIP`}
+      aria-label={`Download all ${svgCount} SVG files as a ZIP`}
     >
       <Glyph name="download" />
       <span class="max-[520px]:hidden">Download all</span>

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { getIcon, styles } from '../src/index.mjs';
+import { categories, getIcon, icons, styles } from '../src/index.mjs';
+import { searchCatalog, searchSuggestions } from '../src/lib/catalog.mjs';
 
 function radioChoices(html, name, values) {
   const inputs = [...html.matchAll(/<input\b[^>]*type="radio"[^>]*>/g)]
@@ -12,6 +13,29 @@ function radioChoices(html, name, values) {
 
 for (const root of ['dist', 'offline']) {
   const html = readFileSync(`${root}/about/index.html`, 'utf8');
+
+  test(`About describes the current collection and links bilingual examples to matching designs in ${root}`, () => {
+    assert.ok(html.includes('<title>About · galaicons</title>'));
+    assert.ok(html.includes(`${icons.length.toLocaleString('en-US')} icon designs`));
+    const total = (icons.length * styles.length).toLocaleString('en-US');
+    assert.ok(html.includes(`${total} SVGs across ${Object.keys(categories).length} categories`));
+
+    const examples = html.match(/<nav\b[^>]*aria-label="Icon examples"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(examples);
+    const links = [...examples.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    assert.ok(links.length > 0);
+    for (const [, href, content] of links) {
+      const id = content.match(/data-icon="([^"]+)"/)?.[1];
+      assert.ok(id && content.includes(getIcon(id)), href);
+      assert.equal(href, root === 'dist' ? `/icons/${id}/` : `../icons/${id}/index.html`);
+      const terms = [...content.matchAll(/<span\b[^>]*>([^<]+)<\/span>/g)].map(([, term]) => term.trim()).filter(Boolean);
+      assert.equal(terms.length, 2, href);
+      for (const term of terms) {
+        assert.equal(searchCatalog(term).items[0]?.id, id, term);
+        assert.equal(searchSuggestions(term).items[0]?.id, id, term);
+      }
+    }
+  });
 
   test(`The Gala Smile highlights an actual curve on each linked outline in ${root}`, () => {
     const examples = ['chat', 'coffee', 'camera'];

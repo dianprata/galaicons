@@ -20,7 +20,7 @@ const [label, symbol, companion] = pages[page];
 const title = page === 'about' ? 'About galaicons' : label;
 ---
 
-<Layout title={title} description={description} pageType={page === 'about' ? 'AboutPage' : 'WebPage'}>
+<Layout title={label} description={description} pageType={page === 'about' ? 'AboutPage' : 'WebPage'}>
   <PageIntro title={title} symbol={symbol} companion={companion}>
     <p>{description}</p>
   </PageIntro>

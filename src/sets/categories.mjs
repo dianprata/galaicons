@@ -2,39 +2,53 @@
 // starting with the base icon, then its variants and opposite pairs.
 export default {
   general: ['General', 'home', `
-    home home-plus home-check home-heart home-window
+    home home-plus home-check home-heart home-window home-lock home-search home-star
     search search-check search-x search-more
     heart heart-plus heart-minus heart-check heart-sparkle
     star sparkles
-    bookmark bookmark-plus bookmark-minus bookmark-check bookmark-heart bookmark-list
+    bookmark bookmark-plus bookmark-minus bookmark-check bookmark-heart bookmark-list bookmark-clock bookmark-star bookmark-x
     eye eye-off
-    settings sliders filter
-    grid list layers menu
+    settings sliders filter filter-plus filter-x
+    toggle-left toggle-right
+    grid grid-compact grid-plus grid-check grid-edit grid-x
+    list list-check list-ordered list-plus list-minus list-search list-filter list-x
+    layers menu
+    tabs input-field dropdown table accordion carousel
+    panel-left-open panel-left-close panel-right-open panel-right-close
+    loader loader-dots progress-bar hourglass
     more more-vertical more-circle more-square
     grip-horizontal grip-vertical
-    flag pin
+    flag pin pin-off cursor-click hand reduced-motion
   `],
   actions: ['Actions', 'edit', `
     plus plus-circle plus-square plus-minus
     minus minus-circle minus-square equal
     check check-circle check-square check-check
     close x-circle x-square ban
-    edit trash
-    copy copy-check copy-x
+    edit save-as
+    trash trash-restore trash-x trash-empty trash-clock
+    copy copy-check copy-x copy-link copy-code duplicate paste cut replace
+    select-all deselect move
+    group ungroup bring-to-front send-to-back
     download upload share
-    link unlink
+    import export sync
+    link link-plus link-check link-x unlink
     log-in log-out
-    undo redo
+    undo undo-circle redo redo-circle history
     reply forward
     backspace enter
     zoom-in zoom-out focus
+    maximize shrink fullscreen
   `],
   datetime: ['Date & Time', 'calendar', `
     calendar calendar-plus calendar-minus calendar-check calendar-x calendar-day calendar-range
-    clock alarm-clock alarm-plus alarm-check alarm-x stopwatch
+    calendar-week calendar-month calendar-previous calendar-next
+    calendar-clock calendar-search calendar-heart calendar-star
+    clock clock-fast alarm-clock alarm-plus alarm-check alarm-x stopwatch timer
   `],
   notifications: ['Notifications', 'bell', `
     bell bell-plus bell-minus bell-check bell-alert
+    bell-x bell-ring bell-snooze bell-dot bell-heart
     alert alert-circle info help
     megaphone
   `],
@@ -44,6 +58,8 @@ export default {
     arrow-up-left arrow-up-right arrow-down-left arrow-down-right
     arrow-to-left arrow-to-right arrow-to-up arrow-to-down
     arrow-left-circle arrow-right-circle arrow-up-circle arrow-down-circle
+    arrow-up-left-circle arrow-up-right-circle arrow-down-left-circle arrow-down-right-circle
+    arrow-left-square arrow-right-square arrow-up-square arrow-down-square
     corner-up-right corner-right-down corner-down-left corner-left-up
     u-turn-up u-turn-down
     move-horizontal move-vertical
@@ -54,37 +70,61 @@ export default {
   navigation: ['Navigation', 'compass', `
     navigation compass
     chevron-left chevron-right chevron-up chevron-down
+    chevron-left-circle chevron-right-circle chevron-up-circle chevron-down-circle
     chevrons-left chevrons-right chevrons-up chevrons-down
     expand minimize
     external-link refresh
   `],
   users: ['Users', 'user', `
     user user-plus user-minus user-check user-x user-heart user-edit user-alert user-circle
-    users contact
+    user-square user-card user-scan user-search user-clock user-settings
+    user-lock user-shield user-key user-ban
+    user-star user-crown user-tag user-pin
+    user-message user-online user-offline
+    user-mail user-download user-upload user-more user-share user-code
+    user-voice user-question user-book user-off user-tie
+    users users-plus users-minus users-check users-group
+    users-switch users-chat users-link users-tree users-search users-shield users-x users-heart contact
   `],
   communication: ['Communication', 'chat', `
     chat chat-plus chat-check chat-x chat-heart chat-alert chat-typing chat-bolt
+    chat-minus chat-text chat-pin chat-star chat-search chat-clock chat-lock chat-edit
+    chat-voice chat-image chat-user chat-question chat-reply chat-forward chat-smile chat-off
     messages mention-bubble quote send
     mail mail-open mail-plus mail-check mail-x mail-heart mail-unread mail-more
+    mail-minus mail-alert mail-star mail-search mail-lock mail-clock mail-send mail-download mail-edit mail-off
     mailbox at-sign
     inbox inbox-in inbox-out
     phone phone-call phone-plus phone-check phone-x phone-incoming phone-outgoing
+    phone-minus phone-pause phone-forwarded phone-missed phone-clock phone-off phone-end
+    voicemail dialpad headset
   `],
   emoji: ['Emoji', 'smile', `
     smile frown
     face-neutral face-laugh face-wink face-surprised face-angry face-sleep
+    face-love face-star face-cool face-cry face-dizzy face-confused face-kiss face-zipper face-tongue face-blush
     thumbs-up thumbs-down
   `],
   files: ['Files', 'folder', `
     folder folder-open folder-plus folder-minus folder-check folder-x folder-heart
     folder-download folder-upload folder-lock
+    folder-key folder-search folder-edit folder-share folder-clock folder-star folder-link
+    folder-image folder-code folder-music folder-cloud folder-user
+    folder-move folder-tree folder-sync folder-archive folder-more folder-video folder-warning folder-list
     file file-text file-plus file-minus file-check file-x file-heart file-download file-upload
-    file-edit file-code file-video file-spreadsheet file-archive files
+    file-edit file-code file-video file-spreadsheet file-archive
+    file-image file-audio file-pdf file-scan file-signature file-chart file-list
+    file-search file-clock file-star file-share file-link file-copy file-arrow-right
+    file-lock file-shield file-warning file-question
+    file-user file-key file-music file-cloud file-sync file-more files
     clipboard clipboard-plus clipboard-check clipboard-x clipboard-alert clipboard-list
+    clipboard-minus clipboard-search clipboard-clock clipboard-edit clipboard-heart
     paperclip save archive
     database database-plus database-minus database-check
+    database-lock database-upload database-download database-search database-x
     hard-drive
     cloud cloud-plus cloud-check cloud-x cloud-download cloud-upload cloud-lock cloud-more
+    cloud-search cloud-sync cloud-share cloud-alert cloud-link cloud-code
   `],
   weather: ['Weather', 'cloud-sun', `
     cloud-sun cloud-moon cloud-rain cloud-drizzle cloud-hail cloud-snow
@@ -102,10 +142,13 @@ export default {
     waves high-tide water-level flood
   `],
   maps: ['Maps', 'map', `
-    globe globe-stand
-    map map-pin-check
-    location locate
-    route signpost milestone
+    globe globe-stand globe-pin
+    map map-pin-check map-pin-plus map-pin-minus map-pin-x map-pin-heart map-pin-star
+    map-pin-search map-pin-home map-pin-user map-pin-clock map-pin-flag
+    map-layers map-search map-route
+    location location-off location-live location-share locate locate-off
+    route route-off route-alt signpost milestone
+    turn-left turn-right fork-left fork-right roundabout
   `],
 
   photography: ['Photography', 'camera', `
@@ -119,16 +162,16 @@ export default {
     record eject
     skip-back skip-forward rewind fast-forward
     repeat repeat-one shuffle playlist
-    video video-play video-pause video-ai
+    video video-play video-pause video-ai video-off video-plus
     film film-reel film-strip
-    clapperboard subtitles picture-in-picture
+    clapperboard subtitles closed-captions audio-description picture-in-picture
   `],
   audio: ['Audio', 'music', `
     music music-note music-player music-ai
-    headphones microphone speaker smart-speaker
+    headphones microphone microphone-off microphone-stand speaker smart-speaker
     volume mute equalizer
     radio podcast vinyl cassette
-    voice-wave voice-ai
+    voice-wave voice-ai text-to-speech
   `],
 
   shopping: ['Shopping', 'shopping-bag', `
@@ -138,13 +181,20 @@ export default {
     store store-pin cash-register
     tag tag-percent price-label
     ticket coupon gift gift-card
+    t-shirt hoodie dress trousers sock cap hanger handbag wristwatch perfume
     package package-open package-add package-check package-return package-cancel
     truck truck-fast hand-truck pallet fragile
   `],
   business: ['Business', 'briefcase', `
-    briefcase award
+    briefcase briefcase-plus briefcase-check briefcase-search briefcase-lock
+    kanban gantt roadmap timesheet
+    strategy target presentation
+    handshake contract stamp
+    employee-badge award
+    necktie office-chair meeting-room
     calculator percent
-    receipt receipt-check receipt-cancel invoice
+    receipt receipt-check receipt-cancel receipt-plus receipt-search receipt-refund receipt-percent receipt-clock
+    invoice invoice-send invoice-download
     budget balance-scale
   `],
   finance: ['Finance', 'wallet', `
@@ -160,55 +210,79 @@ export default {
     bitcoin ethereum
   `],
   charts: ['Charts', 'chart-bar', `
-    chart-bar chart-line chart-area chart-pie chart-donut
+    chart-bar chart-bar-horizontal chart-bar-stacked chart-bar-grouped
+    chart-line chart-line-dashed chart-spline chart-step chart-area chart-area-stacked chart-mixed
+    chart-pie chart-donut chart-radar
+    chart-scatter chart-bubble chart-heatmap chart-treemap
+    chart-range chart-candlestick chart-waterfall chart-funnel
+    chart-gauge chart-pyramid chart-histogram chart-box-plot chart-polar
+    chart-sankey chart-bullet chart-pareto
     trending-up trending-down
   `],
 
   devices: ['Devices', 'monitor', `
     monitor monitor-check monitor-play monitor-code monitor-chart monitor-split
     laptop laptop-lock
-    pc-tower cpu
+    pc-tower cpu ram graphics-card
     keyboard mouse printer
     smartphone smartphone-plus smartphone-check smartphone-x smartphone-alert
-    tablet smartwatch
-    battery battery-low battery-medium battery-full battery-charging battery-alert
-    power plug wireless-charger
+    tablet smartwatch e-reader drawing-tablet
+    projector smart-tv remote-control earbuds
+    battery battery-low battery-medium battery-full battery-charging battery-alert battery-empty
+    power power-bank plug wireless-charger
     usb-c usb-stick memory-card
+    gamepad joystick handheld-console arcade-machine game-cartridge racing-wheel directional-pad
   `],
   security: ['Security', 'shield', `
-    shield shield-plus shield-check shield-x shield-alert shield-keyhole
-    lock unlock
-    key password fingerprint face-scan
+    shield shield-plus shield-minus shield-check shield-x shield-alert shield-off
+    shield-keyhole shield-lock shield-user shield-heart shield-star
+    shield-bolt shield-search shield-clock shield-refresh shield-code shield-globe
+    lock lock-plus lock-minus lock-check lock-x lock-alert
+    lock-clock lock-search lock-reset lock-keyhole lock-open-keyhole unlock
+    key key-round key-plus key-x security-key passkey
+    password password-show password-hide password-check password-reset
+    otp two-factor authenticator recovery-codes
+    fingerprint fingerprint-check fingerprint-off face-scan
+    incognito firewall security-camera
   `],
   connectivity: ['Connectivity', 'wifi', `
-    wifi wifi-router hotspot
-    bluetooth ethernet
-    signal-bars sim-card
-    satellite radar
+    wifi wifi-low wifi-medium wifi-off
+    wifi-lock wifi-check wifi-x wifi-plus wifi-alert wifi-search wifi-router hotspot
+    bluetooth bluetooth-connected bluetooth-search bluetooth-off
+    signal-bars signal-low signal-medium signal-off mobile-data airplane-mode
+    sim-card dual-sim esim
+    network network-switch ethernet ethernet-port
+    cable usb
+    antenna-tower broadcast satellite satellite-dish radar
+    nfc cast screen-share
   `],
   developer: ['Developer', 'code', `
     code code-square code-comment code-diff code-hash code-ai indent-code
-    terminal terminal-split command
+    terminal terminal-split terminal-play terminal-check terminal-x command
     braces brackets parentheses
     variable function binary regex
-    bug breakpoint test-check
+    bug bug-check bug-off breakpoint test-check
     browser browser-plus browser-check browser-error browser-lock browser-code browser-search
-    server server-rack server-check server-error
+    browser-minus browser-refresh browser-download browser-tabs
+    server server-rack server-check server-error server-plus server-lock server-clock
     git-branch git-branch-plus git-fork git-commit git-merge git-compare
-    git-pull-request git-pull-request-closed
+    git-push git-pull git-pull-request git-pull-request-closed git-tag git-revert
     repository pipeline workflow rocket
     api webhook sitemap state-machine
     container modules extension
   `],
   ai: ['AI & tech', 'robot', `
     robot robot-happy robot-sad robot-sleep robot-typing robot-error robot-vacuum
-    chatbot ai-assistant ai-chip ai-model
-    brain neural-network connected-nodes model-routing training-data token
-    prompt-ai write-ai magnifier-ai magic-wand language
+    robot-heart robot-wink robot-thinking robot-code robot-off
+    chatbot ai-assistant ai-agent ai-safety ai-memory ai-chip ai-model
+    brain neural-network connected-nodes model-routing training-data token embeddings model-tuning decision-tree
+    prompt-ai prompt-library prompt-play prompt-plus prompt-history
+    summarize-ai translate-ai expand-ai erase-ai write-ai magnifier-ai magic-wand language
     automation circuit-board smart-sensor
     vision hand-tracking vr-headset hologram drone
     qr-code barcode barcode-scan
     scan-barcode scan-qr scan-line scan-check scan-eye scan-object scan-text
+    scan-card scan-document scan-search scan-target scan-heart
   `],
   design: ['Design', 'pen-tool', `
     pen-tool vector brush scissors cursor
@@ -218,7 +292,7 @@ export default {
     frame artboard component
     transform flip-horizontal flip-vertical
     typography text-box text-bold text-italic text-underline text-strikethrough
-    text-case text-size text-line-height text-justify text-ai
+    text-case text-size text-line-height text-justify text-ai text-increase text-decrease
     align-left align-center align-right
     align-objects-left align-objects-center align-objects-right
     align-objects-top align-objects-middle align-objects-bottom
@@ -232,15 +306,17 @@ export default {
     bus bus-stop
     motorcycle motorcycle-helmet scooter bicycle
     tractor forklift
-    train tram railway-track cable-car
-    plane helicopter hot-air-balloon parachute
-    boarding-pass passport suitcase
-    ship sailboat speedboat kayak submarine anchor life-buoy
-    steering-wheel speedometer seat-belt tire engine
+    train train-ticket tram railway-track cable-car
+    plane plane-takeoff plane-landing helicopter hot-air-balloon parachute
+    boarding-pass passport suitcase suitcase-check luggage-tag
+    airport-tower departure-board baggage-claim
+    ship ferry sailboat speedboat kayak submarine anchor life-buoy
+    steering-wheel speedometer seat seat-belt tire engine
     fuel fuel-can charging-station
-    parking parking-meter
-    road road-sign road-tunnel suspension-bridge
+    parking parking-meter parking-off
+    road road-sign road-tunnel road-curve suspension-bridge
     traffic-light traffic-cone traffic-barrier
+    railway-crossing highway toll-booth
   `],
   food: ['Food & drink', 'coffee', `
     coffee teapot tea-bag drink milk
@@ -279,9 +355,10 @@ export default {
     pill pill-box tablet-pill blister-pack
     saline-spray inhaler oxygen-tank
     lungs virus face-mask
-    bone x-ray crutch wheelchair
+    bone x-ray crutch wheelchair ramp white-cane
     tooth toothbrush dental-floss
-    ear hearing-aid glasses eye-chart
+    accessibility braille
+    ear ear-off hearing-aid hearing-loop glasses eye-chart low-vision
     weighing-scale awareness-ribbon
   `],
   property: ['Home & living', 'building', `
@@ -311,7 +388,8 @@ export default {
     skateboard skis hockey-stick
     stadium scoreboard whistle podium trophy medal
     chessboard chess-king chess-queen chess-bishop chess-knight chess-rook chess-pawn
-    dice
+    dice dice-d20 domino playing-card playing-cards poker-chip
+    sword swords potion treasure-chest gem crosshair ghost health-bar
   `],
   nature: ['Nature', 'leaf', `
     tree pine-tree palm-tree bonsai bamboo forest
@@ -322,7 +400,7 @@ export default {
     campfire
   `],
   animals: ['Animals', 'paw-print', `
-    cat dog rabbit paw-print
+    cat dog guide-dog rabbit paw-print
     bear panda fox
     bird owl penguin feather bat
     butterfly bee ladybug dragonfly snail

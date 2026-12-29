@@ -18,6 +18,22 @@ import controls from './sets/controls.mjs';
 import studio from './sets/studio.mjs';
 import world from './sets/world.mjs';
 import life from './sets/life.mjs';
+import authentication from './sets/authentication.mjs';
+import protection from './sets/protection.mjs';
+import connections from './sets/connections.mjs';
+import business from './sets/business.mjs';
+import charts from './sets/charts.mjs';
+import ui from './sets/ui-extra.mjs';
+import communication from './sets/comms-extra.mjs';
+import travel from './sets/travel-extra.mjs';
+import technology from './sets/ai-extra.mjs';
+import gaming from './sets/gaming.mjs';
+import schedule from './sets/schedule.mjs';
+import office from './sets/office.mjs';
+import expressions from './sets/expressions.mjs';
+import analytics from './sets/analytics.mjs';
+import accessibility from './sets/accessibility.mjs';
+import fashion from './sets/fashion.mjs';
 import sections from './sets/categories.mjs';
 import { twoTone } from './sets/two-tone/index.mjs';
 
@@ -54,6 +70,9 @@ export const icons = organize([
   core, move, people, media, transport, food, education, weather,
   developer, ai, health, finance, property, sports, nature, design,
   controls, studio, world, life,
+  authentication, protection, connections, business, charts,
+  ui, communication, travel, technology, gaming, schedule, office,
+  expressions, analytics, accessibility, fashion,
 ].flat());
 export const names = icons.map(i => i.id);
 

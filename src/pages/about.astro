@@ -2,11 +2,23 @@
 import InfoPage from '../layouts/InfoPage.astro';
 import GalaSmile from '../components/site/GalaSmile.astro';
 import IconConstruction from '../components/site/IconConstruction.astro';
-import { categories, icons, styles } from '../index.mjs';
-import { svgCount } from '../lib/catalog.mjs';
+import Glyph from '../components/ui/Glyph.astro';
+import { categoryCount, designCount, svgCount } from '../lib/catalog.mjs';
+
+const examples = [
+  ['passkey', 'Passkey', 'Kunci sandi'],
+  ['chat-pin', 'Pin message', 'Sematkan pesan'],
+  ['ai-agent', 'AI agent', 'Agen AI'],
+  ['map-layers', 'Map layers', 'Lapisan peta'],
+  ['gamepad', 'Gamepad', 'Stik gim'],
+  ['accessibility', 'Accessibility', 'Aksesibilitas'],
+];
 ---
 
-<InfoPage page="about" description="Dian Pratama created galaicons, a family of customizable icons for websites, apps and design projects.">
+<InfoPage
+  page="about"
+  description={`Dian Pratama created galaicons, a collection of ${designCount} icon designs for websites and apps. Each comes in Outline, Solid, and Two-tone.`}
+>
   <section>
     <h2>The Gala Smile</h2>
     <p>Our mascot is the green flower in the galaicons logo. Its smile gives the icons their signature curve. Pick an icon to see where the smile appears.</p>
@@ -19,7 +31,23 @@ import { svgCount } from '../lib/catalog.mjs';
   </section>
   <section>
     <h2>Find your icon</h2>
-    <p>Explore <a href="/icons/">{icons.length.toLocaleString('en-US')} designs in {Object.keys(categories).length} categories</a>. With {styles.length} styles per design, the collection includes {svgCount} SVGs.</p>
-    <p>Search in English or Indonesian. The <a href="/guide/">guide</a> explains how to customize an icon and use it in your project.</p>
+    <p>Browse <a href="/icons/">{svgCount} SVGs across {categoryCount} categories</a>. You can find each icon below using either the English or Indonesian search term.</p>
+    <nav aria-label="Icon examples" class="my-5 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+      {examples.map(([id, english, indonesian]) => (
+        <a
+          href={`/icons/${id}/`}
+          class="flex min-w-0 flex-col items-center gap-2 rounded-control border border-line bg-surface px-2 py-4 text-center text-sm leading-snug text-ink hover:bg-quiet sm:flex-row sm:gap-3 sm:px-3 sm:text-start"
+        >
+          <span class="grid size-10 shrink-0 place-items-center rounded-button bg-hero text-accent">
+            <Glyph name={id} class="size-6" />
+          </span>
+          <span>
+            <span class="block font-bold">{english}</span>
+            <span class="block text-muted" lang="id">{indonesian}</span>
+          </span>
+        </a>
+      ))}
+    </nav>
+    <p>See the <a href="/guide/">guide</a> to customize an icon, copy its code, or download an SVG or PNG.</p>
   </section>
 </InfoPage>

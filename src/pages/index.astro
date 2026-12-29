@@ -10,14 +10,14 @@ import HomeQuestions from '../components/site/HomeQuestions.astro';
 import Toolbar from '../components/catalog/Toolbar.astro';
 import Glyph from '../components/ui/Glyph.astro';
 import IconGrid from '../components/catalog/IconGrid.astro';
-import { featured, svgCount } from '../lib/catalog.mjs';
+import { designCount, featured, svgCount } from '../lib/catalog.mjs';
 
 const choices = ['rocket', 'heart', 'coffee', 'camera', 'headphones', 'paw-print'];
 ---
 
 <Layout
   title={`${svgCount} customizable SVG icons in three styles`}
-  description="Search in English or Indonesian. Customize Outline, Solid, and Two-tone icons for websites and apps, then copy the code or download SVG files."
+  description={`Search ${designCount} icon designs in English or Indonesian. Customize Outline, Solid, and Two-tone icons, then copy the code or download an SVG or PNG.`}
 >
   <Hero />
   <noscript

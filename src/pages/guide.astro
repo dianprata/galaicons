@@ -3,7 +3,7 @@ import PageArtwork from '../components/catalog/PageArtwork.astro';
 import InfoPage from '../layouts/InfoPage.astro';
 import GuideExample from '../components/site/GuideExample.astro';
 import Glyph from '../components/ui/Glyph.astro';
-import { svgCount, variants } from '../lib/catalog.mjs';
+import { designCount, svgCount, variants } from '../lib/catalog.mjs';
 
 const topics = [
   ['guide-code', 'Code examples'],
@@ -49,9 +49,10 @@ const topics = [
     <h2>Find an icon</h2>
     <p>
       <a id="guideSearch" href="/icons/#search">Search the catalog</a> in English or Indonesian.
-      Try “home” or “<span lang="id">rumah</span>”. Search covers every category, even from Favorites or a collection.
-      Clear the search to return to your previous view.
+      Try “home” or “<span lang="id">rumah</span>”. For a specific action, try “pin message” or
+      “<span lang="id">sematkan pesan</span>”. Both show the <a href="/icons/chat-pin/">chat pin icon</a> first.
     </p>
+    <p>Search covers every category, even from Favorites or a collection. Clear the search to return to your previous view.</p>
     <p>
       Select the magnifying glass in the header or press <kbd>⌘ K</kbd> on Mac or <kbd>Ctrl + K</kbd>
       on Windows or Linux to search from any page. Use the arrow keys and <kbd>Enter</kbd> to open an
@@ -87,7 +88,7 @@ const topics = [
   <section id="download-a-set">
     <h2>Download a set</h2>
     <p>Choose <b>Select</b> to pick icons across searches. <b>Select all</b> adds the current results. <b>Export ZIP</b> downloads the exact styles you selected.</p>
-    <p><b>Download all</b> saves all {svgCount} SVGs. Both ZIP options use your catalog settings. With <b>Auto</b>, inline SVGs from a ZIP inherit the text color.</p>
+    <p><b>Download all</b> saves all three styles of every design in one ZIP ({designCount} designs, {svgCount} SVGs). Both ZIP options use your catalog settings. With <b>Auto</b>, inline SVGs from a ZIP inherit the text color.</p>
     <p>Check the <a href="/license/">icon license</a> before sharing a collection.</p>
   </section>
   <PageArtwork ids={['heart']} />

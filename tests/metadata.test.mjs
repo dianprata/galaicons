@@ -54,6 +54,18 @@ function structuredData(head) {
   );
 }
 
+test('Home, catalog and About metadata describe the same number of designs online and offline', () => {
+  const designs = icons.length.toLocaleString('en-US');
+  for (const root of ['dist', 'offline']) {
+    for (const page of ['index.html', 'icons/index.html', 'about/index.html']) {
+      const html = read(`${root}/${page}`);
+      const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+      assert.ok(description?.includes(designs), page);
+      assert.ok(html.includes(`<meta property="og:description" content="${description}"`), page);
+    }
+  }
+});
+
 test('Information and category pages keep distinct titles, descriptions and public URLs offline', () => {
   for (const root of ['dist', 'offline']) {
     const titles = new Set();

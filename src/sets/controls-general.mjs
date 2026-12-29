@@ -59,6 +59,8 @@ const alarm = (id, words, [line, fill, ink = '']) =>
     ink,
   );
 
+export { houseFill, ribbon };
+
 export default [
   date('plus', 'add event tambah acara', ['', sign(plus, 12, 16.5, 0.7)[1], compactPlus]),
   date('minus', 'remove event hapus acara', sign(minus, 12, 16.25, 0.9)),

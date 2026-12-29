@@ -14,6 +14,8 @@ for (const [, , names] of Object.values(sections)) {
 // A base must exist as a complete icon in this category. For example, the
 // weather icon cloud-sun isn't a variation of cloud in the Files category.
 function baseOf(item) {
+  // A pull request is a review, distinct from the git pull operation.
+  if (item.id === 'git-pull-request') return item;
   const parts = item.id.split('-');
   while (parts.length > 1) {
     parts.pop();
@@ -28,7 +30,8 @@ function baseOf(item) {
 const familyStems = new Set([
   'grip', 'log', 'zoom', 'alarm', 'arrow', 'corner', 'u-turn', 'move', 'rotate', 'sort',
   'chevron', 'chevrons', 'face', 'thumbs', 'cloud', 'skip', 'voice', 'card', 'chart',
-  'trending', 'scan', 'flip', 'text', 'align-objects', 'align', 'layout', 'chess',
+  'trending', 'scan', 'flip', 'text', 'align-objects', 'align', 'layout', 'chess', 'toggle', 'panel',
+  'signal', 'map-pin', 'turn', 'fork', 'prompt',
 ]);
 const aliases = new Map([
   ['x-circle', 'close'], ['x-square', 'close'], ['upload', 'download'], ['unlink', 'link'],
@@ -38,6 +41,10 @@ const aliases = new Map([
   ['temperature-low', 'thermometer'], ['fast-forward', 'rewind'], ['mute', 'volume'],
   ['credit-card', 'card'], ['withdraw', 'deposit'], ['smart-speaker', 'speaker'],
   ['ceiling-fan', 'fan'], ['pine-tree', 'tree'], ['palm-tree', 'tree'],
+  ['redo-circle', 'undo'], ['deselect', 'select-all'], ['shrink', 'maximize'], ['export', 'import'],
+  ['dual-sim', 'sim-card'], ['esim', 'sim-card'],
+  ['ungroup', 'group'], ['send-to-back', 'bring-to-front'], ['playing-cards', 'playing-card'],
+  ['swords', 'sword'], ['git-pull', 'git-push'],
 ]);
 // These are different objects, not alternate states of the named base.
 const separateSubjects = new Set([
@@ -45,6 +52,7 @@ const separateSubjects = new Set([
   'car-key', 'car-battery', 'bus-stop', 'motorcycle-helmet', 'parking-meter', 'road-sign',
   'school-bell', 'school-bus', 'pencil-cup', 'pencil-case', 'pencil-sharpener',
   'test-tube-rack', 'hospital-bed', 'hospital-sign', 'pill-box', 'baseball-bat', 'running-shoe',
+  'train-ticket', 'power-bank', 'microphone-stand', 'seat-belt',
 ]);
 
 function familyOf(id, base) {

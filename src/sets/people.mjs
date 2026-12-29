@@ -36,10 +36,13 @@ const pinFill = [9, 15].flatMap(i => [
 ]);
 const sunbeams = 'M12 2.5V4M12 20V21.5M2.5 12H4M20 12H21.5M5.25 5.25L6.4 6.4M17.6 17.6L18.75 18.75M5.25 18.75L6.4 17.6M17.6 6.4L18.75 5.25';
 const moon = 'M19.6 14.25Q21.75 13.65 20.75 15.75A9.5 9.5 0 1 1 8.25 3.25Q10.35 2.25 9.75 4.4A7.8 7.8 0 0 0 19.6 14.25Z';
-const lockBody = r(4, 10, 16, 11, 4.25);
+export const lockBody = r(4, 10, 16, 11, 4.25);
+export const lockShackle = 'M6.25 9.1V7A5.75 5.75 0 0 1 17.75 7V9.1Q17.75 10 16.85 10H16.15Q15.25 10 15.25 9.1V7A3.25 3.25 0 0 0 8.75 7V9.1Q8.75 10 7.85 10H7.15Q6.25 10 6.25 9.1Z';
+export const openShackle = 'M6.25 9.1V7A5.75 5.75 0 0 1 17.6 5.7A1.25 1.25 0 0 1 15.2 6.3A3.25 3.25 0 0 0 8.75 7V9.1Q8.75 10 7.85 10H7.15Q6.25 10 6.25 9.1Z';
 const keyhole = c(12, 15, 1.75);
 const lockFill = r(3, 9, 18, 13, 5.25) + 'M11 16.3A1.9 1.9 0 1 1 13 16.3V17.3A1 1 0 0 1 11 17.3Z';
-const key = 'M8.6 11.3A6.2 6.2 0 1 1 12.7 15.4L10.6 17.5H9.26Q8.5 17.5 8.5 18.26V19.6L7 21H4.1Q3 21 3 19.9V17Z';
+export const keyFill = 'M7.65 11A7.2 7.2 0 1 1 13 16.35L11.1 18.25Q10.8 18.5 10.3 18.5H9.5V19.6Q9.5 20 9.1 20.4L7.8 21.7Q7.5 22 7 22H3.6Q2 22 2 20.4V17Q2 16.55 2.4 16.2Z' + c(16.25, 7.75, 2);
+export const key = 'M8.6 11.3A6.2 6.2 0 1 1 12.7 15.4L10.6 17.5H9.26Q8.5 17.5 8.5 18.26V19.6L7 21H4.1Q3 21 3 19.9V17Z';
 
 export default [
   icon('user', 'social', 'person avatar account profile pengguna orang akun profil anggota',
@@ -186,15 +189,15 @@ export default [
     'M12 2.625Q15.5 4.25 18.5 4.75Q20.25 5 20.25 7V10Q20.25 17 13.5 21Q12.75 21.375 12 21.375Z'),
   icon('lock', 'system', 'password secure privacy closed padlock private gembok kunci keamanan sandi terkunci',
     lockBody + 'M7.5 10V7A4.5 4.5 0 0 1 16.5 7V10M12 15V17',
-    [lockFill, 'M6.25 9.1V7A5.75 5.75 0 0 1 17.75 7V9.1Q17.75 10 16.85 10H16.15Q15.25 10 15.25 9.1V7A3.25 3.25 0 0 0 8.75 7V9.1Q8.75 10 7.85 10H7.15Q6.25 10 6.25 9.1Z'],
+    [lockFill, lockShackle],
     lockBody, keyhole),
   icon('unlock', 'system', 'password access open padlock security public buka gembok akses sandi terbuka',
     lockBody + 'M7.5 10V7A4.5 4.5 0 0 1 16.5 6M12 15V17',
-    [lockFill, 'M6.25 9.1V7A5.75 5.75 0 0 1 17.6 5.7A1.25 1.25 0 0 1 15.2 6.3A3.25 3.25 0 0 0 8.75 7V9.1Q8.75 10 7.85 10H7.15Q6.25 10 6.25 9.1Z'],
+    [lockFill, openShackle],
     lockBody, keyhole),
   icon('key', 'system', 'secret access secure password token authentication kunci akses sandi rahasia otentikasi',
     key,
-    'M7.65 11A7.2 7.2 0 1 1 13 16.35L11.1 18.25Q10.8 18.5 10.3 18.5H9.5V19.6Q9.5 20 9.1 20.4L7.8 21.7Q7.5 22 7 22H3.6Q2 22 2 20.4V17Q2 16.55 2.4 16.2Z' + c(16.25, 7.75, 2),
+    keyFill,
     key, c(16.25, 7.75, 1.5)),
   icon('fingerprint', 'system', 'biometrics identity touch login scan security id authentication sidik jari biometrik pindai masuk',
     'M3 12A9 9 0 0 1 21 12V14.5M6 17Q7 15 7 12A5 5 0 0 1 17 12Q17 16 15.5 20M12 11.5Q12.1 17.08 9.5 20.5M19.5 19L20 18',

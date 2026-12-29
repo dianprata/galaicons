@@ -29,6 +29,7 @@ const normalize = (value) =>
 // "winner first", and "tong sampah" should still work alongside "hapus".
 const aliases = new Map(Object.entries({
   'wi fi': 'wifi', 'e mail': 'email', 'surat elektronik': 'email', qrcode: 'qr code',
+  'e sim': 'esim', 'pass key': 'passkey', '2 fa': 'two factor', '2fa': 'two factor',
   'hand phone': 'smartphone', handphone: 'smartphone', hp: 'smartphone', hape: 'smartphone',
   'cell phone': 'smartphone', cellphone: 'smartphone', 'mobile phone': 'smartphone',
   'telepon seluler': 'smartphone', telpon: 'telepon', telefon: 'telepon', telp: 'telepon',
@@ -56,6 +57,7 @@ function resolveAliases(words) {
 // book and checkbook match "buku". Only promote icons that already matched.
 const primaryNames = new Map(Object.entries({
   daftar: 'list', favorit: 'heart', lainnya: 'more',
+  riwayat: 'history', duplikat: 'duplicate',
   tambah: 'plus', kurang: 'minus', hapus: 'trash', peringatan: 'alert', pengingat: 'bell',
   alamat: 'location', lokasi: 'location', navigasi: 'navigation', arah: 'compass',
   pesan: 'chat', teman: 'users', dokumen: 'file', arsip: 'archive', buku: 'book',
@@ -67,11 +69,17 @@ const primaryNames = new Map(Object.entries({
   keranjang: 'cart', pasar: 'store', pembayaran: 'wallet', saldo: 'wallet',
   koin: 'coins', persen: 'percent', grafik: 'chart-bar',
   gembok: 'lock', kunci: 'lock', terkunci: 'lock', privasi: 'shield',
-  internet: 'globe', jaringan: 'wifi', nirkabel: 'wifi', listrik: 'plug',
+  sandi: 'password', 'kata sandi': 'password', 'kunci sandi': 'passkey', 'kunci keamanan': 'security-key',
+  kontrak: 'contract', sinyal: 'signal-bars', 'sinyal lemah': 'signal-low', 'sinyal sedang': 'signal-medium',
+  internet: 'globe', jaringan: 'network', nirkabel: 'wifi', kabel: 'cable', listrik: 'plug',
   kode: 'code', pemrograman: 'code', 'kecerdasan buatan': 'robot',
+  vektor: 'vector', peta: 'map', aksesibilitas: 'accessibility', lampiran: 'paperclip',
+  histogram: 'chart-histogram', 'grafik histogram': 'chart-histogram', 'robot berpikir': 'robot-thinking',
+  'missed call': 'phone-missed', 'panggilan tak terjawab': 'phone-missed',
+  'jam tangan': 'wristwatch', 'cari peta': 'map-search',
   pesawat: 'plane', sepeda: 'bicycle', daun: 'leaf', obat: 'pill', apotek: 'pharmacy',
   meja: 'desk', cermin: 'mirror', donat: 'doughnut', jagung: 'corn',
-  audio: 'music', song: 'music', photo: 'image', network: 'globe', privacy: 'shield',
+  audio: 'music', song: 'music', photo: 'image', privacy: 'shield',
 }));
 
 /**
@@ -86,7 +94,7 @@ function rankedMatches(index, query) {
   // whole tokens so searching "ai" doesn't include "train" or "airplane".
   const words = query.split(' ');
   const patterns = words.map(word => {
-    if (/^(ai|ar|vr|qr|ui|pc|id|ac|up|in|on|x)$/.test(word)) return ' ' + word + ' ';
+    if (/^(ai|ar|vr|qr|ui|pc|id|ac|up|in|on|x|ram|tv)$/.test(word)) return ' ' + word + ' ';
     return word.length < 3 ? ' ' + word : word;
   });
   // Each match is scored once. Buckets preserve family order within ties.

@@ -7,7 +7,7 @@ import { pack } from '../tools/pack.mjs';
 import { twoTone } from '../src/sets/two-tone/index.mjs';
 
 test('Catalog IDs, categories and search keywords', () => {
-  assert.equal(icons.length, 1000);
+  assert.equal(icons.length, 1500);
   assert.equal(new Set(names).size, icons.length);
   assert.deepEqual(styles, ['outline', 'solid', 'two-tone']);
   for (const [group, [label, symbol]] of Object.entries(categories)) {
@@ -32,8 +32,8 @@ test('Catalog IDs, categories and search keywords', () => {
 
 test('Badged icons keep the silhouette of their base icon', () => {
   const families = [
-    'home', 'heart', 'camera', 'bell', 'calendar', 'folder', 'chat',
-    'monitor', 'smartphone', 'shield', 'browser', 'wallet', 'cart',
+    'home', 'heart', 'camera', 'bell', 'calendar', 'folder', 'file', 'chat',
+    'monitor', 'smartphone', 'shield', 'lock', 'browser', 'wallet', 'cart',
   ];
   for (const family of families) {
     const base = icons.find(icon => icon.id === family);
@@ -112,8 +112,8 @@ test('Lens handles, alarm feet and route ends stop at the edges of their rings',
   atEdge('route end', route.slice(-2), [18.5, 18.5, 2.75]);
 });
 
-test('Menu and grip dots have filled centers even at the thinnest stroke', () => {
-  for (const id of ['more', 'more-vertical', 'grip-horizontal', 'grip-vertical']) {
+test('Menu, grip and loader dots have filled centers even at the thinnest stroke', () => {
+  for (const id of ['more', 'more-vertical', 'grip-horizontal', 'grip-vertical', 'loader-dots']) {
     const { outline, ink } = icons.find(item => item.id === id);
     assert.deepEqual(ink, outline, id);
   }

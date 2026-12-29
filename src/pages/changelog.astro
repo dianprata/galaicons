@@ -13,6 +13,7 @@ const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: '
 
 // A release may include several kinds of changes. Keep the published notes intact.
 const badges: Record<string, ('New' | 'Improved' | 'Fixed')[]> = {
+  '0.15.0': ['New'],
   '0.14.0': ['New'],
   '0.13.0': ['New', 'Improved', 'Fixed'],
   '0.12.0': ['New'],

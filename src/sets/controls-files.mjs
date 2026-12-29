@@ -36,6 +36,7 @@ const lip = 'M3 10H5.5C8 10 8.5 11.5 12 11.5S16 10 18.5 10H21';
 const seam =
   'M5 8.75H5.5C8 8.75 9 10.25 12 10.25S16 8.75 18.5 8.75H19a.9 .9 0 0 1 0 1.8H18.5C16 10.55 15.5 12.05 12 12.05S8 10.55 5.5 10.55H5a.9 .9 0 0 1 0-1.8Z';
 const pocket = lip + 'V16.25Q21 20.5 16.75 20.5H7.25Q3 20.5 3 16.25Z';
+export { lip, seam, pocket };
 const folderMark = ([stroke, cut, ink = '']) => [tab + lip + stroke, folderFill + seam + cut, pocket, ink];
 const folder = (id, words, symbol) =>
   files('folder-' + id, 'directory direktori map ' + words, ...folderMark(symbol));

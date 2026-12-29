@@ -24,7 +24,8 @@ const suggestions = [
   { key: 'related', heading: 'Related icons', items: relatedIcons(id, { excludeFamily: true }) },
 ];
 const name = id.replaceAll('-', ' ')
-  .replace(/\b(ai|api|cpu|dna|qr|sim|usb(?: c)?)\b|^[a-z]/g, (part) => part.toUpperCase());
+  .replace(/\b(ai|api|cpu|d20|dna|esim|nfc|otp|pdf|qr|ram|sim|tv|usb(?: c)?)\b|^[a-z]/g,
+    (part) => part === 'esim' ? 'eSIM' : part.toUpperCase());
 ---
 
 <Layout
