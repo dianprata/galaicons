@@ -17,6 +17,13 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .mascot-eyes {
+    translate: var(--look-x, 0px) var(--look-y, 0px);
+    transition: translate var(--motion-detail) var(--motion-out);
+  }
+}
+
 /* Stack the drawings in the same cell without moving the canvas or its controls. */
 #playArtwork {
   display: grid;

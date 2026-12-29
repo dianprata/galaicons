@@ -30,6 +30,7 @@ import { bindIndicators } from './indicators';
 import { bindDialogBackdrop } from './dialog';
 import { bindGlobalSearch } from './global-search';
 import { bindHome } from './home';
+import { bindMascotEyes } from './mascot';
 import { bindCategory } from './category';
 
 bindMotion();
@@ -54,7 +55,16 @@ if (iconPage) {
   }
   bindPreview(getSettings);
 }
-bindGalleryNavigation(search);
+const missing = document.querySelector<HTMLElement>('[data-not-found]');
+if (missing) {
+  const mascot = bindMascotEyes(missing);
+  mascot.addEventListener('click', () => {
+    mascot.setAttribute('aria-pressed', String(mascot.getAttribute('aria-pressed') !== 'true'));
+  });
+} else {
+  // A broken link ending in #search should still offer recovery on the 404 page.
+  bindGalleryNavigation(search);
+}
 const playground = document.querySelector<HTMLElement>('#playground');
 if (playground) bindHome(playground);
 const guide = document.querySelector<HTMLElement>('#guideExample');

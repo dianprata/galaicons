@@ -5,33 +5,18 @@ import { toast } from '@ui-sdk/web/toast';
 import { getIcon } from '../index.mjs';
 import { parseStyle } from '../lib/catalog.mjs';
 import { required } from './dom';
+import { bindMascotEyes } from './mascot';
 import { canAnimate, renderArtwork } from './motion';
 
 function bindMascot() {
   const hero = required('.hero');
   const art = required('.illustration', hero);
-  const flower = required<HTMLButtonElement>('.mascot', art);
-  const eyes = required<SVGGElement>('.mascot-eyes', art);
+  const flower = bindMascotEyes(hero);
   let restore: number | undefined;
-  flower.hidden = false;
   flower.addEventListener('click', () => {
     window.clearTimeout(restore);
     art.dataset.laugh = canAnimate() ? 'bounce' : 'still';
     restore = window.setTimeout(() => { delete art.dataset.laugh; }, 1100);
-  });
-
-  hero.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || !canAnimate()) return;
-    const bounds = flower.getBoundingClientRect();
-    const x = event.clientX - (bounds.left + bounds.width / 2);
-    const y = event.clientY - (bounds.top + bounds.height * 0.43);
-    const scale = Math.max(60, Math.hypot(x, y));
-    eyes.style.setProperty('--look-x', (4 * x) / scale + 'px');
-    eyes.style.setProperty('--look-y', (3 * y) / scale + 'px');
-  });
-  hero.addEventListener('pointerleave', () => {
-    eyes.style.removeProperty('--look-x');
-    eyes.style.removeProperty('--look-y');
   });
 }
 

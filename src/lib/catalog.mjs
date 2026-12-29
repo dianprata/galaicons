@@ -228,6 +228,12 @@ function search(text) {
   return retry.items.length ? retry.items : direct.items;
 }
 
+/** Only suggest plausible icon names from broken detail links. */
+export function missingIconQuery(pathname) {
+  const slug = /^\/icons\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/(?:index\.html)?)?$/i.exec(pathname)?.[1];
+  return slug && slug.length <= 64 ? slug : '';
+}
+
 /** A short list of designs, with the same ranking as the full catalog. */
 export function searchSuggestions(query = '') {
   const text = normalize(query);

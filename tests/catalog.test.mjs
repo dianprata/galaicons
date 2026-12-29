@@ -5,6 +5,7 @@ import {
   catalogTypes,
   featured,
   groups,
+  missingIconQuery,
   ordered,
   parseCatalogType,
   parseStyle,
@@ -34,6 +35,29 @@ test('Global search starts with featured icons and preserves the catalog ranking
   assert.deepEqual(searchSuggestions('xyzzy1234567'), {
     items: [], heading: 'No icons found', catalogQuery: '',
   });
+});
+
+test('A missing icon URL starts a search with the original spelling and suggests the right icon', () => {
+  for (const [path, query, expected] of [
+    ['/icons/haert/', 'haert', 'heart'],
+    ['/icons/arrow-rigth', 'arrow-rigth', 'arrow-right'],
+    ['/icons/panha-kiri/index.html', 'panha-kiri', 'arrow-left'],
+  ]) {
+    const term = missingIconQuery(path);
+    assert.equal(term, query);
+    assert.equal(searchSuggestions(term).items[0]?.id, expected);
+  }
+});
+
+test('Only short, single icon slugs can prefill the 404 search', () => {
+  const longest = 'a'.repeat(64);
+  assert.equal(missingIconQuery('/icons/' + longest), longest);
+  assert.equal(missingIconQuery('/icons/file-2/'), 'file-2');
+  for (const path of [
+    '/katalog', '/categories/haert/', '/icons/', '/icons/index.html', '/icons/haert.svg',
+    '/icons/heart/extra/', '/icons/heart%2Fextra/', '/icons/%E0%A4%A/', '/icons/ha--ert/',
+    '/icons/-heart/', '/icons/heart-/', '/icons/' + longest + 'a',
+  ]) assert.equal(missingIconQuery(path), '', path);
 });
 
 for (const [platform, apple, label, aria] of [

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" fill="none" stroke="#102d26"
+     stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="four" fill-rule="evenodd" d="M-62 38Q-75 20-61 0L3-83Q9-92 23-92H39Q57-92 57-74V5H63C86 5 86 44 63 44H57V69Q57 88 39 88H27Q9 88 9 69V44H-46Q-57 44-62 38ZM-17 5H10V-31Z"/>
+    <path id="shine" d="M0-24Q3-3 23 0Q3 3 0 24Q-3 3-23 0Q-3-3 0-24Z"/>
+  </defs>
+  <g stroke="currentColor">
+    <path stroke-width="2.2" stroke-dasharray="5 9" d="M8 171C28 194 99 185 74 154C51 125 4 214 110 211L151 208M583 115C624 106 692 104 673 141C651 182 614 80 712 85"/>
+    <path d="M96 104l-20-6m29-9-11-16m550 118 21 2m-29 14 14 12M247 45v16m-8-8h16M474 263v14m-7-7h14"/>
+  </g>
+  <use href="#shine" fill="#ffcf48" transform="translate(52 75) rotate(10)"/>
+  <use href="#shine" fill="#fff" transform="translate(160 278) scale(.7)"/>
+  <use href="#shine" fill="#2ade94" transform="translate(664 247) rotate(-8) scale(.82)"/>
+  <use href="#shine" fill="#ffcf48" transform="translate(605 42) scale(.63)"/>
+  <g transform="translate(158 159) rotate(-8)">
+    <use href="#four" x="5" y="8" fill="#102d26"/>
+    <use href="#four" fill="#bcaaff"/>
+    <path d="M-32-19-8-50M0-60l5-6" stroke="#ece6ff" stroke-width="7"/>
+  </g>
+  <g transform="translate(550 157) rotate(8)">
+    <use href="#four" x="6" y="7" fill="#102d26"/>
+    <use href="#four" fill="#bcaaff"/>
+    <path d="M-32-19-8-50M0-60l5-6" stroke="#ece6ff" stroke-width="7"/>
+  </g>
+  <g transform="translate(360 164) scale(2.04)" stroke-width="2.15">
+    <g class="flower">
+      <path fill="#2ade94" d="M-14.54-35.11C-16.74-50.29 16.67-50.31 14.54-35.11C23.72-47.4 47.36-23.79 35.11-14.54C50.29-16.74 50.31 16.67 35.11 14.54C47.4 23.72 23.79 47.36 14.54 35.11C16.74 50.29-16.67 50.31-14.54 35.11C-23.72 47.4-47.36 23.79-35.11 14.54C-50.29 16.74-50.31-16.67-35.11-14.54C-47.4-23.72-23.79-47.36-14.54-35.11Z"/>
+      <path d="M-9-38Q-6-42 1-42M-34-26q1-3 4-5" stroke="#a2ffdb" stroke-width="3"/>
+      <path class="puzzled" d="M-21-17l11 3" stroke-width="3.4"/>
+      <ellipse class="puzzled" cx="-3" cy="13" rx="4.6" ry="5.5" fill="#102d26" stroke="none"/>
+      <g class="found" opacity="0">
+        <path d="M-17 9Q-7 23 5 14" stroke-width="4"/>
+        <path d="M-27 4h6" stroke="#ff9d97" stroke-width="4"/>
+      </g>
+      <g class="mascot-eyes" fill="#102d26" stroke="none">
+        <ellipse cx="-14" cy="-5" rx="3.8" ry="6.8"/>
+        <ellipse class="big-eye" cx="13" cy="-6" rx="4.4" ry="7.6"/>
+      </g>
+      <g class="glass">
+        <path d="M27 8l13 13" stroke-width="11"/>
+        <path d="M27 8l13 13" stroke-width="6.4" stroke="#ffb331"/>
+        <circle cx="13" cy="-6" r="15.8" fill="#d8faff" fill-opacity=".14" stroke-width="5.8"/>
+        <circle cx="13" cy="-6" r="15.8" stroke="#fff" stroke-width="2.3"/>
+        <path d="M17-16q4 1 5 5" stroke="#fff" stroke-width="2.7"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(420 38) rotate(19)">
+    <g class="puzzled">
+      <path d="M-15-3C-15-25 16-25 16-6C16 5 3 4 3 15" stroke-width="17"/>
+      <path d="M-15-3C-15-25 16-25 16-6C16 5 3 4 3 15" stroke="#ffcf48" stroke-width="9"/>
+      <circle cx="3" cy="33" r="7" fill="#ffcf48"/>
+    </g>
+    <use class="found" opacity="0" href="#shine" fill="#ffcf48"/>
+  </g>
+</svg>

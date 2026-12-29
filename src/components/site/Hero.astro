@@ -209,10 +209,6 @@ import { svgCount } from '../../lib/catalog.mjs';
   }
 
   @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-    .hero :global(.mascot-eyes) {
-      translate: var(--look-x, 0px) var(--look-y, 0px);
-      transition: translate var(--motion-detail) var(--motion-out);
-    }
     .try-play > :global([data-icon]), .explore > :global([data-icon]) {
       transition: transform var(--motion-detail) var(--motion-out);
     }

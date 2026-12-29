@@ -1,6 +1,6 @@
 import type { UiDialogElement } from '@ui-sdk/web/dialog';
 import { categories, getIcon, styles } from '../index.mjs';
-import { searchShortcut, searchSuggestions } from '../lib/catalog.mjs';
+import { missingIconQuery, searchShortcut, searchSuggestions } from '../lib/catalog.mjs';
 import { required } from './dom';
 
 export function bindGlobalSearch() {
@@ -102,8 +102,12 @@ export function bindGlobalSearch() {
       viewport?.removeEventListener('scroll', fitViewport);
       return;
     }
-    input.value = '';
+    const source = event.detail.event?.target;
+    const recover = event.detail.reason === 'trigger-press' && source instanceof Element &&
+      source.closest('[data-search-missing]');
+    input.value = recover ? missingIconQuery(location.pathname) : '';
     render();
+    if (input.value) input.select();
     fitViewport();
     viewport?.addEventListener('resize', fitViewport);
     viewport?.addEventListener('scroll', fitViewport);

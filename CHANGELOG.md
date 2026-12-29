@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.12.0 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- Search for an icon or return home from the new 404 page. If an icon link has a typo, Search icons uses the name from the link to suggest close matches.
+- Tap the flower on the 404 page to make it take a closer look.
+
 ## 0.11.0 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

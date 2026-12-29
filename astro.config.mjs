@@ -41,7 +41,8 @@ export default defineConfig({
           if (!icons) return;
           const preload = `<link rel="modulepreload" href="/_astro/${icons}">`;
           for (const { pathname } of pages) {
-            const page = new URL(pathname + 'index.html', dir);
+            // Astro emits the error document at the root even in directory mode.
+            const page = new URL(pathname === '404/' ? '404.html' : pathname + 'index.html', dir);
             const html = readFileSync(page, 'utf8');
             if (!html.includes(preload)) {
               writeFileSync(page, html.replace('</head>', preload + '</head>'));
