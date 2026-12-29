@@ -1,3 +1,4 @@
+import { photoFrame, photoFill, hills, hillside } from './media-shapes.mjs';
 import { c, r, icon } from '../draw.mjs';
 import { camera } from './smile-forms.mjs';
 import { h, v, dots, diagonal, play } from './studio-common.mjs';
@@ -53,7 +54,6 @@ const perforations = [5, 10.5, 16].flatMap((y) => [3, 17].map((x) => r(x, y, 4, 
 const aperture = 'M8.05 11.05L9.2 9.05Q9.75 8.1 10.85 8.1H13.15Q14.25 8.1 14.8 9.05L15.95 11.05Q16.5 12 15.95 12.95L14.8 14.95Q14.25 15.9 13.15 15.9H10.85Q9.75 15.9 9.2 14.95L8.05 12.95Q7.5 12 8.05 11.05Z';
 const mix =
   'M3 5H5Q8.04 4.86 10 8.5L14 15.5Q15.96 19.14 19 19H20.5M18 16L20.22 18.22Q21 19 20.22 19.78L18 22M3 19H5Q8.04 19.14 10 15.5M14 8.5Q15.96 4.86 19 5H20.5M18 2L20.22 4.22Q21 5 20.22 5.78L18 8';
-const hills = 'M3.057 16.943L7.4 12.6Q9 11 10.6 12.6L17.943 19.943';
 export default [
   control('play-circle', 'start putar mulai', play),
   control('pause-circle', 'hold jeda berhenti', 'M9.5 8.5v7M14.5 8.5v7', v(9.5, 7.5, 9) + v(14.5, 7.5, 9)),
@@ -245,12 +245,8 @@ export default [
   media(
     'image-plus',
     'picture add upload gambar foto tambah unggah',
-    'M11 4H6.95Q3 4 3 7.95V16.05Q3 20 6.95 20H17.05Q21 20 21 16.05V12M15 6H22M18.5 2.5V9.5' + hills,
-    [
-      'M11.39 3H6.95Q2 3 2 7.95V16.05Q2 21 6.95 21H17.05Q22 21 22 16.05V12.58Q22 12 21.28 12H20.72Q20 12 20 12.72V17Q20 19 18 19H17.5L10.6 12.1Q9 10.5 7.4 12.1L4.74 14.76Q4 15.5 4 14.41V7.95Q4 5 6.95 5H11.39Q12 5 12 4.28V3.72Q12 3 11.39 3Z',
-      h(14, 6, 9, 2.25),
-      v(18.5, 1.5, 9, 2.25),
-    ],
-    hills + 'Q17.525 20 17.05 20H6.95Q3.475 20 3.057 16.943Z',
+    photoFrame + 'M15 6H22M18.5 2.5V9.5' + hills,
+    [photoFill, h(14, 6, 9, 2.25), v(18.5, 1.5, 9, 2.25)],
+    hillside,
   ),
 ];

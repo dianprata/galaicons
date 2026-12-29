@@ -31,7 +31,8 @@ const familyStems = new Set([
   'grip', 'log', 'zoom', 'alarm', 'arrow', 'corner', 'u-turn', 'move', 'rotate', 'sort',
   'chevron', 'chevrons', 'face', 'thumbs', 'cloud', 'skip', 'voice', 'card', 'chart',
   'trending', 'scan', 'flip', 'text', 'align-objects', 'align', 'layout', 'chess', 'toggle', 'panel',
-  'signal', 'map-pin', 'turn', 'fork', 'prompt',
+  'signal', 'map-pin', 'turn', 'fork', 'prompt', 'seek', 'frame', 'audio-fade', 'swipe',
+  'scrollbar', 'notification', 'distribute',
 ]);
 const aliases = new Map([
   ['x-circle', 'close'], ['x-square', 'close'], ['upload', 'download'], ['unlink', 'link'],
@@ -39,7 +40,9 @@ const aliases = new Map([
   ['smile', 'face'], ['frown', 'face'], ['sunrise', 'sun'], ['sunset', 'sun'],
   ['half-moon', 'moon'], ['full-moon', 'moon'], ['temperature-high', 'thermometer'],
   ['temperature-low', 'thermometer'], ['fast-forward', 'rewind'], ['mute', 'volume'],
-  ['credit-card', 'card'], ['withdraw', 'deposit'], ['smart-speaker', 'speaker'],
+  ['camera-flash-off', 'camera'], ['double-tap', 'tap'], ['navigation-bar', 'navigation-layout'],
+  ['navigation-rail', 'navigation-layout'], ['credit-card', 'card'], ['withdraw', 'deposit'],
+  ['smart-speaker', 'speaker'],
   ['ceiling-fan', 'fan'], ['pine-tree', 'tree'], ['palm-tree', 'tree'],
   ['redo-circle', 'undo'], ['deselect', 'select-all'], ['shrink', 'maximize'], ['export', 'import'],
   ['dual-sim', 'sim-card'], ['esim', 'sim-card'],
@@ -53,6 +56,9 @@ const separateSubjects = new Set([
   'school-bell', 'school-bus', 'pencil-cup', 'pencil-case', 'pencil-sharpener',
   'test-tube-rack', 'hospital-bed', 'hospital-sign', 'pill-box', 'baseball-bat', 'running-shoe',
   'train-ticket', 'power-bank', 'microphone-stand', 'seat-belt',
+  'camera-bag', 'camera-remote', 'camera-lens', 'toilet-paper', 'book-club',
+  'school-desk', 'school-locker', 'school-uniform', 'basketball-hoop', 'pulse-oximeter',
+  'tree-stump', 'tree-rings', 'tree-root',
 ]);
 
 function familyOf(id, base) {

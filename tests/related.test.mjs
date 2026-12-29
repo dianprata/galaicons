@@ -32,8 +32,8 @@ test('Variants lead back to their own base, including multi-word names', () => {
 
 test('Siblings, directional sets and related subjects come before unrelated variations', () => {
   assert.deepEqual(ids('heart').slice(0, 4), ['heart-plus', 'heart-minus', 'heart-check', 'heart-sparkle']);
-  assert.deepEqual(ids('camera-plus').slice(0, 5), ['camera', 'camera-flash', 'camera-timer', 'aperture', 'webcam']);
-  assert.deepEqual(ids('cart'), ['cart-add', 'cart-remove', 'cart-check', 'cart-clear', 'shopping-basket', 'shopping-bag']);
+  assert.deepEqual(ids('camera-plus').slice(0, 5), ['camera', 'camera-flash', 'camera-timer', 'camera-switch', 'camera-off']);
+  assert.deepEqual(ids('cart'), ['cart-add', 'cart-remove', 'cart-check', 'cart-clear', 'cart-share', 'cart-clock']);
   assert.deepEqual(ids('arrow-up').slice(0, 3), ['arrow-left', 'arrow-right', 'arrow-down']);
   assert.ok(ids('user').every(id => id.startsWith('user-')));
   assert.ok(!ids('floor-plan').includes('floor-lamp'));
@@ -76,6 +76,11 @@ test('Pairs and alternate names are grouped without merging nearby subjects', ()
   assert.deepEqual(familyIds('esim'), ['sim-card', 'dual-sim', 'esim']);
   assert.deepEqual(familyIds('fingerprint-check'), ['fingerprint', 'fingerprint-check', 'fingerprint-off']);
   assert.deepEqual(familyIds('wifi-router'), ['wifi-router']);
+  assert.deepEqual(familyIds('camera-bag'), ['camera-bag']);
+  assert.deepEqual(familyIds('basketball-hoop'), ['basketball-hoop']);
+  assert.deepEqual(familyIds('wheelchair'), ['wheelchair', 'wheelchair-electric']);
+  assert.deepEqual(familyIds('seek-back-10'), ['seek-back-10', 'seek-forward-10']);
+  assert.deepEqual(familyIds('audio-fade-out'), ['audio-fade-in', 'audio-fade-out']);
   assert.ok(familyIds('wifi-lock').includes('wifi-off'));
   assert.ok(familyIds('briefcase-lock').includes('briefcase'));
   assert.ok(familyIds('chart-bar-stacked').includes('chart-radar'));
@@ -92,16 +97,19 @@ test('Pairs and alternate names are grouped without merging nearby subjects', ()
   assert.deepEqual(familyIds('trending-down'), ['trending-up', 'trending-down']);
   assert.deepEqual(familyIds('sunrise'), ['sun', 'sun-rain', 'sun-haze', 'sunrise', 'sunset']);
   assert.deepEqual(familyIds('moon'), ['moon', 'moon-rain', 'half-moon', 'full-moon']);
-  assert.deepEqual(familyIds('alarm-plus'), ['alarm-clock', 'alarm-plus', 'alarm-check', 'alarm-x']);
+  assert.deepEqual(familyIds('alarm-plus'), ['alarm-clock', 'alarm-plus', 'alarm-check', 'alarm-x', 'alarm-snooze', 'alarm-ring']);
   assert.deepEqual(familyIds('card-lock'), [
     'credit-card', 'card-add', 'card-remove', 'card-check', 'card-decline', 'card-lock',
+    'card-virtual', 'card-expiry', 'card-back', 'card-settings', 'card-star', 'card-limit',
   ]);
   assert.deepEqual(familyIds('align-center'), ['align-left', 'align-center', 'align-right']);
   assert.deepEqual(familyIds('cloud-sun'), [
     'cloud-sun', 'cloud-moon', 'cloud-rain', 'cloud-drizzle', 'cloud-hail', 'cloud-snow',
     'cloud-lightning', 'cloud-wind', 'cloud-fog',
   ]);
-  for (const id of ['coffee', 'share', 'floor-plan', 'usb-c', 'school-bus', 'star', 'robot-vacuum'])
+  assert.deepEqual(familyIds('star'), ['star', 'star-half', 'star-off']);
+  assert.deepEqual(familyIds('swipe-up'), ['swipe-left', 'swipe-right', 'swipe-up', 'swipe-down']);
+  for (const id of ['coffee', 'share', 'floor-plan', 'usb-c', 'school-bus', 'robot-vacuum'])
     assert.deepEqual(familyIds(id), [id]);
 });
 

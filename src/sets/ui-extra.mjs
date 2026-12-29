@@ -17,6 +17,7 @@ const cardinal = [
   ['up', 'up top previous atas naik sebelumnya', 270],
   ['down', 'down bottom next bawah turun berikutnya', 90],
 ];
+const directions = { left: 'kiri', right: 'kanan', up: 'atas', down: 'bawah' };
 const diagonal = [
   ['up-left', 'northwest kiri atas barat laut', 225],
   ['up-right', 'northeast external right atas kanan timur laut keluar', 315],
@@ -40,6 +41,10 @@ export default [
   ...cardinal.map(([dir, words, angle]) =>
     framed('chevron-' + dir + '-circle', 'navigation', 'chevron circle navigasi lingkaran ' + words,
       circle, sign(chevron, 12, 12, 1.125, angle))),
+  ...cardinal.map(([dir, words, angle]) =>
+    framed('chevron-' + dir + '-square', 'navigation',
+      'panah sudut ' + directions[dir] + ' dalam kotak chevron square navigasi persegi ' + words,
+      square, sign(chevron, 12, 12, 1.125, angle))),
   ...files,
   ...users,
 ];

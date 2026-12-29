@@ -1,3 +1,4 @@
+import { speaker } from './media-shapes.mjs';
 import { c, r, icon } from '../draw.mjs';
 import {
   board, boardFill, boardTone, clip, puff, solidPuff, cylinder, seam, lid,
@@ -12,7 +13,6 @@ const lens = 'M15.9 9.9L19.5 7.5Q21 6.5 21 8.3V15.7Q21 17.5 19.5 16.5L15.9 14.1Q
 const triangle = 'M5 6.5Q5 2 9 4.25L19 9.75Q22.75 12 19 14.25L9 19.75Q5 22 5 17.5Z';
 const skipRight = 'M3 7Q3 2.5 6.75 4.75L15.25 9.75Q19 12 15.25 14.25L6.75 19.25Q3 21.5 3 17Z';
 const skipLeft = 'M21 7Q21 2.5 17.25 4.75L8.75 9.75Q5 12 8.75 14.25L17.25 19.25Q21 21.5 21 17Z';
-const speaker = 'M2.5 11Q2.5 8 5.5 8H6.25Q7.25 8 8.25 7L10.5 5Q12.75 3 13 6Q14 12 13 18Q12.75 21 10.5 19L8.25 17Q7.25 16 6.25 16H5.5Q2.5 16 2.5 13Z';
 const note = 'M8.5 7Q8.5 5.2 10.3 4.9L17.5 3.4Q19.5 3 19.5 5V6.66Q19.5 7.6 18.58 7.79L9.52 9.69Q8.5 9.9 8.5 8.86Z';
 // Pads hug the ear, with a little more volume at the bottom.
 const leftPad = 'M3 13.5Q3 11.5 5.6 11.5Q7.6 11.5 8 13.75L8.65 18Q9.1 21 6.35 21Q3 21 3 16.75Z';

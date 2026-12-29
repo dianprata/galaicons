@@ -7,7 +7,7 @@ import { pack } from '../tools/pack.mjs';
 import { twoTone } from '../src/sets/two-tone/index.mjs';
 
 test('Catalog IDs, categories and search keywords', () => {
-  assert.equal(icons.length, 1500);
+  assert.equal(icons.length, 2000);
   assert.equal(new Set(names).size, icons.length);
   assert.deepEqual(styles, ['outline', 'solid', 'two-tone']);
   for (const [group, [label, symbol]] of Object.entries(categories)) {
@@ -35,13 +35,17 @@ test('Badged icons keep the silhouette of their base icon', () => {
     'home', 'heart', 'camera', 'bell', 'calendar', 'folder', 'file', 'chat',
     'monitor', 'smartphone', 'shield', 'lock', 'browser', 'wallet', 'cart',
   ];
+  // Separate objects, open flaps and interrupted contours for diagonal slashes.
+  const distinct = new Set([
+    'folder-open', 'camera-off', 'camera-bag', 'camera-remote', 'camera-instant',
+    'camera-action', 'camera-underwater', 'camera-lens',
+  ]);
   for (const family of families) {
     const base = icons.find(icon => icon.id === family);
     const contour = base.outline.match(/^M[^Z]+Z/)?.[0];
     assert.ok(contour, family);
-    // The open folder has a separate flap. Bell pepper belongs to food.
     const variants = icons.filter(({ id, group }) =>
-      id.startsWith(family + '-') && group === base.group && id !== 'folder-open');
+      id.startsWith(family + '-') && group === base.group && !distinct.has(id));
     assert.ok(variants.length, family);
     for (const variant of variants) {
       assert.ok(variant.outline.startsWith(contour), variant.id);

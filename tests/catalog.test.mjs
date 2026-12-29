@@ -132,7 +132,7 @@ test('Base icons, variants and opposite directions stay together in the gallery 
     ['arrows', ['arrow-left-square', 'arrow-right-square', 'arrow-up-square', 'arrow-down-square']],
     ['navigation', ['chevron-left', 'chevron-right', 'chevron-up', 'chevron-down']],
     ['navigation', ['chevron-left-circle', 'chevron-right-circle', 'chevron-up-circle', 'chevron-down-circle']],
-    ['photography', ['camera', 'camera-plus', 'camera-flash', 'camera-timer']],
+    ['photography', ['camera', 'camera-plus', 'camera-flash', 'camera-flash-off', 'camera-timer']],
     ['files', [
       'folder', 'folder-open', 'folder-plus', 'folder-minus', 'folder-check', 'folder-x',
       'folder-heart', 'folder-download', 'folder-upload', 'folder-lock',
@@ -159,7 +159,10 @@ test('Base icons, variants and opposite directions stay together in the gallery 
 test('Search keeps direct variants ahead of similar prefixes and keyword matches', () => {
   assert.deepEqual(ids('book').slice(0, 3), ['book', 'book-open', 'book-audio']);
   assert.deepEqual(ids('car').slice(0, 3), ['car', 'car-key', 'car-battery']);
-  assert.deepEqual(ids('dompet'), ['wallet', 'wallet-add', 'wallet-remove', 'wallet-send', 'wallet-receive']);
+  assert.deepEqual(ids('dompet'), [
+    'wallet', 'wallet-add', 'wallet-remove', 'wallet-send', 'wallet-receive',
+    'wallet-lock', 'wallet-history', 'wallet-low', 'wallets',
+  ]);
   assert.deepEqual(ids('MAIL'), [
     'mail', 'mail-open', 'mail-plus', 'mail-check', 'mail-x', 'mail-heart',
     'mail-unread', 'mail-more', 'mail-minus', 'mail-alert', 'mail-star', 'mail-search',
@@ -183,10 +186,26 @@ test('Every exact icon ID still wins over aliases and spelling corrections', () 
   for (const { id } of ordered) assert.equal(ids(id)[0], id, id);
 });
 
+test('Direct translations win without hiding longer English names', () => {
+  for (const [word, expected, longer] of [
+    ['donat', 'doughnut', 'donation'],
+    ['sate', 'satay', 'satellite'],
+    ['photo', 'image', 'photo-album'],
+    ['loading', 'loader', 'loading-dock'],
+    ['pagi', 'sunrise', 'pagination'],
+  ]) {
+    const matches = ids(word);
+    assert.equal(matches[0], expected, word);
+    assert.ok(matches.includes(longer), word);
+    assert.equal(ids(longer)[0], longer);
+  }
+});
+
 test('Bilingual aliases work on their own and alongside other search terms', () => {
   for (const [query, canonical] of [
     ['handphone', 'smartphone'], ['hp', 'smartphone'], ['  CELL_phone ', 'smartphone'],
     ['telpon', 'telepon'], ['tong sampah', 'trash'], ['trash can', 'trash'],
+    ['raket bulutangkis', 'raket bulu tangkis'],
     ['qrcode', 'qr code'], ['E-mail', 'email'], ['café', 'cafe'],
   ]) assert.deepEqual(ids(query), ids(canonical), query);
   assert.deepEqual(ids('hp tambah'), ['smartphone-plus']);
@@ -334,12 +353,13 @@ test('Search spans every category and preserves global ranking and counts', () =
   assert.deepEqual(counts, searchCatalog('kirim').counts);
   assert.equal(counts.communication, 5);
   assert.equal(counts.actions, 3);
-  assert.equal(counts.shopping, 5);
+  assert.equal(counts.shopping, 16);
   assert.equal(counts.finance, 3);
   assert.equal(counts.maps, 1);
   assert.equal(counts.business, 1);
   assert.equal(counts.developer, 1);
-  assert.equal(counts.all, 19);
+  assert.equal(counts.general, 1);
+  assert.equal(counts.all, 31);
   assert.deepEqual(ids('kirim', 'unknown'), ids('kirim'));
   assert.deepEqual(ids('kirim', 'constructor'), ids('kirim'));
 });
@@ -424,17 +444,43 @@ test('Only supported URL styles override the outline default', () => {
 test('English and Indonesian queries find the same top icon after regrouping', () => {
   for (const [group, id, translation] of [
     ['general', 'home', 'rumah'],
+    ['general', 'form-submit', 'kirim formulir'],
+    ['navigation', 'swipe-left', 'geser ke kiri'],
+    ['datetime', 'world-clock', 'jam dunia'],
+    ['notifications', 'do-not-disturb', 'jangan ganggu'],
+    ['design', 'line-dashed', 'garis putus-putus'],
     ['actions', 'download', 'unduh'],
     ['arrows', 'arrow-left', 'panah kiri'],
     ['users', 'user', 'pengguna'],
     ['files', 'file-text', 'berkas teks'],
     ['photography', 'camera', 'kamera'],
+    ['photography', 'image-resize', 'ubah ukuran gambar'],
+    ['media', 'screen-record', 'rekam layar'],
+    ['audio', 'noise-cancellation', 'peredam bising'],
+    ['audio', 'angklung', 'alat musik bambu'],
     ['finance', 'wallet', 'dompet'],
+    ['shopping', 'sold-out', 'stok habis'],
+    ['shopping', 'free-shipping', 'gratis ongkir'],
+    ['finance', 'installments', 'cicilan'],
+    ['business', 'job-interview', 'wawancara kerja'],
+    ['food', 'satay', 'sate'],
+    ['food', 'nasi-tumpeng', 'nasi tumpeng'],
+    ['property', 'hammer', 'palu'],
+    ['education', 'teacher', 'guru'],
+    ['animals', 'horse', 'kuda'],
+    ['animals', 'elephant', 'gajah'],
+    ['nature', 'rice-terraces', 'sawah terasering'],
+    ['nature', 'rafflesia', 'bunga rafflesia'],
+    ['health', 'blood-pressure-monitor', 'tensimeter'],
+    ['sports', 'badminton-racket', 'raket bulu tangkis'],
     ['devices', 'keyboard', 'papan ketik'],
   ]) {
     for (const query of [id, translation]) {
-      assert.equal(ids(query)[0], id);
-      assert.equal(ids(query, group)[0], id);
+      const hit = searchSuggestions(query).items[0];
+      assert.equal(hit?.id, id, query);
+      assert.equal(hit.group, group, query);
+      assert.equal(ids(query)[0], id, query);
+      assert.equal(ids(query, group)[0], id, query);
     }
   }
 });

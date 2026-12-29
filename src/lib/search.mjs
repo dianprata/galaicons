@@ -28,6 +28,7 @@ const normalize = (value) =>
 // Resolve common spellings and phrases as a unit. "wi fi" should not find
 // "winner first", and "tong sampah" should still work alongside "hapus".
 const aliases = new Map(Object.entries({
+  bulutangkis: 'bulu tangkis',
   'wi fi': 'wifi', 'e mail': 'email', 'surat elektronik': 'email', qrcode: 'qr code',
   'e sim': 'esim', 'pass key': 'passkey', '2 fa': 'two factor', '2fa': 'two factor',
   'hand phone': 'smartphone', handphone: 'smartphone', hp: 'smartphone', hape: 'smartphone',
@@ -60,12 +61,17 @@ const primaryNames = new Map(Object.entries({
   riwayat: 'history', duplikat: 'duplicate',
   tambah: 'plus', kurang: 'minus', hapus: 'trash', peringatan: 'alert', pengingat: 'bell',
   alamat: 'location', lokasi: 'location', navigasi: 'navigation', arah: 'compass',
+  pengguna: 'user', 'kode verifikasi': 'otp', 'garis putus putus': 'line-dashed',
+  'pin message': 'chat-pin', 'sematkan pesan': 'chat-pin',
   pesan: 'chat', teman: 'users', dokumen: 'file', arsip: 'archive', buku: 'book',
+  'mode malam': 'camera-night', 'lensa kamera': 'camera-lens',
   kamera: 'camera', panah: 'arrow', kirim: 'send', simpan: 'save', toko: 'store', add: 'plus',
   telepon: 'phone', ponsel: 'smartphone', 'pin lokasi': 'location',
   'shopping cart': 'cart', 'keranjang belanja': 'cart', 'belanja keranjang': 'cart',
   matahari: 'sun', siang: 'sun', bulan: 'moon', malam: 'moon', angin: 'wind', kabut: 'fog',
   petir: 'lightning', warna: 'palette', lampu: 'light-bulb', lagu: 'music',
+  'stok habis': 'sold-out', kurir: 'courier', shirt: 't-shirt', 'kartu digital': 'esim',
+  saham: 'stock', cicilan: 'installments',
   keranjang: 'cart', pasar: 'store', pembayaran: 'wallet', saldo: 'wallet',
   koin: 'coins', persen: 'percent', grafik: 'chart-bar',
   gembok: 'lock', kunci: 'lock', terkunci: 'lock', privasi: 'shield',
@@ -78,6 +84,11 @@ const primaryNames = new Map(Object.entries({
   'missed call': 'phone-missed', 'panggilan tak terjawab': 'phone-missed',
   'jam tangan': 'wristwatch', 'cari peta': 'map-search',
   pesawat: 'plane', sepeda: 'bicycle', daun: 'leaf', obat: 'pill', apotek: 'pharmacy',
+  gajah: 'elephant', kuda: 'horse', sapi: 'cow', babi: 'pig', gua: 'cave', dokter: 'doctor',
+  bambu: 'bamboo', pohon: 'tree', bantuan: 'help', informasi: 'info', klik: 'cursor-click',
+  foto: 'image', jam: 'clock', waktu: 'clock', stetoskop: 'stethoscope', sawah: 'rice-terraces',
+  sate: 'satay', pagi: 'sunrise', loading: 'loader', notification: 'bell', sepatu: 'running-shoe',
+  tirai: 'curtains', palu: 'hammer', guru: 'teacher', selotip: 'adhesive-tape',
   meja: 'desk', cermin: 'mirror', donat: 'doughnut', jagung: 'corn',
   audio: 'music', song: 'music', photo: 'image', privacy: 'shield',
 }));
@@ -101,14 +112,16 @@ function rankedMatches(index, query) {
   const prefixes = words.map(word => ' ' + word);
   const tokens = prefixes.map(prefix => prefix + ' ');
   /** @type {T[][]} */
-  const [exact, variants, names, preferred, leading, whole, partial, embedded] =
-    Array.from({ length: 8 }, () => []);
+  const [exact, translated, variants, names, preferred, leading, whole, partial, embedded] =
+    Array.from({ length: 9 }, () => []);
   for (const { item, name, terms } of index) {
     if (!patterns.every(word => terms.includes(word))) continue;
     if (name === query) exact.push(item);
+    // "donat" means doughnut, even though "donation" starts with those letters.
+    else if (item.id === primary) translated.push(item);
     else if (name.startsWith(query + ' ')) variants.push(item);
     else if (name.startsWith(query)) names.push(item);
-    else if (primary && (item.id === primary || item.id.startsWith(primary + '-'))) preferred.push(item);
+    else if (primary && item.id.startsWith(primary + '-')) preferred.push(item);
     // A phrase starting the keyword list is a translation like "pesawat terbang".
     // Later words in the list may be independent tags in either order.
     else if (words.length > 1 && terms.startsWith(phrase, name.length + 1)) leading.push(item);
@@ -116,7 +129,7 @@ function rankedMatches(index, query) {
     else if (prefixes.every(prefix => terms.includes(prefix))) partial.push(item);
     else embedded.push(item);
   }
-  const items = exact.concat(variants, names, preferred, leading, whole, partial, embedded);
+  const items = exact.concat(translated, variants, names, preferred, leading, whole, partial, embedded);
   return { items, hasPrefix: items.length > embedded.length };
 }
 

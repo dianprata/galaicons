@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.16.0 - 2026-12-29
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Added 500 designs across 18 categories, including camera modes, payment options, touch gestures, classroom tools, wildlife and sports equipment. All 500 come in Outline, Solid and Two-tone.
+- Find Indonesian instruments, food and flowers by name, including angklung, gong, ketupat, nasi tumpeng and rafflesia.
+
 ## 0.15.0 - 2026-12-29
 
 1,500 icons · 33 categories · 4,500 SVGs

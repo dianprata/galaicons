@@ -34,6 +34,27 @@ import expressions from './sets/expressions.mjs';
 import analytics from './sets/analytics.mjs';
 import accessibility from './sets/accessibility.mjs';
 import fashion from './sets/fashion.mjs';
+import cameraKit from './sets/camera-kit.mjs';
+import photoEditing from './sets/photo-editing.mjs';
+import videoControls from './sets/video-controls.mjs';
+import audioControls from './sets/audio-controls.mjs';
+import instruments from './sets/instruments.mjs';
+import storefront from './sets/storefront.mjs';
+import shipping from './sets/shipping.mjs';
+import banking from './sets/banking.mjs';
+import workplace from './sets/workplace.mjs';
+import forms from './sets/forms.mjs';
+import gestures from './sets/gestures.mjs';
+import timeAlerts from './sets/time-alerts.mjs';
+import typesetting from './sets/typesetting.mjs';
+import culinary from './sets/culinary.mjs';
+import household from './sets/household.mjs';
+import classroom from './sets/classroom.mjs';
+import mathematics from './sets/mathematics.mjs';
+import wildlife from './sets/wildlife.mjs';
+import outdoors from './sets/outdoors.mjs';
+import clinical from './sets/clinical.mjs';
+import athletics from './sets/athletics.mjs';
 import sections from './sets/categories.mjs';
 import { twoTone } from './sets/two-tone/index.mjs';
 
@@ -73,6 +94,11 @@ export const icons = organize([
   authentication, protection, connections, business, charts,
   ui, communication, travel, technology, gaming, schedule, office,
   expressions, analytics, accessibility, fashion,
+  cameraKit, photoEditing, videoControls, audioControls, instruments,
+  storefront, shipping, banking, workplace,
+  forms, gestures, timeAlerts, typesetting,
+  culinary, household, classroom, mathematics,
+  wildlife, outdoors, clinical, athletics,
 ].flat());
 export const names = icons.map(i => i.id);
 
