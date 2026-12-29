@@ -1,11 +1,9 @@
 import { c, r, layeredIcon } from '../draw.mjs';
-import { paper, fold, sheet, corner } from './shared-shapes.mjs';
+import { paper, fold, sheet, corner, sheetTone, cornerTone } from './shared-shapes.mjs';
 import { folder as tab, folderFill } from './smile-forms.mjs';
 import { lip, seam, pocket } from './controls-files.mjs';
 import { sign, arrow, pen, warning } from './controls-parts.mjs';
 import * as marks from './file-symbols.mjs';
-
-const flap = fold + 'Q19.6 8.75 19.2 8.35L14.4 3.55Q13.8 2.95 13 2.8Z';
 
 // Each document mark is a closed cutout in Solid. Use fixed counters in
 // Outline where a variable-width stroke would close the inner spaces.
@@ -13,7 +11,7 @@ export function file(id, words, cut, stroke = '', ink = stroke ? '' : cut) {
   return layeredIcon(
     'file-' + id, 'files', 'document berkas dokumen ' + words,
     paper + fold + stroke, [sheet + cut, corner],
-    { light: paper, dark: [flap, ink], darkStroke: stroke }, ink,
+    { light: sheetTone, dark: [cornerTone, ink], darkStroke: stroke }, ink,
   );
 }
 
@@ -24,12 +22,11 @@ const stamp = (shape, scale = 1, y = 15) => sign([shape], 12, y, scale)[0];
 export function folder(id, words, shape, scale = .7) {
   // The outline pen can expand to 3 units on both sides of the mark.
   const ink = stamp(shape, scale * .84, 16);
-  const badge = stamp(shape, scale, 16);
   const cut = stamp(shape, scale * 1.12, 16.65);
   return layeredIcon(
     'folder-' + id, 'files', 'directory direktori map ' + words,
     tab + lip, folderFill + seam + cut,
-    { light: tab, dark: pocket + badge }, ink,
+    { light: folderFill, dark: pocket + cut }, ink,
   );
 }
 

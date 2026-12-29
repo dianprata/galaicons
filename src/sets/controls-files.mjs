@@ -1,9 +1,9 @@
 import { r, icon } from '../draw.mjs';
 import {
   paper, fold, sheet, corner, board, boardFill, boardTone, clip, puff, solidPuff,
-  cylinder, seam as diskSeam, lid,
+  cylinder, seam as diskSeam, lid, drum,
 } from './shared-shapes.mjs';
-import { folder as tab, folderFill, compactPlus, compactCheck, compactCross } from './smile-forms.mjs';
+import { folder as tab, folderFill, folderPocket, compactPlus, compactCheck, compactCross } from './smile-forms.mjs';
 import {
   sign,
   tick,
@@ -35,9 +35,9 @@ const document = (id, words, symbol) =>
 const lip = 'M3 10H5.5C8 10 8.5 11.5 12 11.5S16 10 18.5 10H21';
 const seam =
   'M5 8.75H5.5C8 8.75 9 10.25 12 10.25S16 8.75 18.5 8.75H19a.9 .9 0 0 1 0 1.8H18.5C16 10.55 15.5 12.05 12 12.05S8 10.55 5.5 10.55H5a.9 .9 0 0 1 0-1.8Z';
-const pocket = lip + 'V16.25Q21 20.5 16.75 20.5H7.25Q3 20.5 3 16.25Z';
+const pocket = folderPocket('H5.5C8 10.25 8.5 11.5 12 11.5S16 10.25 18.5 10.25');
 export { lip, seam, pocket };
-const folderMark = ([stroke, cut, ink = '']) => [tab + lip + stroke, folderFill + seam + cut, pocket, ink];
+const folderMark = ([stroke, cut, ink = '']) => [tab + lip + stroke, folderFill + seam + cut, pocket + cut, ink];
 const folder = (id, words, symbol) =>
   files('folder-' + id, 'directory direktori map ' + words, ...folderMark(symbol));
 // Room for a shorter shaft and a wider head than the taller document variant.
@@ -86,10 +86,7 @@ const base = (id, words, [stroke, cut, ink = '']) =>
     'database-' + id,
     'storage basis data ' + words,
     cylinder + diskSeam + stroke,
-    [
-      'M2.75 9Q12 14.65 21.25 9V16.5C21.25 23.9 2.75 23.9 2.75 16.5Z' + cut,
-      lid,
-    ],
+    [drum + cut, lid],
     cylinder,
     ink,
   );

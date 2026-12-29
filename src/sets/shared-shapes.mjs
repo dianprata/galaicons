@@ -47,13 +47,20 @@ export const binFill = 'M6 8.5Q12 9.5 18 8.5Q20 8.25 19.75 10.25L19.25 17.25Q19 
 export const paper =
   'M4 7Q4 2.75 8.25 2.75H12.5Q13.6 2.75 14.4 3.55L19.2 8.35Q20 9.15 20 10.25V16.5Q20 20 16.4 20.75Q12 21.75 7.6 20.75Q4 20 4 16.5Z';
 export const fold = 'M13 2.8V6Q13 9.25 16.25 9.25H19.75';
-export const sheet =
-  'M3 7Q3 1.75 8.25 1.75H12V6Q12 10.25 16.25 10.25H21V16.5Q21 20.85 16.6 21.75Q12 22.75 7.4 21.75Q3 20.85 3 16.5Z';
+const sheetTop = 'M3 7Q3 1.75 8.25 1.75';
+const sheetBase = 'V16.5Q21 20.85 16.6 21.75Q12 22.75 7.4 21.75Q3 20.85 3 16.5Z';
+export const sheet = sheetTop + 'H12V6Q12 10.25 16.25 10.25H21' + sheetBase;
 export const corner = 'M14 2V6Q14 8.25 16.25 8.25H20.25Z';
+// Both layers share the diagonal so the corner meets the page without a gap.
+const bevel = 'Q14.15 1.75 15 2.6L20.15 7.75Q21 8.6 21 9.75';
+export const sheetTone = sheetTop + 'H13' + bevel + sheetBase;
+export const cornerTone = 'M13 1.75' + bevel + 'H16.25Q13 9.75 13 6Z';
 
 export const clip = 'M8 4.5Q8 2.75 9.75 2.75H14.25Q16 2.75 16 4.5V5Q16 6.7 14.25 7Q12 7.5 9.75 7Q8 6.7 8 5Z';
 export const board = 'M8 4.75Q4.25 4.75 4.25 9V17Q4.25 20.25 7.5 20.75Q12 21.75 16.5 20.75Q19.75 20.25 19.75 17V9Q19.75 4.75 16 4.75';
-export const boardFill = 'M7 3.85V5.5Q7 8.85 12 8.85Q17 8.85 17 5.5V3.85Q20.75 4.25 20.75 9V17Q20.75 21 16.75 21.75Q12 22.75 7.25 21.75Q3.25 21 3.25 17V9Q3.25 4.25 7 3.85Z';
+const boardBase = 'V17Q20.75 21 16.75 21.75Q12 22.75 7.25 21.75Q3.25 21 3.25 17V9';
+export const boardFill = 'M7 3.85V5.5Q7 8.85 12 8.85Q17 8.85 17 5.5V3.85Q20.75 4.25 20.75 9' + boardBase + 'Q3.25 4.25 7 3.85Z';
+export const clipboardBack = 'M16 3.85Q20.75 3.85 20.75 9' + boardBase + 'Q3.25 3.85 8 3.85Z';
 export const boardTone = board + 'V5Q16 6.7 14.25 7Q12 7.5 9.75 7Q8 6.7 8 5Z';
 
 export const puff =
@@ -64,3 +71,6 @@ export const solidPuff =
 export const cylinder = 'M3.75 6.5C3.75 1.75 20.25 1.75 20.25 6.5V16.5C20.25 22.5 3.75 22.5 3.75 16.5Z';
 export const seam = 'M3.75 6.5C3.75 11.25 20.25 11.25 20.25 6.5';
 export const lid = 'M2.75 6C2.75 1 21.25 1 21.25 6S2.75 11 2.75 6Z';
+const drumBase = 'V16.5C21.25 23.9 2.75 23.9 2.75 16.5Z';
+export const drum = 'M2.75 9Q12 14.65 21.25 9' + drumBase;
+export const drumTone = 'M2.75 6H21.25' + drumBase;

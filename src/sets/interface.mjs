@@ -6,11 +6,12 @@ import { plus, minus, sign, tick } from './controls-parts.mjs';
 const ui = (id, ...parts) => layeredIcon(id, 'general', ...parts);
 
 const track = r(2.5, 5.75, 19, 12.5, 6.25);
+const trackFill = r(1.75, 5, 20.5, 14, 7);
 function toggle(side, words, center) {
   const knob = c(center, 12, 2.625);
+  const knobFill = c(center, 12, 3.75);
   return ui('toggle-' + side, 'switch button control sakelar saklar tombol ' + words,
-    track + knob, r(1.75, 5, 20.5, 14, 7) + c(center, 12, 3.75),
-    { light: track, dark: c(center, 12, 3.75) });
+    track + knob, trackFill + knobFill, { light: trackFill, dark: knobFill });
 }
 
 const tiles = cards.slice(0, 3).join('');
@@ -31,6 +32,7 @@ function filter(id, words, angle) {
 // The sidebar divider bows gently into the content. The opening arrow
 // points away from the rail and the closing arrow points back to it.
 const windowFrame = r(2.75, 4, 18.5, 16, 4.25);
+const panelFill = r(2, 3.25, 20, 17.5, 5);
 const chevron = [
   'M-1.5 -3L1 -0.5Q1.5 0 1 0.5L-1.5 3',
   'M-2.25 -2.25C-3.25 -3.25 -1.75 -4.75 -.75 -3.75L2.1 -.9Q3 0 2.1 .9L-.75 3.75C-1.75 4.75 -3.25 3.25 -2.25 2.25L0 0Z',
@@ -41,13 +43,14 @@ function panel(left, open) {
   const words = 'sidebar drawer menu panel bilah samping ' +
     (left ? 'kiri ' : 'kanan ') + (open ? 'expand show tampilkan buka' : 'collapse hide sembunyikan tutup');
   const edge = left ? 'M8.5 4Q10 12 8.5 20' : 'M15.5 4Q14 12 15.5 20';
-  const rail = edge + (left ? 'H7A4.25 4.25 0 0 1 2.75 15.75V8.25A4.25 4.25 0 0 1 7 4Z'
-    : 'H17A4.25 4.25 0 0 0 21.25 15.75V8.25A4.25 4.25 0 0 0 17 4Z');
+  const rail = left
+    ? 'M8.5 3.25Q10 12 8.5 20.75H7A5 5 0 0 1 2 15.75V8.25A5 5 0 0 1 7 3.25Z'
+    : 'M15.5 3.25Q14 12 15.5 20.75H17A5 5 0 0 0 22 15.75V8.25A5 5 0 0 0 17 3.25Z';
   const divider = left ? 'M7.5 3.25Q9 12 7.5 20.75H9.5Q11 12 9.5 3.25Z'
     : 'M16.5 3.25Q15 12 16.5 20.75H14.5Q13 12 14.5 3.25Z';
   const [line, cut] = sign(chevron, left ? 15.5 : 8.5, 12, 1, left === open ? 0 : 180);
   return ui('panel-' + side + '-' + action, words, windowFrame + edge + line,
-    r(2, 3.25, 20, 17.5, 5) + divider + cut, { light: windowFrame, dark: rail, darkStroke: line });
+    panelFill + divider + cut, { light: panelFill, dark: rail, darkStroke: line });
 }
 
 const rows = [5, 12, 19];
@@ -76,7 +79,9 @@ const dots = (start, step = 0.125) => orbit.map(([x, y], i) => c(x, y, start + i
 const smallDots = dots(0.8125, 0.0625).join('');
 const tintedDots = dots(1.125);
 const progress = r(2.5, 7.5, 19, 9, 4.5);
+const progressFill = r(1.75, 6.75, 20.5, 10.5, 5.25);
 const glass = 'M7 3H17Q19 3 19 5C19 8.75 14.5 10 14.5 12S19 15.25 19 19Q19 21 17 21H7Q5 21 5 19C5 15.25 9.5 14 9.5 12S5 8.75 5 5Q5 3 7 3Z';
+const glassFill = 'M7 2H17Q20 2 20 5C20 8.75 16 10.25 15.5 12C16 13.75 20 15.25 20 19Q20 22 17 22H7Q4 22 4 19C4 15.25 8 13.75 8.5 12C8 10.25 4 8.75 4 5Q4 2 7 2Z';
 const sand = 'M6 7.5Q12 9.5 18 7.5C16.25 9.5 14.5 10.5 14.5 12H9.5C9.5 10.5 7.75 9.5 6 7.5Z' +
   'M6.75 20Q12 13.25 17.25 20L17.75 20.9Q12 21.5 6.25 20.9Z';
 const [clockLine, clockFill] = sign([
@@ -119,13 +124,13 @@ export default [
     { light: tintedDots.slice(0, 5).join(''), dark: tintedDots.slice(5).join('') }, smallDots),
   ui('progress-bar', 'loading indicator status meter kemajuan progres memuat bilah proses',
     progress + 'M6.5 12H12.5',
-    r(1.75, 6.75, 20.5, 10.5, 5.25) + 'M14.5 9H17A3 3 0 0 1 17 15H14.5Q15.5 12 14.5 9Z',
-    { light: progress, dark: 'M7 7.5H13Q14.5 12 13 16.5H7A4.5 4.5 0 0 1 7 7.5Z' }),
+    progressFill + 'M14.5 9H17A3 3 0 0 1 17 15H14.5Q15.5 12 14.5 9Z',
+    { light: progressFill, dark: 'M7 6.75H13Q14.5 12 13 17.25H7A5.25 5.25 0 0 1 7 6.75Z' }),
   ui('hourglass', 'jam pasir timer time waiting pending delay menunggu waktu tunda',
     glass + 'M6 7.5Q12 9.5 18 7.5M8 18.25Q12 13.75 16 18.25',
-    'M7 2H17Q20 2 20 5C20 8.75 16 10.25 15.5 12C16 13.75 20 15.25 20 19Q20 22 17 22H7Q4 22 4 19C4 15.25 8 13.75 8.5 12C8 10.25 4 8.75 4 5Q4 2 7 2Z' +
+    glassFill +
       'M6.5 5Q6.5 4.25 7.5 4.25H16.5Q17.5 4.25 17.5 5Q17.5 6 16.75 7Q12 8.5 7.25 7Q6.5 6 6.5 5ZM7.75 18Q12 12 16.25 18Q17.25 19.5 15.75 19.5H8.25Q6.75 19.5 7.75 18Z',
-    { light: glass, dark: sand }),
+    { light: glassFill, dark: sand }),
   layeredIcon('history', 'actions', 'riwayat aktivitas terbaru waktu recent activity log restore clock',
     rotateLeft[0] + clockLine, [rotateLeft[1], clockFill],
     { lightStroke: rotateLeft[0], darkStroke: clockLine }),

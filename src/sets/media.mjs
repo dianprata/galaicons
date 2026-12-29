@@ -3,7 +3,7 @@ import { c, r, icon } from '../draw.mjs';
 import {
   board, boardFill, boardTone, clip, puff, solidPuff, cylinder, seam, lid,
 } from './shared-shapes.mjs';
-import { camera, folder, folderFill } from './smile-forms.mjs';
+import { camera, folder, folderFill, folderPocket } from './smile-forms.mjs';
 
 // The negative space in the solid landscape is the sky, not a second outline.
 const picture = r(3, 3.5, 18, 17, 5.25);
@@ -105,38 +105,41 @@ const media = [
     r(3,6,18,12,6)),
 ];
 
-const pocket = 'M3 10.25H5.75Q7 10.25 8 11.2Q12 15 16 11.2Q17 10.25 18.25 10.25H21';
+const pocketCurve = 'H5.75Q7 10.25 8 11.2Q12 15 16 11.2Q17 10.25 18.25 10.25';
 const openPocket =
   'M3 16.5L5 12Q5.95 9.75 8 10.25C12 11.3 14 11.3 18.5 10.25Q22.5 9.25 21.25 13L19.75 17.1Q18.5 20.5 15 20.5H6.5Q3 20.5 3 16.5Z';
+const openTab = 'V7.5Q2.1 3.1 6.5 3.1H8Q10 3.1 11.2 4.55L12.3 5.85H16.5';
 const fileStack = 'M7.5 7Q7.5 3 11.5 3H16.5Q20.5 3 20.5 7V12.25Q20.5 15.75 17.25 16.25Q14 17 10.75 16.25Q7.5 15.75 7.5 12.25Z';
 const archiveLid = 'M3 6.5Q3 4 5.5 4H18.5Q21 4 21 6.5Q21 8.75 19 9Q12 10.8 5 9Q3 8.75 3 6.5Z';
+const archiveBase = 'V16Q20.5 21.5 15 21.5H9Q3.5 21.5 3.5 16Z';
 const floppy = 'M3 7Q3 3 7 3H14Q15.25 3 16.25 4L20 7.75Q21 8.75 21 10V17Q21 21 17 21H7Q3 21 3 17Z';
 const flap = 'M8 3V6.5C8 9.5 15 9.5 15 6.5V3.25';
 const cover = 'M4.5 7Q4.5 3 8.5 3H15Q19.5 3 19.5 7.5V16Q19.5 20 15.5 20.75Q12 21.5 8.5 20.75Q4.5 20 4.5 16Z';
 const leftPage = 'M12 6.5Q9 3.75 5.25 4Q2.75 4.25 2.75 6.75V16.25Q2.75 18.5 5.25 18.5Q9 18.25 12 20.5Z';
 const rightPage = 'M12 6.5Q15 3.75 18.75 4Q21.25 4.25 21.25 6.75V16.25Q21.25 18.5 18.75 18.5Q15 18.25 12 20.5Z';
 const drive = 'M2.75 15.25L5 7Q5.75 3.75 9.25 3.75H14.75Q18.25 3.75 19 7L21.25 15.25';
+const driveTop = 'L4 7Q5 2.75 9 2.75H15Q19 2.75 20 7';
 const bay = 'M2.75 16Q2.75 12 6.75 12H17.25Q21.25 12 21.25 16Q21.25 19.5 18 20Q12 21 6 20Q2.75 19.5 2.75 16Z';
 
 const files = [
   icon('folder', 'files', 'directory documents storage map direktori berkas dokumen penyimpanan',
-    folder + pocket,
+    folder + 'M3 10.25' + pocketCurve + 'H21',
     folderFill +
       'M5.25 9.2H6Q7.55 9.2 8.7 10.3Q12 13.6 15.3 10.3Q16.45 9.2 18 9.2H18.75a1 1 0 0 1 0 2H18Q17.3 11.2 16.6 11.9Q12 16.5 7.4 11.9Q6.7 11.2 6 11.2H5.25a1 1 0 0 1 0-2Z',
-    pocket + 'V16.25Q21 20.5 16.75 20.5H7.25Q3 20.5 3 16.25Z'),
+    folderPocket(pocketCurve)),
   icon('folder-open', 'files', 'directory browse open documents buka lihat map direktori berkas',
     'M3 16.5V7.5Q3 4 6.5 4H8Q9.5 4 10.5 5.25L11.8 6.75H16.5Q19.5 6.75 19.5 10.05' + openPocket,
-    'M2.1 13V7.5Q2.1 3.1 6.5 3.1H8Q10 3.1 11.2 4.55L12.3 5.85H16.5Q20 5.85 20.3 8.25Q13.5 10.25 8 8.6Q4.5 7.75 3 11Z' +
+    'M2.1 13' + openTab + 'Q20 5.85 20.3 8.25Q13.5 10.25 8 8.6Q4.5 7.75 3 11Z' +
       'M2.25 16.3L4 12.75Q5.25 9.65 8 10.4C12 11.5 14 11.5 18.75 10.4Q23.5 9.25 22 13.25L20.5 17.5Q19 21.4 15 21.4H6.25Q.8 21.4 2.25 16.3Z',
-    openPocket),
+    'M2.1 17' + openTab + 'Q20.4 5.85 20.4 10.05V15Z'),
   icon('files', 'files', 'documents papers multiple stack pages copy beberapa berkas dokumen halaman salin',
     fileStack + 'M3.5 7.25V16Q3.5 19.75 7.25 20.5Q11.5 21.5 16 20.75',
     'M7 7Q7 2 11.5 2H16.5Q21.5 2 21.5 7V12.25Q21.5 16.5 17.5 17.25Q14 18 10.5 17.25Q7 16.5 7 12.25ZM2.5 7.25a1.125 1.125 0 0 1 2.25 0V16Q4.75 18.75 7.5 19.5Q11.5 20.25 16 19.75a1.125 1.125 0 0 1 .25 2.25Q11 22.75 7 21.75Q2.5 20.75 2.5 16Z',
-    fileStack),
+    'M3.4 7.25V16Q3.4 20.1 7.25 20.85Q11.5 21.85 16 21.1'),
   icon('archive', 'files', 'box storage package organize kotak simpan arsip penyimpanan',
     archiveLid + 'M4.5 9V16Q4.5 20.5 9 20.5H15Q19.5 20.5 19.5 16V9M10 14H14',
-    archiveLid + 'M3.5 10.75Q12 13.25 20.5 10.75V16Q20.5 21.5 15 21.5H9Q3.5 21.5 3.5 16Z' + r(9,14,6,2.25,1.125),
-    archiveLid),
+    archiveLid + 'M3.5 10.75Q12 13.25 20.5 10.75' + archiveBase + r(9,14,6,2.25,1.125),
+    'M3.5 8H20.5' + archiveBase),
   icon('cloud', 'files', 'storage network internet sky weather awan mendung cuaca penyimpanan',
     puff, solidPuff, puff),
   icon('cloud-upload', 'files', 'storage transfer arrow up backup unggah simpan naik awan cadangkan',
@@ -181,8 +184,8 @@ const files = [
     cylinder),
   icon('hard-drive', 'files', 'disk hdd ssd server backup storage drive data memori penyimpanan cakram perangkat',
     drive + bay + 'M7 16H10',
-    'M3 11L4 7Q5 2.75 9 2.75H15Q19 2.75 20 7L21 11Q19.5 10.25 17 10.25H7Q4.5 10.25 3 11ZM1.75 16Q1.75 12.25 6.75 12.25H17.25Q22.25 12.25 22.25 16Q22.25 20.25 18 21Q12 22 6 21Q1.75 20.25 1.75 16Z' + r(6,15.5,5,2,1) + c(17,16.5,1.25),
-    bay, c(17,16,1)),
+    'M3 11' + driveTop + 'L21 11Q19.5 10.25 17 10.25H7Q4.5 10.25 3 11ZM1.75 16Q1.75 12.25 6.75 12.25H17.25Q22.25 12.25 22.25 16Q22.25 20.25 18 21Q12 22 6 21Q1.75 20.25 1.75 16Z' + r(6,15.5,5,2,1) + c(17,16.5,1.25),
+    'M2 14.75' + driveTop + 'L22 14.75Z', c(17,16,1)),
 ];
 
 export default [...media, ...files];

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.17.1 - 2026-12-30
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Aligned the pupil and the gap around the slash in all three styles of `eye-off`.
+- Adjusted the size and rounded corners of 146 Two-tone icons in General and Files to match Solid, including the center panels in `accordion` and `carousel`.
+- Matched 864 more Two-tone icons to their Solid shapes, including the lens in `camera`, the chip in `cpu` and the three squares in `scan-qr`.
+
 ## 0.17.0 - 2026-12-30
 
 2,000 icons · 33 categories · 6,000 SVGs

@@ -1,6 +1,8 @@
 import {icon,c,r} from '../draw.mjs';
 import { house, heart, bellFrame, calendarFrame } from './smile-forms.mjs';
 import { bin, binLid, binTopFill, binFill } from './shared-shapes.mjs';
+import { sign } from './controls-parts.mjs';
+import { diagonal } from './studio-common.mjs';
 
 const main=(id,...parts)=>icon(id,'general',...parts);
 const act=(id,...parts)=>icon(id,'actions',...parts);
@@ -13,8 +15,16 @@ export const cards=[r(3,3,7,7,2.875),r(14,3,7,7,2.875),r(3,14,7,7,2.875),r(14,14
 export const funnel='M3 6Q3 3.75 5.5 3.75H18.5Q21 3.75 21 6Q21 7.25 19.5 8.75L15.5 12.75Q14.5 13.75 14.5 15V17.75Q14.5 19 13.25 19.65L11.5 20.5Q9.5 21.5 9.5 19.25V15Q9.5 13.75 8.5 12.75L4.5 8.75Q3 7.25 3 6Z';
 const layer='M9.5 3.75Q12 2.5 14.5 3.75L20.25 6.5Q23 7.85 20.25 9.25L14.5 12Q12 13.25 9.5 12L3.75 9.25Q1 7.85 3.75 6.5Z';
 const eye='M2.89 11.07Q6.31 5.5 12 5.5Q17.69 5.5 21.11 11.07Q21.65 12 21.11 12.93Q17.69 18.5 12 18.5Q6.31 18.5 2.89 12.93Q2.35 12 2.89 11.07Z';
-// End the lower lid at the slash and reuse that contour for its tint.
-const hiddenEye='M6.887 6.887Q4.603 8.279 2.89 11.07Q2.35 12 2.89 12.93Q6.31 18.5 12 18.5Q14.839 18.5 17.113 17.113';
+// The pupil and lid end 3.2 units from the slash. The filled edge follows
+// the 0.9-unit round caps, leaving the same 1.4-unit gap at default weight.
+const hiddenEyeHalf = [
+  'M10.17 5.65Q11.06 5.5 12 5.5Q17.69 5.5 21.11 11.07Q21.65 12 21.11 12.93Q20.39 14.11 19.56 15.04' +
+    'M13.34 8.82C14.17 9.17 14.83 9.83 15.18 10.66',
+  'M10.02 4.76Q10.98 4.6 12 4.6Q18.18 4.6 21.88 10.6Q22.69 12 21.88 13.4Q21.1 14.68 20.23 15.64' +
+    'C19.89 16.03 19.29 16.04 18.92 15.68L15.44 12.2C15.56 10.14 13.86 8.44 11.8 8.56L9.53 6.29C9.02 5.77 9.3 4.88 10.02 4.76Z',
+];
+const [oppositeLid, oppositeFill] = sign(hiddenEyeHalf, 24, 24, 1, 180);
+const hiddenEyeFills = [hiddenEyeHalf[1], oppositeFill];
 const flag='M4.5 5C9.75 .25 14 8.5 18.75 4.75Q20.5 3.5 20.5 5.75V12.75Q20.5 14 19.5 14.75C14.25 18.75 9.75 10.5 4.5 15Z';
 const sparkle = 'M9.55 4.5Q10.45 2 11.35 4.5C12.45 8.3 13.9 9.9 17.2 11.3Q19.45 12.3 17.2 13.3C13.9 14.7 12.45 16.3 11.35 20.1Q10.45 22.6 9.55 20.1C8.45 16.3 7 14.7 3.7 13.3Q1.45 12.3 3.7 11.3C7 9.9 8.45 8.3 9.55 4.5Z';
 const pen='M4.25 14.5L15.25 3.5Q17.5 1.25 19.75 3.5L20.5 4.25Q22.75 6.5 20.5 8.75L9.5 19.75Q9 20.25 8 20.5L5 21Q2.5 21.5 3 19L3.5 16Q3.75 15 4.25 14.5Z';
@@ -65,14 +75,8 @@ export default [
   main('layers','lapisan tumpukan stack',layer+'M3 12.4L10.6 16.2Q12 16.9 13.4 16.2L21 12.4M3 16.7L10.6 20.5Q12 21.2 13.4 20.5L21 16.7',[layer,...[12.4,16.7].map(y=>'M3.7 '+(y-1)+'l7 3.5q1.3.65 2.6 0l7-3.5a1.1 1.1 0 0 1 1 2l-8 4q-1.3.65-2.6 0l-8-4a1.1 1.1 0 0 1 1-2Z')],layer),
   main('eye','show lihat mata tampil tampilkan visible',eye+c(12,12,3),eye+c(12,12,3.75),eye+c(12,12,3)),
   main('eye-off','hide sembunyi rahasia mata private',
-    'M3 3L21 21'+hiddenEye+'M9.879 9.879A3 3 0 0 0 14.121 14.121'+
-    'M10.415 5.615Q11.184 5.5 12 5.5Q17.69 5.5 21.11 11.07Q21.65 12 21.11 12.93Q20.443 14.016 19.69 14.891',
-    [
-      'M9.75 5.32Q16.6 3.64 21.6 11.24Q22.1 12 21.6 12.76Q20.95 13.85 19.87 15Q19.2 15.7 18.5 15L15.5 12A3.5 3.5 0 0 0 12 8.5L9.55 6.05Q9 5.5 9.75 5.32Z',
-      'M14.25 18.68Q7.4 20.36 2.4 12.76Q1.9 12 2.4 11.24Q3.05 10.15 4.13 9Q4.8 8.3 5.5 9L8.5 12A3.5 3.5 0 0 0 12 15.5L14.45 17.95Q15 18.5 14.25 18.68Z',
-      'M2.45 3.96a1.07 1.07 0 0 1 1.51-1.51l17.59 17.59a1.07 1.07 0 0 1-1.51 1.51Z',
-    ],
-    hiddenEye+'L14.121 14.121A3 3 0 0 1 9.879 9.879Z'),
+    'M3 3L21 21' + hiddenEyeHalf[0] + oppositeLid,
+    [...hiddenEyeFills, diagonal(3, 3, 21, 21, .9)], hiddenEyeFills),
   main('flag','bendera mark report lapor',flag+'M4.5 15V21',[r(3.4,3.3,2.2,18.7,1.1),flag],flag),
   main('sparkles', 'kilau bintang ajaib ai magic',
     sparkle + 'M19.25 2.75V7.25M17 5H21.5',

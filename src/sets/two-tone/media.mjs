@@ -1,4 +1,6 @@
-import { c, r, contours } from '../../draw.mjs';
+import { c, contours } from '../../draw.mjs';
+import { sheetTone, cornerTone, clipboardBack, drumTone, lid, solidPuff } from '../shared-shapes.mjs';
+import { folderFill } from '../smile-forms.mjs';
 
 function people({ id, group, outline, solid, tone, ink }) {
   const [body, ...details] = contours(outline);
@@ -56,39 +58,37 @@ function people({ id, group, outline, solid, tone, ink }) {
 
 function files({ id, outline, tone, solid, ink }) {
   const [body, rim, ...details] = contours(outline);
-  if (id === 'folder-open') return { light: body + 'L19.5 15L3 16.5Z', dark: rim };
-  if (id.startsWith('folder')) {
-    // Knock the badge through the curved pocket to reveal the pale back.
-    const badge = id === 'folder-minus' ? r(8.6, 15.1, 6.8, 1.8, 0.9) : ink;
-    return { light: body, dark: tone + badge };
-  }
-  if (id === 'files') return { lightStroke: rim, dark: body };
+  if (id === 'folder-open') return { light: tone, dark: contours(solid)[1] };
+  if (id.startsWith('folder')) return { light: folderFill, dark: tone };
+  if (id === 'files') return { lightStroke: tone, dark: contours(solid)[0] };
   if (id === 'file' || id.startsWith('file-')) {
-    const fold = 'M13 2.8V6Q13 9.25 16.25 9.25H19.75Q19.6 8.75 19.2 8.35L14.4 3.55Q13.8 2.95 13 2.8Z';
     const badge = ['file-heart', 'file-edit', 'file-video'].includes(id) ? contours(ink)[0] : ink;
-    return { light: body, dark: [fold, badge], darkStroke: details };
+    return { light: sheetTone, dark: [cornerTone, badge], darkStroke: details };
   }
-  if (id.startsWith('clipboard')) return { light: rim + 'Z', dark: [body, ink], darkStroke: details };
+  if (id.startsWith('clipboard')) return { light: clipboardBack, dark: [body, ink], darkStroke: details };
   if (id === 'paperclip')
     return {
       lightStroke: 'M5.25 7.75V14.5C5.25 23.25 18.75 23.25 18.75 14.5V6.5',
       darkStroke: 'M9.5 9V15.25C9.5 18.5 14.5 18.5 14.5 15.25V7.75C14.5 1.5 5.25 1.5 5.25 7.75',
     };
-  if (id === 'save') return { light: body, dark: contours(solid).slice(1) };
-  if (id === 'archive') return { light: rim + 'Z', dark: body, darkStroke: details };
+  if (id === 'save') {
+    const [shell, ...slots] = contours(solid);
+    return { light: shell, dark: slots };
+  }
+  if (id === 'archive') return { light: tone, dark: body, darkStroke: 'M10 15.125H14' };
   if (id.startsWith('database'))
     return {
-      light: body,
-      dark: ['M3.75 6.5C3.75 1.75 20.25 1.75 20.25 6.5S3.75 11.25 3.75 6.5Z', ink],
+      light: drumTone,
+      dark: [lid, ink],
       darkStroke: id === 'database' ? 'M5.25 12.5Q12 17.25 18.75 12.5' : details,
     };
-  if (id === 'hard-drive') return { light: body + 'Z', dark: rim + r(6, 15.1, 5, 1.8, 0.9) + ink };
+  if (id === 'hard-drive') return { light: tone, dark: contours(solid).slice(1).join('') };
   if (id === 'cloud')
     return {
-      light: body,
-      dark: 'M6.5 19.25C1.35 18.25 1.35 10.5 6 9.5Q10 8.65 11.75 12.75C14.75 11.75 17.5 15.25 15.85 19.67Q11.175 20.65 6.5 19.25Z',
+      light: solidPuff,
+      dark: 'M6.25 20.25C.35 19.05 0 10.25 5.2 8.65Q9.8 7.23 11.75 12.4C14.75 11.2 18.5 15.25 16.6 20.547Q11.425 21.735 6.25 20.25Z',
     };
-  if (id.startsWith('cloud-')) return { light: body, dark: ink, darkStroke: rim ? [rim, ...details] : [] };
+  if (id.startsWith('cloud-')) return { light: solidPuff, dark: ink, darkStroke: rim ? [rim, ...details] : [] };
 }
 
 function weather({ id, outline, tone, ink }) {

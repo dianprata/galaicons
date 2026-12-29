@@ -9,8 +9,8 @@ const scale = 4;
 const pad = 2 * scale;
 const size = 24 * scale + 2 * pad;
 
-async function raster(id, style, strokeWidth) {
-  const svg = getIcon(id, style, { size, strokeWidth })
+async function raster(id, style, strokeWidth, width = size) {
+  const svg = getIcon(id, style, { size: width, strokeWidth })
     .replace('viewBox="0 0 24 24"', 'viewBox="-2 -2 28 28"');
   return sharp(Buffer.from(svg)).ensureAlpha().extractChannel('alpha').raw().toBuffer();
 }
@@ -44,6 +44,35 @@ test('Rendered icons stay in bounds, keep both tones visible and have distinct a
         if (style !== 'solid') checkGutter(await raster(id, style, strokeRange.max), label);
       }
     }));
+  }
+});
+
+test('Eye-off keeps both halves of the pupil and a clear gap along the slash', async () => {
+  // At maximum stroke width the gap is only 0.2 units wide.
+  const zoom = 16;
+  const width = 28 * zoom;
+  for (const style of styles) {
+    const weights = style === 'solid' ? [strokeRange.initial] : [strokeRange.min, strokeRange.initial, strokeRange.max];
+    for (const weight of weights) {
+      const alpha = await raster('eye-off', style, weight, width);
+      const coord = n => width / 2 + Math.floor(n * zoom);
+      const pixel = (x, y) => alpha[coord(y) * width + coord(x)];
+      const label = style + ' at ' + weight;
+      const ink = style === 'two-tone' ? 102 : 255;
+      assert.equal(pixel(0, 0), 255, label);
+      for (const side of [-1, 1]) {
+        assert.equal(pixel(side * 2.5, -side * 2.5), ink, label + ' pupil');
+        assert.equal(pixel(0, -side * 6.35), ink, label + ' lid');
+        // Scan parallel to the slash at perpendicular offsets in grid units.
+        const distances = weight === strokeRange.initial ? [1, 1.6, 2.2] : [1.6];
+        for (const distance of distances) {
+          const offset = side * Math.round(distance * Math.SQRT2 * zoom);
+          for (let x = coord(-9); x <= coord(9); x++) {
+            assert.equal(alpha[(x + offset) * width + x], 0, label + ' gap');
+          }
+        }
+      }
+    }
   }
 });
 

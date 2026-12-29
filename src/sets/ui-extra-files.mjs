@@ -1,7 +1,7 @@
 import { c, r, layeredIcon } from '../draw.mjs';
 import { file, folder } from './file-actions.mjs';
 import { favorite, minus, pen, play, sign } from './controls-parts.mjs';
-import { board, boardFill, boardTone, clip, puff, solidPuff, cylinder, seam, lid } from './shared-shapes.mjs';
+import { board, boardFill, clipboardBack, clip, puff, solidPuff, cylinder, seam, lid, drum, drumTone } from './shared-shapes.mjs';
 import * as marks from './file-symbols.mjs';
 
 const mark = (shape, y, scale = 1, angle = 0) => sign([shape], 12, y, scale, angle)[0];
@@ -14,7 +14,7 @@ const rows = 'M-5 -2.5L5 -2.5C6.3 -2.5 6.3 -.55 5 -.55L-5 -.55C-6.3 -.55 -6.3 -2
 function clipboard(id, words, shape, size) {
   const badge = mark(shape, 14.25, size);
   return layeredIcon('clipboard-' + id, 'files', 'tasks papan klip tugas ' + words,
-    clip + board, [boardFill + badge, clip], { light: boardTone, dark: clip + badge }, badge);
+    clip + board, [boardFill + badge, clip], { light: clipboardBack, dark: clip + badge }, badge);
 }
 
 // A clock overlapping the list distinguishes this reminder from the central
@@ -28,10 +28,9 @@ const dial = sign([marks.clock], 17.5, 17.5, 1.125)[0];
 function cloud(id, words, shape, size = 1) {
   const badge = mark(shape, 13, size);
   return layeredIcon('cloud-' + id, 'files', 'storage online awan penyimpanan ' + words,
-    puff, solidPuff + mark(shape, 13, size * 1.15), { light: puff, dark: badge }, badge);
+    puff, solidPuff + mark(shape, 13, size * 1.15), { light: solidPuff, dark: badge }, badge);
 }
 
-const drum = 'M2.75 9Q12 14.65 21.25 9V16.5C21.25 23.9 2.75 23.9 2.75 16.5Z';
 const padlock = 'M-3 -1.25C-3 -5.25 3 -5.25 3 -1.25L3 -.75Q4 -.75 4 .5L4 2.75Q4 4 2.75 4L-2.75 4Q-4 4 -4 2.75L-4 .5Q-4 -.75 -3 -.75Z' +
   'M-1.4 -.75L1.4 -.75L1.4 -1.25C1.4 -3.12 -1.4 -3.12 -1.4 -1.25Z';
 function database(id, words, shape, scale, angle = 0) {
@@ -39,7 +38,7 @@ function database(id, words, shape, scale, angle = 0) {
   const badge = mark(shape, 15.5, scale, angle);
   return layeredIcon('database-' + id, 'files', 'storage basis data ' + words,
     cylinder + seam, [drum + mark(shape, 16.75, scale * 1.08, angle), lid],
-    { light: cylinder, dark: lid + badge }, badge);
+    { light: drumTone, dark: lid + badge }, badge);
 }
 const transfer = 'M-1 -3.25C-1 -4.6 1 -4.6 1 -3.25L1 -.2L2.5 -1.7C3.5 -2.7 5 -.95 4 .05L.8 3.25Q0 4.05 -.8 3.25L-4 .05C-5 -.95 -3.5 -2.7 -2.5 -1.7L-1 -.2Z';
 const times = 'M-3.52 -1.9C-4.6 -2.98 -2.98 -4.6 -1.9 -3.52L0 -1.62L1.9 -3.52C2.98 -4.6 4.6 -2.98 3.52 -1.9L1.62 0L3.52 1.9C4.6 2.98 2.98 4.6 1.9 3.52L0 1.62L-1.9 3.52C-2.98 4.6 -4.6 2.98 -3.52 1.9L-1.62 0Z';
@@ -60,7 +59,7 @@ export default [
   clipboard('search', 'find lookup cari telusuri', marks.search, .94),
   layeredIcon('clipboard-clock', 'files', 'tasks deadline reminder schedule time papan klip tugas tenggat pengingat jadwal waktu jam',
     clip + reminder + c(17.5, 17.5, 4.25), [clip, reminderFill + r(6.625, 10.5, 4.5, 1.75, .875), dial],
-    { light: boardTone, dark: [clip + note, dial] }, note + hands),
+    { light: clipboardBack, dark: [clip + note, dial] }, note + hands),
   clipboard('edit', 'pencil revise change pensil sunting ubah', pen[1], .75),
   clipboard('heart', 'health favorite care kesehatan favorit hati', favorite[0], .96),
 

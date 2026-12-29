@@ -11,7 +11,7 @@ const inset = (path, y, scale) => sign([path], 12, y, scale)[0];
 const stamp = (path, y, scale) => ['', inset(path, y, scale * 1.125), inset(path, y, scale)];
 function houseMark(id, words, [stroke, fill, ink = '']) {
   return ui('home-' + id, 'house rumah beranda ' + words, house + stroke, houseFill + fill,
-    { light: house, dark: ink, darkStroke: stroke }, ink);
+    { light: houseFill, dark: ink, darkStroke: stroke }, ink);
 }
 function saved(id, words, [stroke, fill, ink = '']) {
   return ui('bookmark-' + id, 'save simpan penanda ' + words, ribbon + stroke, ribbon + fill,
@@ -41,7 +41,9 @@ const tab = 'M3 9V7Q3 3.5 6.5 3.5Q10 3.5 10 7V9';
 const pane = 'M3 9V16.25Q3 20.5 7.25 20.5H16.75Q21 20.5 21 16.25V9H10';
 const idle = 'M13.75 5H15M19 5H20.25';
 const idleFill = h(12.5, 5, 3.75) + h(17.75, 5, 3.75);
-const openTab = 'M2 7Q2 2.5 6.5 2.5Q11 2.5 11 7V8H20Q22 8 22 10V16.25Q22 21.5 16.75 21.5H7.25Q2 21.5 2 16.25Z';
+const tabCap = 'M2 7Q2 2.5 6.5 2.5Q11 2.5 11 7V8';
+const paneEdge = 'H20Q22 8 22 10V16.25Q22 21.5 16.75 21.5H7.25Q2 21.5 2 16.25Z';
+const openTab = tabCap + paneEdge;
 const tabLabel = h(6.25, 14.5, 7, 2);
 
 const field = r(2.5, 5.75, 19, 12.5, 4);
@@ -53,20 +55,25 @@ const selectFill = h(5.5, 12, 5.75, 2.25) +
   'M13 11.5C12.125 10.5 13.625 9 14.625 10L16.25 11.625L17.875 10C18.875 9 20.375 10.5 19.5 11.5L17.25 14Q16.25 15.125 15.25 14Z';
 
 const table = r(2.75, 3.5, 18.5, 17, 4);
-const head = 'M2.75 8.75V7.5A4 4 0 0 1 6.75 3.5H17.25A4 4 0 0 1 21.25 7.5V8.75Z';
+const tableTop = 'M1.75 7.5Q1.75 2.5 6.75 2.5H17.25Q22.25 2.5 22.25 7.5';
+const head = tableTop + 'V8.75H1.75Z';
+// Extend the tint under the header to avoid a hairline at fractional sizes.
+const tableBody = 'M1.75 7.5H22.25V16.5Q22.25 21.5 17.25 21.5H6.75Q1.75 21.5 1.75 16.5Z';
 const cells = 'M9 8.75V20.5M2.75 14.5H21.25';
-const dividers = [r(8, 8.75, 2, 11.75), r(2.75, 13.5, 18.5, 2)];
-const tableFill = 'M1.75 7.5Q1.75 2.5 6.75 2.5H17.25Q22.25 2.5 22.25 7.5Z' +
+const dividers = [r(8, 8.75, 2, 12.75), r(1.75, 13.5, 20.5, 2)];
+const tableFill = tableTop + 'Z' +
   r(1.75, 9.25, 6.25, 4.5, .75) + r(10, 9.25, 12.25, 4.5, .75) +
   'M1.75 15.5H8V21.5H6.75Q1.75 21.5 1.75 16.5ZM10 15.5H22.25V16.5Q22.25 21.5 17.25 21.5H10Z';
 
 const expanded = r(3, 7, 18, 10, 3.5);
+const expandedFill = r(2, 6, 20, 12, 4.5);
 const folds = 'M5 3H19M5 21H19';
 const foldsFill = h(4, 3, 16) + h(4, 21, 16);
 const collapse = 'M7 12H10M14 13L15.5 11.5Q16 11 16.5 11.5L18 13';
 const foldCut = h(6, 12, 5, 2) +
   'M13.25 12.375L15 10.5Q16 9.5 17 10.5L18.75 12.375C19.75 13.375 18.25 14.75 17.25 13.75L16 12.5L14.75 13.75C13.75 14.75 12.25 13.375 13.25 12.375Z';
 const slide = r(6.5, 4, 11, 16, 3.75);
+const slideFill = r(5.5, 3, 13, 18, 4.75);
 const slides = 'M2.5 7.75V16.25M21.5 7.75V16.25';
 const sides = v(2.5, 6, 12, 2.25) + v(21.5, 6, 12, 2.25);
 const caption = h(9.5, 16, 5, 1.875);
@@ -86,17 +93,17 @@ export default [
   tile('x', 'remove close delete hapus tutup', cross(17.5, 17.5, 1)),
   ui('tabs', 'browser window switch pane navigation tab peramban jendela pindah navigasi',
     tab + pane + idle + 'M7.25 14.5H12.25', openTab + tabLabel + idleFill,
-    { light: pane + 'H3Z', dark: tab + 'Z' + tabLabel + idleFill }),
+    { light: 'M2 7H11V8' + paneEdge, dark: tabCap + 'H2Z' + tabLabel + idleFill }),
   ui('input-field', 'form text box cursor type formulir teks kolom ketik kursor masukan',
-    field + caret, fieldFill + caretFill, { light: field, darkStroke: caret }),
+    field + caret, fieldFill + caretFill, { light: fieldFill, darkStroke: caret }),
   ui('dropdown', 'form select options menu expand pilihan pilih formulir buka',
-    field + select, fieldFill + selectFill, { light: field, darkStroke: select }),
+    field + select, fieldFill + selectFill, { light: fieldFill, darkStroke: select }),
   ui('table', 'data spreadsheet rows columns cells tabel baris kolom sel lembar kerja',
-    table + 'M2.75 8.75H21.25' + cells, tableFill, { light: table, dark: [head, ...dividers] }),
+    table + 'M2.75 8.75H21.25' + cells, tableFill, { light: tableBody, dark: [head, ...dividers] }),
   ui('accordion', 'section expand collapse details panel bagian buka tutup lipat rincian',
-    expanded + folds + collapse, r(2, 6, 20, 12, 4.5) + foldCut + foldsFill,
-    { light: expanded, darkStroke: folds + collapse }),
+    expanded + folds + collapse, expandedFill + foldCut + foldsFill,
+    { light: expandedFill, dark: foldsFill, darkStroke: collapse }),
   ui('carousel', 'gallery slider cards swipe slides galeri geser kartu tayangan',
-    slide + slides + 'M10.25 16H13.75', r(5.5, 3, 13, 18, 4.75) + sides + caption,
-    { light: sides, dark: slide + caption }),
+    slide + slides + 'M10.25 16H13.75', slideFill + sides + caption,
+    { light: sides, dark: slideFill + caption }),
 ];

@@ -1,5 +1,6 @@
 import { c, contours } from '../../draw.mjs';
 import { sign } from '../controls-parts.mjs';
+import { doorstep, houseFill } from '../controls-general.mjs';
 
 // Each symbol keeps its original curves. The soft and strong parts can both
 // contain lines or closed shapes, independently of the Outline drawing.
@@ -7,12 +8,16 @@ function general({ id, solid, ink }, parts) {
   const [body, detail, end] = parts;
   switch (id) {
     case 'home':
-      return { light: body, dark: detail + 'Q12 21.06 9.25 20.68Z' };
+      // Close the doorway along the curved base of the filled house.
+      return { light: doorstep, dark: 'M9.25 21.486V16a2.75 2.75 0 0 1 5.5 0v5.486Q12 21.664 9.25 21.486Z' };
     case 'home-heart':
+    case 'home-window':
+      return { light: houseFill, dark: solid.slice(houseFill.length) };
+    case 'home-plus':
+    case 'home-check':
+      return { light: houseFill, darkStroke: parts.slice(1) };
     case 'bookmark-heart':
       return { light: body, dark: detail };
-    case 'home-window':
-      return { light: body, dark: solid.slice(solid.indexOf('Z') + 1) };
     case 'heart':
       // Follow the lower lobes up to the widest points, then join with a smile.
       return {
@@ -38,7 +43,7 @@ function general({ id, solid, ink }, parts) {
     case 'settings':
       return { light: body, dark: c(12, 12, 4.5) + c(12, 12, 2.4) };
     case 'sliders':
-      return { lightStroke: parts.slice(3), dark: parts.slice(0, 3) };
+      return { lightStroke: 'M2.9 5H21.1M2.9 12H21.1M2.9 19H21.1', dark: solid[1] };
     case 'filter':
       return {
         light: body,
@@ -67,7 +72,7 @@ function general({ id, solid, ink }, parts) {
       return { light: body, darkStroke: [detail, 'M6.3 7H17.7'] };
   }
   // Badges, inset signs and magnifier handles sit on a shared soft base.
-  if (/^(home|bookmark|heart|search|more)-/.test(id) || id === 'search')
+  if (/^(bookmark|heart|search|more)-/.test(id) || id === 'search')
     return { light: body, dark: ink, darkStroke: parts.slice(1) };
 }
 

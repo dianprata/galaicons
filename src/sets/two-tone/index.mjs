@@ -2,6 +2,22 @@ import controls from './controls.mjs';
 import media from './media.mjs';
 import tech from './tech.mjs';
 import living from './living.mjs';
+import interfaceShapes from './interface-shapes.mjs';
+import techShapes from './tech-shapes.mjs';
+import commerceShapes from './commerce-shapes.mjs';
+import livingShapes from './living-shapes.mjs';
+
+// The same centerline makes a smaller shape when painted as a fill. Give the
+// affected families the outside contours while keeping their original marks.
+const shapes = new Map();
+for (const [draw, groups] of [
+  [interfaceShapes, 'actions datetime notifications navigation users communication emoji weather maps photography media audio'],
+  [techShapes, 'devices security connectivity developer ai design'],
+  [commerceShapes, 'shopping business finance charts'],
+  [livingShapes, 'transport food education health property sports nature animals'],
+]) {
+  for (const group of groups.split(' ')) shapes.set(group, draw);
+}
 
 // Light and dark mean secondary and primary ink, including on dark backgrounds.
 // Fills use independent paths for overlapping shapes and compound paths for holes.
@@ -11,13 +27,15 @@ const cache = new WeakMap();
 export function twoTone(item) {
   const cached = cache.get(item);
   if (cached) return cached;
-  const layers = item.layers ?? controls(item) ?? media(item) ?? tech(item) ?? living(item);
-  if (!layers) throw new Error('Missing Two-tone artwork: ' + item.id);
+  const original = item.layers ?? controls(item) ?? media(item) ?? tech(item) ?? living(item);
+  if (!original) throw new Error('Missing Two-tone artwork: ' + item.id);
+  const layers = { ...original };
   // All line subpaths on a layer use the same pen. A single path avoids
   // repeating the stroke attributes in SVGs, code snippets and grid cells.
   for (const key of ['lightStroke', 'darkStroke']) {
     if (Array.isArray(layers[key])) layers[key] = layers[key].join('');
   }
-  cache.set(item, layers);
-  return layers;
+  const drawing = shapes.get(item.group)?.(item, layers) ?? layers;
+  cache.set(item, drawing);
+  return drawing;
 }

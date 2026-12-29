@@ -56,11 +56,11 @@ test('The approved arrow, share and camera have distinct parts, without extra ri
   const share = getIcon('share', 'two-tone');
   assert.deepEqual(data(share), [
     'M6 12L18 5.5M6 12L18 18.5',
-    c(6, 12, 3.25) + c(18, 5.5, 3.25) + c(18, 18.5, 3.25),
+    c(6, 12, 4) + c(18, 5.5, 3.75) + c(18, 18.5, 3.75),
   ]);
   assert.match(share, /<\/g><path fill="currentColor"/);
   const photo = getIcon('camera', 'two-tone');
-  assert.deepEqual(data(photo), [camera, c(12, 12.75, 3.65) + c(17.8, 9.3, 0.95)]);
+  assert.deepEqual(data(photo), [camera, c(12, 12.75, 4.6) + c(17.8, 9.3, 0.95)]);
   assert.doesNotMatch(photo, /stroke/);
 });
 
