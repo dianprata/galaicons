@@ -171,10 +171,18 @@ const rowPlus = sign(plus, 12, 19, .675);
 const colPlus = sign(plus, 19, 12, .675);
 const rows = [3, 12.875].flatMap(x => [2.25, 8.75].map(y => r(x, y, 8.125, 4.875, 1.75)));
 const cols = [2.25, 8.75].flatMap(x => [3, 12.875].map(y => r(x, y, 4.875, 8.125, 1.75)));
-const grid = r(2.75, 3.5, 18.5, 17, 4);
-const freeze = 'M10 3.5V20.5M10 9.25H21.25M10 14.75H21.25';
-const frozenColumn = r(1.75, 2.5, 7.5, 19, 2.5) + v(5.5, 8.5, 7, 2.125);
-const frozenRows = [2.5, 9.5, 16.5].map(y => r(11, y, 11.25, 5, 1.75)).join('');
+// Outer radius 3.25 = 5-unit row minus the 1.75 inner corner.
+// The Outline centerline sits 0.9 units inside the same outer frame.
+const grid = r(2.65, 3.4, 18.7, 17.2, 2.35);
+const freeze = 'M10 3.4V20.6M10 9.25H21.35M10 14.75H21.35';
+const frozenColumn = 'M5 2.5H6.75A2.5 2.5 0 0 1 9.25 5V19A2.5 2.5 0 0 1 6.75 21.5H5' +
+  'A3.25 3.25 0 0 1 1.75 18.25V5.75A3.25 3.25 0 0 1 5 2.5Z' + v(5.5, 8.5, 7, 2.125);
+const frozenRows =
+  'M12.75 2.5H19A3.25 3.25 0 0 1 22.25 5.75A1.75 1.75 0 0 1 20.5 7.5' +
+  'H12.75A1.75 1.75 0 0 1 11 5.75V4.25A1.75 1.75 0 0 1 12.75 2.5Z' +
+  r(11, 9.5, 11.25, 5, 1.75) +
+  'M12.75 16.5H20.5A1.75 1.75 0 0 1 22.25 18.25A3.25 3.25 0 0 1 19 21.5' +
+  'H12.75A1.75 1.75 0 0 1 11 19.75V18.25A1.75 1.75 0 0 1 12.75 16.5Z';
 const tables = [
   ui('table-add-row', 'table spreadsheet insert add row tambah baris tabel sisipkan',
     rowGrid + 'M12 2.75V13.25M3.5 8H20.5' + rowPlus[0], [...rows, rowPlus[1]],

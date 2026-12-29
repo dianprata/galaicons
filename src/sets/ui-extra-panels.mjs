@@ -36,9 +36,10 @@ const tiles = cards.slice(0, 3).join('');
 const tile = (id, words, [stroke, fill]) => ui('grid-' + id, 'tile widget apps kisi aplikasi ' + words,
   tiles + stroke, tiles + fill, { light: tiles, darkStroke: stroke });
 
-// The active tab shares its bottom edge with the open pane.
-const tab = 'M3 9V7Q3 3.5 6.5 3.5Q10 3.5 10 7V9';
-const pane = 'M3 9V16.25Q3 20.5 7.25 20.5H16.75Q21 20.5 21 16.25V9H10';
+// The stroke follows one closed contour, inset by half the default width.
+// The cubic handles keep its outer edge on the filled tab and pane curves.
+const tab = 'M2.9 7C2.9 4.5 4 3.4 6.5 3.4C9 3.4 10.1 4.5 10.1 7V8.9';
+const pane = 'H20C20.85 8.9 21.1 9.15 21.1 10V16.25C21.1 19.25 19.75 20.6 16.75 20.6H7.25C4.25 20.6 2.9 19.25 2.9 16.25Z';
 const idle = 'M13.75 5H15M19 5H20.25';
 const idleFill = h(12.5, 5, 3.75) + h(17.75, 5, 3.75);
 const tabCap = 'M2 7Q2 2.5 6.5 2.5Q11 2.5 11 7V8';

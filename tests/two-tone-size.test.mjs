@@ -15,9 +15,12 @@ const files = icons.filter(({ group, id }) => group === 'files' && id !== 'paper
 
 const scale = 8;
 const size = 24 * scale;
-async function render(id, style) {
-  const svg = getIcon(id, style, { size });
+function alphaChannel(svg) {
   return sharp(Buffer.from(svg)).ensureAlpha().extractChannel('alpha').raw().toBuffer();
+}
+
+function render(id, style) {
+  return alphaChannel(getIcon(id, style, { size }));
 }
 
 function bounds(alpha, region) {
@@ -63,6 +66,39 @@ test('Two-tone controls and files keep the Solid bounds, including inset compone
     }
   }
 });
+
+// Compare the visible left and right edges along each curve. Bounding boxes
+// alone cannot distinguish a sharp corner from a round one of the same size.
+for (const [id, corners] of [
+  ['tabs', [[2.5, 7, 12], [8, 10], [16.25, 21.5]]], // Stop before the idle tabs on the first band.
+  ['table-freeze-column', [[2.5, 5.75], [18.25, 21.5]]],
+]) {
+  test(`${id} has the same outer corners in Outline, Solid and Two-tone at the default weight`, async () => {
+    const zoom = 32;
+    const width = 24 * zoom;
+    // Give both inks the same opacity when finding the half-coverage edge.
+    const mask = style => alphaChannel(getIcon(id, style, { size: width }).replace('opacity=".4"', 'opacity="1"'));
+    const solid = await mask('solid');
+    const covered = alpha => alpha >= 128;
+    for (const style of ['outline', 'two-tone']) {
+      const actual = await mask(style);
+      for (const [top, bottom, limit = 24] of corners) {
+        // Skip the tangent itself, where tiny antialiasing differences move the edge furthest.
+        for (let y = top * zoom + 4; y < bottom * zoom - 4; y++) {
+          const start = y * width;
+          const reference = solid.subarray(start, start + limit * zoom);
+          const row = actual.subarray(start, start + limit * zoom);
+          for (const side of ['findIndex', 'findLastIndex']) {
+            const expected = reference[side](covered);
+            const x = row[side](covered);
+            assert.ok(expected >= 0 && Math.abs(x - expected) <= 2,
+              `${style} at y=${y / zoom}: edge at ${x / zoom}, expected ${expected / zoom}`);
+          }
+        }
+      }
+    }
+  });
+}
 
 test('Panels and frozen table cells retain rounded corners and clear gutters', async () => {
   for (const style of ['solid', 'two-tone']) {

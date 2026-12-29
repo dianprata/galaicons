@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.17.3 - 2026-12-30
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Matched the outer corners of `tabs` and `table-freeze-column` across Outline, Solid and Two-tone at the default stroke width.
+
 ## 0.17.2 - 2026-12-30
 
 2,000 icons · 33 categories · 6,000 SVGs
