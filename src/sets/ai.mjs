@@ -1,4 +1,5 @@
 import { c, r, icon } from '../draw.mjs';
+import { scanCorners, scanFrame } from './shared-shapes.mjs';
 
 const ai = (id, ...parts) => icon(id, 'ai', ...parts);
 const head = r(4.5, 7.5, 15, 13, 5.25);
@@ -18,13 +19,6 @@ const network = neurons.map(([x, y]) => c(x, y, 2.5)).join('');
 const circuit = r(5.5, 5.5, 13, 13, 4.25);
 const pins = [8.5, 15.5];
 const core = 'M12.38 9.06Q13.19 10.81 14.94 11.62Q16 12 14.94 12.38Q13.19 13.19 12.38 14.94Q12 16 11.62 14.94Q10.81 13.19 9.06 12.38Q8 12 9.06 11.62Q10.81 10.81 11.62 9.06Q12 8 12.38 9.06Z';
-const scan = 'M3 8V6.48Q3 3 6.48 3H8M16 3H17.52Q21 3 21 6.48V8M21 16V17.52Q21 21 17.52 21H16M8 21H6.48Q3 21 3 17.52V16';
-const corners = [
-  'M2 8V6.48Q2 2 6.48 2H8A1 1 0 0 1 8 4H6.48Q4 4 4 6.48V8A1 1 0 0 1 2 8Z',
-  'M16 2H17.52Q22 2 22 6.48V8A1 1 0 0 1 20 8V6.48Q20 4 17.52 4H16A1 1 0 0 1 16 2Z',
-  'M22 16V17.52Q22 22 17.52 22H16A1 1 0 0 1 16 20H17.52Q20 20 20 17.52V16A1 1 0 0 1 22 16Z',
-  'M8 22H6.48Q2 22 2 17.52V16A1 1 0 0 1 4 16V17.52Q4 20 6.48 20H8A1 1 0 0 1 8 22Z',
-];
 const bubble = 'M3 10.6Q3 4 9.6 4H14.4Q21 4 21 10.6V11.9Q21 18.5 14.4 18.5H10L6.1 20.45Q5 21 5 19.77V17Q3 15.5 3 12.5Z';
 const star = 'M18.09 3.12Q18.89 5.11 20.88 5.91Q22 6.25 20.88 6.59Q18.89 7.39 18.09 9.38Q17.75 10.5 17.41 9.38Q16.61 7.39 14.62 6.59Q13.5 6.25 14.62 5.91Q16.61 5.11 17.41 3.12Q17.75 2 18.09 3.12Z';
 const landscape =
@@ -118,9 +112,9 @@ export default [
   ai(
     'face-scan',
     'wajah pindai pengenalan identitas biometrik verifikasi pemindai face id recognition unlock biometrics security',
-    scan + 'M8.25 8.75V10.25M15.75 8.75V10.25M8.75 15Q12 18.32 15.25 15',
+    scanFrame + 'M8.25 8.75V10.25M15.75 8.75V10.25M8.75 15Q12 18.32 15.25 15',
     [
-      ...corners,
+      ...scanCorners,
       c(12, 12, 7) +
         r(8.25, 8.5, 2, 3, 1) +
         r(13.75, 8.5, 2, 3, 1) +
@@ -265,8 +259,8 @@ export default [
   ai(
     'hand-tracking',
     'tangan sentuh gerakan sensor gestur jari pemindai pengenalan tracking gesture touch finger recognition motion',
-    scan + hand,
-    [...corners, hand],
+    scanFrame + hand,
+    [...scanCorners, hand],
     hand,
   ),
   ai(

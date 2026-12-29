@@ -2,7 +2,7 @@ import type { UiToggleElement } from '@ui-sdk/web/toggle';
 import type { UiTooltipElement } from '@ui-sdk/web/tooltip';
 import { toast } from '@ui-sdk/web/toast';
 import { getIcon } from './artwork.ts';
-import { catalogTypes, variants } from '../lib/styles.mjs';
+import { catalogTypes, previewLabel, variants } from '../lib/styles.mjs';
 import type { IconSettings } from '../lib/icon-settings.mjs';
 import { action, required } from './dom.ts';
 import { downloadZip } from './download.ts';
@@ -62,7 +62,7 @@ export function bindCards(
     if (!mode && style !== 'all' && tile.style !== style) {
       required('[data-icon]', button).innerHTML = getIcon(id, style);
       button.dataset.variant = style;
-      button.setAttribute('aria-label', `Preview ${id} (${variants[style]})`);
+      button.setAttribute('aria-label', previewLabel(id, style));
       tile.style = style;
     }
     if (control.selecting !== selecting) {

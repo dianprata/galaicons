@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.17.0 - 2026-12-30
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Improved keyboard navigation in the catalog. Shift+Tab reaches the last action on each card, and closing a preview after removing a favorite keeps focus on the same style when possible.
+- Matched the accessible names of search and preview buttons to their visible labels.
+- Fixed missing details in the Solid avocado and photo album and the Two-tone chemistry beaker. The bullet chart now shows the same bar lengths across styles.
+- Matched the rounded corners of all 12 scan icons to `scan-line` in Outline, Solid and Two-tone.
+- Kept variants together in the default catalog order for maps, cameras, music, robots, parking, roads, books and trees.
+
 ## 0.16.1 - 2026-12-29
 
 2,000 icons · 33 categories · 6,000 SVGs

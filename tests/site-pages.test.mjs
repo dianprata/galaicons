@@ -122,6 +122,7 @@ for (const root of ['dist', 'offline']) {
         for (const [i, style] of styles.entries()) {
           assert.ok(previews[i].includes('for="detail"') && previews[i].includes(`payload="${id}"`), id);
           assert.ok(previews[i].includes(`data-variant="${style}"`), id);
+          assert.ok(previews[i].includes(`aria-label="Preview ${id} ${variants[style]}"`), id);
           assert.equal(previews[i].match(/<svg\b[\s\S]*?<\/svg>/)?.[0], getIcon(id, style), id);
           assert.ok(copies[i].includes(`aria-label="Copy SVG for ${id} (${variants[style]})"`), id);
           const marks = [...copies[i].matchAll(/data-icon="([^"]+)"/g)].map((m) => m[1]);

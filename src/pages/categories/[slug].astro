@@ -8,7 +8,7 @@ import CopyMark from '../../components/ui/CopyMark.astro';
 import Glyph from '../../components/ui/Glyph.astro';
 import StyleSwitch from '../../components/ui/StyleSwitch.astro';
 import { categories, icons } from '../../index.mjs';
-import { stylesFor, variants } from '../../lib/catalog.mjs';
+import { previewLabel, stylesFor, variants } from '../../lib/styles.mjs';
 
 export function getStaticPaths() {
   const keys = Object.keys(categories);
@@ -86,7 +86,7 @@ const styles = stylesFor('all');
                     class="tile flex min-h-22 w-full flex-col items-center justify-center gap-2 rounded-field text-caption font-medium hover:text-accent focus-visible:text-accent"
                     data-id={id}
                     data-variant={style}
-                    aria-label={`Preview ${id} (${variants[style]})`}
+                    aria-label={previewLabel(id, style)}
                     aria-haspopup="dialog"
                   >
                     <Glyph name={id} variant={style} class="size-8.5 motion-safe:transition-transform motion-safe:duration-(--motion-fast) motion-safe:group-hover:scale-105" />

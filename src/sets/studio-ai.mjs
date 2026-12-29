@@ -1,16 +1,14 @@
 import { c, r, icon } from '../draw.mjs';
+import { scanFrame, scanFrameFill } from './shared-shapes.mjs';
 import { chat, chatFill } from './smile-forms.mjs';
 import { h, v, dots, diagonal, sparkle, tick } from './studio-common.mjs';
 const ai = (id, ...parts) => icon(id, 'ai', ...parts);
-const frame = 'M3 8V6.48Q3 3 6.48 3H8M16 3H17.52Q21 3 21 6.48V8M21 16V17.52Q21 21 17.52 21H16M8 21H6.48Q3 21 3 17.52V16';
-const corners =
-  'M2 8V6.48Q2 2 6.48 2H8A1 1 0 0 1 8 4H6.48Q4 4 4 6.48V8A1 1 0 0 1 2 8ZM16 2H17.52Q22 2 22 6.48V8A1 1 0 0 1 20 8V6.48Q20 4 17.52 4H16A1 1 0 0 1 16 2ZM22 16V17.52Q22 22 17.52 22H16A1 1 0 0 1 16 20H17.52Q20 20 20 17.52V16A1 1 0 0 1 22 16ZM8 22H6.48Q2 22 2 17.52V16A1 1 0 0 1 4 16V17.52Q4 20 6.48 20H8A1 1 0 0 1 8 22Z';
 const scan = (name, terms, detail, solid, tone, ink) =>
   ai(
     'scan-' + name,
     'scanner detect pemindai pindai deteksi ' + terms,
-    frame + detail,
-    [corners, ...[solid].flat()],
+    scanFrame + detail,
+    [scanFrameFill, ...[solid].flat()],
     tone,
     ink,
   );

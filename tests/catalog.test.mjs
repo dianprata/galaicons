@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { categories, icons, styles } from '../src/index.mjs';
+import { iconFamily } from '../src/lib/related.mjs';
 import {
   catalogTypes,
   featured,
@@ -109,15 +110,23 @@ test('The full gallery follows category order and filtering preserves each group
   assert.equal(offset, items.length);
 });
 
-test('A base icon leads its family within each category', () => {
+test('A base icon precedes all names derived from it within each category', () => {
   for (const key of Object.keys(categories)) {
     const list = ids('', key);
     for (const [position, base] of list.entries()) {
-      // Directional arrows and chevrons come in sets of four, grouped by shape.
-      if (/^(arrow|chevron)-/.test(base)) continue;
-      const variants = list.filter((id) => id.startsWith(base + '-'));
-      if (!variants.length) continue;
-      assert.deepEqual(list.slice(position + 1, position + 1 + variants.length), variants, base);
+      const firstVariant = list.findIndex(id => id.startsWith(base + '-'));
+      if (firstVariant !== -1) assert.ok(position < firstVariant, base);
+    }
+  }
+});
+
+test('Default order keeps every icon family together, including alternate names', () => {
+  for (const key of Object.keys(categories)) {
+    const list = ids('', key);
+    for (const [start, id] of list.entries()) {
+      const family = iconFamily(id);
+      if (family.length < 2 || family[0].id !== id) continue;
+      assert.deepEqual(list.slice(start, start + family.length), family.map(item => item.id), id);
     }
   }
 });
@@ -138,6 +147,8 @@ test('Base icons, variants and opposite directions stay together in the gallery 
       'folder-heart', 'folder-download', 'folder-upload', 'folder-lock',
     ]],
     ['finance', ['wallet', 'wallet-add', 'wallet-remove', 'wallet-send', 'wallet-receive']],
+    ['transport', ['parking', 'parking-off', 'parking-meter']],
+    ['nature', ['tree', 'pine-tree', 'palm-tree', 'tree-stump', 'tree-rings', 'tree-root']],
     ['charts', ['trending-up', 'trending-down']],
   ]) {
     for (const list of [all, ids('', group)]) {

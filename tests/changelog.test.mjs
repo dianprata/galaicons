@@ -25,6 +25,7 @@ for (const dir of ['dist', 'offline']) {
       assert.equal(/<details\b[^>]*\sopen\b/.test(article), i < 5, version);
       assert.ok(article.includes(notes), version);
     }
+    assert.deepEqual([...articles.get('0.17.0').matchAll(/data-kind="(\w+)"/g)].map(m => m[1]), ['Improved', 'Fixed']);
     assert.match(articles.get('0.16.1'), /data-kind="Fixed"/);
     assert.match(articles.get('0.16.0'), /data-kind="New"/);
     assert.deepEqual([...articles.get('0.13.0').matchAll(/data-kind="(\w+)"/g)].map(m => m[1]), ['New', 'Improved', 'Fixed']);

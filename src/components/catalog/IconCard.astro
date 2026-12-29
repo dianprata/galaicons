@@ -1,6 +1,6 @@
 ---
 import { getIcon } from '../../index.mjs';
-import { variants } from '../../lib/catalog.mjs';
+import { previewLabel, variants } from '../../lib/styles.mjs';
 
 // The same controls serve both the initial cards and the lazy card template.
 interface Props {
@@ -19,12 +19,12 @@ const label = variant && variants[variant];
     data-id={id}
     data-variant={variant}
     aria-haspopup="dialog"
-    aria-label={id && `Preview ${id} (${label})`}
+    aria-label={id && variant && previewLabel(id, variant)}
   >
     <span data-icon={id ?? ''} aria-hidden="true" set:html={id ? getIcon(id, variant) : ''} />
     <span lang="en" class="name">
       {id}
-      {!featured && <span class="type">{label}</span>}
+      {!featured && <span class="type">{label && ' ' + label}</span>}
     </span>
   </button>
 </ui-dialog-trigger>

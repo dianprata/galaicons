@@ -171,7 +171,8 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'flask':
       return body(p[1] + 'Z', p[0], tone);
     case 'chemistry-beaker':
-      return body(p[0], p[2], tone);
+      // Cut the bubble out of the liquid so the glass shows through.
+      return { light: p[0], darkStroke: p[2], dark: tone + ink };
     case 'atom':
       return { lightStroke: p[0], darkStroke: p[1], dark: ink };
     case 'molecule':

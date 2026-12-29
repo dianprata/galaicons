@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { getIcon, icons, names, styles, categories, strokeRange } from '../src/index.mjs';
 import { pack } from '../tools/pack.mjs';
 import { twoTone } from '../src/sets/two-tone/index.mjs';
+import { contours } from '../src/draw.mjs';
 
 test('Catalog IDs, categories and search keywords', () => {
   assert.equal(icons.length, 2000);
@@ -50,6 +51,20 @@ test('Badged icons keep the silhouette of their base icon', () => {
     for (const variant of variants) {
       assert.ok(variant.outline.startsWith(contour), variant.id);
     }
+  }
+});
+
+test('Scan icons share the four rounded corners of scan-line in every style', () => {
+  const scans = icons.filter(({ id }) => id.startsWith('scan-'));
+  const reference = scans.find(({ id }) => id === 'scan-line');
+  const frame = contours(reference.outline).slice(0, 4).join('');
+  const fill = reference.solid[0];
+  assert.match(frame, /^M3 8V6\.48Q3 3 6\.48 3H8/);
+  assert.equal(contours(fill).length, 4);
+  for (const item of scans) {
+    assert.ok(item.outline.startsWith(frame), item.id + ' Outline');
+    assert.equal(item.solid[0], fill, item.id + ' Solid');
+    assert.equal(twoTone(item).lightStroke, frame, item.id + ' Two-tone');
   }
 });
 

@@ -103,8 +103,7 @@ export default [
     'avocado',
     'alpukat avokad buah mentega biji fruit pit guacamole',
     avocado + c(10, 15, 3.75),
-    plate(avocado, part(c(10, 15, 3.75))),
-    line(14.5, 7.5, 16, 6.5, 1.5),
+    plate(avocado, part(c(10, 15, 3.75)), line(14.5, 7.5, 16, 6.5, 1.5)),
   ),
   food(
     'bell-pepper',

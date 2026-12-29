@@ -182,7 +182,7 @@ const prints = [
     { light: strip + 'Z' + holes, dark: roll + h(4.25, 7, 5, 1.75) + h(4.25, 17, 5, 1.75) }, holes),
   photo('photo-album', 'album photobook pictures memories gallery collection album foto buku gambar kenangan galeri koleksi',
     book + 'M7.5 2.75V21.25' + scene + hill,
-    r(3, 2, 18, 20, 4) + v(6.5, 3.75, 16.5, 1.875) + scene,
+    r(3, 2, 18, 20, 4) + v(6.5, 3.75, 16.5, 1.875) + photoFrame,
     { light: book, dark: ['M7.5 2.75V21.25H7Q3.75 21.25 3.75 18V6Q3.75 2.75 7 2.75Z', photoFrame] }),
   photo('photo-booth', 'photobooth portrait kiosk curtain bilik foto mesin potret tirai studio otomatis',
     booth + 'M3.25 7.25H20.75M12.5 7.25C12.5 11.5 14 12 15.5 14C14 16 12.5 17 12.5 21.25' + stool,

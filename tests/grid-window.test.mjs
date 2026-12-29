@@ -99,6 +99,10 @@ test('Long scrolling recycles controls but keeps each named and selectable slot 
   assert.ok(active.has(selected));
   assert.ok(selected.card.querySelector('.card-tool').focused);
   assert.deepEqual(selected.card.querySelector('.tile').dataset, entries[3]);
+  const button = selected.card.querySelector('.tile');
+  const label = button.querySelector('.name').id + button.querySelector('.type').textContent;
+  assert.equal(label, selected.id + ' ' + variants[selected.style]);
+  assert.equal(button['aria-label'], 'Preview ' + label);
   const glyph = selected.card.querySelector('.tile').querySelector('[data-icon]');
   assert.equal(glyph.innerHTML, getIcon(selected.id, selected.style));
   // Search can mount new first results without an intervening observer callback.

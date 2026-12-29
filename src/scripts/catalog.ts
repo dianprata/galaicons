@@ -1,5 +1,6 @@
 import '@ui-sdk/web/radio';
 import { revealSearchResults } from './gallery-navigation';
+import type { UiDialogElement } from '@ui-sdk/web/dialog';
 import type { UiInputElement } from '@ui-sdk/web/input';
 import type { UiSelectElement } from '@ui-sdk/web/select';
 import type { UiRadioGroupElement } from '@ui-sdk/web/radio';
@@ -7,6 +8,7 @@ import { catalogTypes, groups, searchCatalog, stylesFor } from '../lib/catalog.m
 import { arrangeCards } from '../lib/grid.mjs';
 import { sortedDesigns } from '../lib/catalog-view.mjs';
 import { bindCatalogView } from './catalog-view';
+import { gridFocusTarget } from './grid';
 import { required, action } from './dom';
 import { library, onLibraryChange } from './library-store';
 import type { bindCards } from './cards';
@@ -81,6 +83,16 @@ export function bindCatalog(
   const formatCount = new Intl.NumberFormat('en-US').format;
   const plurals = new Intl.PluralRules('en');
   let visible = Array.from(gallery.children);
+  const focusTarget = (button: HTMLElement) =>
+    gridFocusTarget(button, () => visible, cards.mount, stylesFor(getStyle()).length);
+  const preview = required<UiDialogElement>('#detail');
+  const content = required<HTMLElementTagNameMap['ui-dialog-content']>('ui-dialog-content', preview);
+  preview.addEventListener('openchange', (event) => {
+    if (event.target !== preview || !event.detail.value) return;
+    const target = event.detail.event?.target;
+    const button = target instanceof Element ? target.closest<HTMLElement>('.tile') : null;
+    content.finalFocus = (button && focusTarget(button)) || 'trigger';
+  });
   const preferences = bindCatalogView(gallery, (reorder) => {
     if (reorder) render();
     showStart();
@@ -124,8 +136,7 @@ export function bindCatalog(
     const designs = sortedDesigns(items, preferences.sort, searching);
     const matches = designs.flatMap(({ id }) => styles.map((style) => cards.tile(id, style)));
     const active = document.activeElement;
-    const previous = active?.closest('.icon-card');
-    const position = previous ? visible.indexOf(previous) : -1;
+    const restore = active instanceof HTMLElement ? focusTarget(active) : undefined;
     arrangeCards(gallery, visible, matches, searching ? 'ranked' : 'catalog');
     visible = matches;
     cards.syncGrid(matches);
@@ -144,21 +155,8 @@ export function bindCatalog(
         hint.textContent = 'Try a different category.';
       }
     }
-    const removed = previous?.hasAttribute('hidden');
-    if (
-      position !== -1 &&
-      active instanceof HTMLElement &&
-      (removed || active !== document.activeElement)
-    ) {
-      const next = matches[Math.min(position, matches.length - 1)];
-      if (next && removed) cards.mount(next);
-      const fallback = next?.querySelector<HTMLElement>(
-        active.matches('.card-tool') ? '.card-tool' : active.matches('.quick-copy') ? '.quick-copy' : '.tile',
-      );
-      (removed ? (fallback ?? required('#reset')) : active).focus({
-        preventScroll: true,
-      });
-    }
+    const target = restore?.();
+    if (target && target !== document.activeElement) target.focus();
     updateStatus();
   }
 

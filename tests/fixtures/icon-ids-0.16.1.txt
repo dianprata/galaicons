@@ -1,0 +1,251 @@
+abacus accessibility accordion acorn adhesive-tape ai-agent ai-assistant ai-chip ai-memory
+ai-model ai-safety air-conditioner airplane-mode airport-tower alarm-check alarm-clock
+alarm-plus alarm-ring alarm-snooze alarm-x alert alert-circle alert-octagon align-center
+align-left align-objects-bottom align-objects-center align-objects-left align-objects-middle
+align-objects-right align-objects-top align-right ambulance american-football anchor angklung
+annual-leave answer-sheet antenna-tower apartment aperture api apple approximately-equal
+arcade-machine archery archive armchair arrow-down arrow-down-circle arrow-down-left
+arrow-down-left-circle arrow-down-right arrow-down-right-circle arrow-down-square arrow-left
+arrow-left-circle arrow-left-square arrow-right arrow-right-circle arrow-right-square
+arrow-to-down arrow-to-left arrow-to-right arrow-to-up arrow-up arrow-up-circle arrow-up-left
+arrow-up-left-circle arrow-up-right arrow-up-right-circle arrow-up-square artboard at-sign atm
+atom auction audio-crossfade audio-description audio-fade-in audio-fade-out audio-jack
+audio-mixer audio-trim aurora authenticator automation autoplay avocado award awareness-ribbon
+background-remove backpack backspace badminton-racket baggage-claim balance-scale bamboo ban
+banana bandage bank bank-statement bank-transfer banknote banner barbell barcode barcode-scan
+barn barometer baseball baseball-bat basketball basketball-hoop bat bathtub battery
+battery-alert battery-charging battery-empty battery-full battery-low battery-medium bear bed
+bee bell bell-alert bell-check bell-clock bell-dot bell-heart bell-lock bell-minus bell-pepper
+bell-plus bell-ring bell-search bell-settings bell-snooze bell-star bell-x bicycle billiards
+binary binder-clip binoculars bird bitcoin blend blender blister-pack blood-bag blood-drop
+blood-pressure-monitor blood-test bluetooth bluetooth-connected bluetooth-off bluetooth-search
+boarding-pass bond bone bonsai book book-audio book-bookmark book-club book-open book-search
+bookmark bookmark-check bookmark-clock bookmark-heart bookmark-list bookmark-minus bookmark-plus
+bookmark-star bookmark-x boombox bottom-sheet bowling boxing-glove boxing-ring braces brackets
+braille brain bread breadcrumbs breakpoint briefcase briefcase-check briefcase-lock
+briefcase-plus briefcase-search bring-to-front broadcast broccoli broom browser browser-check
+browser-code browser-download browser-error browser-lock browser-minus browser-plus
+browser-refresh browser-search browser-tabs brush bubble-tea budget bug bug-check bug-off
+building bunk-bed burger bus bus-stop business-plan business-trip butterfly buy-one-get-one
+cable cable-car cactus cake calculator calendar calendar-alert calendar-check calendar-clock
+calendar-day calendar-edit calendar-event calendar-heart calendar-lock calendar-minus
+calendar-month calendar-next calendar-off calendar-pin calendar-plus calendar-previous
+calendar-range calendar-repeat calendar-search calendar-star calendar-sync calendar-user
+calendar-week calendar-x calendar-year camel camera camera-action camera-bag camera-burst
+camera-flash camera-flash-off camera-grid camera-hdr camera-instant camera-lens camera-macro
+camera-night camera-off camera-panorama camera-plus camera-portrait camera-remote camera-switch
+camera-timer camera-underwater camp-lantern camper-trailer campfire canyon cap car car-battery
+car-key card-add card-back card-check card-decline card-expiry card-limit card-lock card-remove
+card-settings card-star card-virtual carousel carrot cart cart-add cart-check cart-clear
+cart-clock cart-remove cart-share cash-flow cash-on-delivery cash-register cash-stack cashback
+cassette cast castle cat cave ceiling-fan chalkboard chameleon charging-station chart-area
+chart-area-stacked chart-bar chart-bar-grouped chart-bar-horizontal chart-bar-stacked
+chart-box-plot chart-bubble chart-bullet chart-candlestick chart-donut chart-funnel chart-gauge
+chart-heatmap chart-histogram chart-line chart-line-dashed chart-mixed chart-pareto chart-pie
+chart-polar chart-pyramid chart-radar chart-range chart-sankey chart-scatter chart-spline
+chart-step chart-treemap chart-waterfall chat chat-alert chat-bolt chat-check chat-clock
+chat-edit chat-forward chat-heart chat-image chat-lock chat-minus chat-off chat-pin chat-plus
+chat-question chat-reply chat-search chat-smile chat-star chat-text chat-typing chat-user
+chat-voice chat-x chatbot check check-check check-circle check-square checkbook checkbox-list
+cheese chef-hat chemistry-beaker cherries chess-bishop chess-king chess-knight chess-pawn
+chess-queen chess-rook chessboard chevron-down chevron-down-circle chevron-down-square
+chevron-left chevron-left-circle chevron-left-square chevron-right chevron-right-circle
+chevron-right-square chevron-up chevron-up-circle chevron-up-square chevrons-down chevrons-left
+chevrons-right chevrons-up chili-pepper chocolate church cinema-seats circuit-board clapperboard
+class-schedule climbing-carabiner clipboard clipboard-alert clipboard-check clipboard-clock
+clipboard-edit clipboard-heart clipboard-list clipboard-minus clipboard-plus clipboard-search
+clipboard-x clock clock-alert clock-check clock-fast clock-minus clock-pause clock-plus
+clock-slow close closed-captions clothes-iron clothespin cloud cloud-alert cloud-check
+cloud-code cloud-download cloud-drizzle cloud-fog cloud-hail cloud-lightning cloud-link
+cloud-lock cloud-moon cloud-more cloud-plus cloud-rain cloud-search cloud-share cloud-snow
+cloud-sun cloud-sync cloud-upload cloud-wind cloud-x clover coat-rack coconut-water code code-ai
+code-comment code-diff code-hash code-square coffee coins color-swatch combo-box comet command
+compass component compost connected-nodes constellation construction-crane contact contact-sheet
+contactless container context-menu contract contract-add contract-end contract-lock
+contract-renew contract-search contrast cookie cooking-pot cooktop coordinate-plane copy
+copy-check copy-code copy-link copy-x coral corkscrew corn corner-down-left corner-left-up
+corner-radius corner-right-down corner-up-right cottage cotton-swab coupon courier cow coworking
+cpu crab credit-card crib cricket-bat crocodile croissant crop crosshair crowdfunding crutch
+cupcake currency-convert cursor cursor-click curtains cut cutting-board
+dandelion database database-check database-download database-lock database-minus database-plus
+database-search database-upload database-x decision-tree deer defibrillator delivery-scooter
+dental-braces dental-floss dental-mirror departure-board deposit deselect desk dialog dialpad
+dice dice-d20 dictionary digital-clock dining-table diploma directional-pad dishwasher
+distribute-horizontal distribute-vertical dividend diving-mask division dna do-not-disturb
+doctor dog dollar dolphin domino donation door door-closed doorbell doorstep-delivery double-tap
+doughnut download drag-and-drop dragon-fruit dragonfly drawing-compass drawing-tablet dress
+dresser drill drink drone dropdown droplet drum drumstick dual-sim duck dumbbell dumpling
+duplicate durian dustpan
+e-reader eagle ear ear-off earbuds edit egg-carton eggplant eject electric-guitar elephant
+elevator embeddings emergency-siren employee-badge empty-state engine enter equal equalizer
+erase-ai eraser es-cendol escrow esim ethereum ethernet ethernet-port euro exam exchange
+exercise-bike expand expand-ai expense-claim export exposure-compensation extension
+external-link eye eye-chart eye-off eyedropper
+face-angry face-blush face-confused face-cool face-cry face-dizzy face-kiss face-laugh face-love
+face-mask face-neutral face-scan face-sleep face-star face-surprised face-tongue face-wink
+face-zipper factory fan fast-forward feather fence fencing-mask fern ferry file file-archive
+file-arrow-right file-audio file-chart file-check file-clock file-cloud file-code file-copy
+file-download file-edit file-heart file-image file-key file-link file-list file-lock file-minus
+file-more file-music file-pdf file-plus file-question file-scan file-search file-share
+file-shield file-signature file-spreadsheet file-star file-sync file-text file-upload file-user
+file-video file-warning file-x files film film-reel film-roll film-strip filter filter-plus
+filter-x fingerprint fingerprint-check fingerprint-off finish-flag fireplace firewall first-aid
+fish flag flamingo flash-sale flashcards flask flip-horizontal flip-vertical flood floor-lamp
+floor-plan flower focus fog folder folder-archive folder-check folder-clock folder-cloud
+folder-code folder-download folder-edit folder-heart folder-image folder-key folder-link
+folder-list folder-lock folder-minus folder-more folder-move folder-music folder-open
+folder-plus folder-search folder-share folder-star folder-sync folder-tree folder-upload
+folder-user folder-video folder-warning folder-x football for-sale forest fork-left fork-right
+forklift form form-submit forward fountain-pen fox fraction fragile frame frame-next
+frame-previous franc free-shipping french-fries fried-egg frog frown frying-pan fuel fuel-can
+full-moon fullscreen function
+gallery game-cartridge gamepad gantt garage garlic gate gem geode ghost gift gift-card giraffe
+git-branch git-branch-plus git-commit git-compare git-fork git-merge git-pull git-pull-request
+git-pull-request-closed git-push git-revert git-tag glacier glasses glasses-3d globe globe-pin
+globe-stand glucose-meter glue goal goalkeeper-gloves goat gold-bars golf gong gorilla gradient
+graduation-cap gramophone grapes graphics-card grass grater grid grid-check grid-compact
+grid-edit grid-plus grid-x grip-horizontal grip-vertical group guide-dog guitar gym-bench
+hair-dryer half-moon hammer hammock hand hand-saw hand-tracking hand-truck handbag
+handheld-console handshake hanger hard-drive harp headphones headset health-bar hearing-aid
+hearing-loop heart heart-check heart-minus heart-plus heart-rate-watch heart-sparkle heartbeat
+heatwave heavy-rain hedgehog helicopter help help-square hibiscus high-tide highlighter highway
+hills hippopotamus history hockey-stick hologram home home-check home-heart home-lock home-plus
+home-search home-star home-window honey-jar hoodie hornbill horse hospital hospital-bed
+hospital-sign hot-air-balloon hot-dog hotel hotspot hourglass hourglass-end humidity hurricane
+ice-cream ice-pop ice-skate iceberg icicles image image-ai image-broken image-check
+image-collage image-compare image-download image-edit image-heart image-location image-lock
+image-plus image-resize image-straighten image-upload import inbox inbox-in inbox-out incognito
+indent-code infinity info info-square inhaler input-field input-number input-otp installments
+integral interest-rate international-transfer investment investment-portfolio invoice
+invoice-batch invoice-download invoice-edit invoice-overdue invoice-print invoice-reminder
+invoice-send island iv-drip
+jellyfish job-interview job-promotion job-resume joint-account joystick jump-rope
+kanban kangaroo kayak keep-dry kettlebell ketupat key key-plus key-round key-x keyboard kidney
+kitchen-knife koala kue-lapis kue-pukis
+ladder ladle ladybug language laptop laptop-lock laundry-basket layers layout-columns
+layout-dashboard layout-feed layout-header layout-masonry layout-rows layout-sidebar
+layout-split leaf learning-path lemon lemper letter-blocks library-books life-buoy light-bulb
+light-switch lighthouse lightning line-dashed link link-check link-plus link-x lion lira list
+list-check list-filter list-minus list-ordered list-plus list-search list-x loader loader-dots
+loading-dock loan locate locate-off location location-live location-off location-share lock
+lock-alert lock-check lock-clock lock-keyhole lock-minus lock-open-keyhole lock-plus lock-reset
+lock-search lock-x log-in log-out lollipop lotus low-vision loyalty-card luggage-tag lunch-box
+lungs
+magic-wand magnet magnifier-ai mail mail-alert mail-check mail-clock mail-download mail-edit
+mail-heart mail-lock mail-minus mail-more mail-off mail-open mail-plus mail-search mail-send
+mail-star mail-unread mail-x mailbox mangosteen mangrove map map-layers map-pin-check
+map-pin-clock map-pin-flag map-pin-heart map-pin-home map-pin-minus map-pin-plus map-pin-search
+map-pin-star map-pin-user map-pin-x map-route map-search maple-leaf maracas martial-arts-uniform
+maximize medal medical-bracelet medical-calendar medical-coat medical-cross medical-folder
+medical-id medical-pin medical-record medical-shield medical-thermometer medicine-bottle
+meeting-room megaphone megaphone-off megaphone-plus memory-card mention-bubble menu menu-open
+messages metronome microphone microphone-off microphone-stand microscope microwave milestone
+milk minimize minus minus-circle minus-square mirror mobile-banking mobile-data model-routing
+model-tuning modules molecule money-bag money-counter money-roll monitor monitor-chart
+monitor-check monitor-code monitor-play monitor-split monkey monstera moon moon-rain mop more
+more-circle more-square more-vertical mortgage mosque motorcycle motorcycle-helmet mountain
+mouse move move-horizontal move-vertical mushroom music music-ai music-note music-player mute
+nasi-tumpeng navigation navigation-bar navigation-rail necktie network network-switch
+neural-network nfc noise-cancellation noodles not-equal notebook notification-clear
+notification-pin notification-read notification-stack nurse-cap
+oasis observatory octopus office-chair onion online-class opacity orange-slice orangutan orchid
+otp oven overtime owl oxygen-tank
+package package-add package-cancel package-check package-damaged package-delay
+package-dimensions package-exchange package-insurance package-lock package-open package-return
+package-track package-weight packing-tape page-break pagination paint-bucket paint-roller
+palette pallet palm-tree pancakes panda panel-left-close panel-left-open panel-right-close
+panel-right-open paperclip parachute paragraph-mark parcel-locker parentheses parking
+parking-meter parking-off parrot passkey passport password password-check password-hide
+password-reset password-show paste pause pause-circle paw-print pay-later payment-link
+payment-request payment-terminal payroll pc-tower peach peacock peanut pear pen-tool pencil
+pencil-case pencil-cup pencil-sharpener pendant-light pendulum penguin pension-fund percent
+perfume pharmacy phone phone-call phone-check phone-clock phone-end phone-forwarded
+phone-incoming phone-minus phone-missed phone-off phone-outgoing phone-pause phone-plus phone-x
+photo-album photo-booth pi piano pickup-truck picture-in-picture pig piggy-bank pill pill-box
+pin pin-off pinch-zoom pine-cone pine-tree pineapple pipeline pipette pizza plane plane-landing
+plane-takeoff planet play play-circle playback-loop-ab playback-speed playing-card playing-cards
+playlist playlist-add playlist-lock playlist-remove pliers plug plus plus-circle plus-minus
+plus-square podcast podium poker-chip polygon pond popcorn potion pound power power-bank
+prescription presentation pretzel price-alert price-drop price-label price-quote printer
+product-compare product-rating product-search product-variants progress-bar progress-ring
+projector prompt-ai prompt-history prompt-library prompt-play prompt-plus prosthetic-leg
+protractor pull-to-refresh pulse pulse-monitor pulse-oximeter pumpkin punching-bag
+purchase-order
+qr-code qr-payment queue-next quill quote
+rabbit racetrack racing-wheel radar radiator radio radio-button-selected radio-group rafflesia
+railway-crossing railway-track rain-gauge rainbow raindrops ram ramp range-slider receipt
+receipt-cancel receipt-check receipt-clock receipt-percent receipt-plus receipt-refund
+receipt-search record recovery-codes recurring-payment recycle red-eye redo redo-circle
+reduced-motion refresh refrigerator regex remote-control repeat repeat-one replace reply
+report-card repository resignation reward-points rewind rhinoceros ribbon-scroll rice-bowl
+rice-cooker rice-terraces right-angle ring-light river road road-curve road-sign road-tunnel
+roadmap robot robot-code robot-error robot-happy robot-heart robot-off robot-sad robot-sleep
+robot-thinking robot-typing robot-vacuum robot-wink rocket rocking-chair roller-skate
+rolling-pin rooster rose-bud rotate-left rotate-right roundabout route route-alt route-off ruble
+rugby-posts ruler running running-shoe rupee rupiah
+safe safety-goggles sailboat saline-spray salt-shaker sand-dunes sandstorm satay satellite
+satellite-dish save save-as savings-goal savings-jar saxophone scan-barcode scan-card scan-check
+scan-document scan-eye scan-heart scan-line scan-object scan-qr scan-search scan-target
+scan-text school school-bell school-bus school-desk school-locker school-uniform science-fair
+scissors scooter scoreboard screen-record screen-share screwdriver scrollbar-horizontal
+scrollbar-vertical seahorse search search-check search-more search-x seat seat-belt
+security-camera security-key seek-back-10 seek-forward-10 select-all send send-to-back server
+server-check server-clock server-error server-lock server-plus server-rack serving-dish
+set-square settings shapes share sheep sheet-music shell shield shield-alert shield-bolt
+shield-check shield-clock shield-code shield-globe shield-heart shield-keyhole shield-lock
+shield-minus shield-off shield-plus shield-refresh shield-search shield-star shield-user
+shield-x ship shipping-cost shipping-label shoe-rack shooting-star shopping-bag shopping-bag-add
+shopping-bag-check shopping-bag-favorite shopping-bag-lock shopping-bag-remove shopping-basket
+shower shrimp shrink shuffle shuttlecock signal-bars signal-low signal-medium signal-off
+signpost sim-card sink sitemap size-guide skateboard skeleton-loading skip-back skip-forward
+skis skyscraper sliders sloth slow-motion smart-sensor smart-speaker smart-tv smartphone
+smartphone-alert smartphone-check smartphone-plus smartphone-x smartwatch smile snail snake
+snowflake soap-bar soccer-field sock soda-can sofa softbox solar-eclipse sold-out sort-ascending
+sort-descending soy-sauce sparkles spatula speaker speedboat speedometer spell-check
+split-payment sprout square-root squirrel stadium stairs stamp stapler star star-half star-off
+starfish state-machine steak steering-wheel stepper stereo stethoscope sticker sticky-note stock
+stock-low stomach stool stop stop-circle stopwatch stopwatch-lap store store-closed
+store-favorite store-online store-pickup store-pin store-verified strategy strawberry stretcher
+student-id submarine subtitles subtitles-off suitcase suitcase-check summarize-ai summation sun
+sun-haze sun-rain sundial sunflower sunrise sunset surfboard surgical-lamp surround-sound sushi
+suspension-bridge swan swap swap-vertical swim-fins swim-goggles swimming swipe-down swipe-left
+swipe-right swipe-up sword swords sync syringe
+t-shirt table table-add-column table-add-row table-freeze-column table-lamp table-tennis tablet
+tablet-pill tabs taco tag tag-percent tambourine tap tap-and-hold tape-measure target taxi
+tea-bag teacher teapot telemedicine telephoto-lens telescope temperature-high temperature-low
+tennis-ball tennis-racket tent terminal terminal-check terminal-play terminal-split terminal-x
+test-check test-tube test-tube-rack text-ai text-area text-bold text-box text-case text-clear
+text-columns text-decrease text-drop-cap text-highlight text-increase text-indent text-italic
+text-justify text-line-height text-outdent text-size text-spacing text-strikethrough
+text-subscript text-superscript text-to-speech text-underline text-wrap thermometer this-side-up
+thumbs-down thumbs-up thunderstorm ticket tiger time-deposit time-lapse timer timer-reset
+timer-start timesheet tire toaster toggle-left toggle-right toilet toilet-paper token toll-booth
+tomato toolbox tooltip tooth toothbrush tornado townhouse tractor traffic-barrier traffic-cone
+traffic-light trail-marker train train-ticket training-data tram transform translate-ai trash
+trash-clock trash-empty trash-restore trash-x travel-insurance treadmill treasure-chest
+treble-clef tree tree-rings tree-root tree-stump trending-down trending-up triangular-prism
+tripod trophy trousers truck truck-fast truck-route trumpet tulip tuning-fork turn-left
+turn-right turtle two-factor typography
+u-turn-down u-turn-up umbrella undo undo-circle ungroup unlink unlock upload usb usb-c usb-stick
+user user-alert user-ban user-book user-card user-check user-circle user-clock user-code
+user-crown user-download user-edit user-heart user-key user-lock user-mail user-message
+user-minus user-more user-off user-offline user-online user-pin user-plus user-question
+user-scan user-search user-settings user-share user-shield user-square user-star user-tag
+user-tie user-upload user-voice user-x users users-chat users-check users-group users-heart
+users-link users-minus users-plus users-search users-shield users-switch users-tree users-x
+utensils uv-index
+variable vector venn-diagram video video-360 video-ai video-download video-keyframe video-live
+video-off video-pause video-play video-plus video-split video-stabilize video-timeline
+video-transition video-trim video-upload video-vertical vinyl violin virus vision voice-ai
+voice-wave voicemail volcano volleyball volume volume-down volume-low volume-up vr-headset
+waffle walking-frame wall-outlet wallet wallet-add wallet-history wallet-lock wallet-low
+wallet-receive wallet-remove wallet-send wallets wardrobe warehouse washing-machine
+watch-history watch-later water-bottle water-dispenser water-level waterfall watermelon waves
+weather-vane webcam webhook weighing-scale weight-plate whale wheat wheelchair
+wheelchair-electric whisk whistle white-balance white-cane wifi wifi-alert wifi-check wifi-lock
+wifi-low wifi-medium wifi-off wifi-plus wifi-router wifi-search wifi-x wind wind-turbine window
+windsock wireless-charger withdraw won wood-log work-from-home workflow world-clock
+wrapped-candy wrench wristwatch write-ai
+x-circle x-ray x-square
+yen yoga-mat
+zebra zoom-in zoom-out

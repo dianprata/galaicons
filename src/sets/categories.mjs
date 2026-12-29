@@ -158,9 +158,9 @@ export default {
   `],
   maps: ['Maps', 'map', `
     globe globe-stand globe-pin
-    map map-pin-check map-pin-plus map-pin-minus map-pin-x map-pin-heart map-pin-star
+    map map-layers map-search map-route
+    map-pin-check map-pin-plus map-pin-minus map-pin-x map-pin-heart map-pin-star
     map-pin-search map-pin-home map-pin-user map-pin-clock map-pin-flag
-    map-layers map-search map-route
     location location-off location-live location-share locate locate-off
     route route-off route-alt signpost milestone
     turn-left turn-right fork-left fork-right roundabout
@@ -169,7 +169,7 @@ export default {
   photography: ['Photography', 'camera', `
     camera camera-plus camera-flash camera-flash-off camera-timer camera-switch camera-off
     camera-burst camera-night camera-macro camera-portrait camera-panorama camera-hdr camera-grid
-    camera-bag camera-remote camera-instant camera-action camera-underwater
+    camera-instant camera-action camera-underwater camera-bag camera-remote
     camera-lens telephoto-lens tripod ring-light softbox
     aperture webcam exposure-compensation white-balance red-eye
     film-roll photo-album photo-booth contact-sheet
@@ -192,7 +192,7 @@ export default {
     clapperboard subtitles subtitles-off closed-captions audio-description picture-in-picture
   `],
   audio: ['Audio', 'music', `
-    music music-note music-player music-ai
+    music music-note music-ai music-player
     headphones microphone microphone-off microphone-stand speaker smart-speaker
     volume volume-low volume-up volume-down mute equalizer
     stereo surround-sound noise-cancellation audio-jack audio-mixer
@@ -317,8 +317,8 @@ export default {
     container modules extension
   `],
   ai: ['AI & tech', 'robot', `
-    robot robot-happy robot-sad robot-sleep robot-typing robot-error robot-vacuum
-    robot-heart robot-wink robot-thinking robot-code robot-off
+    robot robot-happy robot-sad robot-sleep robot-typing robot-error
+    robot-heart robot-wink robot-thinking robot-code robot-off robot-vacuum
     chatbot ai-assistant ai-agent ai-safety ai-memory ai-chip ai-model
     brain neural-network connected-nodes model-routing training-data token embeddings model-tuning decision-tree
     prompt-ai prompt-library prompt-play prompt-plus prompt-history
@@ -361,8 +361,8 @@ export default {
     ship ferry sailboat speedboat kayak submarine anchor life-buoy
     steering-wheel speedometer seat seat-belt tire engine
     fuel fuel-can charging-station
-    parking parking-meter parking-off
-    road road-sign road-tunnel road-curve suspension-bridge
+    parking parking-off parking-meter
+    road road-tunnel road-curve road-sign suspension-bridge
     traffic-light traffic-cone traffic-barrier
     railway-crossing highway toll-booth
   `],
@@ -386,7 +386,7 @@ export default {
     school school-bell school-bus school-desk school-locker school-uniform
     student-id class-schedule chalkboard backpack
     teacher online-class
-    book book-open book-audio book-club book-search book-bookmark notebook library-books dictionary
+    book book-open book-audio book-search book-bookmark book-club notebook library-books dictionary
     letter-blocks flashcards spell-check exam report-card answer-sheet learning-path
     pencil pencil-cup pencil-case pencil-sharpener
     fountain-pen quill highlighter eraser glue sticky-note stapler adhesive-tape binder-clip
@@ -451,7 +451,7 @@ export default {
     sword swords potion treasure-chest gem crosshair ghost health-bar
   `],
   nature: ['Nature', 'leaf', `
-    tree tree-stump tree-rings tree-root pine-tree palm-tree bonsai bamboo forest
+    tree pine-tree palm-tree tree-stump tree-rings tree-root bonsai bamboo forest
     wood-log mangrove
     leaf sprout acorn clover grass wheat monstera fern maple-leaf pine-cone
     flower tulip lotus cactus mushroom

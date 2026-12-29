@@ -143,7 +143,7 @@ export function bindGlobalSearch({ categories, searchSuggestions, getIcon }: Sea
 
   const shortcut = searchShortcut(navigator.platform || navigator.userAgent);
   required('#openSearch').setAttribute('aria-keyshortcuts', shortcut.aria);
-  required('[data-search-shortcut]').textContent = shortcut.label;
+  required('#searchShortcut').textContent = shortcut.label;
   document.addEventListener('keydown', (event) => {
     if (event.isComposing || event.defaultPrevented || !shortcut.matches(event)) return;
     if (dialog.open) {

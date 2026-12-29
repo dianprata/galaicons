@@ -4,7 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { getIcon, icons, styles } from '../src/index.mjs';
-import { featured, ordered } from '../src/lib/catalog.mjs';
+import { featured, ordered, variants } from '../src/lib/catalog.mjs';
 import { initialDesigns } from '../src/lib/grid.mjs';
 import { categoryPaths } from '../src/lib/site-pages.mjs';
 import { assertGlobalSearch } from './global-search.mjs';
@@ -239,7 +239,11 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     const keys = tiles.map(([, id, style]) => style + '/' + id);
     assert.deepEqual(keys, cards.map(({ id, style }) => style + '/' + id));
     assert.equal(new Set(keys).size, cards.length);
-    for (const [, id, style, svg] of tiles) assert.equal(svg, getIcon(id, style));
+    for (const [tile, id, style, svg] of tiles) {
+      assert.equal(svg, getIcon(id, style));
+      assert.ok(tile.includes(`aria-label="Preview ${id} ${variants[style]}"`), id);
+      if (catalog) assert.ok(html.includes(`>${id}<span class="type"> ${variants[style]}</span>`), id);
+    }
     assert.equal(keys.length, catalog ? initialDesigns * styles.length : featured.length);
     assert.equal((html.match(/data-style="all"/g) || []).length, catalog ? 1 : 0);
     const main = html.match(

@@ -53,9 +53,10 @@ const current = Astro.url.pathname.replace(/\/$/, '');
           id="openSearch"
           icon="search"
           label="Search icons"
+          aria-labelledby="openSearch searchShortcut"
           class="catalog:w-auto catalog:bg-quiet catalog:px-2.5 catalog:hover:bg-hover"
         >
-          <kbd data-search-shortcut aria-hidden="true" class="hidden min-h-6 border-none bg-transparent text-caption whitespace-nowrap catalog:inline-grid"></kbd>
+          <kbd id="searchShortcut" class="hidden min-h-6 border-none bg-transparent text-caption whitespace-nowrap catalog:inline-grid"></kbd>
         </IconButton>
       </ui-dialog-trigger>
     </Tooltip>

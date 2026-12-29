@@ -2,6 +2,7 @@ import { c, layeredIcon, r } from '../draw.mjs';
 import { favorite, play, plus, sign } from './controls-parts.mjs';
 import { shield, shieldFill } from './device-forms.mjs';
 import { clock, code, search } from './file-symbols.mjs';
+import { scanFrame, scanFrameFill } from './shared-shapes.mjs';
 import { diagonal, dots, h, sparkle, v } from './studio-common.mjs';
 import development from './ai-extra-development.mjs';
 
@@ -65,17 +66,13 @@ function magic(id, words, path, fill, ink = '') {
 const summary = 'M3 4.5H9M3 9H9M3 13.75H20M3 18L6 21L9 18M13 19.5H20';
 const letter = 'M3 20L8 6Q8.75 4 9.5 6L14.5 20M5 15H12.5M18 15L21 20M21 15L18 20';
 const expand = 'M9 4H4.5Q3 4 3 5.5V10M3 15V19Q3 21 5 21H9M15 21H19Q21 21 21 19V15M4 20L11.25 12.75';
-const bracket = 'M-9 -3L-9 -7.5Q-9 -9 -7.5 -9L-3 -9';
-const corner = 'M-10.125 -3L-10.125 -7.5Q-10.125 -10.125 -7.5 -10.125L-3 -10.125C-1.5 -10.125 -1.5 -7.875 -3 -7.875L-7.5 -7.875Q-7.875 -7.875 -7.875 -7.5L-7.875 -3C-7.875 -1.5 -10.125 -1.5 -10.125 -3Z';
-const corners = [0, 90, 180, 270].map(turn => sign([bracket, corner], 12, 12, 1, turn));
+const expandCorner = 'M-10.125 -3L-10.125 -7.5Q-10.125 -10.125 -7.5 -10.125L-3 -10.125C-1.5 -10.125 -1.5 -7.875 -3 -7.875L-7.5 -7.875Q-7.875 -7.875 -7.875 -7.5L-7.875 -3C-7.875 -1.5 -10.125 -1.5 -10.125 -3Z';
+const expandCorners = [0, 180, 270].map(turn => sign([expandCorner], 12, 12, 1, turn)[0]);
 const rubber = 'M3.5 12.5L7.5 8.5Q8.75 7.25 10 8.5L15.5 14Q16.75 15.25 15.5 16.5L11 21H8L3 16Q1.5 14.5 3.5 12.5Z';
 
-// The scan corners frame a small, independent target.
-const frame = corners.map(([line]) => line).join('');
-const frameFill = corners.map(([, fill]) => fill).join('');
 function scan(id, words, line, fill, ink = '') {
   return ai('scan-' + id, 'scanner detect pemindai pindai deteksi ' + words,
-    frame + line, [frameFill, fill], { lightStroke: frame, dark: ink, darkStroke: line }, ink);
+    scanFrame + line, [scanFrameFill, fill], { lightStroke: scanFrame, dark: ink, darkStroke: line }, ink);
 }
 const card = r(6.75, 8, 10.5, 8, 2);
 const stripe = h(9, 11.75, 6, 1.75);
@@ -124,7 +121,7 @@ export default [
   magic('translate', 'translation language penerjemah bahasa terjemah terjemahan terjemahkan',
     letter, [diagonal(3, 20, 8.75, 5), diagonal(14.5, 20, 8.75, 5), h(4.75, 15, 7.5), diagonal(18, 15, 21, 20), diagonal(21, 15, 18, 20)]),
   magic('expand', 'outpaint extend background grow image perluas gambar latar belakang',
-    expand, [corners[0][1], corners[2][1], corners[3][1], diagonal(3.5, 20.5, 11.25, 12.75)]),
+    expand, [...expandCorners, diagonal(3.5, 20.5, 11.25, 12.75)]),
   magic('erase', 'eraser remove object retouch penghapus hapus objek gambar',
     rubber + 'M5.75 10.25L13.75 18.25M11 21H20',
     ['M6.125 8.625L7 7.75Q8.75 6 10.5 7.75L16.25 13.5Q18 15.25 16.25 17L15.375 17.875Z',

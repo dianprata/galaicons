@@ -7,6 +7,8 @@ export function assertGlobalSearch(html, file) {
   assert.ok(trigger?.includes('data-icon="search"'), file);
   const button = trigger.match(/<button\b[^>]*\sid="openSearch"[^>]*>/)?.[0];
   assert.ok(button?.includes('aria-label="Search icons"'), file);
+  assert.ok(button.includes('aria-labelledby="openSearch searchShortcut"'), file);
+  assert.match(trigger, /<kbd\b[^>]*id="searchShortcut"/, file);
 
   const dialogs = html.match(/<ui-dialog\s[^>]*\bid="globalSearch"[^>]*>[\s\S]*?<\/ui-dialog>/g);
   assert.equal(dialogs?.length, 1, file);

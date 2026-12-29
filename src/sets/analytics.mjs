@@ -46,7 +46,7 @@ const flows = [
   'M4 13.75C13 13.75 13 16 20 16V20.5C10 20.5 11 17.25 4 17.25Z',
 ];
 
-const targets = [[3, 5, 14, 11], [3, 12, 8, 15], [3, 19, 18, 13]];
+const targets = [[3, 5, 14, 11], [3, 12, 8, 15], [3, 19, 21, 13]];
 const lengths = targets.map(([x, y, end]) => h(x, y, end - x, 3.25));
 const cuts = targets.map(([, y,, goal]) => 'M' + goal + ' ' + (y - 2.125) + 'v4.25').join('');
 const pareto = [[3, 11], [8, 14], [13, 17], [18, 19]];
@@ -77,7 +77,7 @@ export default [
     source + nodes + streams, [v(3.5, 3, 18, 3.5), ...flows, v(20.5, 1.5, 9, 3.5), v(20.5, 12.5, 9, 3.5)],
     { light: flows, dark: [source, nodes] }),
   chart('bullet', 'comparison goal performance target sasaran capaian performa perbandingan',
-    'M3 5H14M3 12H8M3 19H21' + cuts,
+    targets.map(([x, y, end]) => 'M' + x + ' ' + y + 'H' + end).join('') + cuts,
     [h(2, 5, 7.25, 3.75), h(12.75, 5, 2.5, 3.75), h(2, 12, 7.5, 3.75), h(2, 19, 9.25, 3.75), h(14.75, 19, 7.25, 3.75),
       ...targets.map(([, y,, goal]) => v(goal, y-3, 6, 1.75))],
     { light: lengths, darkStroke: cuts }),
