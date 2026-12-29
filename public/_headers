@@ -1,5 +1,9 @@
+# Only files present in this build get a longer lifetime in dist/_headers.
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-store
+
+/_assets/*
+  Cache-Control: no-store
 
 /fonts/*.woff2
-  Cache-Control: public, max-age=604800
+  Cache-Control: no-store

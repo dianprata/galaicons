@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.16.1 - 2026-12-29
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Fixed a caching issue that could keep icon search and page styles from loading after a site update.
+
 ## 0.16.0 - 2026-12-29
 
 2,000 icons · 33 categories · 6,000 SVGs

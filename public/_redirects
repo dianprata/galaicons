@@ -2,3 +2,4 @@
 /catalog/            /icons/            301
 /catalog/index.html  /icons/            301
 /catalog/sprite.svg  /icons/sprite.svg  301
+/_astro/*            /_assets/:splat    200

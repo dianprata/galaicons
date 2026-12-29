@@ -33,14 +33,14 @@ test('Every page preloads just the static import graph, never exports or hidden 
     function visit(file) {
       if (expected.has(file)) return;
       expected.add(file);
-      const code = read('dist/_astro/' + file);
+      const code = read('dist/_assets/' + file);
       for (const [, dependency] of code.matchAll(/(?:\bfrom|\bimport)\s*["']\.\/([^"']+\.js)["']/g)) {
         visit(dependency);
       }
     }
-    for (const [, file] of html.matchAll(/<script type="module" src="\/_astro\/([^"]+)"/g)) visit(file);
+    for (const [, file] of html.matchAll(/<script type="module" src="\/_assets\/([^"]+)"/g)) visit(file);
     assert.ok(expected.size > 1, page);
-    const preloads = [...html.matchAll(/rel="modulepreload" href="\/_astro\/([^"]+)"/g)].map(m => m[1]);
+    const preloads = [...html.matchAll(/rel="modulepreload" href="\/_assets\/([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(preloads.sort(), [...expected].sort(), page);
     const includes = (name) => preloads.some(file => file.startsWith(name + '.') && file.split('.').length === 3);
     assert.equal(includes('icons'), page === 'icons/index', page);
@@ -49,10 +49,10 @@ test('Every page preloads just the static import graph, never exports or hidden 
     assert.equal(includes('zip'), false, page);
     if (page !== '404') {
       const offline = read('offline/' + page + '.html');
-      assert.doesNotMatch(offline, /\/_astro\/|rel="modulepreload"/);
+      assert.doesNotMatch(offline, /\/_(astro|assets)\/|rel="modulepreload"/);
       for (const [, src] of offline.matchAll(/<script [^>]*src="([^"]+)"/g)) {
         const path = new URL('../offline/' + page + '.html', import.meta.url);
-        assert.doesNotMatch(read(new URL(src, path)), /\/_astro\//);
+        assert.doesNotMatch(read(new URL(src, path)), /\/_(astro|assets)\//);
       }
     }
   }

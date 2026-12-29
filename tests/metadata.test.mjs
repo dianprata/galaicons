@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { categories, icons, styles } from '../src/index.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
@@ -26,6 +26,46 @@ test('Legacy catalog bookmarks redirect permanently to the icon gallery and its 
     const to = from.endsWith('.svg') ? '/icons/sprite.svg' : '/icons/';
     assert.deepEqual(rules.filter(([source]) => source === from), [[from, to, '301']]);
   }
+});
+
+test('Open tabs can still load unchanged modules at their original URLs', () => {
+  // Serve in place so relative imports in an older tab keep the same module identity.
+  assert.match(read('dist/_redirects'), /^\/_astro\/\*\s+\/_assets\/:splat\s+200$/m);
+});
+
+test('Missing chunks and fonts never inherit a long cache lifetime', () => {
+  const headers = read('dist/_headers');
+  const paths = headers.match(/^\/\S+/gm);
+  assert.ok(paths.length <= 100);
+  assert.equal(new Set(paths).size, paths.length);
+  for (const path of ['/_astro/*', '/_assets/*', '/fonts/*.woff2']) {
+    assert.ok(headers.includes(path + '\n  Cache-Control: no-store\n'), path);
+  }
+  for (const page of ['index.html', 'icons/index.html', 'icons/angklung/index.html', '404.html']) {
+    const html = read('dist/' + page);
+    assert.doesNotMatch(html, /\/_astro\//, page);
+    assert.match(html, /\/_assets\/search\.[\w-]+\.js/, page);
+  }
+});
+
+test('Only files in this build override no-store, with one policy per asset', () => {
+  const expected = new Map();
+  for (const file of readdirSync('dist/_assets')) {
+    assert.match(file, /\.[\w-]{8}\.(js|css|svg)$/);
+    expected.set('/_assets/' + file, 'public, max-age=31536000, immutable');
+  }
+  for (const file of readdirSync('dist/fonts').filter(name => name.endsWith('.woff2'))) {
+    expected.set('/fonts/' + file, 'public, max-age=604800');
+  }
+  const rules = read('dist/_headers').trim().split(/\n\n+/);
+  for (const rule of rules) {
+    const [path, ...fields] = rule.split('\n');
+    if (!fields.some(line => line.includes('max-age') || line.includes('immutable'))) continue;
+    assert.ok(expected.has(path), path);
+    assert.deepEqual(fields, ['  ! Cache-Control', '  Cache-Control: ' + expected.get(path)], path);
+    expected.delete(path);
+  }
+  assert.equal(expected.size, 0, [...expected.keys()].join(', '));
 });
 
 test('The sitemap lists the galleries, information pages, categories and icons exactly once', () => {
@@ -182,17 +222,13 @@ for (const [file, url] of pages) {
   test('Hosted and embedded browser icons for ' + file, () => checkBrowserIcons(hosted, portable));
 
   test('Only the full gallery preloads all drawings and both galleries work offline for ' + file, () => {
-    const chunk = hosted.match(/rel="modulepreload" href="\/_astro\/(icons\.[\w-]+\.js)"/)?.[1];
+    const chunk = hosted.match(/rel="modulepreload" href="\/_assets\/(icons\.[\w-]+\.js)"/)?.[1];
     const page = read('dist/' + file);
     const entry = page.match(/<script type="module" src="([^"]+)"/)?.[1];
     assert.ok(entry && hosted.includes('rel="modulepreload" href="' + entry + '"'));
     assert.equal(Boolean(chunk), file === 'icons/index.html');
-    if (chunk) assert.ok(read('dist/_astro/' + chunk).length);
+    if (chunk) assert.ok(read('dist/_assets/' + chunk).length);
     else assert.match(page, /id="page-artwork"/);
-    assert.match(
-      read('dist/_headers'),
-      /^\/_astro\/\*\s+Cache-Control: public, max-age=31536000, immutable$/m,
-    );
     assert.doesNotMatch(portable, /<link rel="modulepreload"/);
   });
 }

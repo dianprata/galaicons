@@ -1,7 +1,30 @@
 import { defineConfig } from 'astro/config';
 import { categories, icons } from './src/index.mjs';
 import tailwindcss from '@tailwindcss/vite';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+// Use a fresh path once so browsers bypass any year-long 404s cached under /_astro/.
+const assets = '_assets';
+
+function writeCacheHeaders(dir) {
+  // Cloudflare matches paths even on 404s. Detach the no-store fallback only
+  // for files present in this deployment, so a missing chunk can be retried.
+  const defaults = readFileSync(new URL('./public/_headers', import.meta.url), 'utf8');
+  const rules = [defaults.trimEnd()];
+  function addFiles(folder, pattern, policy) {
+    const files = readdirSync(new URL(folder + '/', dir), { withFileTypes: true })
+      .filter(file => file.isFile() && pattern.test(file.name))
+      .map(file => file.name).sort();
+    for (const name of files) {
+      rules.push('/' + folder + '/' + name + '\n  ! Cache-Control\n  Cache-Control: ' + policy);
+    }
+  }
+  addFiles(assets, /^[\w.-]+\.[\w-]{8}\.(js|css|svg)$/, 'public, max-age=31536000, immutable');
+  addFiles('fonts', /^[\w-]+\.woff2$/, 'public, max-age=604800');
+  const headers = rules.join('\n\n') + '\n';
+  if (headers.match(/^\/\S+/gm).length > 100) throw new Error('Cloudflare allows at most 100 header rules');
+  writeFileSync(new URL('_headers', dir), headers);
+}
 
 // Preload only static dependencies of the entry actually rendered by Astro.
 // Dynamic imports (search artwork, ZIP export and sheets) stay on demand.
@@ -10,7 +33,7 @@ const pageModules = {
   name: 'page-modules',
   enforce: 'post',
   configEnvironment(name) {
-    // Portable pages already inline dynamic modules and cannot resolve /_astro URLs.
+    // Portable pages already inline dynamic modules and cannot resolve hosted asset URLs.
     if (name === 'client') return { build: { modulePreload: { resolveDependencies: () => [] } } };
   },
   generateBundle(_, bundle) {
@@ -37,7 +60,7 @@ export default defineConfig({
   output: 'static',
   // Accept /icons and /icons/ in development. Both use icons/index.html.
   trailingSlash: 'ignore',
-  build: { format: 'directory', inlineStylesheets: 'never' },
+  build: { assets, format: 'directory', inlineStylesheets: 'never' },
   devToolbar: { enabled: false },
   integrations: [
     {
@@ -71,6 +94,14 @@ export default defineConfig({
             const result = preloadModules(html);
             if (result !== html) writeFileSync(page, result);
           }
+        },
+      },
+    },
+    {
+      name: 'cloudflare-asset-headers',
+      hooks: {
+        'astro:build:done'({ dir }) {
+          writeCacheHeaders(dir);
         },
       },
     },
