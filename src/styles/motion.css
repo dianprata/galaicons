@@ -61,17 +61,6 @@
   :root[data-featured]:not([data-internal]) header > div {
     animation: gala-nav-in var(--motion-nav) var(--motion-out);
   }
-  #selectionBar {
-    transition:
-      opacity var(--motion-fast) ease,
-      translate var(--motion-panel) var(--motion-out);
-  }
-  @starting-style {
-    #selectionBar:not([hidden]) {
-      opacity: 0;
-      translate: 0 14px;
-    }
-  }
 }
 
 @keyframes gala-fade-out {

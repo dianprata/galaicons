@@ -1,0 +1,231 @@
+---
+import { readFileSync } from 'node:fs';
+import { preferencesScript } from '@ui-sdk/core';
+import { version } from '../../package.json';
+import { theme } from '../lib/theme';
+import mark from '../assets/mark.svg?raw';
+import illustration from '../assets/server-error.svg?raw';
+import Glyph from '../components/ui/Glyph.astro';
+
+// A failed asset server cannot be relied on for styles, fonts or scripts.
+const fonts = ['Bricolage', 'Figtree'].map((family) => {
+  const path = 'public/fonts/' + family.toLowerCase();
+  const license = readFileSync(path + '-OFL.txt', 'utf8');
+  const data = readFileSync(path + '.woff2', 'base64');
+  return `/* ${license} */ @font-face { font-family: ${family}; font-weight: 300 800;
+    font-display: swap; src: url(data:font/woff2;base64,${data}) format("woff2"); }`;
+}).join('\n');
+---
+
+<!doctype html>
+<html lang="en" data-color-scheme={theme.defaultValue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="galaicons-version" content={version} />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>500 · Server error · galaicons</title>
+    <link rel="icon" href={'data:image/svg+xml,' + encodeURIComponent(mark)} />
+    <script is:inline set:html={preferencesScript([theme])}></script>
+    <style is:inline set:html={fonts}></style>
+    <style is:inline>
+      :root {
+        color-scheme: light dark;
+        --paper: light-dark(#fff, #101010);
+        --ink: light-dark(#152b25, #f5f5f5);
+        --hero: light-dark(#dff8eb, #191919);
+        --copy: light-dark(#37594f, #bcbcbc);
+        --dots: light-dark(#8fc8b4, #555);
+        --action: light-dark(#152b25, #20d58c);
+        --hover: light-dark(#195142, #4be3a6);
+        --focus: light-dark(#007449, #20d58c);
+        --gutter: clamp(1rem, 2.5vw, 2rem);
+      }
+      :root[data-color-scheme="light"] { color-scheme: light; }
+      :root[data-color-scheme="dark"] { color-scheme: dark; }
+      @supports not (color: light-dark(white, black)) {
+        :root {
+          --paper: Canvas;
+          --ink: CanvasText;
+          --hero: Canvas;
+          --copy: CanvasText;
+          --dots: transparent;
+          --action: CanvasText;
+          --hover: CanvasText;
+          --focus: Highlight;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding-inline: var(--gutter);
+        background: var(--paper);
+        color: var(--ink);
+        font: 500 1rem/1.5 Figtree, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        max-width: 87.5rem;
+        min-height: calc(100svh - 2 * var(--gutter));
+        margin: var(--gutter) auto;
+        padding: clamp(1.5rem, 5svh, 4rem) 1rem clamp(2rem, 8svh, 6rem);
+        border-radius: clamp(1.25rem, 2vw, 1.5rem);
+        background: var(--hero);
+        text-align: center;
+      }
+      main::before {
+        content: '';
+        z-index: -1;
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(var(--dots) 1px, transparent 1.25px) center / 18px 18px;
+        mask-image: radial-gradient(ellipse at 50% 43%, #0008 5%, transparent 67%);
+      }
+      a { color: inherit; text-decoration: none; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+      .brand, h1 { font-family: Bricolage, Figtree, system-ui, sans-serif; line-height: 1.08; }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        gap: .35rem;
+        border-radius: .5rem;
+        font-size: clamp(1.375rem, 3vw, 1.75rem);
+        letter-spacing: -.061em;
+        font-weight: 800;
+      }
+      .brand svg { width: 1.34em; }
+      .art {
+        position: relative;
+        width: min(100%, 42rem, 86svh);
+        margin-block: clamp(1rem, 4svh, 3rem) clamp(1rem, 3svh, 2rem);
+      }
+      .art svg { display: block; width: 100%; }
+      /* Match the flower at (360, 178) in the 720 × 310 illustration. */
+      .mascot {
+        position: absolute;
+        left: 50%;
+        top: 57.42%;
+        width: 28%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        border-radius: 50%;
+        padding: 0;
+      }
+      .mascot:focus-visible { outline-color: var(--ink); }
+      .flower { rotate: -9deg; }
+      .art:has([aria-pressed="true"]) .flower { rotate: 6deg; }
+      .art:has([aria-pressed="true"]) .steady { opacity: 1; }
+      .art:has([aria-pressed="true"]) .dizzy { opacity: 0; }
+      .art:has([aria-pressed="true"]) .orbit { rotate: 9deg; }
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.75rem);
+        font-weight: 780;
+        letter-spacing: -.045em;
+        text-wrap: balance;
+      }
+      h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      p { margin: .75rem 0 1.65rem; font-size: clamp(1rem, 1.4vw, 1.125rem); text-wrap: balance; color: var(--copy); }
+      .retry {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: .55rem;
+        border: 1px solid transparent;
+        border-radius: .7rem;
+        padding: .75rem 1.6rem;
+        min-height: 3rem;
+        color: var(--paper);
+        background: var(--action);
+        font-weight: 650;
+        line-height: 1.3;
+      }
+      .retry svg { display: block; width: 1.2em; height: 1.2em; }
+      @media (min-width: 32rem) and (max-height: 35rem) {
+        main {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          place-content: center;
+          justify-items: center;
+          column-gap: 1rem;
+          padding-block: 1rem;
+        }
+        .brand { grid-column: 1 / -1; margin-bottom: 1rem; }
+        .art { grid-area: 2 / 1 / 5 / 2; margin: 0; }
+        h1 { font-size: 2rem; }
+        p { margin-block: .5rem 1rem; }
+      }
+      @media (forced-colors: active) {
+        .retry { border-color: LinkText; }
+        .art svg { forced-color-adjust: none; }
+      }
+      @media (hover: hover) { .retry:hover { background: var(--hover); } }
+      @media (prefers-reduced-motion: no-preference) {
+        .eyes { translate: var(--x, 0px) var(--y, 0px); transition: translate 120ms ease-out; }
+        .flower, .orbit { transition: rotate 380ms cubic-bezier(.2,.8,.2,1); }
+        .dizzy, .steady { transition: opacity 160ms ease-out; }
+        .orbit { animation: wobble 850ms ease-in-out 2; }
+        @keyframes wobble { 25% { rotate: 9deg; } 75% { rotate: -8deg; } }
+        .retry { transition: background-color 160ms ease, scale 160ms ease; }
+        .retry:active { scale: .97; }
+        @media (hover: hover) {
+          .art:has(.mascot[aria-pressed="false"]:hover) .flower { rotate: -3deg; }
+          .retry svg { transition: rotate 320ms ease-out; }
+          .retry:hover svg { rotate: 90deg; }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="/" aria-label="galaicons home"><Fragment set:html={mark} />galaicons</a>
+      <div class="art">
+        <Fragment set:html={illustration} />
+        <button class="mascot" type="button" aria-label="Steady the dizzy mascot" aria-pressed="false" hidden></button>
+      </div>
+      <h1><span>500 </span>Server error</h1>
+      <p>We couldn’t load this page. Try again in a moment.</p>
+      <a class="retry" href=""><Glyph name="refresh" /> Retry</a>
+    </main>
+    <script is:inline>
+      // Keep the original path, query and fragment. Never redirect or retry on a timer.
+      document.querySelector('.retry').addEventListener('click', (event) => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        location.reload();
+      });
+
+      const mascot = document.querySelector('.mascot');
+      const eyes = document.querySelector('.eyes');
+      const motion = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover)');
+      mascot.hidden = false;
+      mascot.addEventListener('click', () => {
+        mascot.setAttribute('aria-pressed', String(mascot.getAttribute('aria-pressed') !== 'true'));
+      });
+      document.addEventListener('pointermove', (event) => {
+        if (!motion.matches || event.pointerType !== 'mouse') return;
+        const rect = mascot.getBoundingClientRect();
+        const x = event.clientX - rect.left - rect.width / 2;
+        const y = event.clientY - rect.top - rect.height * .43;
+        const distance = Math.max(60, Math.hypot(x, y));
+        eyes.style.setProperty('--x', 3 * x / distance + 'px');
+        eyes.style.setProperty('--y', 2 * y / distance + 'px');
+      });
+      document.addEventListener('pointerleave', () => {
+        eyes.style.removeProperty('--x');
+        eyes.style.removeProperty('--y');
+      });
+    </script>
+  </body>
+</html>

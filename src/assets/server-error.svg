@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" fill="none" stroke="#102d26"
+     stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="five" d="M-60-70Q-59-90-39-90H43C69-90 69-49 43-49H-20L-22-22C12-35 70-24 70 30C70 70 41 94-2 94C-31 94-51 85-65 71C-84 51-57 24-37 39C-13 59 23 56 23 32C23 11-3 7-28 20C-43 28-66 22-65 3Z"/>
+    <path id="zero" fill-rule="evenodd" d="M0-94C54-94 77-54 77 0S54 94 0 94S-77 54-77 0S-54-94 0-94ZM0-50C-21-50-27-29-27 0S-21 50 0 50S27 29 27 0S21-50 0-50Z"/>
+    <path id="spark" d="M0-24Q3-3 23 0Q3 3 0 24Q-3 3-23 0Q-3-3 0-24Z"/>
+    <path id="star" d="M-4-20Q0-27 4-20L9-10L21-8Q28-7 23-1L14 7L16 19Q17 26 10 23L0 17L-10 23Q-17 26-16 19L-14 7L-23-1Q-28-7-21-8L-9-10Z"/>
+    <path id="spiral" d="M.5.5C3-2-2.5-4-3 .2C-3.6 5.6 5 6.3 6 .7C7.6-8.5-6.7-10-8.1-1.2Q-9 4-6.6 7"/>
+  </defs>
+  <g stroke="currentColor">
+    <path stroke-dasharray="5 9" stroke-width="2.2" d="M8 176C22 156 81 167 61 193C34 227 2 130 109 139M601 198C679 238 714 174 677 176C653 178 664 227 712 213"/>
+    <path d="M74 102l-18-5m28-15-11-15M626 75l12-16m1 31 20-7M242 263v16m-8-8h16M483 47v15m-7.5-7.5h15"/>
+  </g>
+  <use href="#spark" transform="translate(65 247) rotate(12) scale(.83)" fill="#2ade94"/>
+  <use href="#spark" transform="translate(641 266) rotate(-9) scale(.66)" fill="#fff"/>
+  <path d="M232 13l-26 30q-4 5 2 5h15l-6 19 31-30q5-5-2-5h-15l9-19q2-6-8 0Z" fill="#ffcf48"/>
+  <path d="M673 109l-12 30q-2 5 3 4l13-5 1 19 18-34q2-6-4-4l-12 4 1-14q0-7-8 0Z" fill="#ffcf48"/>
+  <g transform="translate(158 166) rotate(-9)">
+    <use href="#five" x="5" y="8" fill="#102d26"/>
+    <use href="#five" fill="#bcaaff"/>
+    <path stroke="#ede7ff" stroke-width="7" d="M-47-41v-26q0-9 9-9h23m14 0h8"/>
+  </g>
+  <g transform="translate(563 163) rotate(10)">
+    <use href="#zero" x="6" y="7" fill="#102d26"/>
+    <use href="#zero" fill="#bcaaff"/>
+    <path stroke="#ede7ff" stroke-width="7" d="M-62-21q5-33 29-49m14-6 8-2"/>
+  </g>
+  <g transform="translate(360 178) scale(2.1)" stroke-width="2.1">
+    <g class="flower">
+      <path fill="#2ade94" d="M-14.54-35.11C-16.74-50.29 16.67-50.31 14.54-35.11C23.72-47.4 47.36-23.79 35.11-14.54C50.29-16.74 50.31 16.67 35.11 14.54C47.4 23.72 23.79 47.36 14.54 35.11C16.74 50.29-16.67 50.31-14.54 35.11C-23.72 47.4-47.36 23.79-35.11 14.54C-50.29 16.74-50.31-16.67-35.11-14.54C-47.4-23.72-23.79-47.36-14.54-35.11Z"/>
+      <path d="M-9-38Q-6-42 1-42M-34-26q1-3 4-5" stroke="#a2ffdb" stroke-width="3"/>
+      <path d="M-23 7h5M18 7h5" stroke="#ff9d97" stroke-width="3.8"/>
+      <g class="eyes">
+        <g class="dizzy" stroke-width="2.25">
+          <use href="#spiral" transform="translate(-12 -6) rotate(16)"/>
+          <use href="#spiral" transform="translate(12 -6) rotate(16)"/>
+        </g>
+        <g class="steady" opacity="0" fill="#102d26" stroke="none">
+          <ellipse cx="-10.5" cy="-6" rx="3.7" ry="7"/>
+          <ellipse cx="10.5" cy="-6" rx="3.7" ry="7"/>
+        </g>
+      </g>
+      <path class="dizzy" d="M-10 13q3-6 10-1t10-1" stroke-width="3.5"/>
+      <path class="steady" d="M-15 8Q-1 25 15 8" opacity="0" stroke-width="4.4"/>
+    </g>
+  </g>
+  <g transform="translate(360 44)">
+    <g class="orbit">
+      <ellipse rx="87" ry="18" transform="rotate(-6)" stroke="currentColor" stroke-width="3.2"/>
+      <use href="#star" transform="translate(-79 3) rotate(-18) scale(.8)" fill="#ffcf48"/>
+      <use href="#star" transform="translate(2 19) rotate(7) scale(.69)" fill="#ffcf48"/>
+      <use href="#star" transform="translate(72 -17) rotate(14) scale(.96)" fill="#ffcf48"/>
+    </g>
+  </g>
+</svg>

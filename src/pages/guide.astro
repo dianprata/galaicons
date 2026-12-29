@@ -1,4 +1,5 @@
 ---
+import PageArtwork from '../components/catalog/PageArtwork.astro';
 import InfoPage from '../layouts/InfoPage.astro';
 import GuideExample from '../components/site/GuideExample.astro';
 import Glyph from '../components/ui/Glyph.astro';
@@ -89,6 +90,18 @@ const topics = [
     <p><b>Download all</b> saves all {svgCount} SVGs. Both ZIP options use your catalog settings. With <b>Auto</b>, inline SVGs from a ZIP inherit the text color.</p>
     <p>Check the <a href="/license/">icon license</a> before sharing a collection.</p>
   </section>
+  <PageArtwork ids={['heart']} />
+  <script>
+    import { bindSite } from '../scripts/main';
+    import { compactSearch } from '../scripts/compact-search';
+    import { bindIndicators } from '../scripts/indicators';
+    import { required } from '../scripts/dom';
+    import { bindGuide } from '../scripts/guide';
+
+    bindSite(compactSearch);
+    bindGuide(required('#guideExample'));
+    bindIndicators();
+  </script>
 </InfoPage>
 
 <style>

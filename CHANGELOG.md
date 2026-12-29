@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.13.0 - 2026-12-29
+
+1,000 icons · 33 categories · 3,000 SVGs
+
+- The home page, icon pages and guides load less data up front. Search results appear while the icon previews load.
+- The catalog keeps fewer cards active as you scroll. Favorites and selections stay in place, even when cards move off screen.
+- Buttons keep their colors, spacing and rounded corners in both themes.
+- A standalone 500 error page includes a Retry link and works without external assets.
+
 ## 0.12.0 - 2026-12-29
 
 1,000 icons · 33 categories · 3,000 SVGs

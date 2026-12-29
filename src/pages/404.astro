@@ -38,6 +38,18 @@ import illustration from '../assets/not-found.svg?raw';
       <ButtonLink href="/" variant="secondary"><Glyph name="home" /> Back home</ButtonLink>
     </div>
   </section>
+  <script>
+    import { bindSite } from '../scripts/main';
+    import { compactSearch } from '../scripts/compact-search';
+    import { required } from '../scripts/dom';
+    import { bindMascotEyes } from '../scripts/mascot';
+
+    bindSite(compactSearch);
+    const mascot = bindMascotEyes(required('[data-not-found]'));
+    mascot.addEventListener('click', () => {
+      mascot.setAttribute('aria-pressed', String(mascot.getAttribute('aria-pressed') !== 'true'));
+    });
+  </script>
 </Layout>
 
 <style>

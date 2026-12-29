@@ -2,9 +2,9 @@ import type { UiButtonElement } from '@ui-sdk/web/button';
 import type { UiSegmentedControlElement } from '@ui-sdk/web/segmented-control';
 import type { UiSliderElement } from '@ui-sdk/web/slider';
 import { toast } from '@ui-sdk/web/toast';
-import { getIcon } from '../index.mjs';
-import { parseStyle } from '../lib/catalog.mjs';
-import { required } from './dom';
+import { getIcon } from './artwork.ts';
+import { parseStyle } from '../lib/styles.mjs';
+import { required } from './dom.ts';
 import { bindMascotEyes } from './mascot';
 import { canAnimate, renderArtwork } from './motion';
 

@@ -1,11 +1,12 @@
-import { ordered, stylesFor } from './catalog.mjs';
+import { names } from './names.mjs';
+import { stylesFor } from './styles.mjs';
 
 // Six rows on the widest All types grid, in complete groups of three.
 export const initialDesigns = 18;
 
 // The JS grid, static fallback and SVG sprite must continue the exact same sequence.
 export function* deferredTiles() {
-  for (const { id } of ordered.slice(initialDesigns)) {
+  for (const id of names.slice(initialDesigns)) {
     for (const style of stylesFor('all')) yield { id, style };
   }
 }

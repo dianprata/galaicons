@@ -71,40 +71,6 @@
           transition: none;
         }
       }
-
-      /* Animate the measured height, not a fixed maximum. The SDK restores
-         auto afterwards, so the controls can wrap and the textarea can resize. */
-      ui-collapsible-panel:not([hidden]) {
-        display: flow-root;
-        overflow: clip;
-        height: var(--collapsible-panel-height, auto);
-        transition: height var(--motion-normal) var(--motion-out), opacity var(--motion-fast) ease;
-
-        &:is([data-starting-style], [data-ending-style]) {
-          height: 0;
-          opacity: 0;
-        }
-        &:focus-within {
-          overflow: visible;
-        }
-      }
-      #customizer > ui-collapsible-panel {
-        transition-duration: var(--motion-panel), var(--motion-detail);
-      }
-      /* On short screens the preview shrinks to make room for Show code. */
-      #preview {
-        transition: height var(--motion-normal) var(--motion-out);
-      }
-      #preview > svg {
-        transition: width var(--motion-normal) var(--motion-out);
-      }
-      /* Reset the last icon's code view before revealing a new one. */
-      ui-dialog-content[data-starting-style] :is(ui-collapsible-panel, #preview, #preview > svg) {
-        transition: none;
-      }
-      :is(ui-collapsible-trigger, ui-select-trigger) :is([data-icon='chevron-down'], [data-icon='chevron-right']) {
-        transition: rotate var(--motion-detail) var(--motion-out);
-      }
     }
   }
 }

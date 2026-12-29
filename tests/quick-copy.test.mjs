@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { getIcon, styles } from '../src/index.mjs';
 import { bindQuickCopy } from '../src/scripts/quick-copy.ts';
 
+import { setRenderer } from '../src/scripts/artwork.ts';
+
+setRenderer(getIcon);
 const settings = { size: 96, color: '#be1d77', strokeWidth: 2.4, opacity: 0.6 };
 
 function setup(t) {

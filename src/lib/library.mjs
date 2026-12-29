@@ -1,4 +1,4 @@
-import { names } from '../index.mjs';
+import { names } from './names.mjs';
 
 export const STORAGE_KEY = 'galaicons.library.v1';
 const iconIds = new Set(names);

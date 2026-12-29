@@ -1,4 +1,4 @@
-import { strokeRange } from '../index.mjs';
+import { strokeRange } from './render.mjs';
 
 export const SETTINGS_KEY = 'galaicons.customizer.v1';
 export const sizes = [16, 20, 24, 32, 48, 64, 96];

@@ -1,3 +1,5 @@
+@reference './global.css';
+
 @layer components {
   ui-segmented-control {
     @apply relative isolate;
@@ -22,24 +24,10 @@ ui-segmented-control-indicator[data-visible] ~ ui-segmented-control-item[data-ch
   box-shadow: none;
 }
 
-@keyframes slide-marker {
-  from {
-    transform: var(--marker-from);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-keyboard]) {
     ui-segmented-control-indicator[data-slide] {
       transition: transform var(--motion-normal) var(--motion-in-out);
-    }
-    .library-link[data-slide]::after,
-    #filters ui-radio[data-slide]::before {
-      transform-origin: left center;
-      animation: slide-marker var(--motion-normal) var(--motion-out);
-    }
-    #filters ui-radio[data-slide]::before {
-      animation-duration: var(--motion-detail);
     }
   }
 }

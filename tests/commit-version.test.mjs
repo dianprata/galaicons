@@ -11,7 +11,7 @@ function fixture(t, enable = true) {
   const root = mkdtempSync(join(tmpdir(), 'galaicons-git-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const cwd = join(root, 'work');
-  for (const file of [...records, 'tools', '.githooks', 'src/index.mjs', 'src/draw.mjs', 'src/sets']) {
+  for (const file of [...records, 'tools', '.githooks', 'src/index.mjs', 'src/draw.mjs', 'src/sets', 'src/lib/render.mjs', 'src/lib/styles.mjs']) {
     cpSync(file, join(cwd, file), { recursive: true });
   }
   // Isolate Git's index, identity and hooks from the checkout running the test.

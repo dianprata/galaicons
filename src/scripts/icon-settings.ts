@@ -5,6 +5,11 @@ import { defaults, type IconSettings } from '../lib/icon-settings.mjs';
 import { required } from './dom';
 import { bindColorPicker } from './color';
 
+export function loadEditorControls() {
+  // Keep the activation listeners until registration succeeds.
+  void import('./editor-controls').catch((error) => console.error(error));
+}
+
 // The inline panel and the dialog have separate values but share the exact same controls.
 export function bindIconSettings(
   prefix: string,
@@ -16,6 +21,20 @@ export function bindIconSettings(
   const stroke = required<UiSliderElement>('#' + prefix + 'stroke');
   const opacity = required<UiSliderElement>('#' + prefix + 'opacity');
   let value: IconSettings = defaults;
+
+  // The SDK upgrades properties set before registration. Start fetching on press
+  // so both controls are ready during the editor's opening transition.
+  const owner = picker.closest('ui-dialog, ui-collapsible');
+  if (owner && !customElements.get('ui-color-picker')) {
+    const trigger = prefix ? '#customize' : 'ui-dialog-trigger[for="detail"]';
+    const events = new AbortController();
+    void customElements.whenDefined('ui-color-picker').then(() => events.abort());
+    const onPress = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest(trigger)) loadEditorControls();
+    };
+    document.addEventListener('pointerdown', onPress, { capture: true, signal: events.signal });
+    owner.addEventListener('openchange', loadEditorControls, { signal: events.signal });
+  }
 
   stroke.format = { minimumFractionDigits: 1, maximumFractionDigits: 1 };
   opacity.format = { style: 'unit', unit: 'percent' };

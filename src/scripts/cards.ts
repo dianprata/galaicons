@@ -1,38 +1,17 @@
 import type { UiToggleElement } from '@ui-sdk/web/toggle';
 import type { UiTooltipElement } from '@ui-sdk/web/tooltip';
 import { toast } from '@ui-sdk/web/toast';
-import { getIcon } from '../index.mjs';
-import { catalogTypes, variants } from '../lib/catalog.mjs';
-import iconLicense from '../../icons/LICENSE.txt?raw';
-import { createIconZips } from '../lib/selection-zip.mjs';
-import { defaults, sameSettings, type IconSettings } from '../lib/icon-settings.mjs';
-import { action, downloadBlob, required } from './dom';
+import { getIcon } from './artwork.ts';
+import { catalogTypes, variants } from '../lib/styles.mjs';
+import type { IconSettings } from '../lib/icon-settings.mjs';
+import { action, required } from './dom.ts';
+import { downloadZip } from './download.ts';
 import { library, onLibraryChange, save } from './library-store';
-import { createGrid, type Tile } from './grid';
+import { createGrid, firstResults, type Tile } from './grid';
 import { popMark } from './motion';
 import { bindQuickCopy } from './quick-copy';
 
 type Style = keyof typeof variants;
-
-const { catalogZip, variantZip } = createIconZips(iconLicense);
-
-function downloadZip(archive: ArrayBuffer, filename: string) {
-  downloadBlob(new Blob([archive], { type: 'application/zip' }), filename);
-}
-
-export function bindDownloadAll(getSettings: () => IconSettings) {
-  // Keep the static download for the original collection and for browsers without JavaScript.
-  required('#all').addEventListener('click', (event) => {
-    const settings = getSettings();
-    if (sameSettings(settings, defaults)) return;
-    event.preventDefault();
-    try {
-      downloadZip(catalogZip(settings), 'galaicons-custom.zip');
-    } catch {
-      toast.error('Could not export all icons. Try a smaller selection.');
-    }
-  });
-}
 
 export function bindCards(
   getStyle: () => keyof typeof catalogTypes,
@@ -45,7 +24,7 @@ export function bindCards(
   const clearCopy = mode ? bindQuickCopy(gallery, getSettings) : () => {};
   let selecting = false;
   let updateBar = () => {};
-  const controls: ReturnType<typeof bindCard>[] = [];
+  const controls = new Map<Tile, ReturnType<typeof bindCard>>();
   let favorites = new Set(library.favorites);
 
   const favoriteTip = required<UiTooltipElement<string>>('#cardFavoriteTip');
@@ -98,11 +77,15 @@ export function bindCards(
     if (toggle.pressed !== pressed) toggle.pressed = pressed;
   }
 
-  const { tiles, mount } = createGrid(gallery, (tile) => {
-    const control = bindCard(tile);
-    controls.push(control);
-    syncControl(control);
-  });
+  const { tiles, mount } = createGrid(
+    gallery,
+    (tile) => {
+      const control = bindCard(tile);
+      controls.set(tile, control);
+      syncControl(control);
+    },
+    (tile) => controls.delete(tile),
+  );
 
   function tile(id: string, style: Style) {
     const match = tiles.get(style + '/' + id);
@@ -112,14 +95,14 @@ export function bindCards(
 
   function syncGrid(matches: HTMLElement[]) {
     // Enable the first results immediately, including Enter before the next paint.
-    for (const card of matches.slice(0, 18)) mount(card);
+    for (const card of matches.slice(0, firstResults)) mount(card);
     updateBar();
   }
 
   function refresh() {
     favorites = new Set(library.favorites);
     updateFavoriteTip(favoriteTip.api.getPayload());
-    for (const control of controls) syncControl(control);
+    for (const control of controls.values()) syncControl(control);
     updateBar();
   }
   onLibraryChange(refresh);
@@ -172,12 +155,13 @@ export function bindCards(
       const styles = new Set([...selection].map((control) => control.style));
       return styles.size > 1 ? 'mixed' : styles.values().next().value ?? getStyle();
     }
-    const download = action('#exportSelection', () => {
+    const download = action('#exportSelection', async () => {
       if (!selection.size) return;
       try {
-        downloadZip(
-          variantZip([...selection], getSettings()),
+        await downloadZip(
           `galaicons-${selectedStyle()}-${selection.size}.zip`,
+          getSettings(),
+          selection,
         );
       } catch {
         toast.error('Could not export these icons. Try a smaller selection.');
@@ -221,9 +205,11 @@ export function bindCards(
     mount,
     refresh,
     selected: () => [...new Set([...selection].map(({ id }) => id))],
-    first: () =>
-      gallery.querySelector<HTMLButtonElement>(
-        '.icon-card:not([hidden]) ' + (selecting ? '.card-tool' : '.tile'),
-      ),
+    first() {
+      const card = gallery.querySelector<HTMLElement>('.icon-card:not([hidden])');
+      if (!card) return null;
+      mount(card);
+      return card.querySelector<HTMLButtonElement>(selecting ? '.card-tool' : '.tile');
+    },
   };
 }

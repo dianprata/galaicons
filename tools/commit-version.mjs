@@ -18,7 +18,7 @@ function prepare(dir, previous) {
   // Use only the staged catalog and notes. Run npm outside the checkout so a
   // failed lifecycle script cannot leave a half-updated set of version files.
   const files = git('ls-files', '-z', '--', ...records, 'tools/version.mjs',
-    'src/index.mjs', 'src/draw.mjs', 'src/sets');
+    'src/index.mjs', 'src/draw.mjs', 'src/sets', 'src/lib/render.mjs', 'src/lib/styles.mjs');
   execFileSync('git', ['checkout-index', '--prefix=' + dir + '/', '-z', '--stdin'], { input: files });
   const manifest = () => JSON.parse(read(join(dir, 'package.json'))).version;
   const env = { ...process.env };

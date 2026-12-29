@@ -1,19 +1,9 @@
 import type { UiButtonElement } from '@ui-sdk/web/button';
 import { createCopyFeedback } from './copy-feedback';
-import { defaults, readSettings, SETTINGS_KEY, type IconSettings } from '../lib/icon-settings.mjs';
-import { getIcon } from '../index.mjs';
-import { variants } from '../lib/catalog.mjs';
-import { required } from './dom';
-
-// There is no global settings panel on an icon page. Read saved options on demand
-// so Preview and Download all stay in sync with the gallery in other tabs.
-export function savedSettings() {
-  try {
-    return readSettings(localStorage.getItem(SETTINGS_KEY));
-  } catch {
-    return defaults;
-  }
-}
+import type { IconSettings } from '../lib/icon-settings.mjs';
+import { getIcon } from './artwork.ts';
+import { variants } from '../lib/styles.mjs';
+import { required } from './dom.ts';
 
 export function bindCopyLink() {
   const button = required<UiButtonElement>('ui-button:has(> #copyLink)');

@@ -169,12 +169,14 @@ for (const [file, url] of pages) {
   test('Link previews and image dimensions for ' + file, () => checkPreviews(hosted, meta));
   test('Hosted and embedded browser icons for ' + file, () => checkBrowserIcons(hosted, portable));
 
-  test('Icon data loads with the entry and stays bundled offline for ' + file, () => {
+  test('Only the full gallery preloads all drawings and both galleries work offline for ' + file, () => {
     const chunk = hosted.match(/rel="modulepreload" href="\/_astro\/(icons\.[\w-]+\.js)"/)?.[1];
-    const entry = hosted.match(/<script type="module" src="([^"]+)"/)?.[1];
-    assert.ok(chunk && entry);
-    assert.ok(read('dist' + entry).includes('./' + chunk));
-    assert.ok(read('dist/_astro/' + chunk).length);
+    const page = read('dist/' + file);
+    const entry = page.match(/<script type="module" src="([^"]+)"/)?.[1];
+    assert.ok(entry && hosted.includes('rel="modulepreload" href="' + entry + '"'));
+    assert.equal(Boolean(chunk), file === 'icons/index.html');
+    if (chunk) assert.ok(read('dist/_astro/' + chunk).length);
+    else assert.match(page, /id="page-artwork"/);
     assert.match(
       read('dist/_headers'),
       /^\/_astro\/\*\s+Cache-Control: public, max-age=31536000, immutable$/m,

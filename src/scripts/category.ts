@@ -1,14 +1,11 @@
 import type { UiSegmentedControlElement } from '@ui-sdk/web/segmented-control';
 import { toast } from '@ui-sdk/web/toast';
-import iconLicense from '../../icons/LICENSE.txt?raw';
-import { getIcon } from '../index.mjs';
-import { parseCatalogType, parseStyle, variants } from '../lib/catalog.mjs';
-import { createIconZips } from '../lib/selection-zip.mjs';
+import { getIcon } from './artwork.ts';
+import { parseCatalogType, parseStyle, variants } from '../lib/styles.mjs';
 import { createCopyFeedback } from './copy-feedback';
-import { action, downloadBlob, required } from './dom';
-import { savedSettings } from './icon-page';
-
-const { variantZip } = createIconZips(iconLicense);
+import { action, required } from './dom.ts';
+import { downloadZip } from './download.ts';
+import { savedSettings } from './saved-settings';
 
 export function bindCategory(root: HTMLElement) {
   const filter = required<UiSegmentedControlElement>('#categoryStyles', root);
@@ -75,12 +72,12 @@ export function bindCategory(root: HTMLElement) {
     type = parseCatalogType(event.detail.value);
     update();
   });
-  action('#categoryDownload', () => {
+  action('#categoryDownload', async () => {
     try {
-      const archive = variantZip(visible, savedSettings());
-      downloadBlob(
-        new Blob([archive], { type: 'application/zip' }),
+      await downloadZip(
         `galaicons-${root.dataset.categoryPage}-${type}.zip`,
+        savedSettings(),
+        visible,
       );
     } catch {
       toast.error('Could not export this category. Please try again.');

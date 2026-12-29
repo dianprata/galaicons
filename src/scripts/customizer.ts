@@ -8,7 +8,7 @@ import {
   type IconSettings,
 } from '../lib/icon-settings.mjs';
 import { action, required } from './dom';
-import { bindIconSettings } from './icon-settings';
+import { bindIconSettings, loadEditorControls } from './icon-settings';
 
 export function bindCustomizer() {
   const grid = required('#tiles');
@@ -81,8 +81,11 @@ export function bindCustomizer() {
 
   load();
   // Make it easy to restore visibility after saving zero opacity.
-  if (settings.opacity === 0)
+  if (settings.opacity === 0) {
+    // A programmatic open does not emit the SDK's openchange event.
+    loadEditorControls();
     required<HTMLElementTagNameMap['ui-collapsible']>('#customizer').open = true;
+  }
   window.addEventListener('storage', (event) => {
     if (event.key === SETTINGS_KEY || event.key === null) load();
   });

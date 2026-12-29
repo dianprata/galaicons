@@ -1,9 +1,15 @@
 import type { UiDialogElement } from '@ui-sdk/web/dialog';
-import { categories, getIcon, styles } from '../index.mjs';
-import { missingIconQuery, searchShortcut, searchSuggestions } from '../lib/catalog.mjs';
+import { styles } from '../lib/styles.mjs';
+import { missingIconQuery, searchShortcut } from '../lib/search-shortcut.mjs';
 import { required } from './dom';
 
-export function bindGlobalSearch() {
+export interface SearchProvider {
+  categories: Record<string, string[]>;
+  searchSuggestions: ReturnType<typeof import('../lib/search.mjs').createSearch>['searchSuggestions'];
+  getIcon?: typeof import('../index.mjs').getIcon;
+}
+
+export function bindGlobalSearch({ categories, searchSuggestions, getIcon }: SearchProvider) {
   const dialog = required<UiDialogElement>('#globalSearch');
   const panel = required<HTMLElementTagNameMap['ui-dialog-content']>('ui-dialog-content', dialog);
   const input = required<HTMLInputElement>('#globalQuery', panel);
@@ -19,6 +25,28 @@ export function bindGlobalSearch() {
   const file = list.hasAttribute('data-offline') ? 'index.html' : '';
   let options: HTMLAnchorElement[] = [];
   let active = -1;
+  let loading = false;
+
+  function draw(option: HTMLAnchorElement, id: string) {
+    if (!getIcon) return;
+    const render = getIcon;
+    required('[data-art]', option).innerHTML = styles.map((style) => render(id, style)).join('');
+  }
+
+  // Links and keyboard navigation are ready immediately. If the visitor types
+  // while the drawings load, only paint the current results, never stale ones.
+  async function loadArtwork() {
+    if (getIcon || loading) return;
+    loading = true;
+    try {
+      ({ getIcon } = await import('../index.mjs'));
+      for (const option of options) draw(option, option.id.slice('match-'.length));
+    } catch {
+      // A failed asset request must not disable search. Retry on the next open.
+    } finally {
+      loading = false;
+    }
+  }
 
   // Keep focus in the input, including when the highlighted option scrolls.
   function select(index: number) {
@@ -40,12 +68,11 @@ export function bindGlobalSearch() {
     summary.classList.toggle('sr-only', list.hidden);
     summary.textContent = heading;
 
-    // Only the icon data ships with the page. Build a handful of links on demand.
     options = items.map(({ id, group }) => {
       const option = template.content.firstElementChild!.cloneNode(true) as HTMLAnchorElement;
       option.id = 'match-' + id;
       option.href = list.dataset.iconBase + id + '/' + file;
-      required('[data-art]', option).innerHTML = styles.map((style) => getIcon(id, style)).join('');
+      draw(option, id);
       required('[data-name]', option).textContent = id;
       required('[data-category]', option).textContent = categories[group][0];
       return option;
@@ -107,6 +134,7 @@ export function bindGlobalSearch() {
       source.closest('[data-search-missing]');
     input.value = recover ? missingIconQuery(location.pathname) : '';
     render();
+    void loadArtwork();
     if (input.value) input.select();
     fitViewport();
     viewport?.addEventListener('resize', fitViewport);

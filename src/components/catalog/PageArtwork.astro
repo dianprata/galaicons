@@ -1,0 +1,12 @@
+---
+import { artwork, icons } from '../../index.mjs';
+
+interface Props {
+  ids: string[];
+}
+const wanted = new Set(Astro.props.ids);
+const drawings = icons.filter(({ id }) => wanted.has(id)).map(artwork);
+if (drawings.length !== wanted.size) throw new Error('Unknown page artwork');
+---
+
+<script id="page-artwork" type="application/json" is:inline set:html={JSON.stringify(drawings).replaceAll('<', '\\u003c')} />

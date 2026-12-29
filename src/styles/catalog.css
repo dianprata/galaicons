@@ -1,0 +1,30 @@
+@keyframes slide-marker {
+  from {
+    transform: var(--marker-from);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-keyboard]) {
+    .library-link[data-slide]::after,
+    #filters ui-radio[data-slide]::before {
+      transform-origin: left center;
+      animation: slide-marker var(--motion-normal) var(--motion-out);
+    }
+    #filters ui-radio[data-slide]::before {
+      animation-duration: var(--motion-detail);
+    }
+  }
+
+  #selectionBar {
+    transition:
+      opacity var(--motion-fast) ease,
+      translate var(--motion-panel) var(--motion-out);
+  }
+  @starting-style {
+    #selectionBar:not([hidden]) {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+}

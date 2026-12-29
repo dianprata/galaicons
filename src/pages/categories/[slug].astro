@@ -1,4 +1,6 @@
 ---
+import GalleryDialogs from '../../components/catalog/GalleryDialogs.astro';
+import PageArtwork from '../../components/catalog/PageArtwork.astro';
 import Layout from '../../layouts/Layout.astro';
 import CategoryArt from '../../components/site/CategoryArt.astro';
 import Button from '../../components/ui/Button.astro';
@@ -129,6 +131,25 @@ const styles = stylesFor('all');
       ))}
     </nav>
   </div>
+  <GalleryDialogs slot="dialogs" />
+  <PageArtwork ids={items.map(({ id }) => id)} />
+  <script>
+    import '@ui-sdk/web/collapsible';
+    import { bindSite } from '../../scripts/main';
+    import { compactSearch } from '../../scripts/compact-search';
+    import { bindIndicators } from '../../scripts/indicators';
+    import { required } from '../../scripts/dom';
+    import { bindPreview } from '../../scripts/preview';
+    import { bindCollections } from '../../scripts/collections';
+    import { savedSettings } from '../../scripts/saved-settings';
+    import { bindCategory } from '../../scripts/category';
+
+    bindSite(compactSearch);
+    bindCategory(required('[data-category-page]'));
+    bindCollections(null);
+    bindPreview(savedSettings);
+    bindIndicators();
+  </script>
 </Layout>
 <style>
   #categoryGrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }

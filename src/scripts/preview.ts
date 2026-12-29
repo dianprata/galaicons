@@ -1,3 +1,11 @@
+import '@ui-sdk/web/button';
+import '@ui-sdk/web/field';
+import '@ui-sdk/web/segmented-control';
+import '@ui-sdk/web/input';
+import '@ui-sdk/web/textarea';
+import '@ui-sdk/web/select';
+import '@ui-sdk/web/popover';
+import '@ui-sdk/web/toggle';
 import type { UiButtonElement } from '@ui-sdk/web/button';
 import type { UiTextareaElement } from '@ui-sdk/web/textarea';
 import type { UiToggleElement } from '@ui-sdk/web/toggle';
@@ -5,8 +13,9 @@ import { library, onLibraryChange, save } from './library-store';
 import type { UiCollapsibleElement } from '@ui-sdk/web/collapsible';
 import type { UiDialogElement } from '@ui-sdk/web/dialog';
 import type { UiSegmentedControlElement } from '@ui-sdk/web/segmented-control';
-import { exportFormats, formats, iconCode } from '../lib/icon-code.mjs';
-import { parseStyle } from '../lib/catalog.mjs';
+import { exportFormats, formats, formatCode } from '../lib/format-code.mjs';
+import { getIcon } from './artwork.ts';
+import { parseStyle } from '../lib/styles.mjs';
 import {
   luminance,
   previewSettings,
@@ -16,7 +25,7 @@ import {
 import { bindIconSettings } from './icon-settings';
 import { bindExamples } from './icon-page';
 import { createCopyFeedback } from './copy-feedback';
-import { downloadBlob, required } from './dom';
+import { downloadBlob, required } from './dom.ts';
 import { popMark, renderArtwork } from './motion';
 import { copyPng, renderPng } from './png';
 
@@ -97,7 +106,7 @@ export function bindPreview(getSettings: () => IconSettings, page?: HTMLElement)
     const png = selected === 'png';
     // On detail pages the file type and code language are independent.
     const output = page ? language : png ? 'svg' : selected;
-    const { svg, code: snippet } = iconCode(icon, style, settings, output);
+    const { svg, code: snippet } = formatCode(icon, getIcon(icon, style, settings), output);
     if (svg !== artwork) draw(svg, switchStyle);
     // Reapply after a reset even when the same fill-only artwork is already on screen.
     controls.setStrokeDisabled(!preview.querySelector('svg:first-child path[stroke]'));

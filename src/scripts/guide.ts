@@ -1,12 +1,17 @@
+import '@ui-sdk/web/button';
+import '@ui-sdk/web/field';
+import '@ui-sdk/web/slider';
+import '@ui-sdk/web/segmented-control';
 import '@ui-sdk/web/tabs';
 import type { UiTabsElement } from '@ui-sdk/web/tabs';
 import type { UiButtonElement } from '@ui-sdk/web/button';
 import type { UiSegmentedControlElement } from '@ui-sdk/web/segmented-control';
 import type { UiSliderElement } from '@ui-sdk/web/slider';
-import { parseStyle } from '../lib/catalog.mjs';
-import { iconCode } from '../lib/icon-code.mjs';
+import { parseStyle } from '../lib/styles.mjs';
+import { formatCode } from '../lib/format-code.mjs';
+import { getIcon } from './artwork.ts';
 import { createCopyFeedback } from './copy-feedback';
-import { required } from './dom';
+import { required } from './dom.ts';
 import { renderArtwork } from './motion';
 
 function bindContents() {
@@ -99,7 +104,7 @@ export function bindGuide(root: HTMLElement) {
   }
   function render(switchStyle = false) {
     const color = required<HTMLInputElement>('input[name="guide-color"]:checked', root).value;
-    const { svg, code } = iconCode('heart', variant, { color, size: pixels }, format);
+    const { svg, code } = formatCode('heart', getIcon('heart', variant, { color, size: pixels }), format);
     revision++;
     feedback.clear();
     manual.hidden = true;

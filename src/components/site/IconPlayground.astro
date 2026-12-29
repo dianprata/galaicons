@@ -5,7 +5,8 @@ import Slider from '../ui/Slider.astro';
 import StyleSwitch from '../ui/StyleSwitch.astro';
 import { getIcon } from '../../index.mjs';
 
-const choices = ['rocket', 'heart', 'coffee', 'camera', 'headphones', 'paw-print'];
+interface Props { choices: string[] }
+const { choices } = Astro.props;
 const colors = [
   ['Violet', '#7152DC'], ['Blue', '#2563D8'], ['Green', '#00764F'],
   ['Orange', '#C45210'], ['Pink', '#CE3567'], ['Ink', '#152B25'],

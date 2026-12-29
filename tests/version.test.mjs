@@ -32,7 +32,7 @@ test('Beta and stable version commands preserve pending notes and prior entries'
   const cwd = mkdtempSync(join(tmpdir(), 'galaicons-version-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   for (const path of ['package.json', 'package-lock.json', 'README.md', 'CHANGELOG.md',
-    'tools/version.mjs', 'src/index.mjs', 'src/draw.mjs', 'src/sets']) {
+    'tools/version.mjs', 'src/index.mjs', 'src/draw.mjs', 'src/sets', 'src/lib/render.mjs', 'src/lib/styles.mjs']) {
     cpSync(path, join(cwd, path), { recursive: true });
   }
   const file = join(cwd, 'CHANGELOG.md');

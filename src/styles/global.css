@@ -1,11 +1,12 @@
-/* SDK display defaults must come before our component and utility classes. */
-@layer theme, base, ui-sdk, components, utilities;
+/* Layout.astro declares the layer order before all split stylesheets. */
 @import 'tailwindcss' source('../');
 @import './theme.css';
 @import './components.css';
 @import './motion.css';
 @import './overlays.css';
-@import './indicators.css';
+
+/* Icon names and search keywords are data, never utility classes. */
+@source not '../sets';
 
 @font-face {
   font-family: Figtree;

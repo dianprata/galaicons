@@ -1,4 +1,6 @@
 ---
+import CollectionsDialog from '../../components/catalog/CollectionsDialog.astro';
+import PageArtwork from '../../components/catalog/PageArtwork.astro';
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/ui/Button.astro';
 import CopyMark from '../../components/ui/CopyMark.astro';
@@ -85,4 +87,24 @@ const name = id.replaceAll('-', ' ')
       </section>
     ))}
   </article>
+  <CollectionsDialog slot="dialogs" />
+  <PageArtwork ids={[id, ...suggestions.flatMap(({ items }) => items.map((item) => item.id))]} />
+  <script>
+    import '../../scripts/editor-controls';
+    import { bindSite } from '../../scripts/main';
+    import { compactSearch } from '../../scripts/compact-search';
+    import { bindIndicators } from '../../scripts/indicators';
+    import { required } from '../../scripts/dom';
+    import { bindPreview } from '../../scripts/preview';
+    import { bindCollections } from '../../scripts/collections';
+    import { savedSettings } from '../../scripts/saved-settings';
+    import { bindCopyLink } from '../../scripts/icon-page';
+
+    const page = required('[data-icon-page]');
+    bindSite(compactSearch);
+    bindCopyLink();
+    bindCollections(null, page.dataset.iconPage);
+    bindPreview(savedSettings, page);
+    bindIndicators();
+  </script>
 </Layout>

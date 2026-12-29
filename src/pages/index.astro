@@ -1,4 +1,6 @@
 ---
+import GalleryDialogs from '../components/catalog/GalleryDialogs.astro';
+import PageArtwork from '../components/catalog/PageArtwork.astro';
 import ButtonLink from '../components/ui/ButtonLink.astro';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/site/Hero.astro';
@@ -8,7 +10,9 @@ import HomeQuestions from '../components/site/HomeQuestions.astro';
 import Toolbar from '../components/catalog/Toolbar.astro';
 import Glyph from '../components/ui/Glyph.astro';
 import IconGrid from '../components/catalog/IconGrid.astro';
-import { svgCount } from '../lib/catalog.mjs';
+import { featured, svgCount } from '../lib/catalog.mjs';
+
+const choices = ['rocket', 'heart', 'coffee', 'camera', 'headphones', 'paw-print'];
 ---
 
 <Layout
@@ -51,10 +55,25 @@ import { svgCount } from '../lib/catalog.mjs';
     </script>
   </section>
   <div class="mb-[clamp(48px,6vw,96px)] grid gap-[clamp(48px,6vw,96px)]">
-    <IconPlayground />
+    <IconPlayground choices={choices} />
     <HomeCategories />
     <HomeQuestions />
   </div>
+  <GalleryDialogs slot="dialogs" />
+  <PageArtwork ids={[...featured.map(({ id }) => id), ...choices]} />
+  <script>
+    import '@ui-sdk/web/slider';
+    import { bindSite } from '../scripts/main';
+    import { compactSearch } from '../scripts/compact-search';
+    import { bindIndicators } from '../scripts/indicators';
+    import { required } from '../scripts/dom';
+    import { bindGallery } from '../scripts/gallery';
+    import { bindHome } from '../scripts/home';
+
+    bindSite(compactSearch, bindGallery());
+    bindHome(required('#playground'));
+    bindIndicators();
+  </script>
 </Layout>
 
 <style is:global>

@@ -1,7 +1,7 @@
-import { getIcon } from '../index.mjs';
-import { parseStyle, variants } from '../lib/catalog.mjs';
+import { getIcon } from './artwork.ts';
+import { parseStyle, variants } from '../lib/styles.mjs';
 import { deferredTiles } from '../lib/grid.mjs';
-import { required } from './dom';
+import { required } from './dom.ts';
 
 export interface Tile {
   id: string;
@@ -9,11 +9,20 @@ export interface Tile {
   card: HTMLElement;
 }
 
+// One batch can be ready for Enter while the viewport still shows other results.
+export const firstResults = 18;
+
 // Keep a small, named slot for every variant so native Find, Tab, the scrollbar
 // and Select all work even for results the visitor has never scrolled to.
-export function createGrid(gallery: HTMLElement, bind: (tile: Tile) => void) {
+export function createGrid(
+  gallery: HTMLElement,
+  bind: (tile: Tile) => void,
+  unbind: (tile: Tile) => void,
+) {
   const tiles = new Map<string, Tile>();
-  const pending = new WeakMap<HTMLElement, Tile>();
+  const byCard = new WeakMap<HTMLElement, Tile>();
+  const distant = new Set<Tile>();
+  let scheduled = false;
   const template = document.querySelector<HTMLTemplateElement>('#tile-template');
   const observer =
     template && 'IntersectionObserver' in window
@@ -21,18 +30,50 @@ export function createGrid(gallery: HTMLElement, bind: (tile: Tile) => void) {
           (entries) => {
             for (const entry of entries) {
               const card = entry.target as HTMLElement;
-              if (entry.isIntersecting && !card.hidden) mount(card);
+              const tile = byCard.get(card)!;
+              if (entry.isIntersecting && !card.hidden) {
+                distant.delete(tile);
+                mount(card, true);
+              } else if (!card.hasAttribute('tabindex')) {
+                distant.add(tile);
+              }
             }
+            recycle();
           },
           { rootMargin: '650px 0px' },
         )
       : null;
 
-  function mount(card: HTMLElement) {
-    const tile = pending.get(card);
+  function slot({ card, id, style }: Tile) {
+    card.tabIndex = 0;
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-label', `${id} (${variants[style]})`);
+    card.textContent = id;
+  }
+
+  // Keep a small buffer for direction changes. A dialog keeps aria-controls
+  // on its opener through the closing animation, until focus can return.
+  function recycle() {
+    let excess = distant.size - firstResults;
+    for (const tile of distant) {
+      if (excess-- <= 0) break;
+      const { card } = tile;
+      if (card.matches(':focus-within, :hover') || card.querySelector('[aria-controls], [data-copied]'))
+        continue;
+      distant.delete(tile);
+      unbind(tile);
+      slot(tile);
+    }
+  }
+
+  function mount(card: HTMLElement, nearby = false) {
+    const tile = byCard.get(card);
     if (!tile || !template) return;
-    observer?.unobserve(card);
-    pending.delete(card);
+    if (!card.hasAttribute('tabindex')) {
+      // A repeated search hit can move to the top before the observer runs.
+      if (!nearby && distant.delete(tile)) distant.add(tile);
+      return;
+    }
     const { id, style } = tile;
     const fragment = template.content.cloneNode(true) as DocumentFragment;
     const button = required('.tile', fragment);
@@ -52,6 +93,18 @@ export function createGrid(gallery: HTMLElement, bind: (tile: Tile) => void) {
     card.removeAttribute('role');
     card.replaceChildren(fragment);
     bind(tile);
+    // Manually activated results can stay outside the observer's margin.
+    if (observer && !nearby) {
+      distant.add(tile);
+      // Let the catalog finish reordering and restoring focus first.
+      if (!scheduled) {
+        scheduled = true;
+        queueMicrotask(() => {
+          scheduled = false;
+          recycle();
+        });
+      }
+    }
   }
 
   for (const card of gallery.querySelectorAll<HTMLElement>('.icon-card')) {
@@ -60,6 +113,8 @@ export function createGrid(gallery: HTMLElement, bind: (tile: Tile) => void) {
     const tile: Tile = { id, style: parseStyle(variant), card };
     tiles.set(tile.style + '/' + tile.id, tile);
     bind(tile);
+    byCard.set(card, tile);
+    observer?.observe(card);
   }
   if (template) {
     gallery.querySelector('noscript')?.remove();
@@ -67,13 +122,10 @@ export function createGrid(gallery: HTMLElement, bind: (tile: Tile) => void) {
     for (const { id, style } of deferredTiles()) {
       const card = document.createElement('div');
       card.className = 'icon-card';
-      card.tabIndex = 0;
-      card.setAttribute('role', 'group');
-      card.setAttribute('aria-label', `${id} (${variants[style]})`);
-      card.textContent = id;
       const tile = { id, style, card };
       tiles.set(style + '/' + id, tile);
-      pending.set(card, tile);
+      byCard.set(card, tile);
+      slot(tile);
       slots.append(card);
       observer?.observe(card);
     }
@@ -84,7 +136,7 @@ export function createGrid(gallery: HTMLElement, bind: (tile: Tile) => void) {
     function activate(event: Event) {
       const card = event.target;
       if (!(card instanceof HTMLElement) || !card.classList.contains('icon-card')) return;
-      if (event.type === 'focusin' && !pending.has(card)) return;
+      if (event.type === 'focusin' && !card.hasAttribute('tabindex')) return;
       mount(card);
       const selecting = gallery.hasAttribute('data-selecting');
       const button = required(selecting ? '.card-tool' : '.tile', card);

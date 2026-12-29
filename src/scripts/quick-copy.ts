@@ -1,5 +1,5 @@
-import { getIcon } from '../index.mjs';
-import { parseStyle, variants } from '../lib/catalog.mjs';
+import { getIcon } from './artwork.ts';
+import { parseStyle, variants } from '../lib/styles.mjs';
 import { sameSettings, type IconSettings } from '../lib/icon-settings.mjs';
 import { createCopyFeedback } from './copy-feedback.ts';
 import { required } from './dom.ts';
@@ -35,7 +35,7 @@ export function bindQuickCopy(gallery: HTMLElement, getSettings: () => IconSetti
     }
 
     if (request !== revision) return;
-    if (card.hidden || !card.isConnected || !sameSettings(settings, getSettings())) {
+    if (card.hidden || !card.isConnected || button.isConnected === false || !sameSettings(settings, getSettings())) {
       feedback.clear();
       return;
     }
