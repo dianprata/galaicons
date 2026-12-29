@@ -1,5 +1,6 @@
 ---
 import GalleryDialogs from '../components/catalog/GalleryDialogs.astro';
+import CatalogRecovery from '../components/catalog/CatalogRecovery.astro';
 import Button from '../components/ui/Button.astro';
 import Filters from '../components/catalog/Filters.astro';
 import LibraryBar from '../components/catalog/LibraryBar.astro';
@@ -19,6 +20,7 @@ import { categoryCount, designCount, svgCount } from '../lib/catalog.mjs';
   description={`Browse ${designCount} designs across ${categoryCount} categories or search in English or Indonesian. Compare Outline, Solid, and Two-tone icons side by side.`}
 >
   <CatalogIntro />
+  <CatalogRecovery />
   <noscript
     >Enable JavaScript to search and customize icons. You can still use Download all to get the full SVG
     collection.</noscript
@@ -29,6 +31,7 @@ import { categoryCount, designCount, svgCount } from '../lib/catalog.mjs';
   </div>
   <SelectionBar />
   <div
+    id="catalogGrid"
     class="items-start gap-5 catalog:grid catalog:grid-cols-[175px_minmax(0,1fr)] wide:grid-cols-[210px_minmax(0,1fr)] wide:gap-[2rem]"
   >
     <Filters />
@@ -75,6 +78,8 @@ import { categoryCount, designCount, svgCount } from '../lib/catalog.mjs';
     setRenderer(getIcon);
     bindSite({ categories, searchSuggestions, getIcon }, bindGallery(bindCatalog));
     bindIndicators();
+    // Only signal success after search, the grid and previews are interactive.
+    document.getElementById('catalogError')?.remove();
   </script>
 </Layout>
 

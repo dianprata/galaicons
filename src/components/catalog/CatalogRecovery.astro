@@ -1,0 +1,48 @@
+<div id="catalogError" hidden class="my-8 flex flex-col items-center gap-4 text-center">
+  <p id="catalogErrorMessage" role="alert">The icon catalog couldn’t load.</p>
+  <button type="button" class="action action-primary" aria-describedby="catalogErrorMessage">Retry</button>
+</div>
+
+<script is:inline>
+  // This must run even when the entry or one of its imports is missing.
+  // DOMContentLoaded waits for the catalog module, including on slow networks.
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!/^https?:$/.test(location.protocol) || !document.querySelector('script[type="module"][src]')) return;
+
+    const notice = document.getElementById('catalogError');
+    const url = new URL(location.href);
+    const key = '_galaRetry';
+    if (!notice) {
+      if (url.searchParams.has(key)) {
+        url.searchParams.delete(key);
+        history.replaceState(history.state, '', url);
+      }
+      return;
+    }
+
+    // Request fresh HTML. The URL also limits us to one automatic attempt
+    // even if browser storage is unavailable or the next response is stale.
+    function retry() {
+      // The failed document may still be entering its first view transition.
+      const style = document.createElement('style');
+      style.textContent = '@view-transition { navigation: none; }';
+      document.head.append(style);
+      url.searchParams.set(key, Date.now().toString(36));
+      location.replace(url.href);
+    }
+    if (!url.searchParams.has(key) && navigator.onLine !== false) {
+      retry();
+      return;
+    }
+
+    // Keep category links and the ZIP available without the gallery scripts.
+    for (const id of ['catalogControls', 'catalogGrid', 'openSearch', 'theme', 'skip']) {
+      document.getElementById(id).hidden = true;
+    }
+    const button = notice.querySelector('button');
+    button.addEventListener('click', retry);
+    notice.hidden = false;
+    // Let the browser finish resolving #search before focusing the fallback.
+    requestAnimationFrame(() => button.focus());
+  }, { once: true });
+</script>

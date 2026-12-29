@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.17.2 - 2026-12-30
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- The icon catalog now retries once if its scripts fail to load after an update. If it still can’t load, use Retry.
+
 ## 0.17.1 - 2026-12-30
 
 2,000 icons · 33 categories · 6,000 SVGs
