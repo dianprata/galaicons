@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.19.0 - 2026-12-31
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Watch the 24-second galaicons video on the About page, online or offline. Click the flower to make it laugh.
+
 ## 0.18.1 - 2026-12-31
 
 2,000 icons · 33 categories · 6,000 SVGs

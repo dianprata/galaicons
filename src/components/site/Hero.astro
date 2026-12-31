@@ -20,49 +20,51 @@ const stickers = [
   class="hero banner grid items-center gap-4.25 rounded-[1.1875rem] min-[701px]:grid-cols-[48fr_52fr] min-[701px]:gap-0 min-[701px]:rounded-hero"
 >
   <div
-    class="pitch relative z-1 text-center min-[701px]:pt-1.5 min-[701px]:pb-2.75 min-[701px]:text-left"
+    class="pitch relative z-1 min-w-0 text-center min-[701px]:pt-1.5 min-[701px]:pb-2.75 min-[701px]:text-left"
   >
-    <h1
-      id="title"
-      class="font-display text-[clamp(2.5rem,13vw,4.42rem)] leading-[.98] font-[790] tracking-[-.045em] text-balance text-ink
-             min-[701px]:text-[clamp(3rem,6.75vw,3.66rem)] min-[701px]:leading-[.95] min-[851px]:text-[calc(clamp(3.75rem,6.95vw,6.125rem)*var(--ui-scale))]"
-    >
-      <span class="block text-[1.25em] leading-[.89]">{svgCount}{' '}</span>
-      <span class="block text-brand"
-        >free <span class="relative"
-          >icons<svg
-            class="absolute -bottom-[.17em] -left-[53%] -z-1 w-[146%] -rotate-1 text-mint dark:opacity-50"
-            viewBox="0 0 222 23"
-            aria-hidden="true"
-          >
-            <path
-              fill="currentColor"
-              d="M3 16C51 0 166 -7 218 11Q226 14 217 15C133 6 62 11 6 22Q-1 24 3 16Z"></path>
-          </svg></span
-        >.</span
+    <slot>
+      <h1
+        id="title"
+        class="font-display text-[clamp(2.5rem,13vw,4.42rem)] leading-[.98] font-[790] tracking-[-.045em] text-balance text-ink
+               min-[701px]:text-[clamp(3rem,6.75vw,3.66rem)] min-[701px]:leading-[.95] min-[851px]:text-[calc(clamp(3.75rem,6.95vw,6.125rem)*var(--ui-scale))]"
       >
-    </h1>
-    <p
-      class="mx-auto mt-5.75 mb-5 max-w-[35ch] text-[clamp(.95rem,3.42vw,1.04rem)] leading-normal font-[475] text-balance text-hero-copy
-             min-[701px]:mx-0 min-[701px]:mt-[clamp(25px,2.3vw,34px)] min-[701px]:mb-[clamp(22px,1.8vw,29px)] min-[701px]:max-w-[34ch] min-[701px]:text-[.96rem]
-             min-[851px]:text-[calc(clamp(1.06rem,1.42vw,1.28rem)*var(--ui-scale))] min-[1041px]:max-w-[39ch]"
-    >
-      Choose Outline, Solid, or <span class="whitespace-nowrap">Two-tone.</span> Every icon has a friendly curve we call{' '}
-      <a href="/about/#gala-smile" class="whitespace-nowrap rounded-sm font-bold text-brand underline decoration-2 underline-offset-4 hover:text-accent">The Gala Smile</a>.
-    </p>
-    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 min-[701px]:justify-start sm:gap-x-6">
-      <ButtonLink
-        href="/icons/"
-        data-catalog
-        class="explore min-h-12.25 gap-4.5 rounded-control px-4.75 py-3 text-[.95rem] font-[670]
-               min-[851px]:min-h-13.75 min-[851px]:px-5.75 min-[851px]:py-3.75 min-[851px]:text-[1rem]"
+        <span class="block text-[1.25em] leading-[.89]">{svgCount}{' '}</span>
+        <span class="block text-brand"
+          >free <span class="relative"
+            >icons<svg
+              class="absolute -bottom-[.17em] -left-[53%] -z-1 w-[146%] -rotate-1 text-mint dark:opacity-50"
+              viewBox="0 0 222 23"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M3 16C51 0 166 -7 218 11Q226 14 217 15C133 6 62 11 6 22Q-1 24 3 16Z"></path>
+            </svg></span
+          >.</span
+        >
+      </h1>
+      <p
+        class="mx-auto mt-5.75 mb-5 max-w-[35ch] text-[clamp(.95rem,3.42vw,1.04rem)] leading-normal font-[475] text-balance text-hero-copy
+               min-[701px]:mx-0 min-[701px]:mt-[clamp(25px,2.3vw,34px)] min-[701px]:mb-[clamp(22px,1.8vw,29px)] min-[701px]:max-w-[34ch] min-[701px]:text-[.96rem]
+               min-[851px]:text-[calc(clamp(1.06rem,1.42vw,1.28rem)*var(--ui-scale))] min-[1041px]:max-w-[39ch]"
       >
-        Browse icons <Glyph name="arrow-right" class="size-5.75" />
-      </ButtonLink>
-      <a href="#playground" class="try-play inline-flex min-h-11 items-center gap-1.5 rounded-md text-[.95rem] font-[670] underline-offset-4 hover:text-accent hover:underline">
-        Playground <Glyph name="arrow-down" class="size-5" />
-      </a>
-    </div>
+        Choose Outline, Solid, or <span class="whitespace-nowrap">Two-tone.</span> Every icon has a friendly curve we call{' '}
+        <a href="/about/#gala-smile" class="whitespace-nowrap rounded-sm font-bold text-brand underline decoration-2 underline-offset-4 hover:text-accent">The Gala Smile</a>.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 min-[701px]:justify-start sm:gap-x-6">
+        <ButtonLink
+          href="/icons/"
+          data-catalog
+          class="explore min-h-12.25 gap-4.5 rounded-control px-4.75 py-3 text-[.95rem] font-[670]
+                 min-[851px]:min-h-13.75 min-[851px]:px-5.75 min-[851px]:py-3.75 min-[851px]:text-[1rem]"
+        >
+          Browse icons <Glyph name="arrow-right" class="size-5.75" />
+        </ButtonLink>
+        <a href="#playground" class="try-play inline-flex min-h-11 items-center gap-1.5 rounded-md text-[.95rem] font-[670] underline-offset-4 hover:text-accent hover:underline">
+          Playground <Glyph name="arrow-down" class="size-5" />
+        </a>
+      </div>
+    </slot>
   </div>
   <div class="illustration relative">
     <svg viewBox="0 0 620 450" class="hero-art block w-full" aria-hidden="true" focusable="false">

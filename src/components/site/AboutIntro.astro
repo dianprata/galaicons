@@ -1,0 +1,108 @@
+---
+import Hero from './Hero.astro';
+import Glyph from '../ui/Glyph.astro';
+
+const movie = '/media/galaicons.mp4';
+const poster = '/media/galaicons-cover.webp';
+---
+
+<Hero>
+  <h1 id="title" class="font-display leading-[1.07] font-[790] tracking-[-.05em] text-balance">
+    About <span class="relative inline-block text-brand">galaicons<svg
+      viewBox="0 0 222 23" preserveAspectRatio="none" aria-hidden="true" class="absolute -bottom-[.24em] -left-[1%] -z-1 h-[.31em] w-[102%] text-mint dark:opacity-50">
+      <path fill="currentColor" d="M3 16C51 0 166 -7 218 11Q226 14 217 15C133 6 62 11 6 22Q-1 24 3 16Z" />
+    </svg></span>
+  </h1>
+  <p class="mx-auto mt-6 max-w-[48ch] text-[clamp(.96rem,1.35vw,1.17rem)] leading-normal font-[475] text-pretty text-hero-copy min-[701px]:mx-0 min-[701px]:text-balance min-[851px]:mt-8">
+    <slot />
+  </p>
+  <a
+    id="watchVideo"
+    href={movie}
+    aria-haspopup="dialog"
+    aria-controls="aboutVideo"
+    aria-label="Watch video about galaicons, 24 seconds"
+    class="group mt-6 inline-flex max-w-full items-center rounded-control text-start min-[851px]:mt-8"
+  >
+    <img src={poster} alt="" width="1080" height="1920"
+      class="relative z-1 w-[clamp(2.75rem,4.5vw,3.875rem)] max-w-[27%] shrink-0 -rotate-6 rounded-[.6rem] border-2 border-[#102d26] shadow-[2px_3px_0_#102d26] motion-safe:transition-transform motion-safe:group-hover:rotate-0" />
+    <span class="-ms-2 flex min-h-13 min-w-0 flex-wrap items-center justify-center gap-2 rounded-e-control bg-action py-3 ps-6 pe-4 text-center text-[.95rem] font-bold wrap-anywhere text-paper group-hover:bg-action-hover sm:gap-2.5 sm:pe-5 sm:text-[1rem]">
+      <Glyph name="play" variant="solid" class="size-5" />
+      Watch video
+      <span class="border-s border-current/35 ps-2 text-sm font-medium sm:ps-2.5">0:24</span>
+    </span>
+  </a>
+</Hero>
+
+<dialog
+  id="aboutVideo"
+  aria-label="About galaicons"
+  closedby="any"
+  class="m-auto overflow-visible rounded-panel bg-transparent text-ink backdrop:bg-black/80"
+>
+  <form method="dialog" class="absolute end-2 top-2 z-1">
+    <button type="submit" class="action action-icon rounded-full bg-paper shadow-choice" aria-label="Close video" autofocus>
+      <Glyph name="close" />
+    </button>
+  </form>
+  <video
+    controls playsinline preload="none" poster={poster}
+    width="1080" height="1920"
+    class="block aspect-[9/16] h-auto w-full rounded-panel bg-black shadow-panel"
+    aria-label="galaicons in 24 seconds"
+    aria-describedby="videoSummary"
+  ></video>
+  <p id="videoSummary" class="sr-only">
+    The flower’s smile appears in a chat bubble, a coffee cup, and a camera. The video shows how to search in English or Indonesian, switch styles, adjust color and size, and copy an SVG. Instrumental music plays throughout.
+  </p>
+  <p role="alert" hidden class="absolute inset-x-2 bottom-4 rounded-control bg-surface p-4 text-center">
+    Video unavailable. <a href={movie} class="font-bold text-accent underline">Open MP4</a>
+  </p>
+</dialog>
+
+<script>
+  import { required } from '../../scripts/dom';
+  import { bindHeroMascot } from '../../scripts/mascot';
+
+  bindHeroMascot(required('.hero'));
+  const watch = required<HTMLAnchorElement>('#watchVideo');
+  const player = required<HTMLDialogElement>('#aboutVideo');
+  const video = required<HTMLVideoElement>('video', player);
+  const error = required('[role="alert"]', player);
+
+  // The link works directly without JavaScript. Only request the MP4 on activation.
+  watch.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !player.showModal) return;
+    event.preventDefault();
+    error.hidden = true;
+    player.showModal();
+    video.src = watch.href;
+    // If playback is blocked, the native controls can still start the video.
+    video.play().catch(() => {});
+  });
+  video.addEventListener('error', () => {
+    if (player.open && video.error) error.hidden = false;
+  });
+  player.addEventListener('keydown', (event) => event.stopPropagation());
+  player.addEventListener('click', (event) => {
+    if (event.target === player) player.close();
+  });
+  player.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
+</script>
+
+<style>
+  h1 { font-size: clamp(min(2rem, 15vw), 9.6vw, 3.5rem); }
+  @media (min-width: 701px) {
+    h1 { font-size: clamp(min(2.15rem, 8vw), 5.05vw, 4.5rem); }
+  }
+  dialog {
+    width: min(calc(100% - 1.5rem), calc((100dvh - 1.5rem) * 9 / 16), 30rem);
+    max-width: none;
+    max-height: none;
+  }
+  :global(html:has(#aboutVideo[open])) { overflow: hidden; }
+</style>

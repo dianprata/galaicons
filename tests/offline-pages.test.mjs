@@ -7,6 +7,19 @@ import { categoryPaths, infoPaths, sitePaths } from '../src/lib/site-pages.mjs';
 const read = (file) => readFileSync(file, 'utf8');
 const anchorLinks = (html) => [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1]);
 
+test('The offline About page links to separate, unchanged copies of the video and poster', () => {
+  const hosted = read('dist/about/index.html');
+  const offline = read('offline/about/index.html');
+  assert.ok(!offline.includes('data:video/mp4'));
+  for (const file of ['media/galaicons.mp4', 'media/galaicons-cover.webp']) {
+    assert.ok(hosted.includes(`="/${file}"`), file);
+    assert.ok(offline.includes(`="../${file}"`), file);
+    assert.ok(!offline.includes(`="/${file}"`), file);
+    const original = readFileSync('dist/' + file);
+    assert.ok(original.length && original.equals(readFileSync('offline/' + file)), file);
+  }
+});
+
 for (const root of ['dist', 'offline']) {
   const offline = root === 'offline';
   const base = new URL(`../${root}/`, import.meta.url);

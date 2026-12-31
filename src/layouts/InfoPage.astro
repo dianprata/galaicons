@@ -21,9 +21,11 @@ const title = page === 'about' ? 'About galaicons' : label;
 ---
 
 <Layout title={label} description={description} pageType={page === 'about' ? 'AboutPage' : 'WebPage'}>
-  <PageIntro title={title} symbol={symbol} companion={companion}>
-    <p>{description}</p>
-  </PageIntro>
+  <slot name="intro">
+    <PageIntro title={title} symbol={symbol} companion={companion}>
+      <p>{description}</p>
+    </PageIntro>
+  </slot>
   <div class="mx-auto grid max-w-[64rem] items-start gap-6 pt-4 pb-12 sm:pt-7 sm:pb-16 catalog:grid-cols-[12rem_minmax(0,1fr)] catalog:gap-14 catalog:pt-12 wide:gap-20">
     <div class:list={[hasContents ? 'contents catalog:block catalog:self-stretch' : 'contents']}>
       <nav aria-label="Resources" class:list={[

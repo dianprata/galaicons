@@ -14,6 +14,28 @@ function radioChoices(html, name, values) {
 for (const root of ['dist', 'offline']) {
   const html = readFileSync(`${root}/about/index.html`, 'utf8');
 
+  test(`About pairs the interactive mascot with an on-demand video in ${root}`, () => {
+    const media = root === 'dist' ? '/media/' : '../media/';
+    const banner = html.match(/<section\b[^>]*aria-labelledby="title"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(banner?.includes(`${(icons.length * styles.length).toLocaleString('en-US')} free SVG icons`));
+    assert.match(banner, /class="mascot-eyes"/);
+    assert.match(banner, /class="mascot-laugh"/);
+    assert.match(banner, /<button\b[^>]*aria-label="Make the mascot laugh"/);
+    const link = banner.match(/<a\b[^>]*id="watchVideo"[^>]*>[\s\S]*?<\/a>/)?.[0];
+    assert.ok(link?.includes(`href="${media}galaicons.mp4"`));
+    assert.ok(link.includes(`src="${media}galaicons-cover.webp"`));
+    assert.match(link, /aria-controls="aboutVideo"/);
+    const dialog = html.match(/<dialog\b[^>]*id="aboutVideo"[\s\S]*?<\/dialog>/)?.[0];
+    assert.ok(dialog?.includes('aria-label="Close video"'));
+    const video = dialog.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
+    assert.ok(video?.includes(`poster="${media}galaicons-cover.webp"`));
+    assert.match(video, /\scontrols\b/);
+    assert.match(video, /\splaysinline\b/);
+    assert.match(video, /preload="none"/);
+    assert.doesNotMatch(video, /\s(?:src=|autoplay\b)|<source\b/);
+    assert.doesNotMatch(html, /<link\b[^>]*galaicons\.mp4/);
+  });
+
   test(`About describes the current collection and links bilingual examples to matching designs in ${root}`, () => {
     assert.ok(html.includes('<title>About · galaicons</title>'));
     assert.ok(html.includes(`${icons.length.toLocaleString('en-US')} icon designs`));

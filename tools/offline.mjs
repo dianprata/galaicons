@@ -116,14 +116,15 @@ function portable(html, page, shareAssets) {
         return '<style>' + stylesheet(readFileSync(url, 'utf8'), url) + '</style>';
       }
     }
-    return tag.replace(/\s(data-icon-base|(?:data-)?(?:href|url|src|action))=["'](\/[^"']*)["']/gi, (_, key, ref) => {
+    return tag.replace(/\s(data-icon-base|(?:data-)?(?:href|url|src|poster|action))=["'](\/[^"']*)["']/gi, (_, key, ref) => {
       // On the gallery page itself the icon folders are in the same directory.
       if (key === 'data-icon-base') return ' data-offline data-icon-base="' + (relative('icons') || '.') + '/"';
       const { pathname, search, hash } = resource(ref, page);
       // file:// does not resolve directory links to index.html.
       let target = pathname.slice(dist.pathname.length);
       if (!path.extname(target)) target = path.join(target, 'index.html');
-      if (shareAssets && types[path.extname(target)] && !files.has(target))
+      // Keep videos separate so opening the page doesn't load the entire movie.
+      if ((target.endsWith('.mp4') || (shareAssets && types[path.extname(target)])) && !files.has(target))
         files.set(target, readFileSync(new URL(target, dist)));
       const href =
         pages.has(target) || files.has(target)

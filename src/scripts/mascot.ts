@@ -21,3 +21,14 @@ export function bindMascotEyes(area: HTMLElement) {
   });
   return flower;
 }
+
+export function bindHeroMascot(hero: HTMLElement) {
+  const art = required('.illustration', hero);
+  const flower = bindMascotEyes(hero);
+  let restore: number | undefined;
+  flower.addEventListener('click', () => {
+    window.clearTimeout(restore);
+    art.dataset.laugh = canAnimate() ? 'bounce' : 'still';
+    restore = window.setTimeout(() => { delete art.dataset.laugh; }, 1100);
+  });
+}

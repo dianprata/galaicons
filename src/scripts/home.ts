@@ -5,24 +5,12 @@ import { toast } from '@ui-sdk/web/toast';
 import { getIcon } from './artwork.ts';
 import { parseStyle } from '../lib/styles.mjs';
 import { required } from './dom.ts';
-import { bindMascotEyes } from './mascot';
+import { bindHeroMascot } from './mascot';
 import { canAnimate, renderArtwork } from './motion';
-
-function bindMascot() {
-  const hero = required('.hero');
-  const art = required('.illustration', hero);
-  const flower = bindMascotEyes(hero);
-  let restore: number | undefined;
-  flower.addEventListener('click', () => {
-    window.clearTimeout(restore);
-    art.dataset.laugh = canAnimate() ? 'bounce' : 'still';
-    restore = window.setTimeout(() => { delete art.dataset.laugh; }, 1100);
-  });
-}
 
 // Keep playground choices separate from saved gallery settings.
 export function bindHome(root: HTMLElement) {
-  bindMascot();
+  bindHeroMascot(required('.hero'));
   const style = required<UiSegmentedControlElement>('#playStyle', root);
   const size = required<UiSliderElement>('#playSize', root);
   const preview = required('#playArtwork', root);

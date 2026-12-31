@@ -1,5 +1,6 @@
 ---
 import InfoPage from '../layouts/InfoPage.astro';
+import AboutIntro from '../components/site/AboutIntro.astro';
 import GalaSmile from '../components/site/GalaSmile.astro';
 import IconConstruction from '../components/site/IconConstruction.astro';
 import Glyph from '../components/ui/Glyph.astro';
@@ -19,6 +20,9 @@ const examples = [
   page="about"
   description={`Dian Pratama created galaicons, a collection of ${designCount} icon designs for websites and apps. Each comes in Outline, Solid, and Two-tone.`}
 >
+  <AboutIntro slot="intro">
+    Dian Pratama created galaicons for websites and apps. Explore {svgCount} free SVG icons in Outline, Solid, and Two-tone.
+  </AboutIntro>
   <section id="gala-smile">
     <h2>The Gala Smile</h2>
     <p>Our mascot is the green flower in the galaicons logo. Its smile gives the icons their signature curve. Pick an icon to see where the smile appears.</p>
