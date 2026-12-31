@@ -138,6 +138,14 @@ test('Lens handles, alarm feet and route ends stop at the edges of their rings',
   atEdge('route end', route.slice(-2), [18.5, 18.5, 2.75]);
 });
 
+test('Sparkles keeps the same small four-point star in all three styles', () => {
+  const item = icons.find(icon => icon.id === 'sparkles');
+  const [main, accent] = item.solid;
+  assert.equal(item.outline, main);
+  assert.equal(item.ink, accent);
+  assert.equal(twoTone(item).light, accent);
+});
+
 test('Menu, grip and loader dots have filled centers even at the thinnest stroke', () => {
   for (const id of ['more', 'more-vertical', 'grip-horizontal', 'grip-vertical', 'loader-dots']) {
     const { outline, ink } = icons.find(item => item.id === id);

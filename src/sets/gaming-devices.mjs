@@ -38,9 +38,16 @@ const ram = r(2.5, 5, 19, 11.25, 2.25);
 const slots = [5.5, 10.5, 15.5].map(x => r(x, 8.25, 3, 4.75, .75)).join('');
 const bus = 'M4 16.25V19.5H10M14 19.5H20V16.25';
 const card = 'M4.5 6H18.5Q21.5 6 21.5 9V14Q21.5 17 18.5 17H4.5';
-const heatsinks = c(9.5, 11.5, 2.875) + c(16.5, 11.5, 2.875);
-const fans = heatsinks + c(9.5, 11.5, 1.125) + c(16.5, 11.5, 1.125);
 const connector = 'M2.5 3.5H4.5V20.5M9 17V20H16V17';
+const fanCenters = [[9.5, 11.5], [16.5, 11.5]];
+const fanOpenings = dots(fanCenters, 2.875);
+const hubs = dots(fanCenters, 1.125);
+// Tuck the panel under the flat connector ends to prevent a seam at fractional pixel sizes.
+const cardFill = 'M4.5 5.1H18.5C21 5.1 22.4 6.5 22.4 9V14C22.4 16.5 21 17.9 18.5 17.9' +
+  'H16.9A.9 .9 0 0 1 15.1 17.9H9.9A.9 .9 0 0 1 8.1 17.9H4.5Z' + fanOpenings;
+const mountFill = 'M2.5 2.6H4.5A.9 .9 0 0 1 5.4 3.5V20.5A.9 .9 0 0 1 3.6 20.5V4.4H2.5A.9 .9 0 0 1 2.5 2.6Z';
+const connectorFill = 'M8.1 17.9H9.9V19.1H15.1V17.9H16.9V20A.9 .9 0 0 1 16 20.9H9A.9 .9 0 0 1 8.1 20Z';
+const cardDetails = [mountFill, connectorFill];
 
 export default [
   hardware('e-reader', 'ebook e book reading tablet screen electronic pembaca buku digital baca layar elektronik',
@@ -70,6 +77,6 @@ export default [
     ram + bus, [r(1.5, 4, 21, 12.25, 3.25) + slots, r(3.5, 17.75, 7.5, 2.75, 1), r(13, 17.75, 7.5, 2.75, 1)],
     { light: ram, dark: slots, darkStroke: bus }, slots),
   hardware('graphics-card', 'gpu vga video gaming pc desktop fan computer kartu grafis kipas komputer',
-    card + connector, [r(5.5, 5, 17, 12.5, 3.5) + c(10, 11.25, 2.5) + c(17.75, 11.25, 2.5), v(3, 2.5, 19), r(8.5, 18.75, 9, 2.5, 1)],
-    { light: card + 'Z', dark: heatsinks, darkStroke: connector }, fans),
+    card + connector, [cardFill, ...cardDetails],
+    { light: cardFill, dark: cardDetails }, fanOpenings + hubs),
 ];

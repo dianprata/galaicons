@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.19.2 - 2027-01-01
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Replaced the plus sign in Outline `sparkles` with the four-point star used in Solid and Two-tone.
+- Centered the blade in `car-key` and fixed the broken edge along the slash in `megaphone-off` in Solid and Two-tone.
+- Aligned the fans and bracket in `graphics-card` with Outline. The bottom connector now sits flush with the card in Two-tone.
+
 ## 0.19.1 - 2026-12-31
 
 2,000 icons · 33 categories · 6,000 SVGs

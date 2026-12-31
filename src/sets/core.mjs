@@ -27,6 +27,7 @@ const [oppositeLid, oppositeFill] = sign(hiddenEyeHalf, 24, 24, 1, 180);
 const hiddenEyeFills = [hiddenEyeHalf[1], oppositeFill];
 const flag='M4.5 5C9.75 .25 14 8.5 18.75 4.75Q20.5 3.5 20.5 5.75V12.75Q20.5 14 19.5 14.75C14.25 18.75 9.75 10.5 4.5 15Z';
 const sparkle = 'M9.55 4.5Q10.45 2 11.35 4.5C12.45 8.3 13.9 9.9 17.2 11.3Q19.45 12.3 17.2 13.3C13.9 14.7 12.45 16.3 11.35 20.1Q10.45 22.6 9.55 20.1C8.45 16.3 7 14.7 3.7 13.3Q1.45 12.3 3.7 11.3C7 9.9 8.45 8.3 9.55 4.5Z';
+const smallSparkle = 'M18.5 2.45Q19.25 1.25 20 2.45Q20.6 4 21.9 4.3Q23.15 5 21.9 5.7Q20.6 6 20 7.55Q19.25 8.75 18.5 7.55Q17.9 6 16.6 5.7Q15.35 5 16.6 4.3Q17.9 4 18.5 2.45Z';
 const pen='M4.25 14.5L15.25 3.5Q17.5 1.25 19.75 3.5L20.5 4.25Q22.75 6.5 20.5 8.75L9.5 19.75Q9 20.25 8 20.5L5 21Q2.5 21.5 3 19L3.5 16Q3.75 15 4.25 14.5Z';
 const tray='M3.5 15V16.75Q3.5 19.5 6.5 20.25Q12 21.75 17.5 20.25Q20.5 19.5 20.5 16.75V15';
 const trayBold='M2.25 15.5a1.35 1.35 0 0 1 2.7 0v1.25q0 1.75 2 2.2Q12 20.3 17.05 18.95q2-.45 2-2.2V15.5a1.35 1.35 0 0 1 2.7 0v1.25q0 3.95-4 4.85Q12 23 6.25 21.6q-4-.9-4-4.85Z';
@@ -79,9 +80,7 @@ export default [
     [...hiddenEyeFills, diagonal(3, 3, 21, 21, .9)], hiddenEyeFills),
   main('flag','bendera mark report lapor',flag+'M4.5 15V21',[r(3.4,3.3,2.2,18.7,1.1),flag],flag),
   main('sparkles', 'kilau bintang ajaib ai magic',
-    sparkle + 'M19.25 2.75V7.25M17 5H21.5',
-    [sparkle, 'M18.5 2.45Q19.25 1.25 20 2.45Q20.6 4 21.9 4.3Q23.15 5 21.9 5.7Q20.6 6 20 7.55Q19.25 8.75 18.5 7.55Q17.9 6 16.6 5.7Q15.35 5 16.6 4.3Q17.9 4 18.5 2.45Z'],
-    sparkle),
+    sparkle, [sparkle, smallSparkle], sparkle, smallSparkle),
   act('plus','add buat tambah new','M12 4.5V19.5M4.5 12H19.5',[r(10.25,3,3.5,18,1.75),r(3,10.25,18,3.5,1.75)],r(2,2,20,20,7.25)),
   act('minus','remove kurang hapus subtract','M4.5 12H19.5',r(3,10.25,18,3.5,1.75),r(2,2,20,20,7.25)),
   act('check','centang benar sukses selesai done confirm',tick,'M4.7 13.48A1.55 1.55 0 0 1 6.9 11.28L9 13.38Q9.78 14.16 10.56 13.38L17.5 7.25A1.55 1.55 0 0 1 19.7 9.45L11.54 16.68Q9.78 18.44 8.02 16.68Z',r(2,2,20,20,7.25)),

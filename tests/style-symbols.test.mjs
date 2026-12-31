@@ -64,6 +64,21 @@ test('Interior symbols keep the same dimensions and placement across the three s
   }
 });
 
+test('Car-key centers the blade at both the shoulder and tip while retaining the right notch', async () => {
+  for (const style of ['solid', 'two-tone']) {
+    const alpha = await renderAlpha('car-key', style);
+    const row = y => alpha.subarray(y * scale * size, (y * scale + 1) * size);
+    const visible = value => value >= (style === 'solid' ? 128 : 51);
+    for (const y of [5, 14.25, 15, 20.5, 22.25]) {
+      const line = row(y);
+      const left = line.findIndex(visible);
+      const right = line.findLastIndex(visible);
+      assert.ok(left >= 0 && Math.abs(left + right + 1 - size) <= 2, style + ' center at y=' + y);
+    }
+    assert.ok(!visible(row(17.2)[14.75 * scale]) && visible(row(19)[14.75 * scale]), style + ' notch');
+  }
+});
+
 test('Small padlocks stay separate from their frames and retain open shackles at maximum weight', async () => {
   for (const [id, above, arch, hole, body, below] of [
     ['laptop-lock', 5.75, 6.75, 8.5, 9.75, 13.25],
