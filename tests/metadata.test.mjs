@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { hash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { categories, icons, styles } from '../src/index.mjs';
 
@@ -14,11 +15,24 @@ const sections = [
   ...Object.keys(categories).map((key) => `categories/${key}/`),
 ];
 
-function pngSize(path) {
-  const bytes = readFileSync(path);
+function pngSize(path, bytes = readFileSync(path)) {
   assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', path);
+  assert.equal(bytes.toString('ascii', 12, 16), 'IHDR', path);
+  assert.equal(bytes.subarray(-8, -4).toString('ascii'), 'IEND', path);
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 }
+
+test('The static build has a distinct 1200 × 630 share image for every icon', () => {
+  const seen = new Map();
+  for (const { id } of icons) {
+    const file = `dist/social/${id}.png`;
+    const bytes = readFileSync(file);
+    assert.deepEqual(pngSize(file, bytes), [1200, 630], file);
+    const key = hash('sha256', bytes);
+    assert.ok(!seen.has(key), `${file} duplicates the preview for ${seen.get(key)}`);
+    seen.set(key, id);
+  }
+});
 
 test('Legacy catalog bookmarks redirect permanently to the icon gallery and its sprite', () => {
   const rules = read('dist/_redirects').trim().split(/\r?\n/).map((line) => line.trim().split(/\s+/));
@@ -94,6 +108,35 @@ function structuredData(head) {
   );
 }
 
+function metadata(head) {
+  const meta = new Map();
+  for (const [, key, value] of head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)) {
+    if (key === 'og:image' || key === 'twitter:image') assert.ok(!meta.has(key), 'Duplicate ' + key);
+    meta.set(key, value);
+  }
+  return meta;
+}
+
+function checkShareImage(meta, page, file, id) {
+  const image = id ? `${home}social/${id}.png` : home + 'galaicons.png';
+  assert.equal(page.image, image, file);
+  assert.equal(meta.get('og:image'), image, file);
+  assert.equal(meta.get('twitter:image'), image, file);
+  assert.equal(meta.get('twitter:card'), 'summary_large_image', file);
+  assert.equal(meta.get('og:image:type'), 'image/png', file);
+  assert.equal(meta.get('og:image:width'), '1200', file);
+  assert.equal(meta.get('og:image:height'), '630', file);
+  const alt = meta.get('og:image:alt');
+  assert.ok(alt?.trim(), file);
+  assert.equal(meta.get('twitter:image:alt'), alt, file);
+  if (id) {
+    assert.doesNotMatch(alt, /[<>]|&(?!\w+;|#\d+;)/, file);
+    const words = alt.toLowerCase().replaceAll('-', ' ');
+    assert.ok(words.includes(id.replaceAll('-', ' ')), file);
+    for (const style of styles) assert.ok(words.includes(style.replaceAll('-', ' ')), file);
+  }
+}
+
 test('Home, catalog and About metadata describe the same number of designs online and offline', () => {
   const designs = icons.length.toLocaleString('en-US');
   for (const root of ['dist', 'offline']) {
@@ -114,7 +157,9 @@ test('Information and category pages keep distinct titles, descriptions and publ
       const file = `${root}/${path}index.html`;
       const head = read(file).split('</head>', 1)[0];
       checkCanonical(head, home + path);
-      assert.equal(structuredData(head).url, home + path, file);
+      const page = structuredData(head);
+      assert.equal(page.url, home + path, file);
+      checkShareImage(metadata(head), page, file);
       const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
       const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1];
       assert.ok(title?.trim() && description?.trim(), file);
@@ -142,6 +187,7 @@ test('Each hosted and offline icon has distinct metadata and identifies the lice
       titles.add(title);
       descriptions.add(description);
       const page = structuredData(head);
+      checkShareImage(metadata(head), page, file, id);
       assert.equal(page['@type'], 'WebPage', file);
       assert.equal(page.url, url, file);
       assert.equal(page.mainEntity['@type'], 'ImageObject', file);
@@ -168,19 +214,11 @@ function checkStructuredData(head, meta, url) {
 function checkPreviews(head, meta) {
   const title = head.match(/<title>([^<]+)<\/title>/)[1];
   assert.ok(title.includes((icons.length * styles.length).toLocaleString('en-US')));
-  assert.equal(meta.get('twitter:card'), 'summary_large_image');
   for (const prefix of ['og:', 'twitter:']) {
     assert.equal(meta.get(prefix + 'title'), title);
     assert.equal(meta.get(prefix + 'description'), meta.get('description'));
-    assert.equal(meta.get(prefix + 'image'), home + 'galaicons.png');
-    assert.ok(meta.get(prefix + 'image:alt'));
   }
-  const dimensions = pngSize('dist/galaicons.png');
-  assert.deepEqual(dimensions, [1200, 630]);
-  assert.deepEqual(
-    dimensions,
-    ['width', 'height'].map((key) => Number(meta.get('og:image:' + key))),
-  );
+  assert.deepEqual(pngSize('dist/galaicons.png'), [1200, 630]);
   assert.deepEqual(pngSize('.github/social-preview.png'), [1280, 640]);
 }
 
@@ -205,14 +243,13 @@ function checkBrowserIcons(head, offline) {
 for (const [file, url] of pages) {
   const hosted = read('dist/' + file).split('</head>')[0];
   const portable = read('offline/' + file).split('</head>')[0];
-  const meta = new Map(
-    [...hosted.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)].map(
-      ([, key, value]) => [key, value],
-    ),
-  );
+  const meta = metadata(hosted);
 
   test('Canonical and social links identify ' + url, () => {
-    for (const markup of [hosted, portable]) checkCanonical(markup, url);
+    for (const markup of [hosted, portable]) {
+      checkCanonical(markup, url);
+      checkShareImage(metadata(markup), structuredData(markup), file);
+    }
   });
 
   test('Structured data and build version for ' + file, () => {

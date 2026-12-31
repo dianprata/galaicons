@@ -79,14 +79,21 @@ for (const dir of ['dist', 'dist/icons', 'offline', 'offline/icons']) {
     const classes = banner.match(/class="([^"]+)"/)[1].split(/\s+/);
     assert.ok(classes.includes(catalog ? 'intro' : 'hero'));
     assert.ok(!classes.includes(catalog ? 'hero' : 'intro'));
-    assert.ok(banner.includes(total + ' SVG icons'));
     assert.match(banner, /<svg\b[^>]*aria-hidden="true"/);
     assert.equal(/<a\b[^>]*\shref="#playground"/.test(banner), !catalog);
     if (catalog) {
+      assert.ok(banner.includes(total + ' SVG icons'));
       assert.match(banner, /<h1\b[^>]*id="title"[^>]*>\s*Icon catalog\s*<\/h1>/);
       assert.doesNotMatch(banner, /<h1\b[^>]*\bsr-only\b/);
       assert.ok(banner.includes(`${icons.length.toLocaleString('en-US')} designs in ${styles.length} styles`));
       assert.ok(html.indexOf(banner) < html.indexOf('id="catalogControls"'));
+    } else {
+      const title = banner.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1];
+      assert.equal(title.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), total + ' free icons.');
+      const target = offline ? 'about/index.html#gala-smile' : '/about/#gala-smile';
+      assert.ok(banner.includes(`href="${target}"`));
+      assert.match(banner.replace(/<[^>]+>/g, ''), /\sThe Gala Smile\./);
+      assert.match(readFileSync(dir + '/about/index.html', 'utf8'), /id="gala-smile"[^>]*>\s*<h2>The Gala Smile<\/h2>/);
     }
   });
 

@@ -10,6 +10,7 @@ import Input from '../../components/ui/Input.astro';
 import { categories, icons } from '../../index.mjs';
 import IconEditor from '../../components/detail/IconEditor.astro';
 import IconExamples from '../../components/detail/IconExamples.astro';
+import { iconName } from '../../lib/icon-name.mjs';
 import { iconFamily, relatedIcons } from '../../lib/related.mjs';
 
 export function getStaticPaths() {
@@ -23,9 +24,7 @@ const suggestions = [
   { key: 'family', heading: 'Icon family', items: iconFamily(id).filter((item) => item.id !== id) },
   { key: 'related', heading: 'Related icons', items: relatedIcons(id, { excludeFamily: true }) },
 ];
-const name = id.replaceAll('-', ' ')
-  .replace(/\b(ai|api|cpu|d20|dna|esim|nfc|otp|pdf|qr|ram|sim|tv|usb(?: c)?)\b|^[a-z]/g,
-    (part) => part === 'esim' ? 'eSIM' : part.toUpperCase());
+const name = iconName(id);
 ---
 
 <Layout

@@ -20,8 +20,10 @@ const { title, description, catalog = false, iconId, pageType, noindex = false }
 const pageTitle = iconId || pageType ? title + ' · galaicons' : 'galaicons · ' + title;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(path, Astro.site).href;
-const image = new URL('/galaicons.png', canonical).href;
-const imageAlt = 'The galaicons mascot beside a heart in Outline, Solid, and Two-tone styles.';
+const image = new URL(iconId ? `/social/${iconId}.png` : '/galaicons.png', canonical).href;
+const imageAlt = iconId
+  ? `${title} in Outline, Solid, and Two-tone styles from galaicons.`
+  : 'The galaicons mascot beside a heart in Outline, Solid, and Two-tone styles.';
 const website = {
   '@context': 'https://schema.org',
   '@type': pageType ?? (iconId ? 'WebPage' : catalog ? 'CollectionPage' : 'WebSite'),

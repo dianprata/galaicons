@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.18.0 - 2026-12-31
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Each icon page now has its own share image with the icon name, category, and all three styles.
+- The homepage highlights 6,000 free icons and links to the story behind The Gala Smile.
+
 ## 0.17.3 - 2026-12-30
 
 2,000 icons · 33 categories · 6,000 SVGs
