@@ -1,4 +1,5 @@
 import { c, layeredIcon, r } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { sign, tick } from './controls-parts.mjs';
 import { diagonal, dots, h, v } from './studio-common.mjs';
 
@@ -106,7 +107,9 @@ export default [
     lanes + overpass, [highwayFill + dividers, h(1.5, 9, 21), v(5, 9, 5), v(19, 9, 5)],
     { light: pavement, dark: dividers, darkStroke: 'M9.5 3L8.5 6M14.5 3L15.5 6' + overpass }, dividers),
   travel('toll-booth', 'road fee payment highway gate barrier ticket gerbang tol jalan bayar pos palang tiket',
-    kiosk + roof + gate + 'M3 20.75H16.5', [r(3.25, 7.75, 10.75, 13.75, 1) + slot, r(1.5, 2, 14.25, 4.25, 2.125), diagonal(13, 14.5, 21, 10.25), h(1.75, 20.75, 16)],
+    kiosk + roof + gate + 'M3 20.75H16.5',
+    [panel(3.35, 9.75, 10.55, 11, 1) + slot, panel(1.6, 2.1, 14.05, 6.55, 3.15),
+      diagonal(13, 14.5, 21, 10.25, .902), panel(2.1, 19.85, 15.3, 1.8, .9)],
     { light: kiosk, dark: [roof, slot], darkStroke: gate + 'M3 20.75H16.5' }, slot),
   travel('parking-off', 'no parking prohibited zone car sign dilarang parkir mobil larangan rambu',
     signboard + noParking + slash, [parkingFill + letter, diagonal(3.25, 3.25, 20.75, 20.75, 1.125)],

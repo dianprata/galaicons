@@ -14,7 +14,6 @@ import {
   warning,
   lines,
   dots,
-  arrow,
   play,
   lock,
 } from './controls-parts.mjs';
@@ -51,10 +50,13 @@ const folderTransfer = (angle) => [
 ];
 // Compact strokes leave room around the marks. Cutouts can use the full inset.
 const action = (mark, y) => [sign(mark, 12, y, 0.5625)[0], sign(mark, 12, y, 0.8)[1]];
-const transfer = (angle) => [
-  sign(['M-2.25 0L2.25 0M-.25 -2.75L2.25 0L-.25 2.75'], 12, 15, 1, angle)[0],
-  sign(arrow, 12, 15, 0.7, angle)[1],
+// A 1.8-unit outline reaches 0.9 units past the shaft and the arrowhead.
+// Give the document cutout the same span in both transfer directions.
+const transferArrow = [
+  'M-2.25 0L2.25 0M-.25 -2.75L2.25 0L-.25 2.75',
+  'M-2.25 -.9L.06 -.9L-.92 -2.15C-1.7 -3.02 -.37 -4.23 .41 -3.35L2.92 -.6Q3.38 0 2.92 .6L.41 3.35C-.37 4.23 -1.7 3.02 -.92 2.15L.06 .9L-2.25 .9C-3.45 .9 -3.45 -.9 -2.25 -.9Z',
 ];
+const transfer = angle => sign(transferArrow, 12, 15, 1, angle);
 
 // Small enclosed marks use fixed counters so the thickest page stroke leaves them open.
 const pencil =

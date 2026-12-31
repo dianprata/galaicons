@@ -1,5 +1,6 @@
 import { c, contours } from '../../draw.mjs';
-import { sheetTone, cornerTone, clipboardBack, drumTone, lid, solidPuff } from '../shared-shapes.mjs';
+import { sheetTone, cornerTone, clipboardBack, drumTone, lid, solidPuff, cloudCrown, cloudBase } from '../shared-shapes.mjs';
+import { photoPanel } from '../media-shapes.mjs';
 import { folderFill } from '../smile-forms.mjs';
 
 function people({ id, group, outline, solid, tone, ink }) {
@@ -88,6 +89,7 @@ function files({ id, outline, tone, solid, ink }) {
       light: solidPuff,
       dark: 'M6.25 20.25C.35 19.05 0 10.25 5.2 8.65Q9.8 7.23 11.75 12.4C14.75 11.2 18.5 15.25 16.6 20.547Q11.425 21.735 6.25 20.25Z',
     };
+  if (id === 'cloud-lock') return { light: cloudCrown, dark: cloudBase + solid.slice(solidPuff.length) };
   if (id.startsWith('cloud-')) return { light: solidPuff, dark: ink, darkStroke: rim ? [rim, ...details] : [] };
 }
 
@@ -144,11 +146,6 @@ function weather({ id, outline, tone, ink }) {
           'M3.06 17.42C3.71 9.2 9.41 3.06 16 4Q20.36 4 20.92 9.32Q21 11 19.64 10.04Q15.58 7.56 13 11C9.45 14.55 12.5 17.15 18.3 17.95Q21.25 18.45 18.5 19.1Q11.75 20.5 4.6 19Q3 18.65 3.06 17.42Z',
         darkStroke: details,
       };
-    case 'moon':
-      return {
-        light: body,
-        dark: 'M16.45 3.2Q17 1.45 17.55 3.2Q18.2 5.5 20.65 6.45Q22.3 7 20.65 7.55Q18.2 8.5 17.55 10.8Q17 12.55 16.45 10.8Q15.8 8.5 13.35 7.55Q11.7 7 13.35 6.45Q15.8 5.5 16.45 3.2Z',
-      };
     case 'half-moon':
       // The same two craters as full-moon sit beside the curved shadow.
       return {
@@ -182,8 +179,6 @@ function weather({ id, outline, tone, ink }) {
       return { light: body + 'Z', dark: tone, darkStroke: details.slice(1) };
     case 'umbrella':
       return { light: body, dark: contours(tone)[1], darkStroke: details.slice(0, 2) };
-    case 'rainbow':
-      return { lightStroke: details[0], darkStroke: [body, details[1]] };
     case 'temperature-high':
     case 'temperature-low':
       return {
@@ -241,7 +236,7 @@ function photography({ id, outline, solid, tone, ink }) {
     case 'image':
       return { light: body, dark: [tone, ink] };
     case 'image-plus':
-      return { light: body + 'Q13 12 11 4Z', dark: tone, darkStroke: details.slice(0, 2) };
+      return { light: photoPanel, dark: tone, darkStroke: details.slice(0, 2) };
     case 'image-ai':
       return {
         light: details[0] + 'V17.5Q3 21 6.5 21H17.5Q21 21 21 17.5V12.5Q11 13.5 10 4Z',

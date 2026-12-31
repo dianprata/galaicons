@@ -1,6 +1,6 @@
 import { c, r, layeredIcon } from '../draw.mjs';
 import { house } from './smile-forms.mjs';
-import { ribbon, houseFill } from './controls-general.mjs';
+import { ribbon, houseFill, houseRoof, houseWalls } from './controls-general.mjs';
 import { cards } from './core.mjs';
 import { cross, lock, pen, sign, tick } from './controls-parts.mjs';
 import { clock, search, star } from './file-symbols.mjs';
@@ -10,8 +10,10 @@ const ui = (id, ...parts) => layeredIcon(id, 'general', ...parts);
 const inset = (path, y, scale) => sign([path], 12, y, scale)[0];
 const stamp = (path, y, scale) => ['', inset(path, y, scale * 1.125), inset(path, y, scale)];
 function houseMark(id, words, [stroke, fill, ink = '']) {
-  return ui('home-' + id, 'house rumah beranda ' + words, house + stroke, houseFill + fill,
-    { light: houseFill, dark: ink, darkStroke: stroke }, ink);
+  const layers = id === 'lock'
+    ? { light: houseRoof, dark: houseWalls + fill }
+    : { light: houseFill, dark: ink, darkStroke: stroke };
+  return ui('home-' + id, 'house rumah beranda ' + words, house + stroke, houseFill + fill, layers, ink);
 }
 function saved(id, words, [stroke, fill, ink = '']) {
   return ui('bookmark-' + id, 'save simpan penanda ' + words, ribbon + stroke, ribbon + fill,
@@ -34,7 +36,8 @@ const filter = [
 
 const tiles = cards.slice(0, 3).join('');
 const tile = (id, words, [stroke, fill]) => ui('grid-' + id, 'tile widget apps kisi aplikasi ' + words,
-  tiles + stroke, tiles + fill, { light: tiles, darkStroke: stroke });
+  tiles + stroke, tiles + fill,
+  id === 'edit' ? { light: tiles, dark: fill } : { light: tiles, darkStroke: stroke });
 
 // The stroke follows one closed contour, inset by half the default width.
 // The cubic handles keep its outer edge on the filled tab and pane curves.

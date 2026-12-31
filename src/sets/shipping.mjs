@@ -1,4 +1,5 @@
 import { c, r, layeredIcon } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { arrow, sign, tick } from './controls-parts.mjs';
 import { diagonal, h, v } from './studio-common.mjs';
 
@@ -9,8 +10,8 @@ const rain = 'M4 3L3 5M20 3L19 5';
 const up = x => sign(arrow, x, 9.5, 1.075, -90);
 const [left, leftFill] = up(7);
 const [right, rightFill] = up(17);
-const locker = r(3, 3, 18, 18, 4);
-const handles = 'M6.5 7.5H8M6.5 16.5H8M15 11V13';
+const locker = panel(2.9, 2.9, 18.2, 18.2, 4);
+const handles = 'M6.5 7.5H8M6.5 16.5H8M15.75 11V13';
 const hat = 'M5.5 8Q5.5 2.5 12 2.5T18.5 8Z';
 const bust = 'M3.5 21Q4 16 12 16T20.5 21Z';
 const wheel = x => c(x, 18.5, 2.5);
@@ -43,9 +44,10 @@ export default [
     left + right + 'M3 20H21', [leftFill, rightFill, h(2, 20, 20)], { light: h(2, 20, 20), darkStroke: left + right }),
   shipping('parcel-locker', 'loker pengambilan paket cabinet pickup station storage lemari penyimpanan',
     locker + 'M12 3V21M3 12H12' + handles,
-    [r(2, 2, 9, 9, 2.75) + h(5, 6.5, 3, 1.75), r(2, 13, 9, 9, 2.75) + h(5, 17.5, 3, 1.75),
-      r(13, 2, 9, 20, 3.25) + v(16.5, 10, 4, 1.75)],
-    { light: locker, darkStroke: 'M12 3V21M3 12H12' + handles }),
+    [panel(2, 2, 9, 9, 4.9, 3.25, 3.25, 3.25) + h(5, 6.5, 3, 1.75),
+      panel(2, 13, 9, 9, 3.25, 3.25, 3.25, 4.9) + h(5, 17.5, 3, 1.75),
+      panel(13, 2, 9, 20, 3.25, 4.9, 4.9, 3.25) + v(16.5, 10, 4, 1.75)],
+    { light: panel(2, 2, 20, 20, 4.9), darkStroke: 'M12 3.5V20.5M3.5 12H12' + handles }),
   shipping('courier', 'kurir messenger driver delivery person service pengantar petugas topi',
     hat + 'M18.5 8H21M7 8a5 5 0 0 0 10 0' + bust,
     [hat, h(4.5, 7.5, 17, 2), 'M6 10Q12 9.75 18 10C17 16.5 7 16.5 6 10Z',

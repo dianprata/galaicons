@@ -25,8 +25,10 @@ export const receiptArt = (line, cut) => invoiceArt(
 );
 
 const band = 'M2.78 7.5Q12 9.5 21.22 7.5';
-const fullBand = 'M2 6.35Q2.3 3 7 3H17Q21.7 3 22 6.35Q12 8.35 2 6.35Z';
-const fullCard = 'M2 8.5Q12 10.5 22 8.5V16Q22 21 17 21H7Q2 21 2 16Z';
+// The stripe trims the 4.9-unit corners at y=6.9. Keep the arc centres
+// at (6.75, 8) and (17.25, 8), just as on the outlined card.
+const fullBand = 'M1.975 6.9A4.9 4.9 0 0 1 6.75 3.1H17.25A4.9 4.9 0 0 1 22.025 6.9Q12 8.9 1.975 6.9Z';
+const fullCard = 'M1.85 8.5Q12 10.5 22.15 8.5V16A4.9 4.9 0 0 1 17.25 20.9H6.75A4.9 4.9 0 0 1 1.85 16Z';
 export const cardArt = (line, cut, ink = '') => [
   r(2.75, 4, 18.5, 16, 4) + band + line, [fullBand, fullCard + cut],
   band + 'A4 4 0 0 0 17.25 4H6.75A4 4 0 0 0 2.78 7.5Z', ink,

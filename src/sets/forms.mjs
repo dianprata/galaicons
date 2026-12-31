@@ -1,4 +1,5 @@
 import { c, r, layeredIcon } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { arrow, plus, sign, tick } from './controls-parts.mjs';
 import { search } from './file-symbols.mjs';
 import { h, v, diagonal, dots } from './studio-common.mjs';
@@ -165,12 +166,23 @@ const surfaces = [
     { light: box, dark: tray, darkStroke: empty }),
 ];
 
-const rowGrid = r(3.5, 2.75, 17, 10.5, 3.25);
-const colGrid = r(2.75, 3.5, 10.5, 17, 3.25);
+// A 4.15 outer arc leaves 0.85 for the facing corner on a five-unit edge.
+const rowGrid = panel(3.9, 3.15, 16.2, 9.575, 3.25);
+const colGrid = panel(3.15, 3.9, 9.575, 16.2, 3.25);
 const rowPlus = sign(plus, 12, 19, .675);
 const colPlus = sign(plus, 19, 12, .675);
-const rows = [3, 12.875].flatMap(x => [2.25, 8.75].map(y => r(x, y, 8.125, 4.875, 1.75)));
-const cols = [2.25, 8.75].flatMap(x => [3, 12.875].map(y => r(x, y, 4.875, 8.125, 1.75)));
+const rows = [
+  panel(3, 2.25, 8.125, 5, 4.15, 1.75, 1.75, .85),
+  panel(3, 8.625, 8.125, 5, .85, 1.75, 1.75, 4.15),
+  panel(12.875, 2.25, 8.125, 5, 1.75, 4.15, .85, 1.75),
+  panel(12.875, 8.625, 8.125, 5, 1.75, .85, 4.15, 1.75),
+];
+const cols = [
+  panel(2.25, 3, 5, 8.125, 4.15, .85, 1.75, 1.75),
+  panel(2.25, 12.875, 5, 8.125, 1.75, 1.75, .85, 4.15),
+  panel(8.625, 3, 5, 8.125, .85, 4.15, 1.75, 1.75),
+  panel(8.625, 12.875, 5, 8.125, 1.75, 1.75, 4.15, .85),
+];
 // Outer radius 3.25 = 5-unit row minus the 1.75 inner corner.
 // The Outline centerline sits 0.9 units inside the same outer frame.
 const grid = r(2.65, 3.4, 18.7, 17.2, 2.35);
@@ -185,10 +197,10 @@ const frozenRows =
   'H12.75A1.75 1.75 0 0 1 11 19.75V18.25A1.75 1.75 0 0 1 12.75 16.5Z';
 const tables = [
   ui('table-add-row', 'table spreadsheet insert add row tambah baris tabel sisipkan',
-    rowGrid + 'M12 2.75V13.25M3.5 8H20.5' + rowPlus[0], [...rows, rowPlus[1]],
+    rowGrid + 'M12 3.15V12.725M3.9 7.9375H20.1' + rowPlus[0], [...rows, rowPlus[1]],
     { light: rows, darkStroke: rowPlus[0] }),
   ui('table-add-column', 'table spreadsheet insert add column tambah kolom tabel sisipkan',
-    colGrid + 'M2.75 12H13.25M8 3.5V20.5' + colPlus[0], [...cols, colPlus[1]],
+    colGrid + 'M3.15 12H12.725M7.9375 3.9V20.1' + colPlus[0], [...cols, colPlus[1]],
     { light: cols, darkStroke: colPlus[0] }),
   ui('table-freeze-column', 'table freeze column lock pin spreadsheet bekukan kolom tabel kunci sematkan',
     grid + freeze + 'M6.375 9.5V14.5',

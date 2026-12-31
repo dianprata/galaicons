@@ -1,4 +1,4 @@
-import { c, r, icon } from '../draw.mjs';
+import { c, r, icon, layeredIcon } from '../draw.mjs';
 
 const transport = (id, ...parts) => icon(id, 'transport', ...parts);
 const carGlass = 'M4.5 10L6 6Q6.75 4 9 4H15Q17.25 4 18 6L19.5 10Q12 12 4.5 10Z';
@@ -21,6 +21,14 @@ const gondola = r(4, 8, 16, 13, 5.25);
 const balloon = 'M9 17C6.72 15.29 4.5 13.26 4.5 9.5A7.5 7.1 0 0 1 19.5 9.5C19.5 13.26 17.28 15.29 15 17Z';
 const hooks = 'M3.38 13.43L3.85 14.85Q5.12 19.12 12 21.5Q18.88 19.12 20.15 14.85L20.62 13.43';
 const rim = c(12, 12, 9.75);
+const steeringRim = c(12, 12, 10.5);
+const steeringHub = c(12, 12.5, 1.25);
+const spokeTop = 'Q12 7.15 4.45 10';
+const spokeLeft = 'Q9.59 13.55 9.2 19.25';
+const spokeRight = 'Q14.41 13.55 ';
+// Break the inside rim at the exact ends of the three openings.
+const insideRim = 'M4.45 10' + ['19.55 10', '19.55 13.5', '14.8 19.25', '9.2 19.25', '4.45 13.5', '4.45 10']
+  .map(end => 'A7.8 7.8 0 0 1 ' + end).join('') + 'Z';
 const cone = 'M5.1 18.81L10.15 4.5Q10.7 3 12 3Q13.3 3 13.85 4.5L18.9 18.81Q19.5 20.5 17.71 20.5H6.29Q4.5 20.5 5.1 18.81Z';
 const signal = r(6.5, 2.5, 11, 19, 5.25);
 const pump = 'M4 19.5V6.95Q4 3 7.95 3H11.05Q15 3 15 6.95V19.5Q15 21 13.4 21H5.6Q4 21 4 19.5Z';
@@ -201,14 +209,20 @@ export default [
     'M5.11 5.11a9.75 9.75 0 0 1 13.78 0L15.18 8.82a4.5 4.5 0 0 0-6.36 0ZM5.11 18.89a9.75 9.75 0 0 0 13.78 0L15.18 15.18a4.5 4.5 0 0 1-6.36 0Z',
   ),
 
-  transport(
-    'steering-wheel',
+  layeredIcon(
+    'steering-wheel', 'transport',
     'setir kemudi sopir mobil berkendara drive driver automobile',
     rim + 'M2.36 11Q12 7.58 21.64 11M2.36 13Q11.61 12.41 10.5 21.58M21.64 13Q12.39 12.41 13.5 21.58',
-    c(12, 12, 10.5) +
-      'M4.45 10A7.8 7.8 0 0 1 19.55 10Q12 7.15 4.45 10ZM4.45 13.5Q9.59 13.55 9.2 19.25A7.8 7.8 0 0 1 4.45 13.5ZM19.55 13.5Q14.41 13.55 14.8 19.25A7.8 7.8 0 0 0 19.55 13.5Z' +
-      c(12, 12.5, 1.25),
-    'M3.29 10.79Q12 8.21 20.71 10.79Q21.4 11 21.4 11.72V12.28Q21.4 13 20.7 13.02Q13.54 13.34 13.47 20.36Q13.5 21.4 12.42 21.4H11.58Q10.5 21.4 10.53 20.36Q10.46 13.34 3.3 13.02Q2.6 13 2.6 12.28V11.72Q2.6 11 3.29 10.79Z',
+    steeringRim + 'M4.45 10A7.8 7.8 0 0 1 19.55 10' + spokeTop + 'Z' +
+      'M4.45 13.5' + spokeLeft + 'A7.8 7.8 0 0 1 4.45 13.5Z' +
+      'M19.55 13.5' + spokeRight + '14.8 19.25A7.8 7.8 0 0 0 19.55 13.5Z' + steeringHub,
+    {
+      // The hidden ends overlap the rim to avoid seams at small sizes.
+      light: 'M19.55 10' + spokeTop + 'C1.75 9.5 1.75 14 4.45 13.5' +
+        spokeLeft + 'C8.5 22.25 15.5 22.25 14.8 19.25' +
+        spokeRight + '19.55 13.5C22.25 14 22.25 9.5 19.55 10Z' + steeringHub,
+      dark: steeringRim + insideRim,
+    },
     c(12, 12.5, 1.125),
   ),
 

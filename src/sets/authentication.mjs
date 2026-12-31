@@ -1,4 +1,5 @@
 import { c, layeredIcon, r } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { key, keyFill } from './people.mjs';
 import { plus, sign, tick } from './controls-parts.mjs';
 import { diagonal, dots, h, v } from './studio-common.mjs';
@@ -92,11 +93,16 @@ const brimFill = 'M2.5 8.5Q12 10.5 21.5 8.5C23 8.25 23.45 10.75 21.75 11Q12 13 2
 const bridgeFill = 'M9 16Q12 14.25 15 16V18.5Q12 16.75 9 18.5Z';
 
 // A wall of staggered bricks below a flame.
-const wall = r(2.75, 12, 18.5, 9, 2.25);
-const masonry = 'M3 16.5H21M8 12V16.5M16 12V16.5M12 16.5V21';
-const bricks = [r(2, 11.5, 5, 4, 1.25), r(8.5, 11.5, 7, 4, 1.25), r(17, 11.5, 5, 4, 1.25),
-  r(2, 17, 9.25, 4.75, 1.375), r(12.75, 17, 9.25, 4.75, 1.375)];
-const flame = 'M6.75 12C5.5 9.25 7.25 7.25 9.25 6Q9 8 10.5 8.75Q13 6.25 12 2.5C16.5 4.25 18.75 8.75 17.25 12';
+const wall = panel(2.9, 12.4, 18.2, 8.45, 2.25);
+const masonry = 'M2.9 16.625H21.1M7.75 12.4V16.625M16.25 12.4V16.625M12 16.625V20.85';
+const bricks = [
+  panel(2, 11.5, 5, 4.375, 3.15, 1.25, 1.25, 1.2),
+  r(8.5, 11.5, 7, 4.375, 1.25),
+  panel(17, 11.5, 5, 4.375, 1.25, 3.15, 1.2, 1.25),
+  panel(2, 17.375, 9.25, 4.375, 1.2, 1.375, 1.375, 3.15),
+  panel(12.75, 17.375, 9.25, 4.375, 1.375, 1.2, 3.15, 1.375),
+];
+const flame = 'M6.75 12.4C5.5 9.25 7.25 7.25 9.25 6Q9 8 10.5 8.75Q13 6.25 12 2.65C16.5 4.25 18.75 8.75 17.25 12.4';
 const fire = 'M6 10C5.5 8.25 7 5.75 9.75 4.75Q9.25 6.75 10.5 7.25Q12.25 5 11.5 1.75C15 2.5 18.25 6 18 10Z';
 
 // Wall-mounted security camera. Tilt the hood and lens together about the hinge.

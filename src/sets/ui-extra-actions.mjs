@@ -23,11 +23,11 @@ const timeCut = sign([clock], 12, 15.25, 1.065)[0];
 
 // The same two objects trade places. Separate the silhouettes in Solid and
 // use the full back shape under the foreground object in Two-tone.
-const disc = c(9, 9, 6.25);
+const disc = 'M2.65 9a6.35 6.35 0 1 0 12.7 0a6.35 6.35 0 1 0-12.7 0Z';
 const square = r(9, 9, 12.25, 12.25, 4);
-const backSquare = 'M15.25 9H17.25Q21.25 9 21.25 13V17.25Q21.25 21.25 17.25 21.25H13Q9 21.25 9 17.25V15.25';
+const backSquare = 'M15.35 8.9H17.25A4.1 4.1 0 0 1 21.35 13V17.25A4.1 4.1 0 0 1 17.25 21.35H13A4.1 4.1 0 0 1 8.9 17.25V15.35';
 const backCircle = 'M9 15.25A6.25 6.25 0 1 1 15.25 9';
-const lower = 'M17.875 8Q22.25 8 22.25 13V17.25Q22.25 22.25 17.25 22.25H13Q8 22.25 8 17.875A9.125 9.125 0 0 0 17.875 8Z';
+const lower = 'M17.25 8A5 5 0 0 1 22.25 13V17.25A5 5 0 0 1 17.25 22.25H13A5 5 0 0 1 8 17.25A8.31 8.31 0 0 0 17.25 8Z';
 const upper = 'M6.25 15.7A7.25 7.25 0 1 1 15.7 6.25H12Q6.25 6.25 6.25 12Z';
 
 const corners = [[4.75, 4.75], [19.25, 4.75], [4.75, 19.25], [19.25, 19.25]];
@@ -48,9 +48,9 @@ export default [
   status('check', 'verified valid connected terverifikasi sah tersambung centang', sign(tick, 12, 5.5, .86)),
   status('x', 'broken invalid remove disconnect rusak hapus putus batal', cross(12, 5.5, .875)),
   act('trash-empty', 'bin clear delete purge sampah kosong bersihkan hapus',
-    bin + binLid, [...binTopFill, binFill], { light: bin, dark: binTopFill }),
+    bin + binLid, [...binTopFill, binFill], { light: binFill, dark: binTopFill }),
   act('trash-clock', 'bin recently deleted temporary history time sampah baru dihapus sementara riwayat jam',
-    bin + binLid, [...binTopFill, binFill + timeCut], { light: bin, dark: [...binTopFill, time] }, time),
+    bin + binLid, [...binTopFill, binFill + timeCut], { light: binFill, dark: [...binTopFill, timeCut] }, time),
   act('bring-to-front', 'layers arrange forward order above lapisan susun maju depan atas',
     disc + backSquare, [c(9, 9, 7.25), lower], { light: square, dark: disc }),
   act('send-to-back', 'layers arrange backward order behind lapisan susun mundur belakang bawah',

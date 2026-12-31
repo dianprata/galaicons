@@ -61,10 +61,17 @@ test('Scan icons share the four rounded corners of scan-line in every style', ()
   const fill = reference.solid[0];
   assert.match(frame, /^M3 8V6\.48Q3 3 6\.48 3H8/);
   assert.equal(contours(fill).length, 4);
+  const filled = new Set(['scan-card', 'scan-document', 'scan-eye', 'scan-heart', 'scan-object', 'scan-target']);
   for (const item of scans) {
     assert.ok(item.outline.startsWith(frame), item.id + ' Outline');
     assert.equal(item.solid[0], fill, item.id + ' Solid');
-    assert.equal(twoTone(item).lightStroke, frame, item.id + ' Two-tone');
+    const layers = twoTone(item);
+    if (filled.has(item.id)) {
+      assert.equal(layers.light, fill, item.id + ' Two-tone');
+      assert.equal(layers.lightStroke, undefined, item.id);
+    } else {
+      assert.equal(layers.lightStroke, frame, item.id + ' Two-tone');
+    }
   }
 });
 

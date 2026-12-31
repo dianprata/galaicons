@@ -11,7 +11,7 @@ const plates = ids(`
   code-square code-diff terminal terminal-play terminal-check terminal-x test-check
   chatbot ai-safety ai-memory circuit-board vr-headset text-box
 `);
-const monitors = ids('monitor monitor-check monitor-play monitor-code monitor-chart monitor-split screen-share');
+const monitors = ids('monitor-check monitor-play monitor-code monitor-chart monitor-split screen-share');
 const locks = ids(`
   lock unlock lock-plus lock-minus lock-check lock-x lock-alert
   lock-clock lock-search lock-reset lock-keyhole lock-open-keyhole
@@ -20,7 +20,7 @@ const browsers = ids(`
   browser browser-plus browser-check browser-error browser-lock browser-code browser-search
   browser-minus browser-refresh browser-download browser-tabs
 `);
-const servers = ids('server server-check server-error server-plus server-lock server-clock');
+const servers = ids('server server-check server-error server-plus');
 
 const stand = 'M12 18V21.225M7.65 21.225H16.35';
 const families = { devices, security, connectivity, developer, ai, design };
@@ -62,8 +62,6 @@ function devices(id, layers, s) {
       return { light: body, dark: detail, darkStroke: chipPins(9) };
     case 'pc-tower':
       return { ...layers, light: body, dark: fourth };
-    case 'ram':
-      return { ...layers, light: body, darkStroke: 'M4.4 16V19.6H10.1M13.9 19.6H19.6V16' };
     case 'printer':
       return { light: detail, dark: body + third + fourth };
     case 'smartwatch':
@@ -98,14 +96,6 @@ function devices(id, layers, s) {
       return { light: body, darkStroke: 'M9 2.9V7.5M15 2.9V7.5M12 18.5V21.1' };
     case 'wireless-charger':
       return { light: body, dark: detail + third, darkStroke: 'M8 8Q12 3.5 16 8M5 5Q12 -1.7 19 5' };
-    case 'usb-c':
-      return { light: third, dark: body + detail, darkStroke: 'M10 17.5V21.1M14 17.5V21.1' };
-    case 'usb-stick':
-      // Fixed contacts keep their clearance even with a 3-unit plug stroke.
-      return {
-        light: body, dark: detail + c(10.5, 5.5, 0.8) + c(13.5, 5.5, 0.8),
-        darkStroke: 'M7.75 9V3.75Q7.75 2.4 9.1 2.4H14.9Q16.25 2.4 16.25 3.75V9',
-      };
     case 'racing-wheel':
       return {
         light: body, dark: s[4],
@@ -116,7 +106,7 @@ function devices(id, layers, s) {
     case 'joystick':
       return { ...layers, dark: detail };
     case 'handheld-console':
-      return { light: r(1.5, 4, 21, 16, 5.125), dark: detail + fourth, darkStroke: 'M7.75 4.9V19.1M16.25 4.9V19.1' };
+      return { light: r(1.5, 4, 21, 16, 5.125), dark: detail + fourth, darkStroke: 'M8.1875 5.5V18.5M15.8125 5.5V18.5' };
     case 'arcade-machine':
       return { light: body + third, dark: detail + fourth + s[4] + s[5], darkStroke: 'M7.4 15.25H16.6' };
   }
@@ -195,11 +185,6 @@ function connectivity(id, layers, s) {
       };
     case 'esim':
       return { ...layers, light: s[0], darkStroke: chipPins(9.5) };
-    case 'cable':
-      return {
-        dark: s[1] + s[2],
-        lightStroke: 'M5.5 11V17.5C5.5 22.7 12 22.7 12 17.5V6.5C12 1.3 18.5 1.3 18.5 6.5V13M4 6V2.65H7V6M17 18V21.35H20V18',
-      };
     case 'satellite':
       return {
         light: s[1] + s[2], dark: s[0] + s[4],
@@ -225,11 +210,6 @@ function developer(id, layers, s) {
         return { light, dark, darkStroke: 'M13 6.5h4M13.35 17.5L15.47 19.62Q16.25 20.4 17.03 19.62L21.775 14.875' };
       case 'server-plus':
         return { light, dark, darkStroke: 'M13 6.5h4M13.65 17.5h7.7M17.5 13.65v7.7' };
-      case 'server-clock':
-        return {
-          light, dark: dark + 'M17 15.85a.625 .625 0 0 1 1.25 0V17L19.2 17.6a.65 .65 0 1 1-.7 1.1l-1.2-.75Q17 17.75 17 17.3Z',
-          darkStroke: 'M13 6.5h4M13.45 17.25a4.175 4.15 0 1 0 8.35 0a4.175 4.15 0 1 0-8.35 0Z',
-        };
       default:
         return { light, dark: dark + contours(layers.dark).slice(2).join(''), darkStroke: layers.darkStroke };
     }
@@ -280,12 +260,6 @@ function developer(id, layers, s) {
         ...layers, light: s[0] + s[2],
         darkStroke: 'M16.875 4.2V19.65M21.225 15.55L17.375 19.4Q16.875 19.9 16.375 19.4L12.525 15.55',
       };
-    case 'git-tag':
-      return {
-        ...layers, light: s[0] + s[2],
-        darkStroke: 'M13.9 6.75Q13.9 5.4 15.2 5.4H18.8Q20.1 5.4 20.1 6.75V18.1Q20.1 19.1 19.25 18.4' +
-          'L17 16.4L14.75 18.4Q13.9 19.1 13.9 18.1Z',
-      };
     case 'git-revert':
       return { ...layers, light: s[0] + s[2], darkStroke: 'M12.5 8H16C23.8 8 23.8 19.35 16 19.35H13.5M16 4.5L12.5 8L16 11.5' };
     case 'pipeline':
@@ -293,8 +267,6 @@ function developer(id, layers, s) {
       return { ...layers, dark: s[0] + s[1] };
     case 'rocket':
       return { light: s[0], dark: s[1] + s[2] + s[3], darkStroke: 'M5.15 16.9L2.75 19.3M7.45 19.3L5.5 21.25' };
-    case 'api':
-      return { light: s[0], darkStroke: 'M2.4 12H6M18 12H21.6M9.5 5.4V9M14.5 5.4V9M12 18.5V21.1' };
     case 'sitemap':
       return { ...layers, dark: s.slice(0, 4).join('') };
     case 'state-machine':
@@ -346,7 +318,7 @@ function ai(id, layers, s) {
     case 'training-data':
       return { light: s[1] + s[3] + s[5] + s[7], dark: s[0] + s[2] + s[4] + s[6] + s[8] };
     case 'decision-tree':
-      return { ...layers, dark: s[0] + s[4] + s[5] };
+      return { ...layers, dark: s[0] + s[2] + s[3] };
     case 'prompt-ai':
       return { light: s[0], darkStroke: 'M2.45 5.45L9.22 12.22Q10 13 9.22 13.78L2.45 20.55M11.9 20.6H20.1' };
     case 'prompt-library':

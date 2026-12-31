@@ -1,6 +1,19 @@
 // Families shared by the original drawings and the later variants.
 import { c, r } from '../draw.mjs';
 
+// Split panels keep the outer frame's corners and use a smaller radius
+// along the gaps. Radii start at the top left and run clockwise.
+export function panel(x, y, width, height, tl, tr = tl, br = tl, bl = tl) {
+  const right = x + width;
+  const bottom = y + height;
+  const coord = value => +value.toFixed(3);
+  const arc = (radius, x, y) => `A${radius} ${radius} 0 0 1 ${coord(x)} ${coord(y)}`;
+  return `M${coord(x + tl)} ${y}H${coord(right - tr)}` + arc(tr, right, y + tr) +
+    `V${coord(bottom - br)}` + arc(br, right - br, bottom) +
+    `H${coord(x + bl)}` + arc(bl, x, bottom - bl) +
+    `V${coord(y + tl)}` + arc(tl, x + tl, y) + 'Z';
+}
+
 // The first four contours of each scan outline also form its Two-tone frame.
 export const scanFrame = 'M3 8V6.48Q3 3 6.48 3H8M16 3H17.52Q21 3 21 6.48V8M21 16V17.52Q21 21 17.52 21H16M8 21H6.48Q3 21 3 17.52V16';
 export const scanCorners = [
@@ -30,17 +43,23 @@ export const handsetFill =
 
 // The eyes follow the tall oval proportions of the flower mark.
 export const face = 'M12 2.75C17.55 2.75 21.25 6.6 21.25 12C21.25 17.65 17.4 21.25 12 21.25S2.75 17.65 2.75 12C2.75 6.6 6.45 2.75 12 2.75Z';
-export const faceFill = 'M12 1.85C18.15 1.85 22.15 6 22.15 12C22.15 18.2 17.95 22.15 12 22.15S1.85 18.2 1.85 12C1.85 6 5.85 1.85 12 1.85Z';
+const upperRight = 'M12 1.85C18.15 1.85 22.15 6 22.15 12';
+const chin = 'C22.15 18.2 17.95 22.15 12 22.15S1.85 18.2 1.85 12';
+const upperLeft = 'C1.85 6 5.85 1.85 12 1.85Z';
+export const faceFill = upperRight + chin + upperLeft;
+// Light cheeks frame the face without covering the eye or tongue cutouts.
+export const cheeks = 'M22.15 12' + chin + 'C6.25 8 5.75 20.5 12 20.5C18.25 20.5 17.75 8 22.15 12Z';
+export const faceCenter = upperRight + 'C17.75 12 19.75 22.15 12 22.15C4.25 22.15 6.25 12 1.85 12' + upperLeft;
 export const leftEye = r(7.25, 7.5, 2.5, 4, 1.25);
 export const eyes = leftEye + r(14.25, 7.5, 2.5, 4, 1.25);
 export const smile = 'M8.25 14.25Q12 18.75 15.75 14.25';
 export const grin = 'M7.45 14.95C6.55 13.75 8.1 12.5 9.05 13.55Q12 17.25 14.95 13.55C15.9 12.5 17.45 13.75 16.55 14.95Q12 20.55 7.45 14.95Z';
 
 export const bin = 'M5 6.75L5.75 16.75Q6 20.25 9 20.75Q12 21.5 15 20.75Q18 20.25 18.25 16.75L19 6.75Q12 8.25 5 6.75Z';
-export const binLid = 'M3 6.5L5 6.75M19 6.75L21 6.5M8.5 7.27V5.25Q8.5 2.75 11 2.75H13Q15.5 2.75 15.5 5.25V7.27';
+export const binLid = 'M2.77 6.5L5 6.75M19 6.75L21.23 6.5M8.5 7.27V4.884A2.134 2.134 0 0 1 10.634 2.75H13.366A2.134 2.134 0 0 1 15.5 4.884V7.27';
 export const binTopFill = [
   'M3.25 4.5Q12 6 20.75 4.5a1.125 1.125 0 0 1 .5 2.2Q12 8.25 2.75 6.7a1.125 1.125 0 0 1 .5-2.2Z',
-  r(8, 2, 8, 4.5, 2),
+  panel(7.6, 1.85, 8.8, 4.65, 3.034, 3.034, 1, 1),
 ];
 export const binFill = 'M6 8.5Q12 9.5 18 8.5Q20 8.25 19.75 10.25L19.25 17.25Q19 21 15.5 21.5Q12 22.5 8.5 21.5Q5 21 4.75 17.25L4.25 10.25Q4 8.25 6 8.5Z';
 
@@ -65,8 +84,12 @@ export const boardTone = board + 'V5Q16 6.7 14.25 7Q12 7.5 9.75 7Q8 6.7 8 5Z';
 
 export const puff =
   'M6.5 19.25C1.35 18.25 1.35 10.5 6 9.5C7.1 1.35 16.9 1.35 18 9.5C22.65 10.5 22.65 18.25 17.5 19.25Q12 20.9 6.5 19.25Z';
-export const solidPuff =
-  'M6.25 20.25C.35 19.05 0 10.25 5.2 8.65C6.85 .25 17.15 .25 18.8 8.65C24 10.25 23.65 19.05 17.75 20.25Q12 21.9 6.25 20.25Z';
+const crown = 'C6.85 .25 17.15 .25 18.8 8.65';
+const cloudWithTop = top => 'M6.25 20.25C.35 19.05 0 10.25 5.2 8.65' + top +
+  'C24 10.25 23.65 19.05 17.75 20.25Q12 21.9 6.25 20.25Z';
+export const solidPuff = cloudWithTop(crown);
+export const cloudCrown = 'M5.2 8.65' + crown + 'C16.75 9.35 15.5 7 12 7C8.5 7 7.25 9.35 5.2 8.65Z';
+export const cloudBase = cloudWithTop('Q12 3.9 18.8 8.65');
 
 export const cylinder = 'M3.75 6.5C3.75 1.75 20.25 1.75 20.25 6.5V16.5C20.25 22.5 3.75 22.5 3.75 16.5Z';
 export const seam = 'M3.75 6.5C3.75 11.25 20.25 11.25 20.25 6.5';

@@ -1,4 +1,5 @@
 import { c, layeredIcon, r } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { sign } from './controls-parts.mjs';
 import { diagonal, dots, h, v } from './studio-common.mjs';
 
@@ -58,8 +59,10 @@ const fernLeaves = [[7.5, 17.25, -52, .975], [8.5, 16.875, 104, 1.1], [10.5, 13,
 const maple = 'M12 2.5L15 8L17.25 6.75L16.5 11L20 9.5L19.75 12L21.5 13L16.5 16.5L17 18.75L12 18L7 18.75L7.5 16.5L2.5 13L4.25 12L4 9.5L7.5 11L6.75 6.75L9 8Z';
 const mapleVein = 'M12 11V21.5M9.5 13L12 15L14.5 13';
 const cone = 'M12 2.75C19 2.75 21 9 17.25 15.5Q15 20 12 21.25Q9 20 6.75 15.5C3 9 5 2.75 12 2.75Z';
-const scales = 'M5.25 8Q8.75 9 12 6Q15.25 9 18.75 8M6 13Q9 13 12 10.75Q15 13 18 13M8 17.75Q10.25 17 12 15.5Q13.75 17 16 17.75';
-const coneScales = 'M5.25 6.5Q6.5 2 12 2Q17.5 2 18.75 6.5Q15 7 12 4.5Q9 7 5.25 6.5ZM5 8.5Q9 9 12 6.75Q15 9 19 8.5L18.5 11.5Q15.5 11.75 12 9Q8.5 11.75 5.5 11.5ZM6.125 13.25Q9.25 13.25 12 11.25Q14.75 13.25 17.875 13.25L16 16.5Q14 15.875 12 14.125Q10 15.875 8 16.5ZM9 18Q10.5 17.5 12 16Q13.5 17.5 15 18Q12 23.875 9 18Z';
+const coneFill = 'M12 1.85C19.75 1.85 22.25 8.85 18 15.95Q15.55 20.75 12 22.15Q8.45 20.75 6 15.95C1.75 8.85 4.25 1.85 12 1.85Z';
+const scales = 'M5 8Q8.75 9 12 6Q15.25 9 19 8M5.65 13Q9 13 12 10.75Q15 13 18.35 13M8 17.75Q10.25 17 12 15.5Q13.75 17 16 17.75';
+const coneScales = 'M4.35 6.75Q5.6 1.85 12 1.85Q18.4 1.85 19.65 6.75Q15.5 7.4 12 4.5Q8.5 7.4 4.35 6.75ZM4 8.5Q8.75 9.4 12 6.75Q15.25 9.4 20 8.5L19.35 11.75Q15.5 12.1 12 9.25Q8.5 12.1 4.65 11.75Z' +
+  'M5.25 13.5Q9 13.5 12 11.5Q15 13.5 18.75 13.5L16.5 17Q14 16.25 12 14.5Q10 16.25 7.5 17ZM8.5 18.5Q10.5 18 12 16.5Q13.5 18 15.5 18.5Q12 25.8 8.5 18.5Z';
 const logEnd = 'M2.625 15C2.625 7.5 12 7.5 12 15C12 22.875 2.625 22.875 2.625 15Z';
 const wood = 'M4.25 10.5L13.5 3.75C19.5 -.75 25 10 19.25 14L9.75 20';
 const woodFill = 'M7.25 7.75L13 3C19.375 -1.5 26 10.25 19.75 14.875L13 19.25C15 13.375 12.625 8 7.25 7.75Z';
@@ -113,7 +116,8 @@ const wire = 'M8.25 6.75Q8.25 2.5 12 2.5Q15.75 2.5 15.75 6.75';
 const lamp = 'M6.5 8L5.75 17.25H18.25L17.5 8Z';
 const cap = r(5.25, 6.75, 13.5, 1.25, .625);
 const foot = r(4.5, 17.25, 15, 4, 1.875);
-const flame = 'M12 10.5C9.875 13 9.375 15.5 12 15.5C14.625 15.5 14.125 13 12 10.5Z';
+const flame = 'M12 10.25C9.875 12.5 9.375 14.625 12 14.625C14.625 14.625 14.125 12.5 12 10.25Z';
+const glass = 'M5.5 8.95L4.95 15.25H19.05L18.5 8.95Z';
 const trail = 'M5 5.25Q5 4 6.25 4H17.25Q18.25 4 19 4.75L21.25 7L19 9.25Q18.25 10 17.25 10H6.25Q5 10 5 8.75Z';
 const path = 'M19 14.25Q19 13 17.75 13H6.75Q5.75 13 5 13.75L2.75 16L5 18.25Q5.75 19 6.75 19H17.75Q19 19 19 17.75Z';
 const post = 'M12 2.5V4M12 10V13M12 19V21.5';
@@ -158,7 +162,7 @@ export default [
     maple + mapleVein, [maple + v(12, 10, 6.5, 2), v(12, 17.5, 5, 2.25)],
     { light: maple, darkStroke: mapleVein }),
   nature('pine-cone', 'kerucut pinus pinecone fir seeds evergreen tree biji buah cemara pohon',
-    cone + scales, coneScales, { light: cone, darkStroke: scales }),
+    cone + scales, coneScales, { light: coneFill, darkStroke: scales }),
   nature('wood-log', 'gelondongan kayu timber trunk log firewood bark batang pohon kayu bakar',
     wood + logEnd + bark + logCore, [woodFill + diagonal(12.75, 8.625, 16, 6.25, .875), logEnd + logCore],
     { light: woodFill, dark: logEnd + logCore, darkStroke: bark }),
@@ -204,8 +208,10 @@ export default [
     tent + entry + 'M10 2.5L14 6.5M14 2.5L10 6.5', [tentFill, diagonal(10, 2.5, 14, 6.5), diagonal(14, 2.5, 10, 6.5)],
     { light: tent, dark: entry + 'Z', darkStroke: 'M10 2.5L14 6.5M14 2.5L10 6.5' }),
   nature('camp-lantern', 'lentera kemah camping lantern lamp light fire lampu api penerangan',
-    wire + cap + lamp + foot, [lamp + flame, r(3.5, 18.75, 17, 3.5, 1.75), h(4.25, 6.25, 15.5, 2.5), r(7, 1.5, 10, 7, 3.5) + r(9, 3.5, 6, 5, 2)],
-    { light: lamp, dark: [cap, foot, flame], darkStroke: wire }, flame),
+    wire + cap + lamp + foot,
+    [glass + flame, panel(3.6, 16.35, 16.8, 5.8, 2.775), panel(4.35, 4.9, 15.3, 3.05, 1.525),
+      panel(7, 1.6, 10, 5.5, 2.75) + r(9, 3.25, 6, 3, 1.5)],
+    { light: glass, dark: [cap, foot, flame], darkStroke: 'M8.25 6Q8.25 2.5 12 2.5Q15.75 2.5 15.75 6' }, flame),
   nature('trail-marker', 'tanda jalur pendakian trail marker hiking signpost directions guide arah penunjuk jalan gunung',
     trail + path + post, [trail + c(8, 7, 1.125), path + c(16, 16, 1.125), v(12, 1.5, 21, 2.5)],
     { light: path, dark: trail, darkStroke: post }),

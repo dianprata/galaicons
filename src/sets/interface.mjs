@@ -118,7 +118,11 @@ export default [
   ui('loader', 'loading spinner progress wait busy memuat muat tunggu proses putar',
     'M21.25 12A9.25 9.25 0 1 1 12 2.75',
     'M22 12A10 10 0 1 1 12 2a1.625 1.625 0 0 1 0 3.25A6.75 6.75 0 1 0 18.75 12a1.625 1.625 0 0 1 3.25 0Z',
-    { lightStroke: 'M21.25 12A9.25 9.25 0 1 1 12 2.75', darkStroke: 'M12 2.75A9.25 9.25 0 0 1 21.25 12' }),
+    {
+      // The leading quarter turns into the lower end of the same open arc.
+      light: 'M12 22A10 10 0 0 1 12 2a1.625 1.625 0 0 1 0 3.25A6.75 6.75 0 0 0 12 18.75Z',
+      dark: 'M22 12A10 10 0 0 1 12 22a1.625 1.625 0 0 1 0-3.25A6.75 6.75 0 0 0 18.75 12a1.625 1.625 0 0 1 3.25 0Z',
+    }),
   ui('loader-dots', 'loading spinner progress wait busy memuat proses tunggu titik',
     smallDots, dots(1.375).join(''),
     { light: tintedDots.slice(0, 5).join(''), dark: tintedDots.slice(5).join('') }, smallDots),

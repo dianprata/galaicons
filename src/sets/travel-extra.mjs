@@ -58,8 +58,10 @@ const atlas = 'M3 7Q3 5.75 4.25 5.25L9 3.25L15 5.5L19 3.75Q21 3 21 5V17Q21 18 19
 const pleats = 'M9 3.5V7.25M15 5.5V7M9 16.5V18M15 14.75V20.5';
 const guide = 'M7.25 13.5L10.5 10.75Q11.25 10 12 10.75L13.25 12Q14 12.75 14.75 12L17.5 9.75';
 const guideFill = 'M6.5 12.75L9.75 10Q11.25 8.5 12.75 10L14 11.25L16.75 9a1 1 0 0 1 1.5 1.5L15.5 12.75Q14 14.25 12.5 12.75L11.25 11.5L8 14.25a1 1 0 0 1-1.5-1.5Z';
-const edgeCuts = 'M8.125 3.618L9 3.25L9.875 3.578V7a.875 .875 0 0 1-1.75 0ZM14.125 5.172L15 5.5L15.875 5.117V7a.875 .875 0 0 1-1.75 0Z' +
-  'M8.125 18.368L9 18L9.875 18.401V16.125a.875 .875 0 0 0-1.75 0ZM14.125 20.349L15 20.75L15.875 20.361V15.625a.875 .875 0 0 0-1.75 0Z';
+// Flat lands at the folds keep the tip of each cut flush with the paper.
+const atlasFill = 'M2.1 7Q2.1 5.15 3.9 4.45L8.125 2.35H9.875L14.125 4.35H15.875L19 2.8Q21.9 1.7 21.9 5V17Q21.9 18.75 20 19.5L15.875 21.65H14.125L9.875 19.1H8.125L4.55 20.9Q2.1 22 2.1 19Z';
+const edgeCuts = 'M8.125 2.35H9.875V7a.875 .875 0 0 1-1.75 0ZM14.125 4.35H15.875V7a.875 .875 0 0 1-1.75 0Z' +
+  'M8.125 19.1H9.875V16.125a.875 .875 0 0 0-1.75 0ZM14.125 21.65H15.875V15.625a.875 .875 0 0 0-1.75 0Z';
 
 const world = 'M11 3A9 9 0 1 0 21 15.25M3 11.75H11M12 3Q4.25 12 12 21Q14.25 19 15.25 16.75';
 const earth = 'M11.25 2A10 10 0 1 0 22 14.25Q19.25 17.5 17.75 16.75Q10.25 11 11.25 2Z';
@@ -93,7 +95,7 @@ export default [
   maps('map-search', 'find explore search area place peta cari pencarian tempat jelajah',
     folded + folds + glass, [paper, ...glassFill], { light: paper, darkStroke: glass }),
   maps('map-route', 'path direction itinerary journey travel peta rute arah jalur perjalanan',
-    atlas + pleats + guide, atlas + edgeCuts + guideFill, { light: atlas, darkStroke: guide, dark: edgeCuts }),
+    atlas + pleats + guide, atlasFill + edgeCuts + guideFill, { light: atlasFill, darkStroke: guide, dark: edgeCuts }),
   maps('globe-pin', 'world earth position international global destination bumi dunia lokasi tujuan internasional',
     world + destination, [earth + oceans, destinationFill + c(17.25, 6.75, 1.875)],
     { light: earth + oceans, dark: destination + c(17.25, 6.75, 1.375) }, c(17.25, 6.75, 1.375)),

@@ -91,8 +91,9 @@ const knobs = c(10, 10, 1.875) + c(14, 14, 1.875);
 const tuningFill = 'M7 9H8.2A2 2 0 0 1 11.8 9H17a1 1 0 0 1 0 2H11.8A2 2 0 0 1 8.2 11H7a1 1 0 0 1 0-2Z' +
   'M7 13H12.2A2 2 0 0 1 15.8 13H17a1 1 0 0 1 0 2H15.8A2 2 0 0 1 12.2 15H7a1 1 0 0 1 0-2Z';
 const split = 'M11 3.25Q12 2.25 13 3.25L15.75 6Q16.75 7 15.75 8L13 10.75Q12 11.75 11 10.75L8.25 8Q7.25 7 8.25 6Z';
-const branches = 'M5 15.25V9.5Q5 7 7.75 7M19 15.25V9.5Q19 7 16.25 7';
-const leaves = r(2.5, 15.25, 5.25, 5.25, 1.75) + c(19, 17.875, 2.75);
+const branches = 'M5 15.15V9.25A2.25 2.25 0 0 1 7.25 7H8.625M19 15.025V9.25A2.25 2.25 0 0 0 16.75 7H15.375';
+const branchFill = 'M4.1 17V9.25A3.15 3.15 0 0 1 7.25 6.1H16.75A3.15 3.15 0 0 1 19.9 9.25V17H17.5V9.25A.75 .75 0 0 0 16.75 8.5H7.25A.75 .75 0 0 0 6.5 9.25V17Z';
+const leaves = r(2.4, 15.15, 5.45, 5.45, 1.1) + c(19, 17.875, 2.85);
 const memory = 'M4 7Q4 3 8 3H16Q20 3 20 7V17Q20 21 16 21H8Q4 21 4 17Z';
 const ribbon = 'M8.5 3V11Q8.5 12.5 9.75 11.75L12 10.25L14.25 11.75Q15.5 12.5 15.5 11V3';
 const tab = 'M8.5 2.5V11Q8.5 12.5 9.75 11.75L12 10.25L14.25 11.75Q15.5 12.5 15.5 11V2.5Z';
@@ -142,7 +143,7 @@ export default [
   ai('model-tuning', 'fine tune settings adjust training parameter setelan pelatihan penyesuaian pengaturan',
     cube + tuning, cube + tuningFill, { light: cube, darkStroke: tuning, dark: knobs }, knobs),
   ai('decision-tree', 'flowchart branch classification logic model pohon keputusan cabang klasifikasi logika',
-    split + branches + leaves, [split, v(5, 7, 10), v(19, 7, 10), h(4, 7, 16), r(1.5, 14.25, 7.25, 7.25, 2), c(19, 17.875, 3.75)],
+    'M11.25 4Q12 3.3 12.75 4L15 6.25Q15.75 7 15 7.75L12.75 10Q12 10.7 11.25 10L9 7.75Q8.25 7 9 6.25Z' + branches + leaves, [split, branchFill, r(1.5, 14.25, 7.25, 7.25, 2), c(19, 17.875, 3.75)],
     { lightStroke: branches, dark: split + leaves }),
   ai('ai-safety', 'security responsible safe protection moderation shield aman keamanan perlindungan perisai moderasi',
     shield + sparkle(12, 11.5, 4.25), shieldFill + sparkle(12, 11.5, 5.75), { light: shield, dark: sparkle(12, 11.5, 5.75) }),

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import sharp from 'sharp';
-import { getIcon, icons } from '../src/index.mjs';
+import { getIcon, icons, styles } from '../src/index.mjs';
 import { contours } from '../src/draw.mjs';
 import { twoTone } from '../src/sets/two-tone/index.mjs';
 
@@ -25,6 +25,26 @@ async function bounds(svg, scale) {
   assert.ok(left < right && top < bottom, 'Empty drawing');
   return [left, top, right, bottom].map(value => value / scale);
 }
+
+test('Directional and freeform icons keep their visible size and position across styles', async () => {
+  const ids = [
+    ...['arrow', 'chevron'].flatMap(shape => ['up', 'down', 'left', 'right'].map(dir => shape + '-' + dir)),
+    'corner-up-right', 'arrow-down-left', 'grid', 'line-dashed', 'minus', 'more', 'more-vertical',
+    'globe-stand', 'stapler', 'credit-card', 'wardrobe', 'sofa', 'hospital', 'external-link',
+    'library-books', 'letter-blocks', 'scooter', 'camera', 'bell', 'heart', 'book', 'panda',
+    'reply', 'forward', 'text-bold', 'text-italic', 'check', 'pulse', 'tablet-pill', 'gem',
+    'map-route', 'packing-tape', 'pine-cone', 'ladybug', 'jellyfish', 'grapes', 'burger', 'cloud-lightning',
+  ];
+  const scale = 20;
+  for (const id of ids) {
+    const boxes = await Promise.all(styles.map(style => bounds(getIcon(id, style, { size: 24 * scale }), scale)));
+    const measurements = boxes.map(([l, t, r, b]) => [l, t, r, b, r - l, b - t]);
+    for (const [i, label] of ['left', 'top', 'right', 'bottom', 'width', 'height'].entries()) {
+      const values = measurements.map(row => row[i]);
+      assert.ok(Math.max(...values) - Math.min(...values) <= .25, id + ' ' + label + ' ' + values);
+    }
+  }
+});
 
 async function shrinkage(id, scale) {
   const [outline, solid, tone] = await Promise.all(['outline', 'solid', 'two-tone'].map(async style => {
@@ -138,5 +158,58 @@ test('The finish flag meets its pole at every weight and matches the visible Sol
       row.findLastIndex(a => a > 0) + 1, col.findLastIndex(a => a > 0) + 1,
     ].map(value => value / scale);
     assert.ok(expected.every((edge, i) => Math.abs(edge - visible[i]) <= 1 / scale), String(visible));
+  }
+});
+
+const openDetails = {
+  moon: [[17, 7]],
+  loader: [[18, 6], [12, 12]],
+  'home-lock': [[12, 14], [10, 11]],
+  'cloud-lock': [[12, 14], [10, 11]],
+  'notification-pin': [[7, 10], [7, 14], [16.25, 11], [16.25, 16]],
+  'face-tongue': [[8.5, 9.5], [15.5, 9.5], [12, 16]],
+  'steering-wheel': [[12, 12.5], [12, 7], [7, 16], [17, 16]],
+};
+
+const coverage = svg => sharp(Buffer.from(svg)).ensureAlpha().extractChannel('alpha').raw().toBuffer();
+
+test('Splitting a single Solid fill preserves the perimeter, cutouts and open ends', async () => {
+  const scale = 16;
+  const size = 24 * scale;
+  for (const [id, holes] of Object.entries(openDetails)) {
+    const tone = getIcon(id, 'two-tone', { size });
+    assert.doesNotMatch(tone, /stroke=/, id);
+    const [solid, flat, shaded] = await Promise.all([
+      coverage(getIcon(id, 'solid', { size })),
+      coverage(tone.replace('opacity=".4"', 'opacity="1"')),
+      coverage(tone),
+    ]);
+    const at = (x, y) => shaded[y * scale * size + x * scale];
+    for (const [x, y] of holes) assert.equal(at(x, y), 0, id + ' opening at ' + x + ',' + y);
+    if (id.endsWith('-lock')) assert.equal(at(12, 10), 255, id + ' shackle');
+
+    // Normalizing the inks must yield a continuous fill. Allow antialiasing
+    // only along the original edges, never at an internal color boundary.
+    for (let i = 0; i < flat.length; i++) {
+      if (flat[i] === solid[i]) continue;
+      const inside = solid[i] >= 128;
+      if (inside === (flat[i] >= 128) && Math.abs(flat[i] - solid[i]) <= 8) continue;
+      const edge = [-size, -1, 1, size].some(step => (solid[i + step] >= 128) !== inside);
+      assert.ok(edge, id + ' unexpected edge at pixel ' + i);
+    }
+  }
+});
+
+test('Both Two-tone fills remain visible at small sizes and independent of pen width', async () => {
+  for (const id of Object.keys(openDetails)) {
+    for (const size of [16, 24]) {
+      const tone = getIcon(id, 'two-tone', { size });
+      for (const strokeWidth of [0.5, 3]) {
+        assert.equal(getIcon(id, 'two-tone', { size, strokeWidth }), tone, id);
+      }
+      const pixels = await coverage(tone);
+      assert.ok(pixels.includes(102), id + ' secondary');
+      assert.ok(pixels.includes(255), id + ' primary');
+    }
   }
 });

@@ -1,4 +1,4 @@
-import { c, r, icon } from '../draw.mjs';
+import { c, r, icon, layeredIcon } from '../draw.mjs';
 import {
   screen, screenFill, shield, shieldFill, laptop, laptopFill, laptopBase, laptopBaseFill,
   handsetFrame, handsetFrameFill, speakerSlot,
@@ -28,6 +28,8 @@ const mouse = 'M5.25 10Q5.25 2.75 12 2.75T18.75 10V14Q18.75 21.25 12 21.25T5.25 
 const cell = r(2.5, 6.5, 16, 11, 3.75);
 const cellFill = r(1.75, 5.5, 17.75, 13, 4.75);
 const terminal = r(20.75, 9, 2, 6, 1);
+// Keep the bolt clear of the battery even with the heaviest outline.
+const charge = 'M11.25 8.75L7.5 12Q6.65 13 7.95 13H9.125Q10 13 9.65 13.75L9.1 14.85Q8.65 16.25 9.85 15.25L13.6 12Q14.45 11 13.15 11H11.975Q11.1 11 11.45 10.25L12 9.15Q12.45 7.75 11.25 8.75Z';
 const chip = r(5, 5, 14, 14, 4.25);
 const pins = [9, 15].map(i => 'M'+i+' 2.5V5M'+i+' 19V21.5M2.5 '+i+'H5M19 '+i+'H21.5').join('');
 const pinFill = [9, 15].flatMap(i => [
@@ -36,6 +38,11 @@ const pinFill = [9, 15].flatMap(i => [
 ]);
 const sunbeams = 'M12 2.5V4M12 20V21.5M2.5 12H4M20 12H21.5M5.25 5.25L6.4 6.4M17.6 17.6L18.75 18.75M5.25 18.75L6.4 17.6M17.6 6.4L18.75 5.25';
 const moon = 'M19.6 14.25Q21.75 13.65 20.75 15.75A9.5 9.5 0 1 1 8.25 3.25Q10.35 2.25 9.75 4.4A7.8 7.8 0 0 0 19.6 14.25Z';
+// Both colors meet at the rounded tips of the crescent. The inner band
+// extends under the outer one so their curved join has no hairline.
+const moonArc = radius => 'A' + radius + ' ' + radius + ' 0 1 1 8.9 2.2';
+const crescent = radius => 'M20.5 13.25Q22.75 12.65 21.8 15.1' + moonArc(radius) +
+  'Q11.35 1.25 10.75 3.5A7.5 7.5 0 0 0 20.5 13.25Z';
 export const lockBody = r(4, 10, 16, 11, 4.25);
 export const lockShackle = 'M6.25 9.1V7A5.75 5.75 0 0 1 17.75 7V9.1Q17.75 10 16.85 10H16.15Q15.25 10 15.25 9.1V7A3.25 3.25 0 0 0 8.75 7V9.1Q8.75 10 7.85 10H7.15Q6.25 10 6.25 9.1Z';
 export const openShackle = 'M6.25 9.1V7A5.75 5.75 0 0 1 17.6 5.7A1.25 1.25 0 0 1 15.2 6.3A3.25 3.25 0 0 0 8.75 7V9.1Q8.75 10 7.85 10H7.15Q6.25 10 6.25 9.1Z';
@@ -155,9 +162,9 @@ export default [
     cell + 'M21.5 10.5V13.5',
     cellFill + terminal, cell),
   icon('battery-charging', 'system', 'power thunder bolt lightning electric energy daya isi ulang baterai petir listrik',
-    cell + 'M21.5 10.5V13.5M11.5 9.5L9.73 11.41Q9 12.2 10.08 12.2H10.92Q12 12.2 11.28 13.01L9.5 15',
-    cellFill + terminal + 'M11.5 8.2L7.25 12.2Q6.4 13.25 7.7 13.25H9.17Q10 13.25 9.65 14L9 15.4Q8.5 16.9 9.7 15.9L14 11.9Q14.85 10.9 13.55 10.9H12.08Q11.25 10.9 11.61 10.15L12.25 8.8Q12.8 7.3 11.5 8.2Z',
-    cell),
+    cell + 'M21.5 10.5V13.5',
+    cellFill + terminal + charge,
+    cell, charge),
   icon('plug', 'system', 'power electricity charging cable socket connector daya listrik steker colokan kabel',
     'M7.5 7.75Q12 9 16.5 7.75Q19 7.25 19 10C19 20 5 20 5 10Q5 7.25 7.5 7.75ZM9 3V8M15 3V8M12 17.5V21',
     ['M7.25 6.75Q12 8 16.75 6.75Q20 6 20 10C20 21.5 4 21.5 4 10Q4 6 7.25 6.75Z', r(8, 2, 2, 6, 1), r(14, 2, 2, 6, 1), r(10.75, 17, 2.5, 5, 1.25)],
@@ -171,10 +178,9 @@ export default [
     c(12, 12, 5.75) + r(11, 1.5, 2, 4, 1) + r(11, 18.5, 2, 4, 1) + r(1.5, 11, 4, 2, 1) + r(18.5, 11, 4, 2, 1) +
       'M4.5 5.9A1 1 0 0 1 5.9 4.5L7.2 5.8A1 1 0 0 1 5.8 7.2ZM16.8 18.2A1 1 0 0 1 18.2 16.8L19.5 18.1A1 1 0 0 1 18.1 19.5ZM4.5 18.1L5.8 16.8A1 1 0 0 1 7.2 18.2L5.9 19.5A1 1 0 0 1 4.5 18.1ZM16.8 5.8L18.1 4.5A1 1 0 0 1 19.5 5.9L18.2 7.2A1 1 0 0 1 16.8 5.8Z',
     c(12, 12, 4.75)),
-  icon('moon', 'system', 'night crescent dark theme mode sleep weather bulan sabit malam gelap tidur cuaca',
-    moon,
-    'M20.5 13.25Q22.75 12.65 21.8 15.1A10.25 10.25 0 1 1 8.9 2.2Q11.35 1.25 10.75 3.5A7.5 7.5 0 0 0 20.5 13.25Z',
-    moon),
+  layeredIcon('moon', 'system', 'night crescent dark theme mode sleep weather bulan sabit malam gelap tidur cuaca',
+    moon, crescent(10.25),
+    { light: crescent(9.5), dark: 'M21.8 15.1' + moonArc(10.25) + 'A9.15 9.15 0 0 0 21.8 15.1Z' }),
   icon('globe', 'system', 'world network web language international internet earth bumi dunia jaringan bahasa global',
     c(12, 12, 9) + meridian + 'M3.2 10.1Q12 15.9 20.8 10.1',
     c(12, 12, 10) +

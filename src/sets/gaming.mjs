@@ -1,4 +1,5 @@
 import { c, layeredIcon, r } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { favorite, sign } from './controls-parts.mjs';
 import { diagonal, dots, h, v } from './studio-common.mjs';
 import electronics from './gaming-devices.mjs';
@@ -13,15 +14,15 @@ const padCross = 'M7 8.25a.875 .875 0 0 1 1.75 0V9.5H10a.875 .875 0 0 1 0 1.75H8
 const buttons = c(14.625, 11.75, 1.1875) + c(17.25, 9, 1.1875);
 const stick = c(9.5, 6.75, 4);
 const base = 'M4 15Q12 16 20 15Q21.5 14.75 21.5 16.5V18Q21.5 20.5 19 20.75Q12 21.5 5 20.75Q2.5 20.5 2.5 18V16.5Q2.5 14.75 4 15Z';
-const portable = r(2.5, 5, 19, 14, 4.125);
-const rails = 'M8.25 5V19M15.75 5V19';
-const joysticks = c(5.375, 10, 1) + c(18.625, 14, 1);
-const left = r(1.5, 4, 5.5, 16, 2.75);
-const right = r(17, 4, 5.5, 16, 2.75);
-const arcade = 'M5 6V4Q5 2.5 6.5 2.5H17.5Q19 2.5 19 4V6L17.25 12L19.5 15V20Q19.5 21.5 18 21.5H6Q4.5 21.5 4.5 20V15L6.75 12Z';
+const portable = panel(2.4, 4.9, 19.2, 14.2, 4.225);
+const rails = 'M8.1875 4.9V19.1M15.8125 4.9V19.1';
+const joysticks = c(5.25, 10, 1) + c(18.75, 14, 1);
+const left = panel(1.5, 4, 6, 16, 5.125, .875, .875, 5.125);
+const right = panel(16.5, 4, 6, 16, .875, 5.125, 5.125, .875);
+const arcade = 'M5 6V3.781A1.281 1.281 0 0 1 6.281 2.5H17.719A1.281 1.281 0 0 1 19 3.781V6L17.25 12L19.5 15V20.15A1.35 1.35 0 0 1 18.15 21.5H5.85A1.35 1.35 0 0 1 4.5 20.15V15L6.75 12Z';
 const shelf = 'M5 6H19M6.75 12H17.25M4.5 15.5H19.5';
 const crt = 'M5 6H19L17.25 12H6.75Z';
-const slots = v(12, 17.375, 2.5, 1.625) + c(9.75, 9, .875) + c(14.25, 9, .875);
+const slots = v(12, 17.5, 2, 1.625) + c(9.75, 9, .875) + c(14.25, 9, .875);
 const cartridge = 'M4 7L7.5 3.5Q8.5 2.5 10 2.5H17Q20 2.5 20 5.5V18.5Q20 21.5 17 21.5H7Q4 21.5 4 18.5Z';
 const label = r(8, 7, 8, 6.5, 1.625);
 const notch = 'M9.75 17.375L12 19L14.25 17.375Q15.25 16.625 14 16.625H10Q8.75 16.625 9.75 17.375Z';
@@ -62,9 +63,11 @@ const wave = 'M5.25 14Q8.5 12 12 14Q15.5 16 18.75 14';
 const chest = 'M2.75 10V9Q2.75 4 7.75 4H16.25Q21.25 4 21.25 9V17Q21.25 20 18.25 20H5.75Q2.75 20 2.75 17Z';
 const lid = 'M2.75 11V9Q2.75 4 7.75 4H16.25Q21.25 4 21.25 9V11Z';
 const latch = r(9, 9, 6, 5.75, 1.875);
-const stone = 'M3 8.5L6.25 4.5Q7 3.5 8.25 3.5H15.75Q17 3.5 17.75 4.5L21 8.5Q22 9.75 21 11L13 20Q12 21.25 11 20L3 11Q2 9.75 3 8.5Z';
-const facets = 'M2.75 9.75H21.25M12 3.5L8 9.75L12 20.5L16 9.75L12 3.5';
-const jewel = 'M3 8.625L6.75 3.5Q7.25 2.75 8.25 2.75H10.5L7 8.625ZM21 8.625L17.25 3.5Q16.75 2.75 15.75 2.75H13.5L17 8.625ZM9.25 8.625L12 4L14.75 8.625ZM3 10.875H7L10.5 20ZM21 10.875H17L13.5 20ZM9.25 10.875H14.75L12 20Z';
+const stone = 'M3.4 8.5L6.55 4.65Q7.3 3.65 8.55 3.65H15.45Q16.7 3.65 17.45 4.65L20.6 8.5Q21.6 9.75 20.6 11L13 19.75Q12 21 11 19.75L3.4 11Q2.4 9.75 3.4 8.5Z';
+const stoneFill = 'M2.75 8L5.9 4.05Q6.9 2.75 8.55 2.75H15.45Q17.1 2.75 18.1 4.05L21.25 8Q22.75 9.75 21.25 11.5L13.65 20.35Q12 22.15 10.35 20.35L2.75 11.5Q1.25 9.75 2.75 8Z';
+const facets = 'M2.9 9.75H21.1M12 3.65L8 9.75L12 20.375L16 9.75Z';
+const jewel = 'M2 8.75L5.9 4.05Q6.9 2.75 8.55 2.75H10.5L7 8.75ZM22 8.75L18.1 4.05Q17.1 2.75 15.45 2.75H13.5L17 8.75ZM9.25 8.75L12 4L14.75 8.75Z' +
+  'M2 10.75H7L10.15 20.25ZM22 10.75H17L13.85 20.25ZM9.25 10.75H14.75L12.6 20.25Q12 22.25 11.4 20.25Z';
 const aim = 'M12 2.5V7M12 17V21.5M2.5 12H7M17 12H21.5';
 const reticle = c(12, 12, 7.75);
 const spirit = 'M4 11A8 8 0 1 1 20 11V20Q20 22 18.5 20.75L16 18.75L13 20.875Q12 21.625 11 20.875L8 18.75L5.5 20.75Q4 22 4 20Z';
@@ -82,10 +85,11 @@ export default [
     base + stick + 'M9.5 10.75V15.5M16.5 12H19', [base, c(9.5, 6.75, 5), v(9.5, 10, 6, 3), h(15, 11.5, 5.5)],
     { light: base, dark: stick, darkStroke: 'M9.5 10.75V15.5M16.5 12H19' }),
   controller('handheld-console', 'portable controller display konsol portabel layar genggam',
-    portable + rails, [left + c(4.25, 10, 1.25), right + c(19.75, 14, 1.25), r(8.5, 4.25, 7, 15.5, 1.25)],
+    portable + rails, [left + c(4.75, 10, 1.25), right + c(19.25, 14, 1.25), r(8.875, 4.25, 6.25, 15.5, 1.25)],
     { light: portable, dark: joysticks, darkStroke: rails }, joysticks),
   controller('arcade-machine', 'retro cabinet coin arcade mesin arkade koin',
-    arcade + shelf, [r(4, 1.75, 16, 3.5, 1), 'M4 6.75H20L18.5 11.875H5.5ZM5.5 13.5H18.5L20.75 16V20Q20.75 22.5 18 22.5H6Q3.25 22.5 3.25 20V16Z' + slots + h(6.5, 15.25, 11, 1.5)],
+    arcade + shelf, [panel(4.1, 1.6, 15.8, 3.65, 2.181, 2.181, 1, 1),
+      'M4.1 6.75H19.9L18.4 11.875H5.6ZM5.6 13.5H18.4L20.4 16V20.15A2.25 2.25 0 0 1 18.15 22.4H5.85A2.25 2.25 0 0 1 3.6 20.15V16Z' + slots + h(6.5, 15.25, 11, 1.5)],
     { light: arcade, dark: crt + slots, darkStroke: 'M4.5 15.5H19.5' }, slots),
   controller('game-cartridge', 'retro card save console cartridge kartu kaset kartrid konsol',
     cartridge + label, cartridge + label + notch, { light: cartridge, dark: label + notch }, notch),
@@ -123,7 +127,7 @@ export default [
       'M1.75 12H8V14Q8 16 10 16H14Q16 16 16 14V12H22.25V17Q22.25 21 18.25 21H5.75Q1.75 21 1.75 17Z', r(9.75, 9.75, 4.5, 4.5, 1.25)],
     { light: chest, dark: [lid, latch] }),
   game('gem', 'diamond crystal premium jewel valuable berlian permata kristal intan',
-    stone + facets, jewel, { light: stone, dark: 'M12 3.5L8 9.75L12 20.5L16 9.75Z', darkStroke: 'M3 9.75H21' }),
+    stone + facets, jewel, { light: stoneFill, dark: 'M12 2.75L8 9.75L12 21.25L16 9.75Z', darkStroke: 'M2.9 9.75H21.1' }),
   game('crosshair', 'aim focus target scope shooter bidik sasaran tembak',
     reticle + aim, [c(12, 12, 9) + c(12, 12, 6.5), c(12, 12, 2), h(1.25, 12, 7), h(15.75, 12, 7), v(12, 1.25, 7), v(12, 15.75, 7)],
     { lightStroke: reticle, darkStroke: aim, dark: c(12, 12, 1.5) }, c(12, 12, 1.5)),

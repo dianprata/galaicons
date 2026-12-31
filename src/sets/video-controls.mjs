@@ -1,5 +1,6 @@
 import { c, layeredIcon, r } from '../draw.mjs';
 import { arrow, lock, minus, play, plus, sign } from './controls-parts.mjs';
+import { panel as roundedPanel } from './shared-shapes.mjs';
 import { clock } from './file-symbols.mjs';
 import { diagonal, dots, h, v } from './studio-common.mjs';
 
@@ -116,10 +117,11 @@ const slash = 'M3 3L21 21';
 const brokenPanel = 'M8.5 4H17Q21.5 4 21.5 8.5V15Q21.5 16 21.25 16.5M3 7Q2.5 7.75 2.5 9V15.5Q2.5 20 7 20H16.5';
 const captions = 'M6 12H8M6 16H12M16 12H18';
 const brokenFill = 'M7.75 3.25H17Q22.25 3.25 22.25 8.5V15.5Q22.25 17 21.75 17.5ZM2.25 6.5Q1.75 7.5 1.75 8.5V15.5Q1.75 20.75 7 20.75H16.5Z';
-const seats = 'M4 11V8Q4 4 8 4Q12 4 12 8V14M12 8Q12 4 16 4Q20 4 20 8V11';
-const arms = 'M2.5 11V15Q2.5 18 5.5 18H18.5Q21.5 18 21.5 15V11M12 11V18M5.5 14H18.5M6 18V20.5M18 18V20.5';
-const backs = r(4, 3.5, 7, 9, 3) + r(13, 3.5, 7, 9, 3);
-const cushions = r(1.5, 14, 21, 5, 2.5);
+const seats = 'M4 11V7.415A3.415 3.415 0 0 1 7.415 4H8A4 4 0 0 1 12 8V14M12 8A4 4 0 0 1 16 4H16.585A3.415 3.415 0 0 1 20 7.415V11';
+const arms = 'M4 11H3.5A1 1 0 0 0 2.5 12V15.439A2.561 2.561 0 0 0 5.061 18H18.939A2.561 2.561 0 0 0 21.5 15.439V12A1 1 0 0 0 20.5 11H20M12 14V18M6 14H18M6 18V20.5M18 18V20.5';
+const backs = roundedPanel(3.1, 3.1, 8.15, 9.4, 4.315, 3.75, 2.5, 2.5) +
+  roundedPanel(12.75, 3.1, 8.15, 9.4, 3.75, 4.315, 2.5, 2.5);
+const cushions = roundedPanel(1.6, 14, 20.8, 4.9, 1.4, 1.4, 3.461, 3.461);
 const glasses = 'M2.5 9Q2.5 7.5 4 7.5H20Q21.5 7.5 21.5 9V15.5Q21.5 17.5 19.5 17.5H15.5Q14 17.5 13.5 16Q12 12.5 10.5 16Q10 17.5 8.5 17.5H4.5Q2.5 17.5 2.5 15.5Z';
 const temples = 'M2.75 8.25L5.25 5.5Q6.25 4.5 7.75 4.5H8.75M21.25 8.25L18.75 5.5Q17.75 4.5 16.25 4.5H15.25';
 const leftLens = r(5.25, 10.25, 4.25, 4.25, 1.125);
@@ -189,8 +191,8 @@ export default [
     brokenPanel + captions + slash, [brokenFill + h(4.25, 12.5, 2.375, 1.75) + h(4.25, 16.5, 6.25, 1.75) + h(17.375, 11.5, 2.375, 1.75), diagonal(3, 3, 21, 21, 1.125)],
     { light: panel, darkStroke: slash + captions }),
   media('cinema-seats', 'deretan kursi bioskop theater movie seats armchairs audience film teater penonton',
-    seats + arms, [backs + cushions, v(2.5, 11.5, 5.5, 2), v(12, 12, 5, 2), v(21.5, 11.5, 5.5, 2), v(6, 17, 4.5), v(18, 17, 4.5)],
-    { light: backs, dark: cushions, darkStroke: 'M2.5 11V16M12 11V18M21.5 11V16M6 18V20.5M18 18V20.5' }),
+    seats + arms, [backs + cushions, v(2.5, 11, 5, 1.8), v(12, 12, 5, 2), v(21.5, 11, 5, 1.8), v(6, 16.9, 4.5), v(18, 16.9, 4.5)],
+    { light: backs, dark: cushions, darkStroke: 'M2.5 11.9V15.4M12 12V17M21.5 11.9V15.4M6 18V20.5M18 18V20.5' }),
   media('glasses-3d', 'kacamata 3d cinema movie lenses anaglyph stereo film bioskop lensa tiga dimensi',
     glasses + temples + leftLens + rightLens, [glasses + leftLens + rightLens, diagonal(3, 8.5, 6.5, 4.5, 1.125), diagonal(21, 8.5, 17.5, 4.5, 1.125), h(5.25, 4.5, 4.5, 2.25), h(14.25, 4.5, 4.5, 2.25)],
     { light: glasses, lightStroke: temples, dark: leftLens + rightLens }),

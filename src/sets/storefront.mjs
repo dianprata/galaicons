@@ -87,6 +87,7 @@ function tag(id, words, [line, cut], filled = false) {
   return shop(id, 'price tag sale label harga diskon ' + words, tagShape + line, fullTag + hole + cut,
     { light: tagShape, dark: filled ? hole + cut : hole, darkStroke: filled ? '' : line }, hole);
 }
+const bellLine = 'M10.3 14Q11.15 12.9 11.15 12.1C11.15 9.65 14.85 9.65 14.85 12.1Q14.85 12.9 15.7 14Q16.2 14.6 15.25 14.75Q13 15.2 10.75 14.75Q9.8 14.6 10.3 14Z';
 const bell = 'M9.5 14Q10.25 13 10.25 12C10.25 8.5 15.75 8.5 15.75 12Q15.75 13 16.5 14Q17.25 15.25 15.75 15.5Q13 16.25 10.25 15.5Q8.75 15.25 9.5 14Z';
 const voucher = r(2.5, 5, 19, 14, 3.75);
 const one = 'M5.5 10L7 8.75V15.25M16 10L17.5 8.75V15.25';
@@ -94,8 +95,9 @@ const ones = 'M4.75 9.25L6.5 7.75Q8 6.5 8 8.5V15.25a1.125 1.125 0 0 1-2.25 0V10.
   'M15.25 9.25L17 7.75Q18.5 6.5 18.5 8.5V15.25a1.125 1.125 0 0 1-2.25 0V10.9Q14.25 11.75 15.25 9.25Z';
 const plus = 'M10 12H14M12 10V14';
 const crossCut = 'M11.125 10a.875 .875 0 0 1 1.75 0v1.125H14a.875 .875 0 0 1 0 1.75h-1.125V14a.875 .875 0 0 1-1.75 0v-1.125H10a.875 .875 0 0 1 0-1.75h1.125Z';
-const heart = sign(favorite, 8.5, 14.25, .775)[0];
-const [card, cardFill, band] = cardArt(heart + 'M15 13H17.5M15 16H16.5', heart + h(14, 13, 5, 1.75) + h(14, 16.5, 4, 1.75));
+const heart = sign(favorite, 8.875, 14.25, .8)[0];
+const heartLine = heart + sign(favorite, 8.875, 14.25, .425)[0];
+const [card, cardFill, band] = cardArt('M15 12.5H17.5M15 16.25H16.5', heart + h(14, 12.5, 5, 1.75) + h(14, 16.25, 4, 1.75));
 const prize = sign([star], 12, 11.75, 1.1)[0];
 const [reward, rewardFill, coin] = coinArt(prize, prize);
 const offers = [
@@ -103,12 +105,12 @@ const offers = [
   cart('clock', 'pending saved later wait keranjang tertunda simpan nanti waktu jam', sign([clock], 13, 11, .74)[0]),
   tag('price-drop', 'price drop reduction lower discount harga turun potongan murah', sign(arrow, 13, 13, .825, 90)),
   tag('price-alert', 'alert notification watch bell notifikasi harga peringatan lonceng',
-    [bell + 'M12.625 16.375H13.375', bell + h(11.625, 17.5, 2.75, 1.5)], true),
+    [bellLine + 'M12.525 17.5H13.475', bell + h(11.625, 17.5, 2.75, 1.5)], true),
   tag('flash-sale', 'flash sale deal lightning promo kilat penawaran terbatas', ['M14 8.75L9.875 12.875H16.125L12 17', sign(bolt, 13, 12.875, .925)[1]], true),
   shop('buy-one-get-one', 'buy one get one free bogo deal offer beli satu gratis satu penawaran promo bonus',
     voucher + one + plus, r(1.75, 4.25, 20.5, 15.5, 4.5) + ones + crossCut, { light: voucher, dark: ones + crossCut }),
   shop('loyalty-card', 'loyalty card member rewards customer kartu pelanggan anggota setia keanggotaan',
-    card, cardFill, { light: r(2.75, 4, 18.5, 16, 4), dark: band + heart, darkStroke: 'M15 13H17.5M15 16H16.5' }),
+    card, cardFill, { light: r(2.75, 4, 18.5, 16, 4), dark: band + heart, darkStroke: 'M15 12.5H17.5M15 16.25H16.5' }, heartLine),
   shop('reward-points', 'reward points bonus coin redeem loyalty poin hadiah koin bonus tukar', reward, rewardFill, { light: coin, dark: prize }),
 ];
 
@@ -131,9 +133,10 @@ const crack = 'M13.5 10.75L10 14H14L10.5 18.25';
 const broken = 'M12.75 10.25Q13.5 9.5 14.25 10.25Q15 11 14.25 11.75L12.75 13H14Q16.5 13 15.25 14.75L11.25 19Q10.5 19.75 9.75 19Q9 18.25 9.75 17.5L11.5 15.25H10Q7 15.25 8.75 13.5Z';
 const label = r(4.25, 2.75, 15.5, 18.5, 3.75);
 const bars = [8, 12, 16].map(x => v(x, 12.875, 5.25, x === 12 ? 2.5 : 1.75)).join('');
-const roll = c(10.25, 10, 7.25);
+const roll = c(10.25, 9.75, 7.65);
 const shell = 'M2.75 14.5Q2.75 11 5 10Q7.25 9 10.5 10.75L13.75 12.5Q15.25 13.25 17 13.25H21.25V18.5Q21.25 20.25 19.5 20.25H6.5Q2.75 20.25 2.75 16.5Z';
-const rollTop = 'M3.25 11Q2.875 2.5 10 2.5Q18 2.5 17 13.25';
+const shellFill = 'M1.85 14.5Q1.85 10.4 4.65 9.2Q7.25 7.95 10.95 9.95L14.2 11.7Q15.45 12.35 17 12.35H22.15V18.5Q22.15 21.15 19.5 21.15H6.5Q1.85 21.15 1.85 16.5Z';
+const rollTop = 'M3.25 11Q2.875 3 10 3Q18 3 17 13.25';
 const parcels = [
   parcel('track', 'track location shipment map pin lacak paket pelacakan lokasi pengiriman',
     [pin, pin + c(12, 14, 1.375)], true),
@@ -153,9 +156,9 @@ const parcels = [
     ['M16.75 13H7.25L9.25 11M7.25 16.5H16.75L14.75 18.5', sign([sync], 12, 14.75, .8)[0]]),
   shop('packing-tape', 'packing tape dispenser adhesive roll shipping dispenser lakban kemasan perekat selotip gulungan',
     rollTop + shell + 'M21.25 13.25V10.25M7.5 15H10.5',
-    ['M2.25 9.25C2.5 -.5 18.5 -.75 18 11.5Q16 11.75 14 10.75L11 9C8.5 7.5 4.5 7.5 2.25 9.25Z',
-      shell + h(6.5, 15, 5.25, 2.25), v(21, 9.5, 7, 2.25)],
-    { light: roll, dark: shell + h(6.5, 15, 5.25, 2.25), darkStroke: 'M21.25 13.25V10.25' }),
+    ['M2.25 8.25C3.75 -.5 18.5 0 18 10.55Q16 10.75 14 9.6L11 8C8.5 6.65 4.5 6.5 2.25 8.25Z',
+      shellFill + h(6.5, 15, 5.25, 2.25), v(21, 9.5, 7, 2.25)],
+    { light: roll, dark: shellFill + h(6.5, 15, 5.25, 2.25), darkStroke: 'M21.25 13.25V10.25' }),
 ];
 
 export default [...stores, ...products, ...offers, ...parcels];

@@ -1,4 +1,5 @@
 import { c, layeredIcon, r } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { diagonal, dots, h, v } from './studio-common.mjs';
 
 const food = (id, ...parts) => layeredIcon(id, 'food', ...parts);
@@ -68,7 +69,8 @@ const tray = 'M2.5 16.5H21.5M5 20Q12 21.5 19 20';
 const plate = 'M3.75 20a1.125 1.125 0 0 1 1.5-1Q12 20.25 18.75 19a1.125 1.125 0 0 1 .5 2.25Q12 22.75 4.75 21.25Q3.75 21 3.75 20Z';
 const bento = r(2.5, 5, 19, 16, 4);
 const dividers = 'M11 5V21M11 12.75H21.5';
-const bentoFill = 'M5.5 4H10V22H6.5Q1.5 22 1.5 17V9Q1.5 4 5.5 4ZM12 4H17.5Q22.5 4 22.5 9V11.75H12ZM12 13.75H22.5V17Q22.5 22 17.5 22H12Z';
+const bentoFill = panel(1.6, 4.1, 8.4, 17.8, 4.9, 1, 1, 4.9) +
+  panel(12, 4.1, 10.4, 7.65, 1, 4.9, 1, 1) + panel(12, 13.75, 10.4, 8.15, 1, 1, 4.9, 1);
 const sushi = c(6.75, 13, 2.125);
 const pan = 'M3 12Q10 14 17 12Q16 19.75 10 19.75T3 12Z';
 const skillet = 'M1.75 12Q1.5 10.5 3.25 11Q10 13 16.75 11Q18.5 10.5 18.25 12Q17 20.75 10 20.75T1.75 12Z';
@@ -219,7 +221,8 @@ export default [
   kitchen('serving-dish', 'hidangan bertutup cloche platter dinner service restaurant sajian nampan restoran',
     dome + knob + tray, [cover + shine, c(12, 4, 2.25), plate], { light: cover, dark: shine + knob + plate }),
   food('lunch-box', 'kotak bekal bento packed lunch container meal makan siang wadah',
-    bento + dividers + sushi, bentoFill + sushi, { light: bento, dark: sushi, darkStroke: dividers }),
+    bento + dividers, bentoFill + sushi,
+    { light: panel(1.6, 4.1, 20.8, 17.8, 4.9), dark: sushi, darkStroke: 'M11 5.6V20.4M11 12.75H20.9' }, c(6.75, 13, 2.375) + c(6.75, 13, 1)),
   kitchen('frying-pan', 'wajan skillet fry cook hot pan penggorengan masak goreng panas',
     pan + handle + smoke, [skillet, ...steam, diagonal(16.5, 13, 21.25, 8.25)],
     { light: skillet, darkStroke: handle + smoke }),

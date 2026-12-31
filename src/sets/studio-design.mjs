@@ -1,4 +1,5 @@
 import { c, r, icon } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { h, v, diagonal } from './studio-common.mjs';
 const design = (id, ...parts) => icon(id, 'design', ...parts);
 const type = (name, terms, ...paths) =>
@@ -53,15 +54,15 @@ export default [
   type(
     'bold',
     'bold weight tebal format',
-    'M7 12H14A4 4 0 0 0 14 4H8.1Q7 4 7 5.1V18.9Q7 20 8.1 20H15A4 4 0 0 0 15 12H14',
+    'M5.9 12H14.5A4.55 4.55 0 0 0 14.5 2.9H8Q5.9 2.9 5.9 5V19Q5.9 21.1 8 21.1H15.4A4.55 4.55 0 0 0 15.4 12H14.5',
     'M5 4.95Q5 2 7.95 2H14A6 6 0 0 1 18.5 12A5.5 5.5 0 0 1 15 22H7.95Q5 22 5 19.05ZM9 7.1V8.9Q9 10 10.1 10H14A2 2 0 0 0 14 6H10.1Q9 6 9 7.1ZM9 15.1V16.9Q9 18 10.1 18H15A2 2 0 0 0 15 14H10.1Q9 14 9 15.1Z',
     'M8.1 12H15A4 4 0 0 1 15 20H8.1Q7 20 7 18.9V13.1Q7 12 8.1 12Z',
   ),
   type(
     'italic',
     'italic slant miring format',
-    'M10 4.5h10M4 19.5h10M15 4.5 9 19.5',
-    [h(8.5, 4, 13, 3), h(2.5, 20, 13, 3), diagonal(15, 4, 9, 20, 2)],
+    'M9.4 3.4h11.2M3.4 20.6h11.2M15 3.4L9 20.6',
+    [h(8.5, 4, 13, 3), h(2.5, 20, 13, 3), diagonal(14.8, 4.65, 9.2, 19.35, 2)],
     'M12.6 4H13.77Q15 4 14.57 5.15L9.39 18.97Q9 20 7.9 20H6.73Q5.5 20 5.93 18.85L11.11 5.03Q11.5 4 12.6 4Z',
   ),
   type(
@@ -167,7 +168,7 @@ export default [
     handles.map(([x, y]) => r(x - 2, y - 2, 4, 4, 1.75)).join('') + 'M7 5h10M7 19h10M5 7v10M19 7v10',
     [
       r(4, 4, 16, 16, 2.25) + r(6, 6, 12, 12, 2.25),
-      ...handles.map(([x, y]) => r(x - 2.75, y - 2.75, 5.5, 5.5, 1.5)),
+      ...handles.map(([x, y]) => panel(x - 2.9, y - 2.9, 5.8, 5.8, 2.65)),
     ],
     'M7 5H17V5.25A1.75 1.75 0 0 0 18.75 7H19V17H18.75A1.75 1.75 0 0 0 17 18.75V19H7V18.75A1.75 1.75 0 0 0 5.25 17H5V7H5.25A1.75 1.75 0 0 0 7 5.25Z',
   ),

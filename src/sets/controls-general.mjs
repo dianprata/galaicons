@@ -28,10 +28,13 @@ const love = (id, words, mark) =>
   general('heart-' + id, 'like hati suka ' + words, ...inset(heart, mark));
 const notify = (id, words, mark) =>
   general('bell-' + id, 'notification notifikasi lonceng ' + words, ...bellFrame(...mark));
-const houseWithBase = y =>
-  'M2.25 11Q2.1 8.65 4.3 7L9.6 3Q12 1.2 14.4 3L19.7 7Q21.9 8.65 21.75 11L21.3 16.75Q20.95 20.45 17.25 21.25Q12 ' +
+const roof = 'L9.6 3Q12 1.2 14.4 3L19.7 7';
+const houseWithBase = (y, top = roof) =>
+  'M2.25 11Q2.1 8.65 4.3 7' + top + 'Q21.9 8.65 21.75 11L21.3 16.75Q20.95 20.45 17.25 21.25Q12 ' +
   y + ' 6.75 21.25Q3.05 20.45 2.7 16.75Z';
 const houseFill = houseWithBase(22.55);
+export const houseRoof = 'M4.3 7' + roof + 'Q12 7.7 4.3 7Z';
+export const houseWalls = houseWithBase(22.55, 'Q12 5.3 19.7 7');
 // The open doorway in the plain Solid house ends slightly above the badged houses.
 export const doorstep = houseWithBase(21.9);
 const home = (id, words, [stroke, cut, ink = '']) =>

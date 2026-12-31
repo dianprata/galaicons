@@ -38,8 +38,8 @@ const crossFill = [3.25, 16.25].flatMap(p => [
 ]);
 const turn = 'M9 18C15 18 9 6 16 6H20.75M17.75 3L20.75 6L17.75 9';
 const turnFill = 'M9 16.75C13 16.75 7.25 4.75 16 4.75H17.75L17 4C15.9 2.9 17.55 1.25 18.65 2.35L21.4 5.1Q22.3 6 21.4 6.9L18.65 9.65C17.55 10.75 15.9 9.1 17 8L17.75 7.25H16C10.75 7.25 16.75 19.25 9 19.25Z';
-const ring = c(12, 12, 9.25);
-const goal = c(12, 12, 5.25);
+const ring = c(12, 12, 9.1);
+const goal = c(12, 12, 4.1);
 
 // The upper hand clasps the thumb of the lower one. The small breaks
 // between palms and cuffs are part of the solid silhouette.

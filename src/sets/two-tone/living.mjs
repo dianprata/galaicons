@@ -70,8 +70,6 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       return { light: p[0], lightStroke: p.slice(4), dark: p[1] + 'Z', darkStroke: p.slice(2, 4) };
     case 'hot-air-balloon':
       return body(p[0], p[3], t[1]);
-    case 'ship':
-      return body(tone);
     case 'sailboat':
       return body([p[1], p[2]], [], p[0]);
     case 'kayak':
@@ -80,8 +78,6 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       return { lightStroke: [p[1], p[4], p[5]], darkStroke: [p[0], p[2], p[3]] };
     case 'life-buoy':
       return body(p[0] + p[1], [], tone);
-    case 'steering-wheel':
-      return body(tone, p[0]);
     case 'tire':
       return body(
         c(12, 12, 10.25) + c(12, 12, 4.75),
@@ -99,12 +95,12 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       return body(p[0], p[1], tone);
 
     // Food and drink: separate ingredients, skins, toppings and utensils.
+    case 'coffee':
+      return body(tone, ['M16.9 9.75H18A3.35 3.35 0 0 1 18 16.45H16.5', ...p.slice(2)]);
     case 'milk':
       return body(p[0], p[2], p[1]);
     case 'bread':
       return body(p[0], [], p[0] + contours(solid)[1]);
-    case 'cheese':
-      return body(p[0], p[1], p[2]);
     case 'fried-egg':
     case 'avocado':
     case 'flower':
@@ -112,13 +108,11 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'whistle':
       return body(p[0], p.slice(2), p[1]);
     case 'burger':
-      return body([p[0], p[2] + 'Z'], [], p[1] + 'Q12 13.65 4.1 10.52Z');
-    case 'rice-bowl':
-      return body(p[0], p.slice(1, 4), p[4] + 'Z');
+      return body(tone, [], 'M4.1 10.5C1.3 10.5 1.3 15.95 4.5 15.95H11L12.92 17.39Q14 18.2 15.08 17.39L17 15.95H19.5C22.7 15.95 22.7 10.5 19.9 10.5Q12 13.65 4.1 10.5Z');
     case 'sushi':
       return body(p[0], [], [tone, p[2]]);
     case 'grapes':
-      return body(tone, p[7], [p[3], p[4], p[6]]);
+      return body(tone, p[7], [solid[3], solid[4], p[6]]);
     case 'cherries':
       return body([p[0], p[1]], p[2], p[3]);
     case 'corn':
@@ -130,15 +124,13 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'ice-cream':
       return body(p[0], p[2], p[1] + 'Q12 13.9 7.56 12.65Z');
     case 'honey-jar':
-      return body(p[0], p[1], p[2]);
+      return body(tone, p[1], p[2]);
 
     // Books, stationery, mathematical symbols and lab equipment.
     case 'diploma':
       return body(p[0] + 'Z', [p[1], p[2], p[4]], p[3]);
     case 'ribbon-scroll':
       return body(p[0], p.slice(1, 3), p[3]);
-    case 'school':
-      return body(t[0], p[1], t[1]);
     case 'student-id':
       return body(p[0], p.slice(2, 5), [p[1], p[5]]);
     case 'book':
@@ -187,8 +179,6 @@ export default function living({ id, group, outline, solid, tone, ink }) {
         darkStroke:
           'M5.75 12Q7 12 7.44 10.83L9.51 5.31Q10 4 10.34 5.36L13.66 18.64Q14 20 14.49 18.69L16.56 13.17Q17 12 18.25 12',
       };
-    case 'hospital':
-      return body(p[0], p.slice(1, 4), t[1]);
     case 'hospital-bed':
       return body(p[0], p.slice(2), p[1]);
     case 'medical-cross':
@@ -197,7 +187,7 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'medicine-bottle':
       return body(tone, p.slice(2), p[0]);
     case 'ambulance':
-      return body([p[0] + 'Z', p[2] + 'H14.5Z'], p.slice(3, 6), p.slice(6));
+      return body([p[0] + 'Z', p[2] + 'H12.6Z'], p[3], p.slice(4));
     case 'emergency-siren':
       return body(p[0], p.slice(2), p[1]);
     case 'stethoscope':
@@ -211,11 +201,11 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'blood-test':
       return body(p[1] + 'Z', p.slice(2), p[0]);
     case 'pill-box':
-      return body(p[0], 'M9 5.9V18.1M15 5.9V18.1M3.4 12H20.6');
+      return body(tone, 'M8.875 5.5V18.5M15.125 5.5V18.5M3.5 12H20.5');
     case 'pill':
       return body(p[0], p[2], p[1] + 'Z');
     case 'tablet-pill':
-      return body(p[0], [], tone);
+      return body(c(12, 12, 10), [], tone);
     case 'blister-pack':
       return body(p[0], [], p.slice(1));
     case 'bone':
@@ -229,19 +219,15 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'ear':
       return body(tone, p[1]);
     case 'hearing-aid':
-      return { lightStroke: p[0], dark: tone, darkStroke: p[1] };
+      return { lightStroke: tone, dark: solid[1], darkStroke: p[1] };
     case 'awareness-ribbon':
       return body([solid[0], solid[2]], [], solid[1]);
 
     // Buildings, furniture and appliances.
     case 'building':
       return body(tone, p[2], p[1] + 'Z');
-    case 'skyscraper':
-      return body(p[0], p.slice(2), p[1] + 'Z');
     case 'townhouse':
       return body([p[0], tone], [p[2], p[3], 'M11.5 8V21']);
-    case 'cottage':
-      return body(tone, [p[0], p[2]], [p[3] + 'Z', p[4]]);
     case 'construction-crane':
       return body([p[0] + 'Z', p[2]], [p[1], ...p.slice(3)]);
     case 'for-sale':
@@ -257,7 +243,6 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'armchair':
       return body(tone, p.slice(2), p[1]);
     case 'pendant-light':
-    case 'toilet':
       return body(p[1], [p[0], ...p.slice(2)]);
     case 'fan':
       return body(tone, [], p[3]);
@@ -265,6 +250,12 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       return body(p.slice(0, 2), [p[2], p[3], p[5]], p[4]);
     case 'radiator':
       return body(p.slice(0, 4), p.slice(4));
+    case 'wardrobe':
+      return body(tone, ['M12 3.35V14.25M4.6 14.25H19.4', ...p.slice(3)]);
+    case 'dresser':
+      return body(tone, [p[1], p[2], 'M3.5 11H20.5', ...p.slice(4)]);
+    case 'floor-plan':
+      return body(tone, 'M11 3.5V12M3.5 12H14M18 12H20.5M15 20.5V16');
     case 'cooktop':
       return body(p[0], p.slice(1, 3), p.slice(3));
     case 'microwave':
@@ -296,11 +287,13 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       return body(p[0] + p[1], 'M12 5.5V8M15 5.57V8.04');
     case 'finish-flag':
       return body(p[0], p[1], tone);
-    case 'swimming':
-      return { lightStroke: p.slice(3), dark: p[0], darkStroke: p.slice(1, 3) };
-    case 'swim-goggles':
+    case 'scoreboard':
+      return body(tone, ['M12 5.6V18.4', p[2], p[3]]);
     case 'dumbbell':
-    case 'barbell':
+      return { light: solid[0], dark: solid.slice(1) };
+    case 'soccer-field':
+      return body(tone, 'M12 5.1V8.1M12 15.9V18.9');
+    case 'swim-goggles':
     case 'skis':
       return body(p.slice(0, 2), p.slice(2));
     case 'boxing-ring':
@@ -311,8 +304,6 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       return { lightStroke: p.slice(0, 3), dark: p.slice(3) };
     case 'yoga-mat':
       return body([p[0] + 'Z', p[1]], [p[1], p[2]]);
-    case 'skateboard':
-      return body(p.slice(4), p.slice(0, 4));
     case 'chessboard':
       return body(p[0], [], tone);
     case 'chess-king':
@@ -330,7 +321,6 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'bamboo':
       return body(p.slice(0, 2), p.slice(4), p.slice(2, 4));
     case 'sprout':
-    case 'dragonfly':
       return body(p.slice(0, 2), p.slice(2));
     case 'acorn':
       return body(tone, p.slice(2), p[0]);
@@ -342,8 +332,6 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       );
     case 'wheat':
       return body(p.slice(0, 4), p[5], p[4]);
-    case 'waterfall':
-      return body(tone);
     case 'paw-print':
       return body(p[0], [], p.slice(1));
     case 'rabbit':
@@ -356,6 +344,8 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       };
     case 'panda':
       return body(p[0], p.slice(1, 3), [p[3] + 'Z', p[4] + 'Z']);
+    case 'jellyfish':
+      return body(tone);
     case 'fish':
       return body(p[0], p[2], p[1]);
     case 'crab':

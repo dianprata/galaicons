@@ -21,8 +21,17 @@ const stamp = (shape, scale = 1, y = 15) => sign([shape], 12, y, scale)[0];
 // pocket mark is cut through the darker front layer to reveal the back.
 export function folder(id, words, shape, scale = .7) {
   // The outline pen can expand to 3 units on both sides of the mark.
-  const ink = stamp(shape, scale * .84, 16);
-  const cut = stamp(shape, scale * 1.12, 16.65);
+  return folderArtwork(id, words, stamp(shape, scale * .84, 16), stamp(shape, scale * 1.12, 16.65));
+}
+
+// The wider symbols use the same contour in all three pockets. Its center
+// sits halfway between the curved lip and the bottom edge of the outline.
+function compactFolder(id, words, shape, scale) {
+  const mark = stamp(shape, scale, 16);
+  return folderArtwork(id, words, mark, mark);
+}
+
+function folderArtwork(id, words, ink, cut) {
   return layeredIcon(
     'folder-' + id, 'files', 'directory direktori map ' + words,
     tab + lip, folderFill + seam + cut,
@@ -89,15 +98,15 @@ export default [
   folder('clock', 'recent history time riwayat waktu terbaru', marks.clock),
   folder('star', 'favorite important favorit bintang penting', marks.star, .61),
   folder('link', 'url shortcut tautan pintasan', marks.link, .82),
-  folder('image', 'photos pictures gallery gambar foto galeri', marks.image, .8),
+  compactFolder('image', 'photos pictures gallery gambar foto galeri', marks.image, .67),
   folder('code', 'source project development kode proyek sumber', marks.code, .71),
-  folder('music', 'songs audio tracks lagu musik suara', marks.music, .72),
-  folder('cloud', 'backup online storage awan penyimpanan cadangan', marks.cloud, .68),
+  compactFolder('music', 'songs audio tracks lagu musik suara', marks.music, .6),
+  compactFolder('cloud', 'backup online storage awan penyimpanan cadangan', marks.cloud, .57),
   folder('user', 'account profile personal akun profil pengguna pribadi', marks.user, .67),
-  folder('move', 'transfer relocate arrow right pindah geser kanan', arrow[1], .61),
-  folder('tree', 'hierarchy structure nested subdirectory pohon hierarki struktur cabang', marks.tree),
-  folder('sync', 'synchronize refresh update sinkron sinkronisasi perbarui', marks.sync, .6),
-  folder('key', 'access permission secure kunci akses izin', marks.key, .76),
+  compactFolder('move', 'transfer relocate arrow right pindah geser kanan', arrow[1], .52),
+  compactFolder('tree', 'hierarchy structure nested subdirectory pohon hierarki struktur cabang', marks.tree, .59),
+  compactFolder('sync', 'synchronize refresh update sinkron sinkronisasi perbarui', marks.sync, .5),
+  compactFolder('key', 'access permission secure kunci akses izin', marks.key, .64),
   folder('archive', 'box storage backup arsip simpan kotak', marks.archive, .78),
   folder('more', 'options menu settings lainnya opsi pengaturan', marks.more, .82),
 ];

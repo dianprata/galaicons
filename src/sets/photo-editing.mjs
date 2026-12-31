@@ -1,6 +1,7 @@
 import { c, r, layeredIcon } from '../draw.mjs';
 import { arrow, favorite, pen, plus, sign, tick } from './controls-parts.mjs';
-import { photoFrame, photoFill, hills, hillside } from './media-shapes.mjs';
+import { photoFrame, photoFill, photoPanel, editPanel, hills, hillside } from './media-shapes.mjs';
+import { panel } from './shared-shapes.mjs';
 import { diagonal, h, v } from './studio-common.mjs';
 
 const photo = (name, ...parts) => layeredIcon(name, 'photography', ...parts);
@@ -8,7 +9,7 @@ const action = (id, keywords, [line, fill, dot = ''], solidMark = false) => phot
   'image-' + id, keywords + ' picture photo foto gambar',
   photoFrame + line + hills, [photoFill, fill],
   {
-    light: photoFrame + 'Q13 12 11 4Z',
+    light: id === 'edit' ? editPanel : photoPanel,
     dark: solidMark ? [hillside, fill] : hillside,
     darkStroke: solidMark ? '' : line,
   }, dot,
@@ -27,11 +28,16 @@ const padlock = [
 const compareFrame = 'M8.5 4H7Q3 4 3 8V16Q3 20 7 20H8.5M15.5 4H17Q21 4 21 8V16Q21 20 17 20H15.5';
 const ridge = 'M3 15L6.25 11.5Q7.75 10 9.25 11.5L12 14.25M12 16L15 13Q16.5 11.5 18 13L21 16';
 const divider = 'M12 2.5V21.5';
-const collage = r(3, 3, 18, 18, 4.5);
-const panes = r(13.5, 3, 7.5, 7.25, 2.25) + r(13.5, 12.5, 7.5, 8.5, 2.25);
+const collage = panel(2.9, 2.9, 18.2, 18.2, 4.5);
+const collageLeft = panel(2, 2, 9.5, 20, 5.4, 2.5, 2.5, 5.4);
+const collageTop = panel(13.5, 2, 8.5, 8.25, 2.5, 5.4, 2.5, 2.5);
+const collageBottom = panel(13.5, 12.25, 8.5, 9.75, 2.5, 2.5, 5.4, 2.5);
+const collageSun = c(7.25, 7.25, 1.375);
+const collageHill = 'M2 16L6 12Q7 11 8 12L11.5 15.5V19.5A2.5 2.5 0 0 1 9 22H7.4A5.4 5.4 0 0 1 2 16.6Z';
 const tilt = 'M4.5 7.75L15.75 4.25Q18 3.55 18.7 5.8L21.4 14.4Q22.1 16.65 19.85 17.35L8.6 20.85Q6.35 21.55 5.65 19.3L2.95 10.7Q2.25 8.45 4.5 7.75Z';
 const level = 'M3 12H21';
-const sizeFrame = 'M9 4H7Q3 4 3 8V17Q3 21 7 21H16Q20 21 20 17V15';
+const sizeFrame = 'M9 3.9H7Q2.9 3.9 2.9 8V17Q2.9 21.1 7 21.1H16Q20.1 21.1 20.1 17V15';
+const sizeEdge = 'M9 3H7Q2 3 2 8V17Q2 22 7 22H16Q21 22 21 17V15';
 const expand = 'M10.5 13.5L21 3M14 3H21V10';
 const expandFill = 'M9.7 12.7L18.3 4.1H14a1.1 1.1 0 0 1 0-2.2H21Q22.1 1.9 22.1 3V10a1.1 1.1 0 0 1-2.2 0V5.7L11.3 14.3a1.13 1.13 0 0 1-1.6-1.6Z';
 
@@ -68,16 +74,15 @@ export default [
         'M12 16L15 13Q16.5 11.5 18 13L21 16Q21 20 17 20H12Z'], darkStroke: divider }),
   photo('image-collage', 'kolase foto mosaic grid layout panel susunan bingkai gambar',
     collage + 'M11.5 3V21M11.5 11.25H21M3 15L6 12Q7 11 8 12L11.5 15.5',
-    [r(2, 2, 9.5, 20, 3) + c(7, 7, 1.5), r(13.5, 2, 8.5, 8.25, 2.5), r(13.5, 12.25, 8.5, 9.75, 2.5)],
-    { light: [r(3, 3, 8.5, 18, 2.5), panes], dark: [c(7.25, 7.25, 1.25),
-      'M3 15L6 12Q7 11 8 12L11.5 15.5V18.5a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 18.5Z', r(13.5, 3, 7.5, 7.25, 2.25)] },
-    c(7.25, 7.25, 1.25)),
+    [collageLeft + collageSun, collageTop, collageBottom],
+    { light: collageLeft + collageBottom, dark: [collageSun, collageHill, collageTop] },
+    collageSun),
   photo('image-straighten', 'luruskan foto horizon level rotate tilt putar kemiringan gambar',
     tilt + level, tilt + h(5, 12, 14, 2), { light: tilt, darkStroke: level }),
   photo('image-resize', 'ubah ukuran gambar scale expand enlarge photo perbesar foto',
     sizeFrame + expand,
-    ['M9 3H7Q2 3 2 8V17Q2 22 7 22H16Q21 22 21 17V15a1 1 0 0 0-2 0V17Q19 20 16 20H7Q4 20 4 17V8Q4 5 7 5H9a1 1 0 0 0 0-2Z', expandFill],
-    { light: sizeFrame + 'H9Z', darkStroke: expand }),
+    [sizeEdge + 'a1 1 0 0 0-2 0V17Q19 20 16 20H7Q4 20 4 17V8Q4 5 7 5H9a1 1 0 0 0 0-2Z', expandFill],
+    { light: sizeEdge + 'H11Q9 15 9 13Z', darkStroke: expand }),
   photo('exposure-compensation', 'kompensasi pencahayaan brightness ev plus minus light terang gelap eksposur',
     exposure + plusLine + 'M5 19L19 5M13.75 15.75H18.25',
     r(2, 2, 20, 20, 5.5) + plusCut + diagonal(5.5, 18.5, 18.5, 5.5, .85) + h(13, 15.75, 6, 1.75),

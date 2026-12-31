@@ -38,7 +38,7 @@ function hardware(item, paths) {
     case 'laptop':
       return { light: laptopFill, dark: laptopBaseFill };
     case 'laptop-lock':
-      return { light: laptopFill, dark: [laptopBaseFill, d], darkStroke: e };
+      return { light: laptopFill, dark: [laptopBaseFill, contours(solid[0]).slice(1).join('')] };
     case 'pc-tower':
       return { light: a, darkStroke: b + d, dark: e };
     case 'cpu':
@@ -51,8 +51,6 @@ function hardware(item, paths) {
       return { lightStroke: b, darkStroke: a };
     case 'wireless-charger':
       return { light: e, darkStroke: 'M8 8.25Q12 4 16 8.25M5 5.5Q12 -0.75 19 5.5' + d };
-    case 'usb-c':
-      return { light: b, dark: a + r(8.5, 5, 7, 2, 1), darkStroke: d + e };
     case 'shield':
       return { light: a, dark: tone };
     case 'shield-keyhole':
@@ -67,8 +65,6 @@ function hardware(item, paths) {
       };
     case 'fingerprint':
       return { lightStroke: a + e, darkStroke: b + d };
-    case 'face-scan':
-      return { lightStroke: paths.slice(0, 4).join(''), darkStroke: paths.slice(4).join('') };
     case 'wifi':
       return { lightStroke: a, darkStroke: b + d, dark: ink };
     case 'hotspot':
@@ -101,13 +97,13 @@ function nodes(paths, count, end = paths.length) {
 }
 
 function developer(item, paths) {
-  const { id, tone, ink } = item;
+  const { id, ink } = item;
   const [a, b, d, e] = paths;
   if (id === 'browser' || id.startsWith('browser-')) {
     return {
       light: a,
-      dark: browserTop + browserDots + (id === 'browser-lock' ? d : ''),
-      darkStroke: paths.slice(id === 'browser-lock' ? 3 : 2).join(''),
+      dark: browserTop + browserDots + (id === 'browser-lock' ? contours(item.solid).slice(2).join('') : ''),
+      darkStroke: paths.slice(2).join(''),
     };
   }
   switch (id) {
@@ -119,8 +115,6 @@ function developer(item, paths) {
       return { lightStroke: b + d, darkStroke: a + paths.slice(3).join('') };
     case 'terminal-split':
       return { light: a, darkStroke: 'M13 5V19' + paths.slice(2).join('') };
-    case 'bug':
-      return { light: a, darkStroke: paths.slice(1, -1).join('') + 'M12 12V20' };
     case 'command':
       return {
         lightStroke: 'M9.25 9.25H6A3.25 3.25 0 1 1 9.25 6V9.25M14.75 14.75H18A3.25 3.25 0 1 1 14.75 18V14.75',
@@ -157,8 +151,6 @@ function developer(item, paths) {
       return nodes(paths, 3, paths.length - 1);
     case 'git-compare':
       return { dark: a + b, lightStroke: d + paths[4], darkStroke: e + paths[5] };
-    case 'repository':
-      return { light: tone, darkStroke: b + d + 'M18.1 15H7a3 3 0 1 0 0 6h11.1' };
     case 'pipeline':
     case 'workflow':
       return nodes(paths, 2);
@@ -196,7 +188,10 @@ function ai(item, paths) {
   switch (id) {
     case 'robot-vacuum':
       return { light: a, dark: b, darkStroke: 'M3.4 14H20.6' + e };
-    case 'token':
+    case 'token': {
+      const [light, dark] = contours(solid);
+      return { light, dark };
+    }
     case 'vision':
     case 'ai-assistant':
     case 'ai-chip':
@@ -273,7 +268,7 @@ function design(item, paths) {
     case 'eyedropper':
       return { light: a, dark: b, darkStroke: d + e };
     case 'paint-bucket':
-      return { light: a, dark: e, darkStroke: b + d };
+      return { light: tone, dark: solid[2], darkStroke: b + d };
     case 'gradient':
       return { light: a, dark: [r(3, 3.5, 4.5, 17, 2.25), ink] };
     case 'contrast':
@@ -345,7 +340,7 @@ function design(item, paths) {
 // action badge replaces the smile, signature strip or clasp.
 function commerce(item, paths) {
   const { id, ink, solid, tone } = item;
-  const [a, b, d, e, f, g] = paths;
+  const [a, b, d, e, f] = paths;
   if (id === 'cart' || id.startsWith('cart-')) {
     return { light: b, dark: ink, darkStroke: a + paths.slice(2).join('') };
   }
@@ -367,7 +362,7 @@ function commerce(item, paths) {
     case 'store':
       return { light: b + 'Z', dark: [a, d + 'Z'] };
     case 'store-pin':
-      return { light: a, dark: b + d + r(11.25, 10.5, 1.5, 2.5, 0.7) };
+      return { light: tone, dark: contours(solid)[1] + 'M11 14V11.5a1 1 0 0 1 2 0V14Z' };
     case 'cash-register':
       return { light: a, dark: b + ink, darkStroke: d + 'M4 15Q12 16.5 20 15' + f };
     case 'tag':
@@ -393,14 +388,6 @@ function commerce(item, paths) {
     case 'package-return':
     case 'package-cancel':
       return { light: a, dark: b + 'Z', darkStroke: paths.slice(2).join('') };
-    case 'truck':
-      return { light: a + 'Z', dark: f + g, darkStroke: b + d + e };
-    case 'truck-fast':
-      return {
-        light: a + 'H6Q4 17 4 15L5 7Q5 5 7 5Z',
-        dark: f + g,
-        darkStroke: d + e + paths.slice(6).join(''),
-      };
     case 'hand-truck':
       return { light: b, dark: d, darkStroke: a + e };
     case 'pallet':
@@ -411,7 +398,6 @@ function commerce(item, paths) {
       return { light: a, darkStroke: b + 'M3.95 11.55Q12 15.95 20.05 11.55' + e };
     case 'money-roll':
       return { light: a, dark: tone, darkStroke: e + f };
-    case 'balance-scale':
     case 'exchange':
       return { light: a + b, dark: ink, darkStroke: paths.slice(2).join('') };
     case 'award':
@@ -442,7 +428,7 @@ function commerce(item, paths) {
     case 'ethereum':
       return { light: a, dark: [b, ink].flat().filter(Boolean), darkStroke: paths.slice(2).join('') };
     case 'currency-convert':
-      return { light: d, darkStroke: a + b };
+      return { light: tone, darkStroke: a + b };
     case 'chart-bar':
       return { light: a + d, dark: b };
     case 'chart-line':

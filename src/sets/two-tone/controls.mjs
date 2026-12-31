@@ -103,8 +103,6 @@ function actions({ id, tone, solid, ink }, parts) {
         dark: 'M13.5 5.25L15.25 3.5Q17.5 1.25 19.75 3.5L20.5 4.25Q22.75 6.5 20.5 8.75L18.75 10.5Z',
         darkStroke: third,
       };
-    case 'trash':
-      return { light: first, dark: solid[0], darkStroke: parts.slice(3) };
     case 'copy':
     case 'copy-check':
     case 'copy-x':

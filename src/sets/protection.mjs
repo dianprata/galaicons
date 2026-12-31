@@ -60,6 +60,7 @@ function lockMark(id, words, symbol, scale, open = false) {
 const keyhole = 'M-1.52 .22C-3.46 -1.48 -2.33 -4.47 0 -4.47C2.33 -4.47 3.46 -1.48 1.52 .22L2.6 3.25Q3 4.35 1.8 4.35L-1.8 4.35Q-3 4.35 -2.6 3.25Z';
 const alert = (w, top, bottom) => r(12 - w / 2, top, w, 15.9 - top, w / 2) + c(12, bottom, w / 2);
 const add = 'M-1 -2.75C-1 -4.1 1 -4.1 1 -2.75L1 -1L2.75 -1C4.1 -1 4.1 1 2.75 1L1 1L1 2.75C1 4.1 -1 4.1 -1 2.75L-1 1L-2.75 1C-4.1 1 -4.1 -1 -2.75 -1L-1 -1Z';
+const check = sign(tick, 12, 15.5, .84)[1];
 const remove = sign(plus, 0, 0, 1, 45)[1];
 
 export default [
@@ -80,7 +81,7 @@ export default [
   emblem('refresh', 'update renew rescan perbarui ulang pindai', reset),
   lockMark('plus', 'add create enable tambah buat aktifkan', add, .87),
   lockMark('minus', 'remove disable revoke kurangi cabut nonaktifkan', minus[1], .82),
-  lockMark('check', 'approved trusted success centang disetujui berhasil', tick[1], .84),
+  lock('check', 'approved trusted success centang disetujui berhasil', check, check),
   lockMark('x', 'denied blocked failed silang ditolak diblokir gagal', remove, .84),
   lock('alert', 'warning risk danger peringatan bahaya risiko', alert(2.2, 11.18, 18.52), alert(1.8, 12, 18)),
   lockMark('clock', 'time timer temporary expiry jam waktu sementara kedaluwarsa', clock, .78),

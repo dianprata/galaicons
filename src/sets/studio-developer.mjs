@@ -1,15 +1,17 @@
 import { c, r, icon } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { browserFrame, browserFill, browserSeam, browserTop, browserDots } from './device-forms.mjs';
 import { h, v, dots, diagonal, angles, anglesFill } from './studio-common.mjs';
 const dev = (id, ...parts) => icon(id, 'developer', ...parts);
-const web = (name, terms, outline, cutout) =>
+const browserLock = 'M9 13.5V13.375a3 3 0 1 1 6 0v.125q1.5 0 1.5 1.6v2.15Q16.5 19 15 19H9q-1.5 0-1.5-1.75V15.1q0-1.6 1.5-1.6ZM10.75 13.5h2.5v-.25a1.25 1.25 0 0 0-2.5 0Z';
+const web = (name, terms, outline, cutout, ink = '') =>
   dev(
     'browser-' + name,
     'web browser peramban jendela ' + terms,
     browserFrame + browserSeam + outline,
     browserFill + 'M5 5Q12 7 19 5a1 1 0 0 1 .5 2Q12 9 4.5 7a1 1 0 0 1 .5-2Z' + cutout,
     browserTop,
-    browserDots,
+    browserDots + ink,
   );
 const branch = (name, terms, points, outline, connections) =>
   dev(
@@ -28,7 +30,8 @@ const parenFill =
 const box = r(3, 3, 18, 18, 5.25),
   tile = r(2.25, 2.25, 19.5, 19.5, 5.75);
 const bubble = 'M2.5 7.95Q2.5 3 7.45 3H16.55Q21.5 3 21.5 7.95V13.05Q21.5 18 16.55 18H11L6.54 20.84Q5.5 21.5 5.5 20.27V19.1Q5.5 18 4.52 17.69Q2.5 16.79 2.5 14Z';
-const repo = 'M4 18V6.95Q4 3 7.95 3H17.99Q19 3 19 4.1V19.9Q19 21 17.9 21H7A3 3 0 0 1 7 15H19';
+const repo = 'M4 18V6.372A3.372 3.372 0 0 1 7.372 3H18.1A.9 .9 0 0 1 19 3.9V20.06A.94 .94 0 0 1 18.06 21H7A3 3 0 0 1 7 15H19';
+const cover = 'V6.372A4.272 4.272 0 0 1 7.372 2.1H18.1A1.8 1.8 0 0 1 19.9 3.9';
 const prompt = 'M6 9L8.22 11.22Q9 12 8.22 12.78L6 15',
   promptFill = 'M5.25 9.75A1.06 1.06 0 0 1 6.75 8.25L9.3 10.8Q10.5 12 9.3 13.2L6.75 15.75A1.06 1.06 0 0 1 5.25 14.25L6.72 12.78Q7.5 12 6.72 11.22Z';
 const rack = r(3, 3, 18, 7, 3.375),
@@ -76,8 +79,9 @@ export default [
   web(
     'lock',
     'secure private certificate https aman sertifikat gembok',
-    r(8.5, 14, 7, 4, 1.625) + 'M10 14v-1a2 2 0 1 1 4 0v1',
-    'M9 13.4V13a3 3 0 1 1 6 0v.4q1.5 0 1.5 1.6v2.25Q16.5 19 15 19H9q-1.5 0-1.5-1.75V15q0-1.6 1.5-1.6ZM11 13.5h2V13a1 1 0 0 0-2 0Z',
+    '',
+    browserLock,
+    browserLock + r(9.25, 15.125, 5.5, 2.25, .875),
   ),
   web(
     'plus',
@@ -172,12 +176,19 @@ export default [
   dev(
     'server-rack',
     'host data storage hardware rak peladen pusat data',
-    r(4.5, 2.125, 15, 19.75, 4.25),
-    [4.25, 12, 19.75].map((y) => r(4, y - 3, 16, 6, 1.5) + c(7.5, y, 1.625) + h(11, y, 5.5, 2.25)),
-    r(4.5, 8.625, 15, 6.75),
+    panel(4.9, 2.15, 14.2, 19.7, 4.25),
+    [
+      panel(4, 1.25, 16, 6.375, 5.15, 5.15, 1.2, 1.2),
+      panel(4, 9.125, 16, 5.75, 1.2),
+      panel(4, 16.375, 16, 6.375, 1.2, 1.2, 5.15, 5.15),
+    ].map((shelf, i) => {
+      const y = 4.75 + i * 7.25;
+      return shelf + c(8.25, y, 1.5) + h(11, y, 5.25, 2.125);
+    }),
+    r(4.9, 8.625, 14.2, 6.75),
     // Keep dividers and indicators separate even at the thickest frame setting.
-    r(4.5, 7.75, 15, 1.75) +
-      r(4.5, 14.5, 15, 1.75) +
+    r(4.9, 7.75, 14.2, 1.75) +
+      r(4.9, 14.5, 14.2, 1.75) +
       [5.5, 12, 18.5].map((y) => c(8.25, y, 1.25) + h(11, y, 5, 1.875)).join(''),
   ),
   server('check', 'online available healthy aktif terhubung berhasil', 'M13.5 17.5L15.47 19.47Q16.25 20.25 17.03 19.47L21.5 15', [
@@ -193,12 +204,12 @@ export default [
     'git project source book repositori proyek pustaka kode',
     repo + 'M8 6.5h6M8 10h3',
     [
-      'M3.25 14.39V6.95Q3.25 2.25 7.95 2.25H19Q19.75 2.25 19.75 3V13.15Q19.75 14.25 18.65 14.25H7Q5.36 14.25 3.89 14.75Q3.25 15 3.25 14.39Z' +
+      'M3.1 13.9' + cover + 'V12.65Q19.9 13.75 18.8 13.75H7Q5.36 13.75 3.74 14.25Q3.1 14.5 3.1 13.9Z' +
         h(7, 6.5, 8, 2) +
         h(7, 10.5, 5, 2),
-      'M19.75 17.1V20.65Q19.75 21.75 18.65 21.75H7Q3.5 21.75 3.5 18.85Q3.36 15.83 7 16H18.65Q19.75 16 19.75 17.1ZM7 18Q5.5 18 5.5 18.88Q5.5 19.75 7 19.75H16.87Q17.5 19.75 17.5 19.12V18.63Q17.5 18 16.87 18Z',
+      'M19.9 16.35V20.06A1.84 1.84 0 0 1 18.06 21.9H7A3.9 3.9 0 0 1 3.1 18A2.75 2.75 0 0 1 5.85 15.25H18.8Q19.9 15.25 19.9 16.35ZM6.5 17.5A1.1 1.1 0 0 0 6.5 19.7H16.65A1.1 1.1 0 0 0 16.65 17.5Z',
     ],
-    'M4 18V6.95Q4 3 7.95 3H17.99Q19 3 19 4.1V13.9Q19 15 17.9 15H7A3 3 0 0 0 4 18Z',
+    'M3.1 14.6' + cover + 'V13.9Q19.9 15 18.8 15H7Q5.35 15 3.88 15.42Q3.1 15.65 3.1 14.6Z',
   ),
   dev(
     'pipeline',

@@ -1,13 +1,14 @@
 import { c, r, contours } from '../../draw.mjs';
+import { cheeks, faceCenter } from '../shared-shapes.mjs';
 
 // A stroke runs on both sides of its path. A filled panel needs the outside
 // contour of Solid rather than the centerline of Outline. Keep line details
 // independent so callers can still vary the pen width.
 const panels = new Set(`
   check-circle clock stopwatch stopwatch-lap timer-start digital-clock
-  notification-stack notification-read notification-clear notification-pin do-not-disturb
+  notification-stack notification-read notification-clear do-not-disturb
   user-square user-card user-book contact
-  sun moon globe locate turn-left turn-right
+  sun globe locate turn-left turn-right
   aperture play-circle pause-circle autoplay frame-previous frame-next
   video-play video-pause video-download video-upload video-vertical film subtitles
   closed-captions audio-description smart-speaker boombox
@@ -41,7 +42,6 @@ function controls(id, paths, layers) {
         ? 'M2.6 10.4L10 3Q12 1 12 4V20Q12 23 10 21L2.6 13.6Q1 12 2.6 10.4Z'
         : 'M21.4 10.4L14 3Q12 1 12 4V20Q12 23 14 21L21.4 13.6Q23 12 21.4 10.4Z' };
     case 'focus':
-    case 'drag-and-drop':
       return { ...layers, dark: base };
     case 'alarm-ring':
       return {
@@ -103,6 +103,7 @@ function controls(id, paths, layers) {
 function people(id, paths, layers) {
   const [base, detail, mark] = paths;
   if (id === 'thumbs-up' || id === 'thumbs-down') return { light: detail, dark: base };
+  if (id === 'face-tongue') return { light: cheeks, dark: faceCenter + paths.slice(1).join('') };
   if (id.startsWith('face-') || id === 'smile' || id === 'frown') {
     if (id === 'face-laugh' || id === 'face-surprised') return { light: base, dark: paths.slice(1).join('') };
     return { ...layers, light: base };
@@ -235,12 +236,6 @@ function photography(id, paths, layers) {
         light: 'M10 3H7.34Q2 3 2 8.34V16.55Q2 22 7.45 22H16.55Q22 22 22 16.55V12.75Q11 13.5 10 3Z',
         dark: [base, layers.dark[1], 'M2 16.55L6.83 11.92Q9 9.52 11.17 11.92L13.08 13.83Q13.5 14.25 13.91 13.84L14.64 13.11Q16.5 11.05 18.36 13.11L22 16.55Q22 22 16.55 22H7.45Q2 22 2 16.55Z'],
       };
-    case 'image-heart':
-    case 'image-lock':
-      return {
-        light: 'M11.39 3H6.95Q2 3 2 7.95V16.05Q2 21 6.95 21H17.05Q22 21 22 16.05V12Q13 12 11.39 3Z',
-        dark: ['M2.06 17.1L7.4 11.76Q9 10.16 10.6 11.76L19.45 20.61Q18.49 21 17.05 21H6.95Q2.55 21 2.06 17.1Z', paths.slice(1).join('')],
-      };
     case 'image-broken':
       return { light: base, dark: mark + detail };
     case 'image-compare':
@@ -248,8 +243,6 @@ function photography(id, paths, layers) {
         'M2 16L6.25 11.5Q7.75 10 9.25 11.5L12 14.25V21H7Q2 21 2 16Z',
         'M12 16L15 13Q16.5 11.5 18 13L22 16Q22 21 17 21H12Z',
       ] };
-    case 'image-collage':
-      return { light: base + extra, dark: [detail, 'M2 16L6 12Q7 11 8 12L11.5 15.5V19A3 3 0 0 1 8.5 22H5A3 3 0 0 1 2 19Z', mark] };
     case 'gallery':
       return { ...layers, light: base, dark: [
         mark, 'M2.3 16.45L5.45 13.3Q7.2 11.55 8.95 13.3L10.29 14.64Q10.7 15.05 11.11 14.64L11.84 13.91Q13.4 12.35 14.96 13.91L17.7 16.45A5.25 5.25 0 0 1 12.45 21.7H7.55A5.25 5.25 0 0 1 2.3 16.45Z',
@@ -285,8 +278,6 @@ function media(id, paths, layers) {
       return { lightStroke: 'M2.65 10v6M7.5 5v14M12 12v9.1M16.5 15v3M21 14v5', dark: base };
     case 'playlist':
       return { lightStroke: 'M2.9 4.65H18.1M2.9 10H12.1M2.9 15H9.1', dark: extra };
-    case 'watch-history':
-      return { lightStroke: 'M3.5 8A9.5 9.5 0 1 1 3 15.25M2.85 3.75V8.5H7.75', dark: mark };
     case 'video-ai':
       return { light: detail, dark: base + mark };
     case 'video-plus':

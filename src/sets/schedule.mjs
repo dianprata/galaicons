@@ -28,6 +28,8 @@ const speed = 'M3 9.75H7M3 14.25H6';
 const fastHand = 'M12.75 7.75V11Q12.75 12 13.75 12.5L16 13.75';
 const fastFill = 'M5.75 4.75a10 10 0 1 1 0 14.5Q4.25 17.75 6.25 17.75H7a3.5 3.5 0 0 0 2.25-6.2A3.5 3.5 0 0 0 7 6.25H6.25Q4.25 6.25 5.75 4.75Z';
 const handCut = 'M11.75 7.75a1 1 0 0 1 2 0V11.25L16.75 13a1 1 0 0 1-1 1.75L12.25 12.75Q11.75 12.5 11.75 11.75Z';
+const fastFace = fastFill + handCut;
+const fastLines = [h(2, 9.75, 6), h(2, 14.25, 5)];
 
 export default [
   calendar('clock', 'appointment time reminder janji waktu jam', stamp(clock, .68)),
@@ -39,8 +41,8 @@ export default [
   calendar('previous', 'back yesterday left kemarin lalu sebelumnya kiri', stamp(arrow[1], .56, 180)),
   calendar('next', 'forward tomorrow right besok mendatang berikutnya kanan', stamp(arrow[1], .56)),
   layeredIcon('clock-fast', 'datetime', 'time speed urgent deadline fast forward waktu jam cepat tenggat',
-    rush + speed + fastHand, [fastFill + handCut, h(2, 9.75, 6), h(2, 14.25, 5)],
-    { lightStroke: rush, darkStroke: speed + fastHand }),
+    rush + speed + fastHand, [fastFace, ...fastLines],
+    { light: fastFace, dark: fastLines }),
   layeredIcon('timer', 'datetime', 'countdown duration interval time penghitung mundur pewaktu durasi jam',
     elapsed + 'M12 2.75V12H2.75', 'M12 1.75A10.25 10.25 0 1 1 1.75 12Q1.75 11 3 11H11V3Q11 1.75 12 1.75Z' + dots(ticks, 1.25),
     { light: c(12, 12, 9.25), dark: sector }, dots(ticks, 1)),

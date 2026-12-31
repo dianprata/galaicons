@@ -1,3 +1,5 @@
+import { paintedLayers } from '../silhouettes/index.mjs';
+import solidParts from './solid-parts.mjs';
 import controls from './controls.mjs';
 import media from './media.mjs';
 import tech from './tech.mjs';
@@ -27,6 +29,13 @@ const cache = new WeakMap();
 export function twoTone(item) {
   const cached = cache.get(item);
   if (cached) return cached;
+  // Recolor the final Solid geometry after any silhouette adjustments.
+  const drawing = solidParts(item) ?? paintedLayers(item, twoTone) ?? drawLayers(item);
+  cache.set(item, drawing);
+  return drawing;
+}
+
+function drawLayers(item) {
   const original = item.layers ?? controls(item) ?? media(item) ?? tech(item) ?? living(item);
   if (!original) throw new Error('Missing Two-tone artwork: ' + item.id);
   const layers = { ...original };
@@ -35,7 +44,5 @@ export function twoTone(item) {
   for (const key of ['lightStroke', 'darkStroke']) {
     if (Array.isArray(layers[key])) layers[key] = layers[key].join('');
   }
-  const drawing = shapes.get(item.group)?.(item, layers) ?? layers;
-  cache.set(item, drawing);
-  return drawing;
+  return shapes.get(item.group)?.(item, layers) ?? layers;
 }

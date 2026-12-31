@@ -21,15 +21,18 @@ function card(id, words, line, cut, ink = '') {
     outline, solid, { light: contours(outline)[0], dark: [stripe, ink].filter(Boolean), darkStroke: line }, ink);
 }
 
-const smallClock = stamp(clock, 12, 14.5, .875);
+// Use closed inserts for the compact dial, sliders and gauge so the
+// adjustable pen cannot fill their openings or touch the frame.
+const smallClock = stamp(clock, 12, 14.25, .83);
+const dial = c(12, 14.25, 3.75) + c(12, 14.25, 2.5) + contours(stamp(clock, 12, 14.25, .64))[1];
 const low = r(6.5, 11.75, 11, 5, 2) + 'M10.25 12V16.5';
 const lowCut = r(5.5, 11.25, 13, 6, 2.5) + r(7.25, 12.75, 2.25, 3, .875);
 const backPurse = 'M6 7V6Q6 2.5 9.5 2.5H18Q21.5 2.5 21.5 6V13Q21.5 16 18 16';
 const backPurseFill = 'M5.5 5.25Q5.5 1.5 9.5 1.5H18Q22.5 1.5 22.5 6V13Q22.5 16 20.25 16V10Q20.25 5.25 15.5 5.25Z';
 const frontPurse = r(2.5, 8, 15.5, 13, 3.5);
 const buckle = 'M18 12H14.5a2.5 2.5 0 0 0 0 5H18';
-const bankMark = 'M8.75 9L11.375 7Q12 6.5 12.625 7L15.25 9ZM10 12V14.75M14 12V14.75M9 17.75H15';
-const bankCut = 'M7.5 8.75L11.125 6.125Q12 5.5 12.875 6.125L16.5 8.75Q18 10.125 16 10.125H8Q6 10.125 7.5 8.75Z' +
+const handsetRoof = 'M8 8.75L11.125 6.125Q12 5.5 12.875 6.125L16 8.75Q17.5 10.125 15.5 10.125H8.5Q6.5 10.125 8 8.75Z';
+const bankCut = handsetRoof +
   v(10, 11.75, 3.75, 2) + v(14, 11.75, 3.75, 2) + h(7.75, 18, 8.5, 2);
 
 const qrPoints = [[3, 3], [13.75, 3], [3, 13.75]];
@@ -46,16 +49,15 @@ const foldedBox = 'M3.125 8.75L10.875 12.25V20.75L5 18.75Q2 17.75 2 14.75V9.5Q2 
   'M12.875 12.25L20.75 8.625Q22 8.125 22 9.25V10.875Q17.25 8.875 12.875 12.25Z';
 const parcelFace = 'M3 7.5L12 11L21.25 7V11A7 7 0 0 0 11.25 20.75L5.25 18.5Q2.75 17.5 2.75 15Z';
 
-const digital = stamp(spark[0], 12, 14.375, .9);
+const digital = stamp(spark[0], 12, 14.25, .75);
 const pixels = dots([[6.5, 15.75], [17.5, 12.5]], 1);
 const verification = dots([[13, 14.5], [15.75, 14.5], [18.5, 14.5]], .875);
-const sliders = 'M6.5 12.25H17.5M6.5 16.75H17.5M9.75 11V13.5M14.25 15.5V18';
-const sliderCut = 'M6.5 11.375H8.75V11a1 1 0 0 1 2 0V11.375H17.5a.875 .875 0 0 1 0 1.75H10.75V13.5a1 1 0 0 1-2 0V13.125H6.5a.875 .875 0 0 1 0-1.75Z' +
-  'M6.5 15.875H13.25V15.5a1 1 0 0 1 2 0V15.875H17.5a.875 .875 0 0 1 0 1.75H15.25V18a1 1 0 0 1-2 0V17.625H6.5a.875 .875 0 0 1 0-1.75Z';
-const favoriteCard = stamp(star, 12, 14.625, .77);
-const creditLine = 'M6 17A6.125 6.125 0 0 1 18 17M12 17L13.25 15.75';
-const limitCut = 'M5 16.875A7.125 7.125 0 0 1 19 16.875a1.125 1.125 0 0 1-2.25 .375A4.875 4.875 0 0 0 7.25 17.25a1.125 1.125 0 0 1-2.25-.375Z';
-const payLink = stamp(link, 12, 14.5, .98);
+const sliders = 'M6.5 11.5H8.75a1 1 0 0 1 2 0H17.5a.75 .75 0 0 1 0 1.5H10.75a1 1 0 0 1-2 0H6.5a.75 .75 0 0 1 0-1.5Z' +
+  'M6.5 15.5H13.25a1 1 0 0 1 2 0H17.5a.75 .75 0 0 1 0 1.5H15.25a1 1 0 0 1-2 0H6.5a.75 .75 0 0 1 0-1.5Z';
+const favoriteCard = stamp(star, 12, 14.25, .73);
+const limit = 'M5.75 16.875a6.25 6.25 0 0 1 12.5 0a.875 .875 0 0 1-1.75 0a4.5 4.5 0 0 0-9 0a.875 .875 0 0 1-1.75 0Z' +
+  diagonal(12, 16.875, 13.5, 15.125, .875);
+const payLink = stamp(link, 12, 14.25, .92);
 
 const noteDot = c(5.875, 9.875, .875);
 const [receive, receiveFill] = sign(arrow, 17.5, 17, 1, 135);
@@ -93,6 +95,8 @@ const supporters = c(12, 13.75, 2.5) + c(5.25, 12, 1.875) + c(18.75, 12, 1.875);
 const crowd = 'M7.75 21Q8.5 18 12 18Q15.5 18 16.25 21M2.25 18.75Q2.75 15.5 6.25 16M21.75 18.75Q21.25 15.5 17.75 16';
 const crowdFill = 'M7 20.5C7.5 16.25 16.5 16.25 17 20.5Q17.25 22 15.5 22H8.5Q6.75 22 7 20.5Z' +
   'M1.5 18C1.75 15.25 5 14.25 7.5 16Q5.75 17.25 5.25 19.5H3Q1.25 19.5 1.5 18ZM22.5 18C22.25 15.25 19 14.25 16.5 16Q18.25 17.25 18.75 19.5H21Q22.75 19.5 22.5 18Z';
+const peopleFill = supporters + crowdFill;
+const crowdCoin = coin(12, 5.75, 3.875);
 
 const palm = 'M3 13.25L6 12.25Q7.75 11.75 9.25 12.25L13.25 13.5C15.5 14.25 14.5 17.25 12.25 16.5L9.5 15.75' +
   'M14.25 15.25L19 13C21.25 12 22.75 14.75 20.5 16.25L14.25 20.5Q12.5 21.75 10.25 21L3 18.5Z';
@@ -138,7 +142,7 @@ export default [
     { light: frontPurse, dark: [backPurseFill, buckle + 'Z'] }),
   wallet('low', 'saldo menipis insufficient low funds warning balance habis kurang peringatan', [low, lowCut]),
   finance('mobile-banking', 'perbankan seluler mobile banking bank smartphone digital aplikasi ponsel',
-    handsetFrame + bankMark, handsetFrameFill + bankCut, { light: handsetFrame, dark: bankCut }),
+    handsetFrame, handsetFrameFill + bankCut, { light: handsetFrame, dark: bankCut }, bankCut),
   finance('qr-payment', 'konfirmasi pembayaran qr qris qr code scan pay verified pindai kode bayar berhasil',
     qrFrames + confirm, qrTiles + confirmFill, { light: qrFrames, dark: qrCores, darkStroke: confirm }, qrCores),
   finance('cash-on-delivery', 'bayar di tempat cash on delivery cod parcel payment paket tunai terima',
@@ -146,13 +150,13 @@ export default [
     { light: parcelFace, lightStroke: parcel, darkStroke: fold, dark: coin(17, 16.75, 4.75) }),
   card('card-virtual', 'kartu virtual online digital card sementara daring', '', digital + pixels, digital + pixels),
   card('card-expiry', 'masa berlaku kartu expiry date expiration clock kedaluwarsa tanggal berakhir',
-    c(12, 14.5, 3.125) + 'M12 13.25V14.5L13 15.25', smallClock),
+    '', smallClock, dial),
   card('card-back', 'sisi belakang kartu cvv cvc security code signature kode keamanan tanda tangan',
     'M6 14.5H10', h(5, 14.5, 6, 2.25) + verification, verification),
-  card('card-settings', 'pengaturan kartu settings controls preferences sliders kontrol kelola', sliders, sliderCut),
+  card('card-settings', 'pengaturan kartu settings controls preferences sliders kontrol kelola', '', sliders, sliders),
   card('card-star', 'kartu utama default preferred primary favorite bintang prioritas favorit', '', favoriteCard, favoriteCard),
   card('card-limit', 'batas transaksi kartu limit spending maximum budget plafon maksimal belanja',
-    creditLine, limitCut + diagonal(12, 17.25, 13.125, 15.75, 1)),
+    '', limit, limit),
   card('payment-link', 'tautan pembayaran payment link url checkout bagikan bayar', '', payLink, payLink),
   finance('payment-request', 'minta pembayaran request incoming money collect payment uang tagih terima',
     partialBill + c(10.25, 9.875, 1.875) + receive, [billBody + c(10.25, 9.875, 2.375) + noteDot, receiveFill],
@@ -182,8 +186,8 @@ export default [
     inflow + outflow + cash, [inFill, outFill, r(4, 9, 16, 6, 2.75) + c(12, 12, 1.75)],
     { light: cash, dark: c(12, 12, 1.625), darkStroke: inflow + outflow }, c(12, 12, 1.375)),
   finance('crowdfunding', 'urun dana collective funding community donation patungan galang dana komunitas',
-    supporters + crowd + c(12, 6, 3.25), supporters + crowdFill + coin(12, 5.75, 3.875),
-    { light: supporters, lightStroke: crowd, dark: coin(12, 5.75, 3.875) }, c(12, 6, 1)),
+    supporters + crowd + c(12, 6, 3.25), peopleFill + crowdCoin,
+    { light: peopleFill, dark: crowdCoin }, c(12, 6, 1)),
   finance('donation', 'donasi charity giving heart hand support amal bantuan sumbangan sedekah',
     palm + gift, [palmFill, stamp(favorite[0], 12, 6, 1.05)], { light: palmFill, dark: gift }),
   finance('loan', 'pinjaman credit lend borrow money hand utang hutang dana kredit meminjam',

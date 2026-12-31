@@ -38,9 +38,14 @@ const respond = [
 const forward = respond.map(d => d.replace(/([-.\d]+) ([-.\d]+)/g, (_, x, y) => -Number(x) + ' ' + y));
 const slash = 'M3 3L21 21';
 const strike = diagonal(3, 3, 21, 21, 1.1);
+// Keep the same bubble in both fills. Solid splits the two diagonal curves
+// where x - y equals ±3.7, leaving equal gutters on both sides of the slash.
+const bubbleEdge = 'C18.756 2.1 22.15 5.1 22.15 10.75';
+const tail = 'Q9.5 21.4 6 21.9Q3.6 22.15 4.25 19.75L5 17.45Q1.85 15 1.85 10.75';
+const mutedBubble = 'M12 2.1' + bubbleEdge + 'C22.15 16.294 18.3 19.4 12 19.4' + tail + 'C1.85 5.1 5.244 2.1 12 2.1Z';
 const muted =
-  'M7.6 2.65Q9.55 2 12 2Q22.25 2 22.25 10.75Q22.25 14 20 16.6Z' +
-  'M3.3 6.7Q1.75 8.25 1.75 11Q1.75 15 5 17.45L4.25 19.75Q3.5 22.25 6 22Q9.5 21.5 12 19.5Q16 19.5 16 19.25Z';
+  'M6.664 2.964C8.115 2.391 9.894 2.1 12 2.1' + bubbleEdge + 'C22.15 13.113 21.45 15.034 20.159 16.459Z' +
+  'M15.359 19.059C14.337 19.285 13.214 19.4 12 19.4' + tail + 'C1.85 9.078 2.147 7.639 2.74 6.44Z';
 const sound = (weight) => [3.25, 8.75, 5.5, 3].map((length, i) => v(6.75 + i * 3.5, 10.75 - length / 2, length, weight)).join('');
 const expression = dots([[9.25, 9], [14.75, 9]], 1.1);
 const smile = 'M9.25 12.5Q12 15 14.75 12.5';
@@ -90,7 +95,7 @@ export default [
   chat('smile', 'happy face reaction emoji wajah senyum senang reaksi',
     speech + smile, chatFill + expression + grin, { light: speech, dark: expression, darkStroke: smile }, expression),
   chat('off', 'disabled muted silence block mati nonaktif bisu blokir',
-    speech + slash, [muted, strike], { light: speech, darkStroke: slash }),
+    speech + slash, [muted, diagonal(3.2, 3.2, 20.8, 20.8, 1.1)], { light: mutedBubble, darkStroke: slash }),
   label('minus', 'remove unsubscribe delete hapus berhenti berlangganan kurang',
     h(8.5, 15.25, 7, 1.875), h(8, 15.875, 8, 2)),
   label('alert', 'warning spam important error peringatan penting kesalahan',

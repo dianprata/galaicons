@@ -22,10 +22,11 @@ const earParts = [
   'M9 2.25C15.5-.25 22.75 6 18.25 14.25Z',
   'M8.5 15Q8.5 12 11.5 10.5L13 12Q10.75 13.25 10.75 15a1.125 1.125 0 0 1-2.25 0Z',
 ];
-const loop = 'M3 9C3 .75 15 .75 15 9Q15 11.5 12.5 13.5Q11 15 10.25 18C9 22.5 3.75 21.25 3.75 17.5';
+const loop = 'M2.9 9C2.9 .7 15.1 .7 15.1 9Q15.1 11.5 12.5 13.5Q11 15 10.25 18C9 23 3.75 21.5 3.75 17.5';
 const inner = 'M7 9Q7 6.75 9 6.75C11.5 6.75 11.5 9.25 10 10.75L8.5 12.5';
 const letterT = 'M14.5 15H21.5M18 15V21';
-const loopFill = 'M2 9C2-.5 16-.5 16 9Q16 11.75 13.5 14Q12 15.5 11.25 18.25C10 23.5 2 23.5 2 17ZM5.5 9a3.5 3.5 0 0 1 7 0Q12.5 10.5 11 12L9.25 13.75a1.125 1.125 0 0 1-1.5-1.625L9.5 10.25Q10.25 9.5 10.25 9a1.25 1.25 0 0 0-2.5 0a1.125 1.125 0 0 1-2.25 0Z';
+const earLoop = 'M2 9C2-.5 16-.5 16 9Q16 11.75 13.5 14Q12 15.5 11.25 18.25C10 23.5 2 23.5 2 17Z';
+const loopFill = earLoop + 'M5.5 9a3.5 3.5 0 0 1 7 0Q12.5 10.5 11 12L9.25 13.75a1.125 1.125 0 0 1-1.5-1.625L9.5 10.25Q10.25 9.5 10.25 9a1.25 1.25 0 0 0-2.5 0a1.125 1.125 0 0 1-2.25 0Z';
 const grip = diagonal(13.5, 9, 18, 3.5, 1.625);
 const cane = 'M13.5 9L4.25 20.25';
 const strap = 'M18 3.5C23.75 6.5 20 10.75 19 8.25Q18.25 6.5 18 3.5Z';
@@ -80,7 +81,7 @@ export default [
   access('health', 'ear-off', 'deaf hearing mute ear disabled tuli tunarungu pendengaran telinga',
     outerEar + canal + slash, [...earParts, slashFill], { lightStroke: outerEar + canal, darkStroke: slash }),
   access('health', 'hearing-loop', 'assistive listen induction telecoil aid alat bantu dengar induksi pendengaran tunarungu',
-    loop + inner + letterT, [loopFill, h(13.5, 15, 9, 2.25), v(18, 15, 7, 2.25)], { light: loop + 'Z', darkStroke: inner + letterT }),
+    loop + inner + letterT, [loopFill, h(13.5, 15, 9, 2.25), v(18, 15, 7, 2.25)], { light: earLoop, darkStroke: inner + letterT }),
   access('health', 'white-cane', 'blind walking mobility stick tongkat putih jalan tunanetra',
     cane + strap, [diagonal(13.5, 9, 18, 3.5, 2), diagonal(13.5, 9, 4.25, 20.25), c(4.25, 20.25, 2), strap],
     { lightStroke: cane, dark: grip + tip, darkStroke: strap }, grip + tip),

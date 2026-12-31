@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.19.1 - 2026-12-31
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Aligned rounded corners, sizes, and positions across Outline, Solid, and Two-tone icons.
+- Updated Two-tone icons to preserve the shapes and cutouts of their Solid versions, including the open arc in Loader and the gaps in Dumbbell.
+
 ## 0.19.0 - 2026-12-31
 
 2,000 icons · 33 categories · 6,000 SVGs

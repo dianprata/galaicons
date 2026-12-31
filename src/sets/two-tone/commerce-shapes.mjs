@@ -1,5 +1,5 @@
 import { c, contours, r } from '../../draw.mjs';
-import { clipboardBack } from '../shared-shapes.mjs';
+import { clipboardBack, panel } from '../shared-shapes.mjs';
 import { h } from '../studio-common.mjs';
 
 // Use the closed Solid silhouette where Outline only defines a centerline.
@@ -84,11 +84,6 @@ function shopping(id, s, layers) {
         light: 'M4 5H15V12L18 13.75C24 17.5 19 25 13 21.75L6.5 17.5Q4 16 4 13Z',
         dark: 'M4 6V3.5Q4 2 5.5 2H13.5Q15 2 15 3.5V6ZM4 12Q10.5 12 10.5 20.115L6.5 17.5Q4 16 4 13Z',
       };
-    case 'wristwatch':
-      return {
-        light: s[2],
-        darkStroke: 'M7.75 6L8.25 3.5Q8.5 2.4 9.5 2.4H14.5Q15.5 2.4 15.75 3.5L16.25 6M7.75 18L8.25 20.5Q8.5 21.6 9.5 21.6H14.5Q15.5 21.6 15.75 20.5L16.25 18M12 8.75V12L14.5 13.75',
-      };
     case 'perfume':
       return { light: s[0], dark: s[1] + s[2] };
     case 'package':
@@ -100,18 +95,6 @@ function shopping(id, s, layers) {
       return {
         light: [s.slice(0, 4).join(''), 'M3.5 9L12 6L20.5 9V16.5Q20.5 18.5 18.5 19.5L13.5 21.625Q12 22.375 10.5 21.625L5.5 19.5Q3.5 18.5 3.5 16.5Z'],
         dark: 'M3.5 9L12 5L20.5 9L12 12Z', darkStroke: 'M12 11.5V21.1',
-      };
-    case 'truck':
-      return {
-        light: 'M2 15.5V8.4Q2 3.25 7 3.25H9.5Q14 3.25 14.5 7V18.5H4Q2 18.5 2 15.5Z',
-        dark: s[2] + s[3],
-        darkStroke: 'M14 18H15M14.5 7.9H17Q18.4 7.9 19 9L20.7 12.2Q21.1 13 21.1 14V16Q21.1 18 19 18M14.5 12.25Q17.5 13.5 20.65 12.25',
-      };
-    case 'truck-fast':
-      return {
-        light: 'M8 4H12Q16 4 16 8V17.5H6Q4 17.5 4 15L5 7Q5 4 8 4Z',
-        dark: s[4] + s[5],
-        darkStroke: 'M16 8.9Q19.5 8.9 20.5 11.5L21.6 13.5V16Q21.6 17.5 20 17.5M16 17.5H17M2.9 9H9.1M1.9 13H7.1',
       };
     case 'truck-route':
     case 'shipping-cost':
@@ -135,14 +118,6 @@ function shopping(id, s, layers) {
         light: ['M6 7H18V10C17 16.5 7 16.5 6 10Z', s[3]],
         dark: s[0], darkStroke: 'M5.4 7.5H20.6',
       };
-    case 'delivery-scooter':
-      return {
-        light: s[0], dark: s[4] + s[6],
-        lightStroke: 'M3.5 16.75Q3.5 10.75 8.75 10.75H11.5L12.75 16.5Q16.25 14.5 17.5 10',
-        darkStroke: 'M18.5 16L16.5 5.5Q16.25 3.9 14.75 3.9H13',
-      };
-    case 'loading-dock':
-      return { lightStroke: 'M3 21V7Q3 2.9 7 2.9H17Q21 2.9 21 7V21M3 7.5H21M1.9 21.1H22.1', dark: s[2] + s[3] };
     case 'doorstep-delivery':
       return { light: 'M3 21V6Q3 2 7 2H14Q18 2 18 6V21Z', dark: s[1] + s[2] + s[3] + s[4] };
   }
@@ -152,7 +127,7 @@ function business(id, s, layers) {
   if (id === 'briefcase' || id.startsWith('briefcase-')) {
     const handle = 'M8.5 6V5Q8.5 2.9 10.5 2.9H13.5Q15.5 2.9 15.5 5V6';
     return {
-      light: id === 'briefcase' ? r(2, 5.6, 20, 15.8, 4.5) : s[2],
+      light: id === 'briefcase' ? r(2.1, 5.6, 19.8, 15.8, 5.4) : s[2],
       dark: id === 'briefcase-search' ? s[3] + s[4] : layers.dark,
       darkStroke: replaceFirst(layers.darkStroke, handle),
     };
@@ -191,8 +166,8 @@ function business(id, s, layers) {
       return { light: s[2], dark: s[0] + s[3] };
     case 'budget':
       return {
-        light: 'M3.5 7.5Q3.5 4 7 4H17Q20.5 4 20.5 7.5V17Q20.5 22 15.5 22H8.5Q3.5 22 3.5 17Z',
-        darkStroke: 'M8 2.65V6M16 2.65V6M8 9.5Q12 11 16 9.5M8 14.25H13.5M8 18H11',
+        light: panel(3.1, 3.1, 17.8, 18.8, 5.4),
+        darkStroke: 'M8 2.5V6M16 2.5V6M8 9.5Q12 11 16 9.5M8 14.25H13.5M8 18H11',
       };
     case 'business-trip':
       return { ...layers, light: s[0], darkStroke: 'M8.5 7V5.5Q8.5 2.9 11 2.9H13Q15.5 2.9 15.5 5.5V7' };
@@ -219,12 +194,6 @@ function finance(id, s, layers) {
         light: s[0] + s[2] + s[4], dark: s[1] + s[3] + s[5],
         darkStroke: 'M13.5 17.625L16.36 20.5L21.925 14.675',
       };
-    case 'cash-on-delivery':
-      return {
-        dark: s[4] + s[5], darkStroke: 'M3.5 7L12 11L20.5 7M7.5 4.5L16.25 9M12 11V12',
-        light: 'M2.9 7L12 11L21.25 7V10A7 7 0 0 0 10.5 20L5.25 18Q2.9 17 2.9 15Z',
-        lightStroke: 'M10.5 20L5.25 18Q2.9 17 2.9 15V9Q2.9 6.5 5 5.5L10 3.5Q12 2.85 14 3.5L19 5.5Q21.25 6.5 21.25 9V10',
-      };
     case 'payment-request':
       return { light: s[0], dark: s[1] + s[2], darkStroke: 'M21.175 13.325L13.9 20.625H19.625M13.9 20.625V14.875' };
     case 'pay-later':
@@ -235,8 +204,6 @@ function finance(id, s, layers) {
       return { light: s[0], dark: s[1], darkStroke: 'M20.5 8.25Q20 5 16 5H5M8 2.475L5 5L8 7.5' };
     case 'contactless':
       return { light: s[0], darkStroke: 'M6 9v4M13.5 8q2 2.5 0 5M16.5 5.75q4 4.75 0 9.5M19.5 3.35q5.2 7.15 0 14.3' };
-    case 'payment-terminal':
-      return { light: s[1], dark: s.slice(3).join(''), darkStroke: 'M8 5.75V2.65H16V5.75M8.5 9Q12 10.75 15.5 9' };
     case 'recurring-payment':
       return { light: s[0], darkStroke: 'M2.9 10A9.25 9.25 0 0 1 19 6L20 7V3M20 7H17M21.1 14A9.25 9.25 0 0 1 5 18L4 17V21M4 17H7' };
     case 'bank':
@@ -256,11 +223,6 @@ function finance(id, s, layers) {
       return { ...layers, light: s[0], lightStroke: 'M5.25 12V16.5M9.75 12.5V16.5M3 20.1Q7 20.85 11 20.1' };
     case 'atm':
       return { ...layers, light: s[1], dark: s[0] + s[2] };
-    case 'savings-goal':
-      return {
-        light: s[1], lightStroke: 'M20.975 11.25A9.225 9.225 0 1 1 12.75 3.025',
-        darkStroke: 'M11.75 12.25L16.5 7.5L16.75 5L20 2.4V4.25H21.6L19 7.25L16.5 7.5',
-      };
     case 'cash-flow':
       return {
         light: s[2], dark: s[3],
@@ -308,7 +270,7 @@ function finance(id, s, layers) {
     case 'cash-stack':
       return { light: s[0], dark: s[1], darkStroke: 'M3.8 16Q12 18.5 20.2 16M6.25 20.1Q12 21.85 17.75 20.1' };
     case 'money-roll':
-      return { light: r(2, 4, 20, 16, 4), dark: s[2], darkStroke: 'M5 10V14M19 10V14' };
+      return { light: panel(1.6, 4.1, 20.8, 15.8, 4.9), dark: s[2], darkStroke: 'M5.375 10V14M18.625 10V14' };
     case 'money-bag':
       return { ...layers, light: s[1], dark: s[0] };
     case 'exchange':
@@ -350,8 +312,8 @@ function charts(id, s, layers) {
       return { light: s[0] + s[2], dark: s[1] + s[3] };
     case 'chart-box-plot':
       return {
-        light: r(5.5, 6, 13, 12, 1.5),
-        darkStroke: 'M2.525 9.4V14.6M2.525 12H5.5M18.5 12H21.475M21.475 9.4V14.6M10.5 6.9V17.1',
+        light: panel(4.85, 6.35, 14.3, 11.3, 2.775),
+        darkStroke: 'M2.375 9.5V14.5M2.375 12H4.85M19.15 12H21.625M21.625 9.5V14.5M10.5 7.85V16.15',
       };
     case 'chart-sankey':
       return { ...layers, dark: s[0] + s[3] + s[4] };
@@ -364,14 +326,10 @@ function charts(id, s, layers) {
 }
 
 // The shopping and finance sets share the same card and magnetic stripe.
-function card(id, s, layers) {
-  const light = 'M2 7.5H22V16Q22 21 17 21H7Q2 21 2 16Z';
-  const band = 'M2 7.5Q2 3 7 3H17Q22 3 22 7.5Q12 9.5 2 7.5Z';
-  if (id === 'card-expiry') {
-    // Leave room inside the dial for the hands at the heaviest pen weight.
-    return { light, dark: band + s[2] + c(12, 14.5, 2.65), darkStroke: 'M12 13.5V14.5L12.75 15' };
-  }
-  const darkStroke = id === 'loyalty-card' ? 'M14.875 13H18.125M14.875 16.5H17.125' : layers.darkStroke;
+function card(id, layers) {
+  const light = panel(1.85, 3.1, 20.3, 17.8, 4.9);
+  const band = 'M1.876 7.5A4.9 4.9 0 0 1 6.75 3.1H17.25A4.9 4.9 0 0 1 22.124 7.5Q12 9.5 1.876 7.5Z';
+  const darkStroke = id === 'loyalty-card' ? 'M14.875 12.5H18.125M14.875 16.25H17.125' : layers.darkStroke;
   return { light, dark: replaceFirst(layers.dark, band), darkStroke };
 }
 
@@ -389,7 +347,7 @@ export default function commerceShapes({ id, group, solid }, layers) {
   if (!draw) return;
   const parts = contours(solid);
   if (id === 'loyalty-card' || id === 'credit-card' || id === 'payment-link' || id.startsWith('card-')) {
-    return card(id, parts, layers);
+    return card(id, layers);
   }
   if (faces.has(id)) return { ...layers, light: parts[0] };
   return draw(id, parts, layers);

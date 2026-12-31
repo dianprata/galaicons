@@ -1,4 +1,5 @@
 import { c, layeredIcon, r } from '../draw.mjs';
+import { panel } from './shared-shapes.mjs';
 import { dots, h, v } from './studio-common.mjs';
 
 const chart = (id, words, ...parts) =>
@@ -14,8 +15,8 @@ const horizontal = [12, 18, 8].map((width, i) => h(3, 4.5 + i * 7.5, width, 4));
 const parts = [[4.75, 6, 14], [12, 3, 10.75], [19.25, 9, 15]];
 const stack = parts.map(([x, top]) => v(x, top, 21 - top, 4));
 const seams = parts.map(([x, , y]) => 'M' + (x - 2) + ' ' + y + 'h4').join('');
-const caps = parts.map(([x, top, y]) => r(x - 2.75, top - .75, 5.5, y - top, 1.875));
-const bases = parts.map(([x, , y]) => r(x - 2.75, y + .75, 5.5, 21 - y, 1.875));
+const caps = parts.map(([x, top, y]) => panel(x - 2.9, top - .9, 5.8, y - top, 2.9, 2.9, 1.875, 1.875));
+const bases = parts.map(([x, , y]) => panel(x - 2.9, y + .9, 5.8, 21 - y, 1.875, 1.875, 2.9, 2.9));
 const paired = [[4, 4], [8.5, 11], [15.5, 9], [20, 3]];
 const pairs = paired.map(([x, y]) => 'M' + x + ' ' + y + 'V17');
 const labels = 'M3.5 21H9M15 21H20.5';

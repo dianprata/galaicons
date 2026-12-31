@@ -36,6 +36,8 @@ const slow = 'M5 5.5A9.5 9.5 0 1 1 5 18.5';
 const slowFill = 'M6 3.5A10.5 10.5 0 1 1 6 20.5Q5 19.75 6 18.25Q9.75 12 6 5.75Q5 4.25 6 3.5Z';
 const slowTicks = [[3, 9], [2.5, 12.125], [3, 15.375]];
 const [slowHand, slowHandCut] = sign(hands, 13, 12, 1.25, 25);
+const slowFace = slowFill + slowHandCut;
+const slowDots = dots(slowTicks, 1.25);
 const globe = 'M10.25 20.5A9 9 0 1 1 20.5 10M3 11.5H10.75M11.75 2.5Q5.5 11 10.25 20.5M11.75 2.5Q14.25 5.5 14.75 8';
 const globeFill = 'M2 10.5Q2.75 4 9 2.25Q6.5 5.5 6.5 10.5ZM8.5 10.5Q8.5 5.25 11.75 1.5Q14 4.25 14.875 9.125Q12.5 9.625 11.75 10.5ZM16.75 9Q16.25 5 14.5 2.25Q20.25 4 21.5 10.5Q19.5 9 16.75 9ZM2 12.5H6.5Q6.75 17.75 9.25 21Q3 19 2 12.5Z';
 const zoneClock = stamp(clock, 16.75, 16.5, 1.25);
@@ -90,8 +92,13 @@ const bannerFill = r(1.75, 4.25, 20.5, 15.5, 5);
 const preview = 'M6.25 10H10M6.25 14H8.25';
 const previewCut = h(5.25, 10, 6, 2.125) + h(5.25, 14, 4, 2.125);
 function notice(id, words, [line, fill]) {
+  // Divide the banner between the text and the pin, leaving both cutouts clear.
+  const layers = id === 'pin' ? {
+    light: 'M6.75 4.25H13Q12.25 12 10.9 19.75H6.75a5 5 0 0 1 -5 -5v-5.5a5 5 0 0 1 5 -5Z' + previewCut,
+    dark: 'M12.25 4.25H17.25a5 5 0 0 1 5 5v5.5a5 5 0 0 1 -5 5H10Q11.75 12 12.25 4.25Z' + fill,
+  } : { light: banner, darkStroke: preview + line };
   return alert('notification-' + id, words + ' notification banner message notifikasi pesan pemberitahuan',
-    banner + preview + line, bannerFill + previewCut + fill, { light: banner, darkStroke: preview + line });
+    banner + preview + line, bannerFill + previewCut + fill, layers);
 }
 const stacked = r(2.5, 10, 19, 11, 3.5);
 const layers = 'M5 6.25H19M7.5 2.5H16.5';
@@ -135,8 +142,8 @@ export default [
   watch('alert', 'batas waktu deadline overdue warning timeout tenggat peringatan terlambat', sign(warning, 17.75, 17.5, .95)),
   watch('pause', 'jeda waktu pause hold stop tunda berhenti', ['M15.75 14.5V21M20.25 14.5V21', v(15.75, 13.25, 8.75) + v(20.25, 13.25, 8.75)]),
   time('clock-slow', 'perlambat waktu slow time delay speed jam pelan lambat tunda',
-    slow + slowHand, slowFill + slowHandCut + dots(slowTicks, 1.25),
-    { light: dots(slowTicks, 1), lightStroke: slow, darkStroke: slowHand }, dots(slowTicks, 1)),
+    slow + slowHand, slowFace + slowDots,
+    { light: slowFace, dark: slowDots }, dots(slowTicks, 1)),
   time('world-clock', 'jam dunia world clock time zone global international zona waktu internasional',
     globe + c(16.75, 16.5, 5.125) + 'M16.75 14V16.5L18.75 17.5', [globeFill, zoneClock],
     { light: globeFill, dark: zoneClock }),

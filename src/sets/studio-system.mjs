@@ -17,6 +17,8 @@ import {
   plus,
   plusFill,
 } from './studio-common.mjs';
+// Fixed counters keep the screen lock open at the heaviest pen weight.
+const screenLock = 'M9.5 9Q8 9 8 10.5V11.5Q8 13 9.5 13H14.5Q16 13 16 11.5V10.5Q16 9 14.5 9V8.5A2.5 2.5 0 0 0 9.5 8.5ZM11 9.25V8.5A1 1 0 1 1 13 8.5V9.25Z';
 const sys = (id, ...parts) => icon(id, 'system', ...parts);
 const guard = (name, terms, path, hole, ink) =>
   sys(
@@ -251,12 +253,10 @@ export default [
   sys(
     'laptop-lock',
     'secure computer privacy laptop aman gembok privasi',
-    laptop + laptopBase + r(9, 9.125, 6, 3.5, 1.5) + 'M10.5 9.125V7.875a1.5 1.5 0 0 1 3 0v1.25',
-    [
-      laptopFill + 'M9.5 9Q8 9 8 10.5V11.64Q8 13.5 9.86 13.5H14.14Q16 13.5 16 11.64V10.5Q16 9 14.5 9V8A2.5 2.5 0 0 0 9.5 8ZM11 9.25V8A1 1 0 1 1 13 8V9.25Z',
-      laptopBaseFill,
-    ],
+    laptop + laptopBase,
+    [laptopFill + screenLock, laptopBaseFill],
     laptop + 'Z',
+    screenLock + r(9.5, 10.5, 5, 1.25, .625),
   ),
   sys(
     'wireless-charger',

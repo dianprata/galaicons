@@ -1,3 +1,4 @@
+import { withSilhouette } from './sets/silhouettes/index.mjs';
 import core from './sets/core.mjs';
 import move from './sets/move.mjs';
 import people from './sets/people.mjs';
@@ -79,7 +80,7 @@ function organize(artwork) {
     for (const id of ids.trim().split(/\s+/)) {
       const item = remaining.get(id);
       if (!item) throw new Error('Unknown or repeated icon in ' + group + ': ' + id);
-      result.push({ ...item, group });
+      result.push(withSilhouette({ ...item, group }));
       remaining.delete(id);
     }
   }

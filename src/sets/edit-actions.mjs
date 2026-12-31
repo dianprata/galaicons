@@ -4,11 +4,11 @@ import { bin, binLid, binTopFill, binFill, clip } from './shared-shapes.mjs';
 
 const action = (id, ...parts) => layeredIcon(id, 'actions', ...parts);
 // The solid body has room for a slightly heavier negative-space arrow.
-const restore = ['M12 17.25V11.25M9.5 13.75L12 11.25L14.5 13.75', sign(arrow, 12, 15, 0.75, 270)[1]];
+const restore = ['M12 17.25L12 11.25M9.5 13.75L12 11.25L14.5 13.75', sign(arrow, 12, 15, 0.75, 270)[1]];
 const trash = (id, keywords, [mark, cut]) =>
   action('trash-' + id, 'bin sampah ' + keywords,
     bin + binLid + mark, [...binTopFill, binFill + cut],
-    { light: bin, dark: binTopFill, darkStroke: mark });
+    { light: binFill, dark: binTopFill, darkStroke: sign([mark], 0, .75)[0] });
 
 // Split the pin along the slash, leaving one open edge on the far side.
 const lower = 'M6.75 6.75Q7 8.25 7 11Q7 12 5.75 13L4.5 14.25Q2.75 16 5.25 16.5Q12 17.75 16.8 16.8';

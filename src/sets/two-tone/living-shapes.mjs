@@ -6,10 +6,10 @@ const plates = new Set(`
   soda-can grater corkscrew waffle
   school-locker chalkboard online-class notebook report-card answer-sheet division
   heartbeat pulse-monitor defibrillator hospital-sign medical-thermometer medical-id first-aid
-  blood-bag iv-drip prescription blister-pack saline-spray bone x-ray dental-floss ear eye-chart
+  blood-bag iv-drip prescription blister-pack bone x-ray dental-floss ear eye-chart
   weighing-scale
-  apartment factory floor-plan stairs elevator desk light-switch air-conditioner sink mirror
-  basketball-hoop billiards weight-plate treadmill trophy dice domino playing-card playing-cards
+  stairs elevator light-switch air-conditioner mirror
+  billiards weight-plate treadmill trophy dice domino playing-card
   pond
 `.trim().split(/\s+/));
 
@@ -82,7 +82,7 @@ export default function livingShapes({ id, group, solid }, layers) {
         dark: [s[4], s[5]],
       };
     case 'toll-booth':
-      return pen('M13 14.5L21.3 10.25M3 21.1H16.5', s[0], [s[2], s[1]]);
+      return faces(s[0], [s[2], s[1]]);
 
     // Food and kitchenware.
     case 'milk':
@@ -92,12 +92,8 @@ export default function livingShapes({ id, group, solid }, layers) {
     case 'cutting-board':
     case 'ice-pop':
       return faces(s[0], s.slice(1));
-    case 'cheese':
-      return pen('M3.9 10.64L13.5 4Q19.35 4 20.1 10.84', s[0], [s[1], s[2]]);
     case 'fried-egg':
       return accent(s[1]);
-    case 'rice-bowl':
-      return pen(d[0] + d[1] + 'M16.44 7.89L21.35 5.5', s[0], s[4]);
     case 'cherries':
       return faces([s[0], s[2]], s[5]);
     case 'cake':
@@ -110,8 +106,6 @@ export default function livingShapes({ id, group, solid }, layers) {
       return pen('M8.75 15.25L2.6 21.4');
 
     // School, stationery and science.
-    case 'graduation-cap':
-      return pen(d[0] + 'M21.85 8V15.5');
     case 'diploma':
       return pen(
         d[0] + d[1] + 'M13.5 15.84V20Q13.5 21.1 14.4 20.56L15.1 20.14Q16 19.6 16.9 20.14L17.6 20.56Q18.5 21.1 18.5 20V15.84',
@@ -135,8 +129,6 @@ export default function livingShapes({ id, group, solid }, layers) {
       return faces([s[2], s[3]], [s[0], s[1]]);
     case 'learning-path':
       return accent([s[0], s[1]]);
-    case 'pencil-cup':
-      return pen(d[0] + 'M13.8 11L15.2 5.7L17.1 3.1Q18 1.85 18.5 3.3L19.3 6.8L18.2 11' + d[2]);
     case 'stapler':
       return accent([s[1], s[2]]);
     case 'adhesive-tape':
@@ -185,7 +177,7 @@ export default function livingShapes({ id, group, solid }, layers) {
     case 'doctor':
       return accent([s[0], s[3]]);
     case 'ambulance':
-      return pen('M15.75 13.25H21.35M5.25 9H10.25M7.75 6.5V11.5', [s[0], s[2]], [s[4], s[5]]);
+      return pen('M16.5 12.625H20.25', [s[0], s[2]], [s[1], s[4], s[5]]);
     case 'stretcher':
       return accent([s[0], s[3], s[4]]);
     case 'nurse-cap':
@@ -196,14 +188,8 @@ export default function livingShapes({ id, group, solid }, layers) {
       return pen('M10 5L19 14M14.5 9.5L19.5 4.5M17.1 2.9L21.1 6.9M6.5 17.5L2.65 21.35' + d[4] + d[5]);
     case 'bandage':
       return faces('M2.9 13.75L13.75 2.9A5.2 5.2 0 0 1 21.1 10.25L10.25 21.1A5.2 5.2 0 0 1 2.9 13.75Z', [s[2], s[3]]);
-    case 'pharmacy':
-      return pen('M2.4 10H21.6M7.5 21.1H16.5M10 10L16 4.5A2.12 2.12 0 0 1 19 7.5L16.5 10');
     case 'pill':
       return faces(s[0], s[2]);
-    case 'pill-box':
-      return pen('M8.5 5.25V18.75M15.5 5.25V18.75M3.25 12H20.75', r(2, 4, 20, 16, 2.5));
-    case 'inhaler':
-      return pen(d[0] + d[1] + 'M5.9 11H14');
     case 'oxygen-tank':
       return pen('M12 2.65V6.5M8.5 2.65H15.5M6.4 11H17.6M6.4 17H17.6');
     case 'lungs':
@@ -232,28 +218,12 @@ export default function livingShapes({ id, group, solid }, layers) {
       return pen(d[0] + 'M2.9 11.31L5 6.25Q5.8 4.75 7.5 5.75M21.1 11.31L19 6.25Q18.2 4.75 16.5 5.75', [s[0], s[1]]);
 
     // Buildings, furnishings and appliances.
-    case 'skyscraper':
-      return pen(d[0] + d[1] + ground, s[1], s.slice(2, 9));
     case 'townhouse':
       return pen('M7 20.6V16M17 20.6V16M12 8V20.6', [s[0], s[2]], [s[1], s[3]]);
-    case 'cottage':
-      return pen(
-        'M2.4 13L11.12 3.88Q12 3 12.88 3.88L21.6 13' + d[1],
-        s[0], [s[1], 'M10 21.5V17A2 2 0 0 1 14 17V21.5Z'],
-      );
     case 'hotel':
       return pen(d.slice(0, 4).join('') + ground);
     case 'castle':
       return pen('M9 20.85V17A3 3 0 0 1 15 17V20.85' + d[1] + d[2]);
-    case 'church':
-      return pen(
-        d[0] + d[1] + 'M6 13L3.59 14.38Q2.65 15 2.65 16.25V19.75Q2.65 21 3.75 21H20.25Q21.35 21 21.35 19.75V16.25Q21.35 15 20.41 14.38L18 13' + d[3],
-      );
-    case 'lighthouse':
-      return pen(
-        d[0] + d[1] + 'M8.09 5.13L11.02 3.1Q12 2.35 12.98 3.1L15.91 5.13Q17 6 15.6 6H8.4Q7 6 8.09 5.13Z' +
-        ground + d.slice(4).join(''), s[1],
-      );
     case 'warehouse':
       return pen(
         'M7 20.6V16Q7 15 8 15H16Q17 15 17 16V20.6M12 15V20.6' + d[2],
@@ -278,19 +248,15 @@ export default function livingShapes({ id, group, solid }, layers) {
     case 'window':
       return pen('M12 3.9V20.85M5.1 10H18.9M2.4 20.85H21.6');
     case 'sofa':
-      return pen('M12 4.15V10.5' + d[1] + d[2], [s[0], s[1]], s[2]);
+      return pen('M12 4.6V10.5' + d[1] + d[2], [s[0], s[1]], s[2]);
     case 'armchair':
       return faces(s[0], [s[1], s[2], s[3]]);
     case 'stool':
       return pen('M7 9L4 21.45M17 9L20 21.45M5.5 15H18.5');
-    case 'bed':
-      return pen('M4 11.45V7.1Q4 3.15 7.95 3.15H16.05Q20 3.15 20 7.1V11.45' + d.slice(1).join(''), s[3]);
     case 'crib':
       return pen('M3.025 2.9V21.1M20.975 2.9V21.1', s[2]);
     case 'fireplace':
       return pen('M2.65 21.1H21.35', s[1], [s[0], s[3]]);
-    case 'table-lamp':
-      return pen('M9.5 12V16Q5.5 21.4 12 21.13Q18.5 21.4 14.5 16V12M18 11.9V16');
     case 'pendant-light':
       return pen('M12 1.9V6.5M9 14.2A3 2.5 0 0 0 15 14.2M12 19.7V20.1M5 19L4 20M19 19L20 20', s[1]);
     case 'wall-outlet':
@@ -314,7 +280,6 @@ export default function livingShapes({ id, group, solid }, layers) {
       return pen('M2.4 11H21.6' + d.slice(1).join(''));
     case 'shower':
       return faces(s[1]);
-    case 'toilet':
     case 'hand-saw':
       return faces(s[2]);
     case 'hair-dryer':
@@ -375,27 +340,12 @@ export default function livingShapes({ id, group, solid }, layers) {
         'M16 2H19.75A2.25 2.25 0 0 1 22 4.25V9H16Z',
         r(10, 9, 6, 7),
       ]);
-    case 'swimming':
-      return {
-        dark: s[0],
-        lightStroke:
-          'M2.3 14q2.5 2.8 4.95 0 4.75 2.8 9.5 0 2.45 2.8 4.85 0' +
-          'M2.3 19.3q2.5 2.8 4.95 0 4.75 2.8 9.5 0 2.45 2.8 4.85 0',
-        darkStroke: 'M4.12 15.27L9.51 9.76Q10.5 9 9.68 8.06L7.82 5.94Q7 5 8.14 4.48L12.5 2.3' + d[1],
-      };
-    case 'boxing-glove':
-      return pen(
-        d[0] + 'M6.5 15V19.16Q6.5 21.1 8.84 21.1H14.66Q17 21.1 17 19.16V15',
-        'M5.38 14.66L3 10.5Q1.5 7.07 5.25 7.5Q6.75 7.5 7 4.61Q7.95 1.75 11.75 1.75H15.75Q23.5 1.33 20.75 9.75L18.52 14.61Q18 15.75 16.75 15.75H7.25Q6 15.75 5.38 14.66Z',
-      );
     case 'martial-arts-uniform':
       return faces(
         'M6.875 2.5Q5.75 2.5 5 4.25L1.75 12.25Q1.25 13.5 2.5 14L4.75 15L6.25 11.5L5.125 20.75Q5 22 6.5 22H17.5Q19 22 18.875 20.75L17.75 11.5L19.25 15L21.5 14Q22.75 13.5 22.25 12.25L19 4.25Q18.25 2.5 17.125 2.5L15 2H9Z',
       );
     case 'punching-bag':
       return faces(s[3]);
-    case 'barbell':
-      return pen('M8.5 12H15.5M1.9 8V16M22.1 8V16', [s[0], s[1]]);
     case 'gym-bench':
       return faces(s[6]);
     case 'jump-rope':
@@ -403,11 +353,6 @@ export default function livingShapes({ id, group, solid }, layers) {
         dark: [s[1], s[2]],
         lightStroke: 'M7 12V8A5 5 0 0 1 17 8V12M7 12Q2.3 12.84 4.36 17M17 12Q21.7 12.84 19.64 17',
       };
-    case 'skateboard':
-      return pen(
-        d[0] + 'M2.5 8V5.3Q2.5 4.125 3.35 4.83Q5.35 6.4 7 6.4H17Q18.65 6.4 20.65 4.83Q21.5 4.125 21.5 5.3V8' + d[2] + d[3],
-        [s[3], s[5]],
-      );
     case 'skis':
       return pen('M6.2 12.05L9.65 13.2M14.2 12.05L17.65 13.2', [
         'M6.07 9.28L7 5Q7.88 1.49 11.83 1.83Q13 2 12.67 3.21L9.34 15.18L7.41 20.82Q7 22 5.82 21.58L3.93 20.92Q2.75 20.5 3.12 19.3Z',
@@ -420,19 +365,8 @@ export default function livingShapes({ id, group, solid }, layers) {
       );
     case 'roller-skate':
       return faces(boot, [s[1], s[2]]);
-    case 'scoreboard':
-      return pen(
-        'M12 5.9V19.1M6.5 2.9V5.5M17.5 2.9V5.5M5 10.5L6.33 9.45Q7.25 8.75 7.25 9.85V15.5' + r(15.9, 9.4, 3.2, 6.2, 1.6),
-        [s[0], s[2]],
-      );
     case 'podium':
       return pen('M8 12V21M16 15V21M10 4.5L11.5 2.7Q12 2 12 2.8V6', s.slice(0, 3));
-    case 'medal':
-      return pen(
-        'M8.39 9.83L3.81 4.05Q3 2.9 4.4 2.9H8.75Q10 2.9 10.67 3.96L13.97 9.05' +
-        'M11.93 5.83L13.31 3.94Q14 2.9 15.25 2.9H19.6Q21 2.9 20.19 4.05L15.61 9.83',
-        s[2],
-      );
     case 'chessboard':
       return faces(s[0], [
         'M2 9V5.25A3.25 3.25 0 0 1 5.25 2H9V9Z',
@@ -471,8 +405,6 @@ export default function livingShapes({ id, group, solid }, layers) {
       return pen('M10 2.225L14 6.5M14 2.225L10 6.5', s[0], 'M6.5 21.25L11 12.5Q12 10.5 13 12.5L17.5 21.25Z');
     case 'camp-lantern':
       return accent([s[2], s[3], s[1]]);
-    case 'binoculars':
-      return accent([s[1], s[3]]);
 
     // Animals.
     case 'guide-dog':
