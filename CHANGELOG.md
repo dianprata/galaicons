@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.18.1 - 2026-12-31
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- **View details** now opens the icon page in the same tab with the style you selected in the preview.
+
 ## 0.18.0 - 2026-12-31
 
 2,000 icons · 33 categories · 6,000 SVGs

@@ -1,6 +1,6 @@
 # galaicons
 
-[v0.18.0](CHANGELOG.md) · 2,000 icons · 33 categories · 6,000 SVGs
+[v0.18.1](CHANGELOG.md) · 2,000 icons · 33 categories · 6,000 SVGs
 
 <img src="src/assets/hero.svg" width="176" align="right" alt="">
 
@@ -105,7 +105,7 @@ Use **Playground** on the home page to try six icons in different styles, colors
 
 Open the category list in the [catalog](https://galaicons.dev/icons/) banner. For example, [Security](https://galaicons.dev/categories/security/) groups `passkey`, `security-key`, `two-factor`, and `recovery-codes` together. Choose a design to compare styles and see related icons.
 
-From the catalog grid, open a preview and choose **View details**. The [icon page](https://galaicons.dev/icons/camera/) opens in a new tab so your search and preview settings stay in place. **Copy link** shares the public URL of the design, even from the offline gallery. Choose a style on the detail page to customize it.
+From a preview, choose **View details** to open the [icon page](https://galaicons.dev/icons/camera/) in the same tab with your selected style. **Copy link** shares the public URL of the design, even from the offline gallery. Choose a style on the detail page to customize it.
 
 ### Smart Search
 

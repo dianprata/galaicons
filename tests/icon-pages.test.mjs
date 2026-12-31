@@ -7,15 +7,14 @@ import { assertGlobalSearch } from './global-search.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
 
-test('Each gallery dialog opens details separately so the current search and edits survive', () => {
-  for (const file of ['index.html', 'icons/index.html']) {
-    const html = read('dist/' + file);
+test('View details stays in the current tab in hosted and offline galleries', () => {
+  for (const file of ['dist/index.html', 'dist/icons/index.html', 'offline/index.html', 'offline/icons/index.html']) {
+    const html = read(file);
     const [dialog] = html.match(/<ui-dialog id="detail">[\s\S]*?<\/ui-dialog>/);
     const [link] = dialog.match(/<a\b[^>]*id="viewDetails"[^>]*>[\s\S]*?<\/a>/);
-    assert.match(link, /data-icon-base="\/icons\/"/);
-    assert.match(link, /target="_blank"/);
-    assert.match(link, /rel="noopener"/);
-    assert.match(link, />\s*View details/);
+    if (file.startsWith('dist/')) assert.match(link, /data-icon-base="\/icons\/"/, file);
+    assert.doesNotMatch(link, /\starget=|opens in a new tab/i, file);
+    assert.match(link, />\s*View details/, file);
   }
 });
 
