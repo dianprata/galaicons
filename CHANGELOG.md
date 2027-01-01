@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.19.3 - 2027-01-01
+
+2,000 icons · 33 categories · 6,000 SVGs
+
+- Fixed alignment and improved small details across 142 icons in Outline, Solid, and Two-tone.
+- Aligned Two-tone handles and stands with the edges of briefcases and monitors.
+- Made the 12 months in `calendar-year` and the letters in `file-pdf` easier to read at 16 px. Solid `wifi` now has three arcs and a round dot.
+
 ## 0.19.2 - 2027-01-01
 
 2,000 icons · 33 categories · 6,000 SVGs

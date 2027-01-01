@@ -14,7 +14,7 @@ function corolla(count, start, edge, scale = 1) {
 const sunPetals = scale => corolla(12, '-1.625 -6.06',
   'Q-1.6 -8.05 -.55 -9.125Q0 -9.875 .55 -9.125Q1.6 -8.05 1.625 -6.06', scale);
 const sunflower = sunPetals(1);
-const sunflowerSeeds = dots([[10.625, 11.375], [13.375, 11.375], [12, 13.5]], .625);
+const sunflowerSeeds = dots([[10.5, 11], [13.5, 11], [12, 13.875]], .875);
 const bud = 'M6.25 5.75C10 6 16 7.25 17 10.25C18 14.25 8 17 6.5 10.25Q5.75 8 5.5 6.625Q5.375 5.75 6.25 5.75Z';
 const rolled = 'M8 5.75C9 1.25 17 1.75 16.5 5.5M12.75 7.25Q15 5.25 18 5Q19 4.875 18.75 6L17.25 11';
 const stem = 'M12 14V21.5M12 20Q13.5 15.5 19.5 15Q19 19.75 12 20Z';
@@ -101,8 +101,8 @@ const cliffB = 'M15.25 9V6.5Q15.25 5 16.75 5H21V20H14L13 13.25Q12.75 12 14 12Q15
 const cliffLine = 'M3 10.5H6M18.5 14.5H21';
 const ice = 'M3 9L6.5 6Q8 5 9 6L11 7.5L14.75 3.5Q16 2.25 16.75 3.75L18.25 7L20.25 6.5Q21.5 6.25 21.5 7.75V16Q21.5 18 19.75 17L17.5 15.75L13 17.5L9.5 16L4 17.5Q2.5 18 2.5 16V10Z';
 const iceWall = 'M3 9L7.75 11L11 7.5M7.75 11V16.5M12.75 17.25V10.5L15.75 8M18.25 7L17.5 15.75';
-const iceSlabs = 'M2 8.5L7 5L10.5 6.5L15 2Q16 1 16.75 2.5L18.25 5.75L21 5Q22 5 22 6.25V7.75L17.5 9.25L13 7L7.75 10.25Z' +
-  'M2 10.5L6.75 11.875V16.25L2 17.5ZM8.5 11.875L12 9.5V17.5L8.5 16.125ZM13.875 9.5L16.875 11V15.5L13.875 17.25ZM18.625 11L22 9.75V17.375L18.625 15.375Z';
+const iceRidge = 'M2 8.5L7 5L10.5 6.5L15 2Q16 1 16.75 2.5L18.25 5.75L21 5Q22 5 22 6.25V7.75L17.5 9.25L13 7L7.75 10.25Z';
+const iceSlabs = 'M2 10.5L6.75 11.875V16.25L2 17.5ZM8.5 11.875L12 9.5V17.5L8.5 16.125ZM13.875 9.5L16.875 11V15.5L13.875 17.25ZM18.625 11L22 9.75V17.375L18.625 15.375Z';
 const iceberg = 'M5 12L9.25 6.5Q10.25 5.25 11.5 6.75L12 7.25L14 3.75Q15 2 16 4L19.5 12Z';
 const bergBase = 'M4.25 15.5L8.25 19Q9.25 20 10 18.75L11 17.75L13.5 20.75Q14.25 21.75 15.25 20.75L19.75 15.5Z';
 const stone = 'M3 9L7 4Q8 2.75 10 2.75H15Q16 2.75 17 3.75L21 9Q22 10.5 21.25 12L18.25 19Q17.5 20.75 15.5 21L9 21.25Q7.25 21.25 6.5 19.75L2.75 12Q2 10.5 3 9Z';
@@ -198,7 +198,7 @@ export default [
     cliffA + cliffB + cliffLine, cliffA + cliffB + h(4, 9.75, 3.25, 2) + h(16.25, 15, 3.25, 2),
     { light: cliffB, dark: cliffA + h(4, 9.75, 3.25, 2), darkStroke: 'M18 14.5H21' }),
   nature('glacier', 'gletser glacier snow ice frozen cliff wall es salju beku tebing',
-    ice + iceWall + ripple, [iceSlabs, rippleFill], { light: ice, darkStroke: iceWall + ripple }),
+    ice + iceWall + ripple, [iceRidge + iceSlabs, rippleFill], { light: iceSlabs, dark: [iceRidge, rippleFill] }),
   nature('iceberg', 'gunung es iceberg floating ice ocean sea arctic polar laut terapung kutub',
     iceberg + bergBase + 'M2.5 12H21.5M12 7.25L14 9.5', [iceberg + diagonal(14.75, 7.75, 15.75, 9.5, .875), bergBase, h(1.75, 12, 20.5, 2)],
     { light: bergBase, dark: iceberg, darkStroke: 'M2.5 12H21.5' }),

@@ -40,8 +40,22 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       return body(p[0] + 'H3.04Q2.5 17 2.5 16.46V11Z', p[3], p.slice(4));
     case 'camper-trailer':
       return body(tone, p[4], [p[2], p[3]]);
-    case 'bus':
-      return body(p[0] + 'Z', p.slice(1, 4), p.slice(5));
+    case 'bus': {
+      const [cabin, ...windows] = contours(solid[0]);
+      return { light: cabin, dark: [...windows, ...solid.slice(1)] };
+    }
+    case 'helicopter': {
+      const [cabin, window] = contours(solid[0]);
+      // End the supports and tail on the cabin, clear of the inset window.
+      const supports = 'M13 7V3H15V7ZM13 16H15V20H13Z';
+      const tail = 'M3.316 9.051L9 10.946Q9 12.212 9.236 13.133L2.684 10.949Z';
+      return { light: cabin, dark: [window, supports, solid[2], tail, solid[4], solid[6]] };
+    }
+    case 'traffic-barrier': {
+      const [panel, ...stripes] = contours(solid[0]);
+      const posts = x => 'M' + x + ' 14.9V20a1 1 0 0 1-2 0v-5.1ZM' + x + ' 6.1h-2V4a1 1 0 0 1 2 0Z';
+      return { light: panel, dark: [...stripes, posts(7), posts(19)] };
+    }
     case 'school-bus':
       return body(p[0] + 'Q12 18 4 17Z', p.slice(2, 6), p.slice(6));
     case 'motorcycle':
@@ -127,6 +141,11 @@ export default function living({ id, group, outline, solid, tone, ink }) {
       return body(tone, p[1], p[2]);
 
     // Books, stationery, mathematical symbols and lab equipment.
+    case 'science-fair':
+      return body(p[0], p[1], [
+        'M7.075 17.9H9.575L6.8 21.6A1 1 0 0 1 5.2 20.4Z',
+        'M14.425 17.9H16.925L18.8 20.4A1 1 0 0 1 17.2 21.6Z',
+      ]);
     case 'diploma':
       return body(p[0] + 'Z', [p[1], p[2], p[4]], p[3]);
     case 'ribbon-scroll':
@@ -150,10 +169,12 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'set-square':
       return body(p[0] + p[1], 'M4.25 9.5H5.5M4.25 14H5.5M4.25 18.5H5.5');
     case 'abacus':
-      return { light: solid[0], lightStroke: p.slice(1), dark: solid[1] };
+      return { light: [solid[0], ...solid.slice(2)], dark: solid[1] };
     case 'square-root':
     case 'pi':
       return { lightStroke: p.slice(1), darkStroke: p[0] };
+    case 'division':
+      return body(solid[0]);
     case 'venn-diagram':
       return body(p, [], tone);
     case 'test-tube':
@@ -207,7 +228,7 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'tablet-pill':
       return body(c(12, 12, 10), [], tone);
     case 'blister-pack':
-      return body(p[0], [], p.slice(1));
+      return { light: t[0], dark: t.slice(1) };
     case 'bone':
       return body(p[0], 'M9.8 14.2L14.2 9.8');
     case 'crutch':
@@ -233,7 +254,12 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'for-sale':
       return body(p[4], [...p.slice(0, 4), p[5]]);
     case 'gate':
-      return body(tone, [p[0], p[1], ...p.slice(3)]);
+      // The three bars follow the same quadratic arch as the Solid panel.
+      return {
+        light: contours(solid[2])[0],
+        dark: [solid[0], solid[1],
+          'M3 17H6V6.544Q7 5.89 8 5.453V17H11V4.635Q12 4.525 13 4.635V17H16V5.453Q17 5.89 18 6.544V17H21V19H3Z'],
+      };
     case 'fence':
       return body(p.slice(0, 3), p.slice(3));
     case 'window':
@@ -251,9 +277,16 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'radiator':
       return body(p.slice(0, 4), p.slice(4));
     case 'wardrobe':
-      return body(tone, ['M12 3.35V14.25M4.6 14.25H19.4', ...p.slice(3)]);
+      return body(tone, p.slice(3, 5), [
+        'M11 1.85H13V13.35H20.9V15.15H3.1V13.35H11Z',
+        'M4.75 19.303A4.65 4.65 0 0 0 7.25 20.373V21.15A1.25 1.25 0 0 1 4.75 21.15Z',
+        'M16.75 20.373A4.65 4.65 0 0 0 19.25 19.303V21.15A1.25 1.25 0 0 1 16.75 21.15Z',
+      ]);
     case 'dresser':
-      return body(tone, [p[1], p[2], 'M3.5 11H20.5', ...p.slice(4)]);
+      return body(tone, p.slice(4), [
+        'M2 10.25H22V11.75H2Z',
+        'M6.75 19H8.75V21A1 1 0 0 1 6.75 21ZM15.25 19H17.25V21A1 1 0 0 1 15.25 21Z',
+      ]);
     case 'floor-plan':
       return body(tone, 'M11 3.5V12M3.5 12H14M18 12H20.5M15 20.5V16');
     case 'cooktop':
@@ -303,7 +336,19 @@ export default function living({ id, group, outline, solid, tone, ink }) {
     case 'jump-rope':
       return { lightStroke: p.slice(0, 3), dark: p.slice(3) };
     case 'yoga-mat':
-      return body([p[0] + 'Z', p[1]], [p[1], p[2]]);
+      return body([contours(solid[0])[0], c(17, 10, 5)], [], [
+        'M5 5H7V19H5Z', c(17, 10, 5) + c(17, 10, 3.125),
+      ]);
+    case 'surfboard':
+      // Trim the spine and both cross stripes to the rounded ends and rails.
+      return {
+        light: 'M3.04 19.5C3.6 8.9 10.18 2.29 20.83 1.73Q22.33 1.69 22.29 3.19C21.71 13.82 15.1 20.4 4.5 20.96Q3 21 3.04 19.5Z',
+        dark: [
+          'M3.04 19.5L20.83 1.73Q22.33 1.69 22.29 3.19L4.5 20.96Q3 21 3.04 19.5Z',
+          'M3.853 14.397C4.058 13.667 4.299 12.964 4.575 12.29L11.71 19.425C11.036 19.701 10.333 19.942 9.603 20.147Z',
+          'M12.464 3.778C13.099 3.465 13.763 3.186 14.455 2.941L21.059 9.545C20.814 10.237 20.535 10.901 20.222 11.536Z',
+        ],
+      };
     case 'chessboard':
       return body(p[0], [], tone);
     case 'chess-king':

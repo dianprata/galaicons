@@ -15,6 +15,7 @@ const lower = 'M6.75 6.75Q7 8.25 7 11Q7 12 5.75 13L4.5 14.25Q2.75 16 5.25 16.5Q1
 const upper = 'M8 3H18Q21 3 19.5 5.25L18.25 7Q17 8.75 17 11Q17 12 18.25 13L19.5 14.25';
 const slash = 'M3 3L21 21';
 const pinTip = 'M12 17.2V21.75';
+const pinSlash = 'M2.25 3.75A1.06 1.06 0 0 1 3.75 2.25L21.75 20.25A1.06 1.06 0 0 1 20.25 21.75Z';
 const pinTop = 'M8.5 2H18Q22.5 2 20.25 5.75L19 7.5Q16.9 10.45 19 12.25L21 14.25Q22.5 15.75 20.75 16.25Q20 16.5 19 15.5L7.5 4Q5.5 2 8.5 2Z';
 const pinBottom = 'M6 6V11Q6 11.5 5 12.5L3.5 14Q1 16.75 5 17.5Q12 18.75 17.75 17.75Z';
 const linkEnds = 'M9 10.5H6.75a4.25 4.25 0 0 0 0 8.5H9M15 10.5H17.25a4.25 4.25 0 0 1 0 8.5H15';
@@ -28,7 +29,7 @@ const pasteBoard = 'M8 4.75Q3.5 4.75 3.5 9.25V15Q3.5 19.5 7 19.5M16 4.75Q19.25 4
 const note = r(10.5, 10.75, 10.75, 10.75, 3.25);
 const noteText = r(13, 13.375, 5.75, 1.75, 0.875) + r(13, 17.125, 4, 1.75, 0.875);
 const noteFill = note + noteText;
-const pasteBase = 'M7 3.75V5.5Q7 8.75 12 8.75Q17 8.75 17 5.5V3.75Q20.25 4 20.25 7.5Q20.25 8.5 19.25 8.5H14Q8.5 8.5 8.5 14V19Q8.5 20.75 7 20.5Q2.5 20 2.5 15V9.25Q2.5 4 7 3.75Z';
+const pasteBase = 'M7 3.75V5Q7 7.85 12 7.85Q17 7.85 17 5V3.75Q20.25 4 20.25 7.75Q20.25 8.875 19.125 8.875H14Q8.5 8.875 8.5 14V19Q8.5 20.75 7 20.5Q2.5 20 2.5 15V9.25Q2.5 4 7 3.75Z';
 const rear = 'M4 15Q2.5 14.5 2.5 12V6.95Q2.5 2.5 6.95 2.5H12Q14.5 2.5 15 4';
 const rearFill = 'M4.48 15.92Q1.5 15.45 1.5 12V6.95Q1.5 1.5 6.95 1.5H12Q15.45 1.5 15.92 4.48Q16 5.5 15.07 5.5H10.95Q5.5 5.5 5.5 10.95V15.07Q5.5 16 4.48 15.92Z';
 const front = r(7.5, 7.5, 13.5, 13.5, 4.75);
@@ -132,9 +133,8 @@ export default [
   trash('x', 'empty permanent delete kosongkan buang permanen', cross(12, 14.25, 0.95)),
   layeredIcon('pin-off', 'general', 'unpin pushpin lepas sematan cabut pin',
     lower + upper + pinTip + slash,
-    [pinBottom, pinTop, 'M10.75 16H13.25L12.375 21.75Q12 23 11.625 21.75Z',
-      'M2.25 3.75A1.06 1.06 0 0 1 3.75 2.25L21.75 20.25A1.06 1.06 0 0 1 20.25 21.75Z'],
-    { light: [pinBottom, pinTop], darkStroke: pinTip + slash }),
+    [pinBottom, pinTop, 'M10.75 16H13.25L12.375 21.75Q12 23 11.625 21.75Z', pinSlash],
+    { light: [pinBottom, pinTop], dark: ['M11.08 18.171Q12.012 18.204 12.917 18.191L12.375 21.75Q12 23 11.625 21.75Z', pinSlash] }),
   action('link-plus', 'create add url chain tambah buat tautan rantai',
     linkEnds + linkBar + addLink,
     [chain, r(6.75, 13.5, 10.5, 2.5, 1.25), addLinkFill, r(8, 4.5, 8, 2, 1)],
@@ -168,7 +168,7 @@ export default [
   action('save-as', 'disk floppy edit rename pencil simpan sebagai ganti nama disket',
     disk + slot + pen,
     [diskBody + 'M8 4H15V6.5C15 9.5 8 9.5 8 6.5Z', cap, barrel],
-    { light: diskBody, dark: [slot + 'Z', pen] }, penEdge),
+    { light: diskBody, dark: [slot + 'Z', cap, barrel] }, penEdge),
   action('sync', 'synchronize update check sinkron sinkronisasi perbarui',
     syncArrows + synced, [...orbit.map(([, fill]) => fill), syncedFill],
     { lightStroke: syncArrows, darkStroke: synced }),

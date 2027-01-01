@@ -9,6 +9,7 @@ const sunCloud = 'M9.5 20C4.2 18.75 4.9 12.45 9.5 12.45C11.1 7.05 18.05 7.85 18.
 const lowCloud = sunCloud;
 const sunArc = 'M7.225 13.115A4.25 4.25 0 1 1 13.255 8.84';
 const shortRays = 'M9 2.5V3.3M4.25 4.25L4.95 4.95M2.5 9H3.3';
+const moonStar = 'M18.04 2.45Q18.57 3.69 19.86 4.21Q20.65 4.45 19.86 4.69Q18.57 5.21 18.04 6.45Q17.8 7.2 17.56 6.45Q17.03 5.21 15.74 4.69Q14.95 4.45 15.74 4.21Q17.03 3.69 17.56 2.45Q17.8 1.7 18.04 2.45Z';
 const moonArc = 'M7.18 13.04A7 7 0 0 1 9.9 2.9Q9.6 8.33 13.36 8.81';
 const drizzle = 'M8 18.2 6.7 21M12.7 18.2 11.4 21M17.4 18.2 16.1 21';
 const gusts =
@@ -92,13 +93,14 @@ export default [
     'cloud-moon',
     'weather',
     'sky cloudy night crescent moonlight bulan sabit malam awan berawan cuaca',
-    lowCloud + moonArc + 'M17.7 3v3M16.2 4.5h3',
+    lowCloud + moonArc,
     [
       lowCloud,
       'M5.95 12.25A7.1 7.1 0 0 1 10.25 2.4Q10 5.52 11.41 7.25Q12.1 7.95 11.19 8.26Q8.84 9.23 8 11.55Q6.8 11.8 5.95 12.25Z',
-      'M18.04 2.45Q18.57 3.69 19.86 4.21Q20.65 4.45 19.86 4.69Q18.57 5.21 18.04 6.45Q17.8 7.2 17.56 6.45Q17.03 5.21 15.74 4.69Q14.95 4.45 15.74 4.21Q17.03 3.69 17.56 2.45Q17.8 1.7 18.04 2.45Z',
+      moonStar,
     ],
     lowCloud,
+    moonStar,
   ),
   icon(
     'cloud-rain',
@@ -200,7 +202,7 @@ export default [
     'temperature heat degrees mercury warm fever suhu panas derajat termometer demam cuaca',
     tube + marks + 'M9.8 9v7.25',
     [
-      tube + r(8.8, 5.25, 2, 9.25, 1) + c(9.8, 16.4, 2.125),
+      tube + 'M8.182 14.525V6.25a1 1 0 0 1 2 0v8.275a2.125 2.125 0 1 1-2 0Z',
       r(16, 4.25, 5, 2, 1) + r(16, 8, 3.6, 2, 1) + r(16, 11.75, 5, 2, 1),
     ],
     tube,

@@ -25,10 +25,10 @@ const note = r(7.75, 10.5, 4.5, 1.75, .875);
 const hands = 'M16.65 15.5a.85 .85 0 0 1 1.7 0V17L19.5 17.75a.85 .85 0 0 1-.95 1.4L17 18.125Q16.65 17.875 16.65 17.5Z';
 const dial = sign([marks.clock], 17.5, 17.5, 1.125)[0];
 
-function cloud(id, words, shape, size = 1) {
+function cloud(id, words, shape, size = 1, ink = mark(shape, 13, size)) {
   const badge = mark(shape, 13, size);
   return layeredIcon('cloud-' + id, 'files', 'storage online awan penyimpanan ' + words,
-    puff, solidPuff + mark(shape, 13, size * 1.15), { light: solidPuff, dark: badge }, badge);
+    puff, solidPuff + mark(shape, 13, size * 1.15), { light: solidPuff, dark: badge }, ink);
 }
 
 const padlock = 'M-3 -1.25C-3 -5.25 3 -5.25 3 -1.25L3 -.75Q4 -.75 4 .5L4 2.75Q4 4 2.75 4L-2.75 4Q-4 4 -4 2.75L-4 .5Q-4 -.75 -3 -.75Z' +
@@ -48,7 +48,7 @@ export default [
   file('key', 'access permission private kunci akses izin pribadi', mark(marks.key, 15, .78)),
   file('music', 'song note track lagu musik nada', mark(marks.music, 15, .94)),
   file('cloud', 'backup online storage awan cadangan penyimpanan', mark(marks.cloud, 15, .94)),
-  file('sync', 'synchronize update refresh sinkronisasi sinkron perbarui', mark(marks.sync, 15, .78)),
+  file('sync', 'synchronize update refresh sinkronisasi sinkron perbarui', mark(marks.compactSync, 15, .75)),
   file('more', 'options menu settings opsi lainnya pengaturan', mark(marks.more, 15, .8)),
 
   folder('video', 'film play movie media putar rekaman', play[0], .65),
@@ -64,10 +64,10 @@ export default [
   clipboard('heart', 'health favorite care kesehatan favorit hati', favorite[0], .96),
 
   cloud('search', 'find browse cari telusuri', marks.search),
-  cloud('sync', 'backup synchronize refresh cadangan sinkron sinkronisasi perbarui', marks.sync, .89),
-  cloud('share', 'send access shared bagikan berbagi bersama', marks.share, .96),
+  cloud('sync', 'backup synchronize refresh cadangan sinkron sinkronisasi perbarui', marks.sync, .89, mark(marks.compactSync, 13.75, .7)),
+  cloud('share', 'send access shared bagikan berbagi bersama', marks.share, .96, mark(marks.share, 13, .78)),
   cloud('alert', 'warning error failed peringatan gangguan gagal', caution),
-  cloud('link', 'url shortcut connect tautan pintasan hubungkan', marks.link),
+  cloud('link', 'url shortcut connect tautan pintasan hubungkan', marks.link, 1, mark(marks.link, 13.75, .92)),
   cloud('code', 'deploy development server kode aplikasi pengembangan', marks.code, .98),
 
   database('lock', 'secure private kunci aman terkunci gembok', padlock, .8),

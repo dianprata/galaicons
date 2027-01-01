@@ -22,7 +22,8 @@ const browsers = ids(`
 `);
 const servers = ids('server server-check server-error server-plus');
 
-const stand = 'M12 18V21.225M7.65 21.225H16.35';
+// Match the segment of the display curve between the two sides of the stand.
+const stand = 'M10.5 18.089Q12 18.161 13.5 18.089V21H10.5Z';
 const families = { devices, security, connectivity, developer, ai, design };
 
 export default function techShapes({ id, group, solid }, layers) {
@@ -31,15 +32,13 @@ export default function techShapes({ id, group, solid }, layers) {
   const parts = contours(solid);
   if (plates.has(id)) return { ...layers, light: parts[0] };
   if (monitors.has(id)) {
-    if (id === 'monitor-split') return { light: parts[0], darkStroke: stand + 'M10 4.9V15.1M10 10H19.1' };
+    const dark = [stand, solid[2]];
+    if (id === 'monitor-split') return { light: parts[0], dark, darkStroke: 'M10 4.9V15.1M10 10H19.1' };
+    if (id === 'monitor-play') return { light: parts[0], dark: [parts[1], ...dark] };
     // The stand comes after the arrow on screen-share and before any marks on a monitor.
     const strokes = contours(layers.darkStroke);
     const marks = id === 'screen-share' ? strokes.slice(0, -2) : strokes.slice(2);
-    return {
-      light: parts[0],
-      dark: id === 'monitor-play' ? parts[1] : layers.dark,
-      darkStroke: stand + marks.join(''),
-    };
+    return { light: parts[0], dark, darkStroke: marks.join('') };
   }
   return draw(id, layers, parts);
 }
@@ -67,9 +66,16 @@ function devices(id, layers, s) {
     case 'smartwatch':
       return { ...layers, light: body, darkStroke: 'M12 8.75V12l2.25 1.75M21.6 11v2' };
     case 'projector':
-      return { ...layers, light: body, darkStroke: 'M6.5 18.3V20.1M17.5 18.3V20.1' };
+      return { light: body, dark: [layers.dark,
+        'M5.25 18.841A5 5 0 0 0 6.5 19H7.75V19.75a1.25 1.25 0 0 1-2.5 0Z' +
+        'M16.25 19H17.5A5 5 0 0 0 18.75 18.841V19.75a1.25 1.25 0 0 1-2.5 0Z'] };
     case 'smart-tv':
-      return { ...layers, light: body, darkStroke: 'M8.5 17.5L5 21.3M15.5 17.5L19 21.3' };
+      return {
+        light: body,
+        dark: layers.dark +
+          'M6.311 17.607Q7.794 17.877 9.277 18.006L5.94 21.82A1.25 1.25 0 0 1 4.06 20.18Z' +
+          'M14.723 18.006Q16.206 17.877 17.689 17.607L19.94 20.18A1.25 1.25 0 0 1 18.06 21.82Z',
+      };
     case 'remote-control':
       return { light: body, dark: s.slice(1).join('') };
     case 'earbuds':
@@ -82,7 +88,7 @@ function devices(id, layers, s) {
     case 'battery-charging':
       return { light: body, dark: third, darkStroke: 'M21.85 9.9V14.1' };
     case 'battery-empty':
-      return { light: body, darkStroke: 'M9.9 2.275H14.1' };
+      return { light: body + detail, dark: third };
     case 'battery':
     case 'battery-low':
     case 'battery-medium':
@@ -93,7 +99,12 @@ function devices(id, layers, s) {
         darkStroke: 'M21.85 9.9V14.1' + afterFirst(layers.darkStroke),
       };
     case 'plug':
-      return { light: body, darkStroke: 'M9 2.9V7.5M15 2.9V7.5M12 18.5V21.1' };
+      return {
+        light: body,
+        dark: 'M8 6.932V3a1 1 0 0 1 2 0V7.264Q9 7.153 8 6.932Z' +
+          'M14 7.264V3a1 1 0 0 1 2 0V6.932Q15 7.153 14 7.264Z' +
+          'M10.75 18.531Q12 18.719 13.25 18.531V20.75a1.25 1.25 0 0 1-2.5 0Z',
+      };
     case 'wireless-charger':
       return { light: body, dark: detail + third, darkStroke: 'M8 8Q12 3.5 16 8M5 5Q12 -1.7 19 5' };
     case 'racing-wheel':
@@ -156,8 +167,6 @@ function security(id, layers, s) {
       return { light: body, dark: detail, darkStroke: 'M2.38 4.5H6.38M4.38 2.5V6.5' };
     case 'key-x':
       return { light: body, dark: detail, darkStroke: 'M2.475 2.6L6.275 6.4M6.275 2.6L2.475 6.4' };
-    case 'key-round':
-      return { light: body, darkStroke: 'M12.75 12H21.35V15.5M16.5 12V14.5' };
     case 'security-key':
       return { light: body, dark: detail + third };
     case 'two-factor':
@@ -168,15 +177,19 @@ function security(id, layers, s) {
         dark: 'M5.5 10L7.5 4.5Q8 3 9.75 3.5Q12 4.25 14.25 3.5Q16 3 16.5 4.5L18.5 10Q12 11.15 5.5 10Z',
         darkStroke: 'M2.05 9.75Q12 11.4 21.95 9.75M9.75 17.25Q12 15.5 14.25 17.25',
       };
-    case 'security-camera':
-      return { light: body, dark: detail, darkStroke: 'M2.65 14.15V21.35M2.65 18H8Q10 18 10 16V12' };
   }
 }
 
 function connectivity(id, layers, s) {
   switch (id) {
     case 'wifi-router':
-      return { ...layers, light: s[0], darkStroke: 'M5 3.9V11.2M19 3.9V11.2M14.9 15.5h3.2' };
+      return {
+        light: s[0],
+        dark: layers.dark +
+          'M3.75 10.75V4.25a1.25 1.25 0 0 1 2.5 0V10.75H5.875A4.125 4.125 0 0 0 3.865 11.273A1.25 1.25 0 0 1 3.75 10.75Z' +
+          'M17.75 10.75V4.25a1.25 1.25 0 0 1 2.5 0V10.75A1.25 1.25 0 0 1 20.135 11.273A4.125 4.125 0 0 0 18.125 10.75Z',
+        darkStroke: 'M14.9 15.5h3.2',
+      };
     case 'hotspot':
       return {
         ...layers,
@@ -316,7 +329,7 @@ function ai(id, layers, s) {
     case 'model-routing':
       return { ...layers, dark: s[0] + s[5] + s[6] };
     case 'training-data':
-      return { light: s[1] + s[3] + s[5] + s[7], dark: s[0] + s[2] + s[4] + s[6] + s[8] };
+      return { light: s[1] + s[3] + s[5], dark: s[0] + s[2] + s[4] + s[6] };
     case 'decision-tree':
       return { ...layers, dark: s[0] + s[2] + s[3] };
     case 'prompt-ai':

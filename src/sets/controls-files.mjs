@@ -46,7 +46,9 @@ const shortArrow = [
 const folderTransfer = (angle) => [
   '',
   sign(shortArrow, 12, 16.625, 1.2, angle)[1],
-  sign(shortArrow, 12, 16, 0.955, angle)[0],
+  angle === 270
+    ? 'M11.25 18V15.75L9.625 17.375C8.875 18.125 7.75 17 8.5 16.25L11.4 13.625Q12 13.025 12.6 13.625L15.5 16.25C16.25 17 15.125 18.125 14.375 17.375L12.75 15.75V18a.75 .75 0 0 1-1.5 0Z'
+    : sign(shortArrow, 12, 16, 0.955, angle)[0],
 ];
 // Compact strokes leave room around the marks. Cutouts can use the full inset.
 const action = (mark, y) => [sign(mark, 12, y, 0.5625)[0], sign(mark, 12, y, 0.8)[1]];

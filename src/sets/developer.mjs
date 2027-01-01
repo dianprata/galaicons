@@ -1,4 +1,5 @@
 import { c, r, icon } from '../draw.mjs';
+import { diagonal } from './studio-common.mjs';
 import { browserFrame, browserFill, browserSeam, browserTop, browserDots } from './device-forms.mjs';
 import { paper, fold, sheet, corner } from './shared-shapes.mjs';
 
@@ -132,7 +133,7 @@ export default [
       'M5.94 12.52C10.01 3.89 15.53 2.38 20.5 1.8Q22.4 1.6 22.2 3.5C21.62 8.47 20.11 13.99 11.48 18.06Q10.5 18.5 9.72 17.72L6.28 14.28Q5.5 13.5 5.94 12.52Z' +
         c(15.5, 8.5, 2.5),
       'M2 11L5.25 7.25Q6 6.5 7 6.5H8.28Q9 6.5 8.5 7.01Q6.2 9.47 4.93 12.35Q4.6 13.15 3.77 12.92L2.3 12.5Q1.25 12.25 2 11ZM13 22L16.75 18.75Q17.5 18 17.5 17V15.72Q17.5 15 16.99 15.5Q14.53 17.8 11.65 19.07Q10.85 19.4 11.08 20.23L11.5 21.7Q11.75 22.75 13 22Z',
-      'M2.41 20.71Q3.31 15.54 5.5 16Q8 16.5 8 18.5Q8 20.67 3.29 21.58Q2.25 21.75 2.41 20.71Z',
+      diagonal(5.15, 16.9, 2.75, 19.3, 1) + diagonal(7.45, 19.3, 5.5, 21.25, 1),
     ],
     fuselage + c(15.25, 8.75, 2),
   ),

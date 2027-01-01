@@ -123,6 +123,9 @@ export default function learning(set) {
   set('orange-slice', {
     solid: {
       0: 'M1.6 10.932A10.4 10.468 0 0 0 22.4 10.932Z',
+      // Separate the flesh into two segments, leaving a clear divider within the rind.
+      1: 'M5 12A7 7 0 0 0 19 12Z',
+      2: 'M7 12A5 5 0 0 0 11 16.899V12ZM13 12V16.899A5 5 0 0 0 17 12Z',
       4: 'M12.766 5.037Q14.989 1.687 20.189 1.952Q21.853 2.117 21.316 3.682Q19.608 7.009 13.664 6.679Q12 6.525 12.766 5.037Z',
     },
   });

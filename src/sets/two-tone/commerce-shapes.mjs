@@ -40,8 +40,8 @@ function shopping(id, s, layers) {
     case 'cash-register':
       return {
         light: 'M2 14L4.5 10Q5.5 8.5 7 8.5H17Q18.5 8.5 19.5 10L22 14V18Q22 22 18 22H6Q2 22 2 18Z',
-        dark: s[0] + s.slice(3, 6).join(''),
-        darkStroke: 'M12 6.5V8.5M3.25 15Q12 16.5 20.75 15M10 19.25H14',
+        dark: [s[0] + s.slice(3, 6).join(''), r(11, 6.5, 2, 2)],
+        darkStroke: 'M3.25 15Q12 16.5 20.75 15M10 19.25H14',
       };
     case 'product-compare':
       return { light: s[0] + s[1], darkStroke };
@@ -125,11 +125,15 @@ function shopping(id, s, layers) {
 
 function business(id, s, layers) {
   if (id === 'briefcase' || id.startsWith('briefcase-')) {
-    const handle = 'M8.5 6V5Q8.5 2.9 10.5 2.9H13.5Q15.5 2.9 15.5 5V6';
+    const plain = id === 'briefcase';
+    const handle = plain
+      ? 'M7.5 5.6Q7.5 2 10.6 2H13.4Q16.5 2 16.5 5.6H14.4Q14.4 4 13 4H11Q9.6 4 9.6 5.6Z'
+      : 'M7.542 5.5A3 3 0 0 1 10.5 2H13.5A3 3 0 0 1 16.458 5.5H14.5V5A1 1 0 0 0 13.5 4H10.5A1 1 0 0 0 9.5 5V5.5Z';
+    const mark = id === 'briefcase-search' ? s[3] + s[4] : layers.dark;
     return {
-      light: id === 'briefcase' ? r(2.1, 5.6, 19.8, 15.8, 5.4) : s[2],
-      dark: id === 'briefcase-search' ? s[3] + s[4] : layers.dark,
-      darkStroke: replaceFirst(layers.darkStroke, handle),
+      light: plain ? r(2.1, 5.6, 19.8, 15.8, 5.4) : s[2],
+      dark: handle + (mark || ''),
+      darkStroke: replaceFirst(layers.darkStroke, ''),
     };
   }
   switch (id) {
@@ -170,7 +174,11 @@ function business(id, s, layers) {
         darkStroke: 'M8 2.5V6M16 2.5V6M8 9.5Q12 11 16 9.5M8 14.25H13.5M8 18H11',
       };
     case 'business-trip':
-      return { ...layers, light: s[0], darkStroke: 'M8.5 7V5.5Q8.5 2.9 11 2.9H13Q15.5 2.9 15.5 5.5V7' };
+      return {
+        light: s[0],
+        dark: layers.dark + 'M7.688 6.25A2.75 2.75 0 0 1 7.5 5.25V4.75A2.75 2.75 0 0 1 10.25 2H13.75' +
+          'A2.75 2.75 0 0 1 16.5 4.75V5.25A2.75 2.75 0 0 1 16.312 6.25H14.5V5A1 1 0 0 0 13.5 4H10.5A1 1 0 0 0 9.5 5V6.25Z',
+      };
     case 'invoice-edit':
       return { light: s[0], darkStroke: replaceFirst(layers.darkStroke, 'M8.5 6.25H15.5') };
     case 'invoice-reminder':

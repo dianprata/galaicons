@@ -16,7 +16,11 @@ function keyAction(id, words, angle) {
 }
 const bow = c(7.25, 12, 4.75);
 const teeth = 'M12 12H21V15.5M16.5 12V14.5';
-const shaft = 'M10.5 10.5H20.25Q22.25 10.5 22.25 12.5V15.5a1.375 1.375 0 0 1-2.75 0V13.5H17.75V14.5a1.25 1.25 0 0 1-2.5 0V13.5H10.5Z';
+const keyRing = c(7.25, 12, 5.75) + c(7.25, 12, 2.75);
+const keyTeeth = 'H20.25Q22.25 10.5 22.25 12.5V15.5a1.375 1.375 0 0 1-2.75 0V13.5H17.75V14.5a1.25 1.25 0 0 1-2.5 0V13.5';
+const shaft = 'M10.5 10.5' + keyTeeth + 'H10.5Z';
+// Follow the outside arc of the ring where the two colors meet.
+const keyStem = 'M12.8 10.5' + keyTeeth + 'H12.8A5.75 5.75 0 0 0 12.8 10.5Z';
 
 // A passkey pairs a portrait with an upright key that spans the full height.
 const head = c(7.25, 6.875, 3.625);
@@ -54,7 +58,7 @@ const wink = 'M2.2 12C1.55 10.5 3.8 9.5 4.5 11C7.5 17 16.5 17 19.5 11C20.2 9.5 2
 // Fixed-width rims keep three distinct inputs even when the underline is bold.
 const centers = [4.5, 12, 19.5];
 const slots = centers.map(x => r(x - 2.875, 4.25, 5.75, 11.5, 2.5));
-const rims = centers.map(x => r(x - 1.375, 5.75, 2.75, 8.5, 1.25));
+const rims = centers.map(x => r(x - 1.8125, 5.5, 3.625, 9, 1.375));
 const digits = c(4.5, 10, .875) + c(12, 10, .875);
 const caret = v(19.5, 8, 4, 1.25);
 const underline = 'M8.5 19.5Q12 20.5 15.5 19.5';
@@ -115,7 +119,8 @@ const [lens, lensFill] = sign([
   'M11 -.75L11 2Q11 3.75 9.25 3.75L7.65 3.75Z',
 ], 10, 10.25, 1, 19);
 const bracket = 'M3 14V21M3 18H8Q10 18 10 16V12';
-const support = [v(3, 13.25, 9), 'M3 16.75H7.75Q8.75 16.75 8.75 15.75V12.75L11.25 13.5V16Q11.25 19.25 8 19.25H3Z'];
+// Overlap the Solid hinge slightly. The primary ink ends at the tilted hood.
+const support = joint => [v(3, 13.25, 9), 'M3 16.75H7.75Q8.75 16.75 8.75 15.75' + joint + 'V16Q11.25 19.25 8 19.25H3Z'];
 
 export default [
   security('passkey', 'passwordless sign in account identity biometric access kunci sandi masuk tanpa kata sandi akun biometrik',
@@ -124,7 +129,7 @@ export default [
     device + connector + contact, [r(2, 5, 14.5, 14, 4.5) + c(8.75, 12, 3), r(18, 7.25, 4.5, 9.5, 1.5)],
     { light: device, dark: [connector + 'Z', contact] }),
   security('key-round', 'door traditional access kunci bulat pintu rumah',
-    bow + teeth, [c(7.25, 12, 5.75) + c(7.25, 12, 2.75), shaft], { light: bow, darkStroke: teeth }),
+    bow + teeth, [keyRing, shaft], { light: keyRing, dark: keyStem }),
   keyAction('plus', 'add create grant tambah buat izinkan', 0),
   keyAction('x', 'revoke remove delete cabut hapus tolak', 45),
   passwordAction('check', 'valid verified correct benar terverifikasi validasi', verify),
@@ -156,5 +161,6 @@ export default [
   security('firewall', 'network security protection wall fire jaringan keamanan perlindungan tembok api',
     wall + masonry + flame, [fire, ...bricks], { light: fire, dark: bricks }),
   security('security-camera', 'cctv video surveillance monitor camera kamera keamanan pengawas pengawasan rekam',
-    hood + lens + bracket, [hoodFill, lensFill, ...support], { light: hood, dark: lens + 'Z', darkStroke: bracket }),
+    hood + lens + bracket, [hoodFill, lensFill, ...support('V12L11.25 12.86')],
+    { light: hoodFill, dark: [lensFill, ...support('V12.466L11.25 13.326')] }),
 ];

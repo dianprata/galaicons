@@ -21,16 +21,17 @@ const questionFill = 'M14.75 6.25C15.75 2 22.375 2.75 22.375 6.625C22.375 9.125 
 
 // A narrow binding and two exposed rings make this a contact book, not an ID badge.
 const cover = 'M5 7Q5 3 9 3H17Q21 3 21 7V17Q21 21 17 21H9Q5 21 5 17Z';
-const binding = 'M2.75 8H6.5M2.75 16H6.5';
+const binding = 'M2.75 8H5.5M2.75 16H5.5';
 const photo = sign([user], 13.25, 12, 1.26)[0];
 const coverFill = 'M4 7Q4 2 9 2H17Q22 2 22 7V17Q22 22 17 22H9Q4 22 4 17Z';
-const rings = r(1.5, 6.75, 5.75, 2.5, 1.25) + r(1.5, 14.75, 5.75, 2.5, 1.25);
+const rings = width => r(1.5, 6.75, width, 2.5, 1.25) + r(1.5, 14.75, width, 2.5, 1.25);
 
 // The split profile deliberately leaves breathing room beside the diagonal.
 const upper = 'M9 3.5C13 1.25 18 5.25 16 10.5';
 const lower = 'M7.5 7.5A4.5 4.5 0 0 0 12 12M14.25 15C8 14 4 16.25 4 19Q4 21.5 12 21.5Q18.75 21.5 19.5 19.5';
-const upperFill = 'M8.25 2.875C13.125 -.25 20 5.625 16.375 11Z';
-const lowerFill = 'M6.625 8.75Q6.75 13.875 11.25 13.375ZM12.375 14.75Q5 14.5 3.25 18.25C1 23.75 16.5 22.75 18.75 21.125Z';
+// Keep the cut faces parallel at x − y = ±3.5 on both sides of the slash.
+const upperFill = 'M7.75 4.25C11.75 -.75 19.75 5.25 15.625 12.125Z';
+const lowerFill = 'M6.125 9.625Q6.25 13.5 10 13.5ZM11.375 14.875Q5 14.875 3.25 18.25C1 23.75 15.5 22.75 17.75 21.25Z';
 const collar = 'M9.125 13.5Q4 14.5 4 18.5Q4 20.25 7.75 20.75M14.875 13.5Q20 14.5 20 18.5Q20 20.25 16.25 20.75';
 const shoulders = 'M9.75 12.625Q4 12.875 3 17.625Q2.125 21.875 8.5 21.75L9.625 16.125ZM14.25 12.625Q20 12.875 21 17.625Q21.875 21.875 15.5 21.75L14.375 16.125Z';
 const tie = 'M10.5 13Q12 12.5 13.5 13L12.875 15.25L14 19.75L12 21.875L10 19.75L11.125 15.25Z';
@@ -52,7 +53,7 @@ export default [
   badge('question', 'unknown guest anonymous help tanya bantuan tamu anonim',
     question, questionFill + c(18.625, 13.125, 1.125), c(18.625, 13.125, 1.125)),
   layeredIcon('user-book', 'users', 'address contacts directory book buku alamat daftar kontak pengguna',
-    cover + binding, [coverFill + photo, rings], { light: cover, dark: photo + rings }, photo),
+    cover + binding, [coverFill + photo, rings(5.75)], { light: cover, dark: photo + rings(4.875) }, photo),
   layeredIcon('user-off', 'users', 'disabled inactive hidden removed pengguna sembunyikan dinonaktifkan nonaktif',
     upper + lower + 'M3 3L21 21', [upperFill, lowerFill, diagonal(3, 3, 21, 21)],
     { lightStroke: upper + lower, darkStroke: 'M3 3L21 21' }),

@@ -98,7 +98,7 @@ const equipment = [
   photo('camera-bag', 'camera bag case strap tas kamera sarung wadah pelindung',
     bag + strap + clasp + 'M2.75 11Q5 12.5 9.5 13.25M21.25 11Q19 12.5 14.5 13.25',
     [bag + buckleCut, 'M7.25 6.5Q7.25 1.75 12 1.75Q16.75 1.75 16.75 6.5H14.5Q14.5 4 12 4Q9.5 4 9.5 6.5Z'],
-    { light: bag, dark: flap + r(10.5, 11, 3, 1.5, .625) + r(9.5, 13.5, 5, 3.25, 1.25), darkStroke: strap }),
+    { light: bag, dark: [flap + r(10.5, 11, 3, 1.5, .625), 'M9.5 13H14.5V15.5a1.25 1.25 0 0 1-1.25 1.25h-2.5a1.25 1.25 0 0 1-1.25-1.25Z'], darkStroke: strap }),
   photo('camera-remote', 'camera remote shutter control wireless pengendali kamera jarak jauh nirkabel pemicu rana',
     remote + remoteButton + signal,
     [r(5.75, 8.5, 12.5, 13.75, 5.25) + c(12, 14.5, 3),
@@ -158,7 +158,7 @@ const studio = [
   photo('softbox', 'softbox studio lighting soft light diffuser octagon lampu difus studio pencahayaan lembut',
     diffuser + stand + panel + seams,
     [diffuser + panel, ...base],
-    { light: diffuser, dark: panel, darkStroke: stand }),
+    { light: diffuser, dark: [panel, ...base] }),
 ];
 
 const roll = r(2.75, 3, 8, 18, 2.75);

@@ -1,4 +1,6 @@
 import { c, r, contours } from '../../draw.mjs';
+import { sign } from '../controls-parts.mjs';
+import { clock, star } from '../file-symbols.mjs';
 import { cheeks, faceCenter } from '../shared-shapes.mjs';
 
 // A stroke runs on both sides of its path. A filled panel needs the outside
@@ -49,16 +51,6 @@ function controls(id, paths, layers) {
         darkStroke: 'M2.325 8Q3.25 4.25 7.5 2.325M21.675 8Q20.75 4.25 16.5 2.325' +
           'M12 9.4V13.5L15.08 15.55M8.125 19.375L6.2 21.6M15.875 19.375L17.8 21.6',
       };
-    case 'swipe-left':
-      return { light: base, darkStroke: 'M15.4 12H2.825M8.075 17.25L2.825 12L8.075 6.75' };
-    case 'swipe-right':
-      return { light: base, darkStroke: 'M8.6 12H21.175M15.925 6.75L21.175 12L15.925 17.25' };
-    case 'swipe-up':
-      return { light: base, darkStroke: 'M12 15.4V2.825M6.75 8.075L12 2.825L17.25 8.075' };
-    case 'swipe-down':
-      return { light: base, darkStroke: 'M12 8.6V21.175M17.25 15.925L12 21.175L6.75 15.925' };
-    case 'timer':
-      return { light: c(12, 12, 10.25), dark: 'M12 1.75A10.25 10.25 0 1 1 1.75 12H12Z' };
     case 'hourglass-end':
       return { light: base, dark: 'M4 19Q6.5 14.75 12 14.75Q17.5 14.75 20 19Q20 22 17 22H7Q4 22 4 19Z' };
     case 'sundial':
@@ -94,7 +86,13 @@ function controls(id, paths, layers) {
   if (id.startsWith('calendar')) {
     // Only the top shares the page radius. Keep the curved divider and the
     // adjustable binding rings, with the date mark below the header.
-    const header = 'M2.1 9.25V9A4.9 4.9 0 0 1 7 4.1H17A4.9 4.9 0 0 1 21.9 9V9.25Q12 13.5 2.1 9.25Z';
+    const header = 'M2.1 9.25V9A4.9 4.9 0 0 1 7 4.1H17A4.9 4.9 0 0 1 21.9 9V9.25' +
+      (id === 'calendar-year' ? 'Q12 11.5 ' : 'Q12 13.5 ') + '2.1 9.25Z';
+    // The shaded page needs larger marks to keep the hands and points legible.
+    if (id === 'calendar-clock' || id === 'calendar-star') {
+      const [badge] = id === 'calendar-clock' ? sign([clock], 12, 16.5, .88) : sign([star], 12, 16.5, .8);
+      return { ...layers, light: base, dark: [header, badge] };
+    }
     const date = id === 'calendar-minus' ? '' : paths.slice(2, -2).join('');
     return { ...layers, light: base, dark: date ? [header, date] : header };
   }
@@ -139,9 +137,10 @@ function people(id, paths, layers) {
         light: 'M1.75 13V9.5A5.25 5.25 0 0 1 7 4.25H17A5.25 5.25 0 0 1 22.25 9.5V13Q22.25 17 12 17Q1.75 17 1.75 13Z',
         darkStroke: 'M7 4.25A5.25 5.25 0 0 1 12.25 9.5V16.5M12 16V21.1M16 10V2.9H20M5.4 9.75H8.6',
       };
-    case 'inbox':
     case 'inbox-in':
     case 'inbox-out':
+      return { light: [base, detail, mark], dark: paths[3] };
+    case 'inbox':
       return { ...layers, light: 'M2 13L4 6Q5 2 9 2H15Q19 2 20 6L22 13V16H2Z', dark: base };
     case 'phone-end':
       return { light: base, dark: [
@@ -287,17 +286,19 @@ function media(id, paths, layers) {
     case 'video-split':
       return { ...layers, light: base + detail };
     case 'film-reel':
-      return { light: base, dark: paths.slice(1).join(''), darkStroke: 'M12 21.6H22.1' };
+      return { light: base, dark: paths.slice(1, 6).join('') + r(11, 20.75, 12, 1.75, .875) };
     case 'headphones':
       return { ...layers, dark: detail + mark };
     case 'microphone-stand':
-      return { ...layers, light: base, darkStroke: 'M12 16.5V21.35M6.4 21.35H17.6' };
+      return { light: base, dark: [layers.dark, 'M10.75 17.383a6.75 6.75 0 0 0 2.5 0V21h-2.5Z', paths.at(-1)] };
     case 'speaker':
       return { light: base, dark: detail + mark };
     case 'stereo':
       return { ...layers, light: base + detail };
     case 'audio-jack':
-      return { ...layers, light: mark, dark: base + detail };
+      return { light: mark + extra, dark: base +
+        'M9.25 9.658V8a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1V9.658A3.25 3.25 0 0 0 13.75 9.5H10.25A3.25 3.25 0 0 0 9.25 9.658Z' +
+        'M10.5 18.75h3V21a1.5 1.5 0 0 1-3 0Z' };
     case 'audio-mixer':
       return { ...layers, dark: paths.slice(3).join('') };
     case 'cassette':

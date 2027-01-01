@@ -251,11 +251,11 @@ function design(item, paths) {
   if (id.startsWith('align-objects-')) return { lightStroke: a, dark: b + d };
   switch (id) {
     case 'pen-tool':
-      return { light: a, dark: b + e, darkStroke: d };
+      return { light: solid[0], dark: solid[1] };
     case 'vector':
       return { lightStroke: paths.slice(3).join(''), dark: tone + ink };
     case 'brush':
-      return { light: a, dark: b, darkStroke: d };
+      return { light: solid[2], dark: solid.slice(0, 2) };
     case 'scissors':
       return { light: a + b + c(6, 6.5, 1.5) + c(6, 17.5, 1.5), darkStroke: d + e };
     case 'cursor':
@@ -391,7 +391,7 @@ function commerce(item, paths) {
     case 'hand-truck':
       return { light: b, dark: d, darkStroke: a + e };
     case 'pallet':
-      return { light: a + b, darkStroke: 'M7 6V9M17 6V9' + paths.slice(4).join('') };
+      return { light: a + b, dark: [contours(solid[0])[1], contours(solid[1])[1], ...solid.slice(2)] };
     case 'fragile':
       return { light: a, darkStroke: b + d + 'M12.25 4.5L10 7L13 8L10.5 11' };
     case 'briefcase':

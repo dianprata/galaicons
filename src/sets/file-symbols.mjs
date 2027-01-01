@@ -1,5 +1,7 @@
 // Closed, centered marks for the compact document and folder insets. Use
 // absolute pairs so sign() fits the same contours into differently sized pockets.
+import { sign } from './controls-parts.mjs';
+
 export const search =
   'M1.95 .7L3.95 2.7C4.95 3.7 3.55 5.1 2.55 4.1L.55 2.1C-1.9 3.5 -4.75 1.8 -4.75 -.95' +
   'C-4.75 -2.98 -3.18 -4.55 -1.15 -4.55C1.6 -4.55 3.35 -1.75 1.95 .7Z' +
@@ -53,6 +55,11 @@ export const tree =
   'L2.86 4.46Q2.09 4.46 2.09 3.72L2.09 2.18Q2.09 1.42 2.86 1.42L3.55 1.42L3.55 .94L-3.55 .94L-3.55 1.42L-2.86 1.42' +
   'Q-2.09 1.42 -2.09 2.18L-2.09 3.72Q-2.09 4.46 -2.86 4.46L-5.94 4.46Q-6.71 4.46 -6.71 3.72L-6.71 2.18' +
   'Q-6.71 1.42 -5.94 1.42L-5.25 1.42L-5.25 .34Q-5.25 -.65 -4.32 -.65L-.85 -.65L-.85 -1.3L-1.58 -1.3Q-2.32 -1.3 -2.32 -2Z';
+
+// Separate the rows so the inside wing clears the opposite shaft even in a folder.
+const back = 'M-7.4 -2.6Q-7.4 -3.03 -6.98 -3.38L-4.8 -5.1C-3.85 -5.87 -2.7 -4.47 -3.66 -3.66L-3.88 -3.5L6.5 -3.5' +
+  'C7.7 -3.5 7.7 -1.7 6.5 -1.7L-3.88 -1.7L-3.66 -1.54C-2.7 -.73 -3.85 .67 -4.8 -.1L-6.98 -1.82Q-7.4 -2.17 -7.4 -2.6Z';
+export const compactSync = back + sign([back], 0, 0, 1, 180)[0];
 
 export const sync =
   'M-6.5 -2.2Q-6.5 -2.6 -6.1 -2.95L-3.58 -5.03C-2.56 -5.87 -1.31 -4.41 -2.35 -3.52L-2.8 -3.14L5.4 -3.14' +

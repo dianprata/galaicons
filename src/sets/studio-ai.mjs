@@ -49,9 +49,6 @@ const shell = 'M12.97 3.01L19.53 6.49Q20.5 7 20.5 8.1V15.9Q20.5 17 19.53 17.51L1
 const walls = 'M3.76 7.15L11.03 10.99Q12 11.5 12.97 10.99L20.24 7.15M12 11.25V21.24';
 const plane = 'M4.59 6.42L11.03 3.01Q12 2.5 12.97 3.01L19.41 6.42Q20.5 7 19.41 7.58L12.97 10.99Q12 11.5 11.03 10.99L4.59 7.58Q3.5 7 4.59 6.42Z';
 const pixels = [
-  [4.5, 4.5],
-  [12, 4.5],
-  [19.5, 4.5],
   [4.5, 12],
   [12, 12],
   [19.5, 12],
@@ -249,10 +246,10 @@ export default [
   ai(
     'training-data',
     'dataset samples learning matrix sampel kumpulan data pelatihan',
-    pixels.map(([x, y], i) => (i % 2 ? c(x, y, 2.25) : r(x - 2, y - 2, 4, 4, 1))).join(''),
-    pixels.map(([x, y], i) => (i % 2 ? c(x, y, 3) : r(x - 2.75, y - 2.75, 5.5, 5.5, 1.5))),
+    r(2.5, 2.5, 19, 4, 1.5) + pixels.map(([x, y], i) => (i % 2 ? r(x - 2, y - 2, 4, 4, 1) : c(x, y, 2.25))).join(''),
+    [r(1.75, 1.75, 20.5, 5.5, 2.25), ...pixels.map(([x, y], i) => (i % 2 ? r(x - 2.75, y - 2.75, 5.5, 5.5, 1.5) : c(x, y, 3)))],
     dots(
-      pixels.filter((_, i) => i % 2),
+      pixels.filter((_, i) => i % 2 === 0),
       2,
     ),
   ),

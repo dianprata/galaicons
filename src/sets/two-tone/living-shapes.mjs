@@ -2,11 +2,11 @@ import { c, contours, r } from '../../draw.mjs';
 
 // These single silhouettes leave all of their detail to the original two inks.
 const plates = new Set(`
-  train-ticket hot-air-balloon suitcase-check parking road
+  train-ticket hot-air-balloon parking road
   soda-can grater corkscrew waffle
-  school-locker chalkboard online-class notebook report-card answer-sheet division
+  notebook report-card answer-sheet
   heartbeat pulse-monitor defibrillator hospital-sign medical-thermometer medical-id first-aid
-  blood-bag iv-drip prescription blister-pack bone x-ray dental-floss ear eye-chart
+  iv-drip prescription blister-pack bone x-ray dental-floss ear eye-chart
   weighing-scale
   stairs elevator light-switch air-conditioner mirror
   billiards weight-plate treadmill trophy dice domino playing-card
@@ -42,7 +42,7 @@ export default function livingShapes({ id, group, solid }, layers) {
     case 'motorcycle':
       return faces([s[0], s[2]], s[4]);
     case 'bicycle':
-      return faces([s[0], s[2]]);
+      return faces([c(5.75, 15.75, 4.5), s[1]]);
     case 'tractor':
       return faces(s[4], [s[0], s[2]]);
     case 'train':
@@ -53,13 +53,24 @@ export default function livingShapes({ id, group, solid }, layers) {
     case 'plane-landing':
       return pen('M2.9 21.1H21.1');
     case 'suitcase':
-      return pen(d[0] + 'M8 19V21.1M16 19V21.1' + d[3] + d[4]);
+      return pen(d[3] + d[4], s[0],
+        'M8 6.063V4.72Q8 1.5 11.22 1.5H12.78Q16 1.5 16 4.72V6.063A4.5 4.5 0 0 0 15.25 6H14V4.98' +
+        'Q14 3.5 12.52 3.5H11.48Q10 3.5 10 4.98V6H8.75A4.5 4.5 0 0 0 8 6.063Z' +
+        'M6.75 19.281A4.5 4.5 0 0 0 8.75 19.75H9.25V20.75a1.25 1.25 0 0 1-2.5 0Z' +
+        'M14.75 19.75H15.25A4.5 4.5 0 0 0 17.25 19.281V20.75a1.25 1.25 0 0 1-2.5 0Z');
+    case 'suitcase-check':
+      return pen(d[3], s[0],
+        'M8 5.56V4.25Q8 1.75 11 1.75H13Q16 1.75 16 4.25V5.56A4.75 4.75 0 0 0 15.25 5.5H14V4.75' +
+        'Q14 3.75 13 3.75H11Q10 3.75 10 4.75V5.5H8.75A4.75 4.75 0 0 0 8 5.56Z' +
+        'M6.819 19.59A4.75 4.75 0 0 0 8.75 20H9.25V21.25a1.25 1.25 0 0 1-2.5 0V20A1.25 1.25 0 0 1 6.819 19.59Z' +
+        'M14.75 20H15.25A4.75 4.75 0 0 0 17.181 19.59A1.25 1.25 0 0 1 17.25 20V21.25a1.25 1.25 0 0 1-2.5 0Z');
     case 'luggage-tag':
       return pen('M14.75 8.75L21.25 2.25' + d[1], s[0], s[1]);
     case 'airport-tower':
       return faces(s[2], s[0] + s[1]);
     case 'departure-board':
-      return pen('M7.5 2.4V6.75M16.5 2.4V6.75' + d[2] + d[3]);
+      return pen(d[2] + d[3], s[0], layers.dark +
+        'M6.25 5.75V2.75a1.25 1.25 0 0 1 2.5 0V5.75ZM15.25 5.75V2.75a1.25 1.25 0 0 1 2.5 0V5.75Z');
     case 'baggage-claim':
       return faces(s[0], s.slice(1, 5));
     case 'sailboat':
@@ -71,8 +82,6 @@ export default function livingShapes({ id, group, solid }, layers) {
       ]);
     case 'seat':
       return pen('M14 13.25V11Q14 8.75 16.25 8.75H21.35M9 18.25V21.6M16 18.25V21.6');
-    case 'fuel':
-      return pen('M2.65 21.1H16.5' + d.slice(1).join(''));
     case 'traffic-light':
       return pen('M3.25 6L6.5 8.5M3.25 12L6.5 14.5M20.75 6L17.5 8.5M20.75 12L17.5 14.5', s[0], s.slice(1, 4));
     case 'railway-crossing':
@@ -85,6 +94,8 @@ export default function livingShapes({ id, group, solid }, layers) {
       return faces(s[0], [s[2], s[1]]);
 
     // Food and kitchenware.
+    case 'drink':
+      return { light: s[0], dark: [s[2], s[3], 'M4.797 12H19.203L18.974 13.75H5.026Z'] };
     case 'milk':
       return pen('M5.65 13.5C11.09 9.87 12.91 17.13 18.35 13.5', s[1], s[0]);
     case 'egg-carton':
@@ -113,8 +124,27 @@ export default function livingShapes({ id, group, solid }, layers) {
       );
     case 'school-bus':
       return pen('M2.9 10.25Q11 12 19.75 10.5M8 5V11M13 5V11M6 2.9H13', s[0], [s[5], s[7]]);
+    case 'online-class':
+      return { light: s[0], dark: [s[1], 'M10.5 18.5H13.5V21H10.5Z', s[3]] };
     case 'school-desk':
-      return faces([s[0], s[4]]);
+      return {
+        light: [s[0], s[4]],
+        dark: [s[3], 'M3.25 12.5H5.75V20.75A1.25 1.25 0 0 1 3.25 20.75ZM18.25 12.5H20.75V20.75A1.25 1.25 0 0 1 18.25 20.75Z'],
+      };
+    case 'school-locker':
+      return {
+        light: s[0],
+        dark: [...s.slice(1, 4),
+          'M6.75 20.25A1.25 1.25 0 0 1 6.764 20.065A4.75 4.75 0 0 0 8.75 20.5H9.25V21.25a1.25 1.25 0 0 1-2.5 0Z',
+          'M14.75 20.5H15.25A4.75 4.75 0 0 0 17.236 20.065A1.25 1.25 0 0 1 17.25 20.25V21.25a1.25 1.25 0 0 1-2.5 0Z'],
+      };
+    case 'chalkboard':
+      return {
+        light: s[0],
+        dark: [...s.slice(1, 4),
+          'M6.114 17.5H9.071L6.75 21.25Q6 22.4 4.95 21.7Q4 21.1 4.7 19.9Z',
+          'M17.886 17.5H14.929L17.25 21.25Q18 22.4 19.05 21.7Q20 21.1 19.3 19.9Z'],
+      };
     case 'school-uniform':
       return pen('M8 3.9L12 7.5L16 3.9', s[0], s[2]);
     case 'student-id':
@@ -166,6 +196,13 @@ export default function livingShapes({ id, group, solid }, layers) {
         'M2.4 6V19.85M2.4 16H19.74Q21.1 16 21.1 17.26V19.85M15.5 2.15V7.25M13 4.75H18',
         'M11 16V11.25Q11 9.25 13 9.25H17.55Q22 9.25 22 13.7V16Z', s[0],
       );
+    case 'blood-bag':
+      return {
+        light: s[0],
+        dark: [s[1], 'M11 4V2.5a1 1 0 0 1 2 0V4Z',
+          'M8.5 18.94A4.75 4.75 0 0 0 9.25 19H10.5V20a1 1 0 0 1-2 0Z',
+          'M13.5 19H14.75A4.75 4.75 0 0 0 15.5 18.94V21.5a1 1 0 0 1-2 0Z'],
+      };
     case 'medical-record':
     case 'blood-test':
     case 'medicine-bottle':
@@ -185,7 +222,13 @@ export default function livingShapes({ id, group, solid }, layers) {
     case 'stethoscope':
       return { ...accent(s[2]), lightStroke: 'M7.5 12.5V15.85A5.5 5.5 0 0 0 18.5 15.85V11.5' };
     case 'syringe':
-      return pen('M10 5L19 14M14.5 9.5L19.5 4.5M17.1 2.9L21.1 6.9M6.5 17.5L2.65 21.35' + d[4] + d[5]);
+      // Back the graduation marks with a continuous barrel to avoid thin seams.
+      return {
+        light: 'M3.25 15.5Q2.25 14 3.75 12.5L10.57 5.73Q11 5.3 11.43 5.73L17.57 11.87Q18.7 13 17.57 14.14L11.5 20.25Q10 21.75 8.5 20.75Z',
+        dark: [s[1], s[2], s[3],
+          'M5.256 11.006L7.5 13.25A1 1 0 0 0 8.95 11.85L6.686 9.586ZM7.639 8.639L10.05 11.05A1 1 0 0 0 11.45 9.65L9.044 7.244Z',
+          'M1.95 20.65L5.175 17.425L6.575 18.825L3.35 22.05A1 1 0 0 1 1.95 20.65Z'],
+      };
     case 'bandage':
       return faces('M2.9 13.75L13.75 2.9A5.2 5.2 0 0 1 21.1 10.25L10.25 21.1A5.2 5.2 0 0 1 2.9 13.75Z', [s[2], s[3]]);
     case 'pill':
@@ -252,7 +295,18 @@ export default function livingShapes({ id, group, solid }, layers) {
     case 'armchair':
       return faces(s[0], [s[1], s[2], s[3]]);
     case 'stool':
-      return pen('M7 9L4 21.45M17 9L20 21.45M5.5 15H18.5');
+      return {
+        light: s[0],
+        dark: [s[3], 'M5.242 9.5L2.66 20.69A1.375 1.375 0 0 0 5.34 21.31L8.065 9.5Z',
+          'M15.935 9.5L18.66 21.31A1.375 1.375 0 0 0 21.34 20.69L18.758 9.5Z'],
+      };
+    case 'floor-lamp':
+      // Trim the pole and pull cord along the quadratic rim of the shade.
+      return {
+        light: s[0],
+        dark: [s[3], 'M10.75 12.25A1.25 1.25 0 0 1 10.769 12.033Q12 12.09 13.231 12.033A1.25 1.25 0 0 1 13.25 12.25V21H10.75Z',
+          'M16 12A1 1 0 0 1 16.03 11.757Q16.925 11.622 17.819 11.426A1 1 0 0 1 18 12V15.5a1 1 0 0 1-2 0Z'],
+      };
     case 'crib':
       return pen('M3.025 2.9V21.1M20.975 2.9V21.1', s[2]);
     case 'fireplace':
@@ -269,7 +323,19 @@ export default function livingShapes({ id, group, solid }, layers) {
     case 'oven':
       return pen('M3.9 9H20.1' + d[1] + d[2], s[0], s.slice(1, 4));
     case 'microwave':
-      return faces(s[0], s.slice(1, 4));
+      return {
+        light: s[0],
+        dark: [...s.slice(1, 4),
+          'M4 19.623A4.25 4.25 0 0 0 5.75 20H6V21A1 1 0 0 1 4 21Z',
+          'M18 20H18.25A4.25 4.25 0 0 0 20 19.623V21A1 1 0 0 1 18 21Z'],
+      };
+    case 'refrigerator':
+      return {
+        light: 'M4.25 6.34Q4.25 1.75 8.84 1.75H15.16Q19.75 1.75 19.75 6.34V16.05Q19.75 20.75 15.05 20.75H8.95Q4.25 20.75 4.25 16.05Z',
+        dark: [s[1], s[3], 'M4.25 9H19.75V10.75H4.25Z',
+          'M6.25 20.182Q7.25 20.715 8.75 20.748V21A1.25 1.25 0 0 1 6.25 21Z',
+          'M15.25 20.748Q16.75 20.715 17.75 20.182V21A1.25 1.25 0 0 1 15.25 21Z'],
+      };
     case 'water-dispenser':
       return accent(s.slice(2).join(''));
     case 'dishwasher':
@@ -359,14 +425,11 @@ export default function livingShapes({ id, group, solid }, layers) {
         'M14.07 9.28L15 5Q15.88 1.49 19.83 1.83Q21 2 20.67 3.21L17.34 15.18L15.41 20.82Q15 22 13.82 21.58L11.93 20.92Q10.75 20.5 11.12 19.3Z',
       ]);
     case 'ice-skate':
-      return pen(
-        'M9 6.5H12M10 10H13.75M7.5 15.5V20.85M16 15.5V20.85M2.65 20.85H18Q20.5 20.85 21.275 18.25',
-        boot,
-      );
+      return { light: s[0], dark: [r(6.25, 16, 2.5, 4.5), r(14.75, 16, 2.5, 4.5), s[3]] };
     case 'roller-skate':
       return faces(boot, [s[1], s[2]]);
     case 'podium':
-      return pen('M8 12V21M16 15V21M10 4.5L11.5 2.7Q12 2 12 2.8V6', s.slice(0, 3));
+      return { light: [s[0], s[2]], dark: [s[1], ...s.slice(3)] };
     case 'chessboard':
       return faces(s[0], [
         'M2 9V5.25A3.25 3.25 0 0 1 5.25 2H9V9Z',

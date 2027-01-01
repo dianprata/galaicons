@@ -5,6 +5,7 @@ const sport = (id, words, ...art) => layeredIcon(id, 'sports', words, ...art);
 
 // A narrow oval on a long, thin shaft distinguishes this from the tennis racket.
 const head = 'M10.75 13.25C6.5 9 15 0 20 4C24 9 15 17.5 10.75 13.25Z';
+const stringCutout = 'M12.1 7.65A.92 .92 0 0 1 13.4 6.35L14.875 7.825L16.35 6.35A.92 .92 0 0 1 17.65 7.65L16.175 9.125L17.65 10.6A.92 .92 0 0 1 16.35 11.9L14.875 10.425L13.4 11.9A.92 .92 0 0 1 12.1 10.6L13.575 9.125Z';
 const strings = 'M12.75 7L17 11.25M12.75 11.25L17 7';
 const frame = 'M10 14C4 8 15.25 -2.25 20.75 3.25C26.25 8.75 16 20 10 14Z';
 const shaft = 'M10.75 13.25L7 17';
@@ -63,7 +64,7 @@ const hub = c(8, 14, 1.25);
 export default [
   sport('badminton-racket', 'raket bulu tangkis bulutangkis badminton racquet shuttlecock court kok olahraga lapangan',
     head + shaft + grip + strings,
-    [frame + diagonal(13, 10.75, 17.25, 6.5, 1.125), diagonal(10.75, 13.25, 6.5, 17.5, 1), diagonal(6.75, 17.25, 3.75, 20.25, 2)],
+    [frame + stringCutout, diagonal(10.75, 13.25, 6.5, 17.5, 1), diagonal(6.75, 17.25, 3.75, 20.25, 2)],
     { light: head, dark: grip, darkStroke: shaft + strings }),
   sport('basketball-hoop', 'ring basket basketball backboard net basket ball rim bola papan jaring keranjang',
     board + rim + net, [r(1.5, 2, 21, 11.75, 3.25) + h(5, 10.5, 14, 2.25), netFill],

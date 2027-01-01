@@ -45,9 +45,11 @@ const lock =
 
 // Hand-lettered, with wide counters so the label survives at 24 px.
 const pdf =
-  'M6 12.7Q6 12 6.65 12H7.7C10.54 12 10.54 16.48 7.7 16.48H7.25V17.78a.625 .625 0 0 1-1.25 0ZM7.25 13.25v1.98H7.7C8.86 15.23 8.86 13.25 7.7 13.25Z' +
-  'M10.6 12.65Q10.6 12 11.25 12H12.15Q14.46 12 14.46 14.62V15.78Q14.46 18.4 12.15 18.4H11.25Q10.6 18.4 10.6 17.75ZM11.85 13.25V17.15H12.12Q13.21 17.15 13.21 15.78V14.62Q13.21 13.25 12.12 13.25Z' +
-  'M15.25 12.65Q15.25 12 15.9 12H17.5a.625 .625 0 0 1 0 1.25H16.5V14.85H17.25a.625 .625 0 0 1 0 1.25H16.5V17.78a.625 .625 0 0 1-1.25 0Z';
+  'M6 12Q6 11.4 6.6 11.4H7.875C10.625 11.4 10.625 16.8 7.875 16.8H7.125V17.75a.5625 .5625 0 0 1-1.125 0Z' +
+  'M7.125 12.6V15.6H7.875C9.025 15.6 9.025 12.6 7.875 12.6Z' +
+  'M10.75 12Q10.75 11.4 11.35 11.4H12.45Q14.875 11.4 14.875 14V16.05Q14.875 18.3125 12.45 18.3125H11.35Q10.75 18.3125 10.75 17.7125Z' +
+  'M11.95 12.6V17.125H12.45Q13.675 17.125 13.675 16.05V14Q13.675 12.6 12.45 12.6Z' +
+  'M15.75 12Q15.75 11.4 16.35 11.4H17.5a.6 .6 0 0 1 0 1.2H16.95V14.65H17.375a.6 .6 0 0 1 0 1.2H16.95V17.7125a.6 .6 0 0 1-1.2 0Z';
 
 const scanCorner = 'M-5.65 -2.35L-5.65 -3.4Q-5.65 -4.25 -4.8 -4.25L-3.05 -4.25C-2 -4.25 -2 -2.7 -3.05 -2.7L-4.1 -2.7L-4.1 -2.35C-4.1 -1.3 -5.65 -1.3 -5.65 -2.35Z';
 const scan = [-1, 1].flatMap(x => [-1, 1].map(y =>
@@ -105,7 +107,7 @@ export default [
   folder('user', 'account profile personal akun profil pengguna pribadi', marks.user, .67),
   compactFolder('move', 'transfer relocate arrow right pindah geser kanan', arrow[1], .52),
   compactFolder('tree', 'hierarchy structure nested subdirectory pohon hierarki struktur cabang', marks.tree, .59),
-  compactFolder('sync', 'synchronize refresh update sinkron sinkronisasi perbarui', marks.sync, .5),
+  compactFolder('sync', 'synchronize refresh update sinkron sinkronisasi perbarui', marks.compactSync, .5),
   compactFolder('key', 'access permission secure kunci akses izin', marks.key, .64),
   folder('archive', 'box storage backup arsip simpan kotak', marks.archive, .78),
   folder('more', 'options menu settings lainnya opsi pengaturan', marks.more, .82),

@@ -69,7 +69,7 @@ function general({ id, solid, ink }, parts) {
     case 'flag':
       return { light: body, darkStroke: 'M4.5 4.5V21' };
     case 'pin':
-      return { light: body, darkStroke: [detail, 'M6.3 7H17.7'] };
+      return { light: body, dark: 'M10.775 17.231Q12 17.266 13.225 17.231L12.255 22.251Q12 23.549 11.745 22.251Z' };
   }
   // Badges, inset signs and magnifier handles sit on a shared soft base.
   if (/^(bookmark|heart|search|more)-/.test(id) || id === 'search')
@@ -117,6 +117,7 @@ function actions({ id, tone, solid, ink }, parts) {
     case 'unlink':
       return { lightStroke: [first, second], darkStroke: parts.slice(2) };
     case 'log-in':
+      return { light: tone, darkStroke: [second, third] };
     case 'log-out':
       return { light: solid[0], darkStroke: [second, third] };
     case 'undo':

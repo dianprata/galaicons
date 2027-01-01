@@ -122,7 +122,8 @@ const boss = c(12, 13.5, 1.875);
 export default [
   audio('boombox', 'radio kaset portabel stereo portable cassette player speakers tape deck pemutar musik pengeras suara',
     caseBody + handle + cones, [caseFill + cones + tuner, handleFill],
-    { light: caseBody, dark: cones + tuner, darkStroke: handle }, tuner),
+    { light: caseBody, dark: cones + tuner +
+      'M5.5 6.056V5Q5.5 2 8.5 2H15.5Q18.5 2 18.5 5V6.056Q18.028 6 17.5 6H16.5V5Q16.5 4 15.5 4H8.5Q7.5 4 7.5 5V6H6.5Q5.972 6 5.5 6.056Z' }, tuner),
   audio('gramophone', 'gramofon phonograph vintage record player vinyl turntable horn pemutar piringan hitam antik',
     cabinet + pipe + 'M5 7.25Q10 7.25 14.5 3M13 15.25L6.25 10.5Q12.5 10.5 19 12.25' + lip,
     [r(2, 14.5, 19, 7.5, 2.75) + drawer, bell, hornFill],
@@ -158,7 +159,7 @@ export default [
     saxophone, saxBody + toneHoles, { light: saxBody, dark: toneHoles + saxRim }, toneHoles),
   instrument('drum', 'tambur snare percussion beat rhythm drumsticks band perkusi genderang pukul ketukan irama',
     skin + drumBody + lacing + sticks, [drumFill + laceHoles, drumHead, ...mallets],
-    { light: [drumBody + 'Z', skin], darkStroke: lacing + sticks + 'M2.5 9C2.5 13.75 21.5 13.75 21.5 9' }),
+    { light: drumHead, dark: [drumFill + laceHoles, ...mallets] }),
   instrument('maracas', 'marakas shaker rattle pair percussion rhythm latin perkusi kocok irama',
     shells + grips + bands, [rattles + stripes, ...handles],
     { light: rattles, dark: [stripes, ...handles] }),

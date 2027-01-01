@@ -10,8 +10,8 @@ const protection = (id, words, ...parts) =>
 
 // Center compact emblems a little above the pointed end of the shield.
 // Leave their counters independent of the adjustable outer stroke.
-function emblem(id, words, shape, scale = 1) {
-  const ink = sign([shape], 12, 11.5, scale)[0];
+function emblem(id, words, shape, scale = 1, outline = shape) {
+  const ink = sign([outline], 12, 11.5, scale)[0];
   const cut = sign([shape], 12, 11.5, scale * 1.12)[0];
   return protection(id, words, shield, shieldFill + cut, { light: shield, dark: ink }, ink);
 }
@@ -28,6 +28,12 @@ const globeHalf =
   'M4 .65Q3.7 2.52 2.02 3.5Q2.62 2.4 2.73 .65Z';
 const globe = 'M-5.35 0C-5.35 -7.14 5.35 -7.14 5.35 0C5.35 7.14 -5.35 7.14 -5.35 0Z' +
   globeHalf + sign([globeHalf], 0, 0, 1, 180)[0];
+const openHalf =
+  'M-4.48 .57Q-4.18 2.94 -1.83 4.03Q-2.48 2.53 -2.58 .57Z' +
+  'M-1.46 .57Q-1.3 3.37 0 4.52Q1.3 3.37 1.46 .57Z' +
+  'M4.48 .57Q4.18 2.94 1.83 4.03Q2.48 2.53 2.58 .57Z';
+const openGlobe = 'M-5.7 0C-5.7 -7.6 5.7 -7.6 5.7 0C5.7 7.6 -5.7 7.6 -5.7 0Z' +
+  openHalf + sign([openHalf], 0, 0, 1, 180)[0];
 const reset =
   'M-4.9 -4.25C-4.9 -5.45 -3.1 -5.45 -3.1 -4.25L-3.1 -3.74C-.15 -6.28 4.95 -4.1 4.95 0' +
   'C4.95 5.68 -2.66 6.7 -4.6 1.9C-5.1 .65 -3.4 .1 -2.91 1.2C-1.54 4.3 3.1 3.65 3.1 0' +
@@ -77,7 +83,7 @@ export default [
     shield + slash, [upper + lower, diagonal(3.25, 3.25, 20.75, 20.75, 1.12)],
     { light: shield, darkStroke: slash }),
   emblem('code', 'secure source programming kode program pemrograman', code, .89),
-  emblem('globe', 'web internet network worldwide global dunia jaringan', globe, .96),
+  emblem('globe', 'web internet network worldwide global dunia jaringan', globe, .96, openGlobe),
   emblem('refresh', 'update renew rescan perbarui ulang pindai', reset),
   lockMark('plus', 'add create enable tambah buat aktifkan', add, .87),
   lockMark('minus', 'remove disable revoke kurangi cabut nonaktifkan', minus[1], .82),

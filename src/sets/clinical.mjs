@@ -18,6 +18,7 @@ const bulb = r(18, 6.5, 4, 7.5, 2);
 const meter = r(5.25, 2.75, 13.5, 15.5, 4.75);
 const blood = 'M12 6C10.5 8.25 9 9.75 9 11.25a3 3 0 0 0 6 0C15 9.75 13.5 8.25 12 6Z';
 const oxi = 'M3 9.5Q3 5 7.5 5H16Q21 5 21 10V14Q21 19 16 19H7Q3 19 3 15V14Q3 12.75 4.5 12.75H13Q14.25 12.75 14.25 11.5Q14.25 10.25 13 10.25H3Z';
+const oxiMarker = v(17.25, 8.5, 5.75, 2);
 const oximeterBase = 'M3 14Q3 12.75 4.5 12.75H13Q16 12.75 21 12V14Q21 19 16 19H7Q3 19 3 15Z';
 const caseBody = r(2.75, 5.5, 18.5, 15.5, 4.25);
 const heart = sign(favorite, 12, 13.25, 1.225)[0];
@@ -38,7 +39,7 @@ const devices = [
     { light: meter, dark: blood + r(9.75, 18, 4.5, 3.75, .75) }),
   care('pulse-oximeter', 'pulse oximeter oxygen saturation spo2 finger fingertip oksimeter saturasi oksigen jari nadi',
     oxi + 'M7.75 15.875H12M18 10V13',
-    oxi + h(6.25, 16, 7, 1.875) + v(17.25, 8.5, 5.75, 2), { light: oxi, dark: oximeterBase + h(6.25, 16, 7, 1.875) }),
+    oxi + h(6.25, 16, 7, 1.875) + oxiMarker, { light: oxi + oxiMarker, dark: oximeterBase + h(6.25, 16, 7, 1.875) }),
   care('defibrillator', 'defibrillator aed heart emergency electric shock defibrilator jantung kejut listrik darurat',
     caseBody + 'M8.5 5.5V4.75Q8.5 2.5 10.75 2.5H13.25Q15.5 2.5 15.5 4.75V5.5' + heart,
     [r(1.875, 4.75, 20.25, 17, 5) + heart + shock, 'M7.5 5.5V4.75Q7.5 1.5 10.75 1.5H13.25Q16.5 1.5 16.5 4.75V5.5H14.5V4.75Q14.5 3.5 13.25 3.5H10.75Q9.5 3.5 9.5 4.75V5.5Z'],

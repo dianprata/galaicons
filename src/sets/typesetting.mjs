@@ -18,7 +18,6 @@ function script(top, id, words) {
 }
 const capital = 'M6.25 15.25L11 4Q12 1.5 13 4L17.75 15.25M8 11.5H16';
 const capitalFill = 'M5 14.75L9.875 3.5Q12-.75 14.125 3.5L19 14.75A1.375 1.375 0 0 1 16.5 15.75L15.25 12.75H8.75L7.5 15.75A1.375 1.375 0 0 1 5 14.75ZM9.75 10.25H14.25L12 5Z';
-const underline = r(3, 18.75, 18, 2.5, 1);
 const pair = 'M2.5 12L6 3.75Q6.5 2.5 7 3.75L10.5 12M4 9.25H9M13.5 12L17 3.75Q17.5 2.5 18 3.75L21.5 12M15 9.25H20';
 const spread = 'M3 18H21M6 15L3 18L6 21M18 15L21 18L18 21';
 const pairFill = [6.5, 17.5].map(x => sign(['M-5 3.5L-1.5 -4.75Q0 -8 1.5 -4.75L5 3.5C5.6 4.875 3.6 5.75 3 4.375L2.25 2.5L-2.25 2.5L-3 4.375C-3.6 5.75 -5.6 4.875 -5 3.5ZM-1.5 .5L1.5 .5L0 -3.25Z'], x, 8)[0]);
@@ -62,7 +61,7 @@ export default [
   script(true, 'superscript', 'superscript exponent power squared teks pangkat atas kuadrat'),
   script(false, 'subscript', 'subscript formula index lower teks indeks bawah rumus'),
   type('highlight', 'highlight background color marker teks dengan warna latar sorot penanda',
-    capital + underline, [capitalFill, h(2, 20, 20, 3.75)], { light: h(2.5, 20, 19, 4), dark: capitalFill }),
+    capital, [capitalFill, h(2, 20, 20, 3.75)], { light: h(2.5, 20, 19, 4), dark: capitalFill }, h(2, 20, 20, 4)),
   type('spacing', 'letter spacing kerning tracking jarak antarhuruf spasi', pair + spread,
     [...pairFill, h(2.5, 18, 19, 2), sign(arrow, 6, 18, .7, 180)[1], sign(arrow, 18, 18, .7)[1]],
     { light: pairFill, darkStroke: spread }),

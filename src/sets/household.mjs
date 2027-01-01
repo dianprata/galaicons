@@ -225,7 +225,7 @@ const tools = [
     head + shaft, [head, diagonal(5, 19.5, 12, 12.5, 2.5)], { light: shaft + 'Z', dark: head }),
   tool('wrench', 'wrench spanner bolt nut workshop kunci pas inggris baut mur bengkel',
     wrench, wrench + c(6, 18.25, 1.375),
-    { light: wrench, dark: 'M10.5 9.5C9.75 5 13 2 17.25 2.75L14.25 5.75L15 9L18.25 9.75L21.25 6.75C22 11 19 14.25 14.5 13.5Z' }),
+    { light: wrench + c(6, 18.25, 1.375), dark: 'M10.5 9.5C9.75 5 13 2 17.25 2.75L14.25 5.75L15 9L18.25 9.75L21.25 6.75C22 11 19 14.25 14.5 13.5Z' }),
   tool('screwdriver', 'screwdriver fastener workshop obeng sekrup bengkel putar',
     screwGrip + shank + bit + 'M6.5 17.5L9.25 14.75',
     [screwGrip + diagonal(6, 18, 9.25, 14.75, 1), diagonal(12, 12, 19, 5, 1.125), diagonal(18.25, 5.75, 20.5, 3.5, 1.75)],

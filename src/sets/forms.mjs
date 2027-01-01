@@ -34,9 +34,12 @@ const caretFill = 'M13.5 11.5A1 1 0 0 1 15 10L16.5 11.5L18 10A1 1 0 0 1 19.5 11.
 const one = 'M10.5 10L12.5 8.75V15.25';
 const oneFill = 'M9.875 9.375L12 7.875Q13.5 6.875 13.5 8.625V15.25a1 1 0 0 1-2 0V10.625L11 11Q9.5 11.5 9.875 9.375Z';
 const add = sign(plus, 17.25, 12, .425);
-const codeBoxes = [2.25, 9.75, 17.25].map(x => r(x, 6.25, 4.5, 11.5, 1.875));
 const codeFills = [1.375, 8.875, 16.375].map(x => r(x, 5.5, 6.25, 13, 2.5)).join('');
-const codeDots = dots([[4.5, 12], [12, 12], [19.5, 12]], 1);
+const codeCenters = [4.5, 12, 19.5];
+const codeOpenings = codeCenters.map(x => r(x - 2, 6.875, 4, 10.25, 1.375)).join('');
+// Short round strokes vary the dots while the rims keep a clear opening.
+const codeMarks = 'M4.5 11.875v.25M12 11.875v.25M19.5 11.875v.25';
+const codeDots = radius => codeCenters.map(x => c(x, 12, radius)).join('');
 const left = r(5, 7, 4.5, 10, 2.25);
 const right = r(14.5, 7, 4.5, 10, 2.25);
 const handles = [r(4.25, 6, 6, 12, 3), r(13.75, 6, 6, 12, 3)];
@@ -71,8 +74,8 @@ const fieldsAndChoices = [
     field + 'M5.5 12H8' + one + add[0], fieldFill + h(4.25, 12, 4.5, 1.875) + oneFill + add[1],
     { light: fieldFill, dark: oneFill, darkStroke: 'M5.5 12H8' + add[0] }),
   ui('input-otp', 'otp password pin verification passcode kolom kode sekali pakai verifikasi sandi',
-    codeBoxes.join(''), codeFills + codeDots,
-    { light: codeFills, dark: codeDots }, codeDots),
+    codeMarks, codeFills + codeDots(1.375),
+    { light: codeFills, dark: codeDots(1) }, codeFills + codeOpenings),
   ui('range-slider', 'range slider filter limits min max interval penggeser batas minimum dan maksimum rentang',
     left + right + 'M2 12H5M9.5 12H14.5M19 12H22',
     [h(1.25, 12, 21.5), ...handles],

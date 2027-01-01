@@ -1,4 +1,5 @@
 import { c, r, icon } from '../draw.mjs';
+import { diagonal } from './studio-common.mjs';
 import {
   avatar, avatarFill, bust, envelope, envelopeFill, handset, handsetFill, face, faceFill,
   leftEye, eyes as eyePair, smile, grin,
@@ -157,7 +158,7 @@ export default [
     'mad upset marah kesal',
     'M9 16Q12 13 15 16',
     'M8 16Q12 11 16 16Q16 18 14.5 17Q12 14.75 9.5 17Q8 18 8 16Z' +
-      'M6 7L10.5 9L10 10.75L5.5 8.75ZM18 7L13.5 9L14 10.75L18.5 8.75Z',
+      diagonal(6.5, 8, 10, 10, 1) + diagonal(17.5, 8, 14, 10, 1),
     '',
     'M6.5 8L10 10M17.5 8L14 10',
   ),

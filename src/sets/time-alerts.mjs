@@ -1,6 +1,6 @@
 import { c, contours, layeredIcon, r } from '../draw.mjs';
 import { cross, hands, play, plus, minus, sign, tick, warning } from './controls-parts.mjs';
-import { clock, search, star, sync, user } from './file-symbols.mjs';
+import { clock, search, star, compactSync, user } from './file-symbols.mjs';
 import { bellFrame, calendarFrame } from './smile-forms.mjs';
 import { diagonal, dots, h, v } from './studio-common.mjs';
 
@@ -10,7 +10,7 @@ const stamp = (symbol, x, y, scale) => sign([symbol], x, y, scale)[0];
 
 // Match schedule.mjs. The curved header leaves a six-unit pocket for the mark.
 function date(id, words, mark) {
-  const [outline, solid, header] = calendarFrame('', mark, mark);
+  const [outline, solid, header] = calendarFrame('', mark, mark, id === 'year');
   const [face, left, right] = contours(outline);
   return time('calendar-' + id, words + ' date event schedule kalender tanggal jadwal acara',
     outline, solid, { light: face, dark: [header, mark], darkStroke: left + right }, mark);
@@ -21,7 +21,8 @@ const flag = 'M9 13.875Q9 13.125 10 13.125H14.875Q16 13.125 15.375 14L14.5 15.25
 const padlock = 'M9.375 15.5A2.625 2.625 0 0 1 14.625 15.5Q15.625 15.5 15.625 16.5V18.25Q15.625 19.25 14.625 19.25H9.375Q8.375 19.25 8.375 18.25V16.5Q8.375 15.5 9.375 15.5ZM11 15.5A1 1 0 0 1 13 15.5Z';
 const location = 'M11.375 19.375C10.25 18.375 9 17.125 9 15.75A3 3 0 0 1 15 15.75C15 17.125 13.75 18.375 12.625 19.375Q12 20 11.375 19.375Z' + c(12, 15.75, 1.125);
 const blocked = 'M12 12.875a3.375 3.375 0 1 0 0 6.75a3.375 3.375 0 1 0 0-6.75ZM11.25 14.375a2 2 0 0 1 2.625 2.625ZM12.75 18.125a2 2 0 0 1-2.625-2.625Z';
-const months = dots([14.75, 17.875].flatMap(y => [5.75, 8.25, 10.75, 13.25, 15.75, 18.25].map(x => [x, y])), .8125);
+// One column per quarter, with room for the bottom corners at maximum stroke.
+const months = dots([12.75, 15.75, 18.5].flatMap(y => [6.5, 9.75, 14.25, 17.5].map(x => [x, y])), .8125);
 
 // The open clock face reserves the bottom-right corner for a separate action.
 const dial = 'M10.75 21.25A9.375 9.375 0 1 1 21.25 10.75';
@@ -65,7 +66,6 @@ const restoreHead = 'M2 7.375Q2 5.5 3.5 6.875L8 11Q9.5 12.5 7.375 12.5H3.25Q2 12
 const lap = 'M9.75 18V9.5H15.75L14.5 12L15.75 14.5H9.75';
 const lapCut = 'M8.75 18V9.5Q8.75 8.5 9.75 8.5H16Q17.75 8.5 16.875 10L15.75 12L16.875 14Q17.75 15.5 16 15.5H10.75V18a1 1 0 0 1-2 0Z';
 const panel = r(2.25, 5, 19.5, 14, 4.25);
-const digits = 'M5.5 9.5H8L6.5 14.75' + r(12.25, 9.5, 2.375, 5.25, 1.1875) + r(16.5, 9.5, 2.375, 5.25, 1.1875);
 const colon = c(10, 10.75, .75) + c(10, 13.625, .75);
 const timeCode = 'M5.25 8.5H8Q9.125 8.5 8.875 9.5L7.25 15a.8125 .8125 0 0 1-1.625-.5L7 10.125H5.25a.8125 .8125 0 0 1 0-1.625Z' +
   [11.25, 16].map(x => r(x, 8.5, 3.875, 7.125, 1.625) + r(x + 1.375, 10, 1.125, 4.125, .5)).join('') + colon;
@@ -117,7 +117,8 @@ const gripFill = 'M4.75 14L6 20Q6.25 21 7.25 21H10.25Q11.75 21 11.5 19.5L9.75 14
 const handle = 'M6 8H10V14H6A3 3 0 0 1 6 8Z';
 const cone = 'M10 8L15 5.5Q16 5 16 6.25V15.75Q16 17 15 16.5L10 14Z';
 const hornBase = 'M6 7H8Q9 7 9 8V14Q9 15 8 15H6A4 4 0 0 1 6 7Z';
-const coneFill = 'M11 8Q11 7 12 6.5L15.5 4.75Q17 4 17 5.75V16.25Q17 18 15.5 17.25L12 15.5Q11 15 11 14Z';
+const coneLine = 'M10 8L13.625 5.5Q14.625 5 14.625 6.25V15.75Q14.625 17 13.625 16.5L10 14Z';
+const coneFill = 'M11 8Q11 7 12 6.5L14.25 4.75Q15.75 4 15.75 5.75V16.25Q15.75 18 14.25 17.25L12 15.5Q11 15 11 14Z';
 const mute = 'M6 8H8M6 8A3 3 0 0 0 6 14H10L14 16M10 10V14M12 7L16.9 4.55Q18 4 18 5.25V13.75M21 10V12';
 // Cut along y = x ± 3.5, keeping the lower lip and barrel in one contour.
 const muted =
@@ -137,7 +138,7 @@ export default [
   date('user', 'jadwal pribadi user personal appointment pengguna janji temu', stamp(user, 12, 16.25, .6875)),
   date('pin', 'lokasi acara venue pin location map tempat peta', location),
   date('off', 'tanggal tidak tersedia disabled unavailable blocked libur tutup nonaktif', blocked),
-  date('sync', 'sinkronisasi kalender sync update refresh perbarui sinkron', stamp(sync, 12, 16.25, .625)),
+  date('sync', 'sinkronisasi kalender sync update refresh perbarui sinkron', stamp(compactSync, 12, 16.25, .625)),
   date('year', 'tampilan tahunan yearly year overview annual tahun dua belas bulan', months),
   watch('plus', 'tambah waktu add extend duration perpanjang durasi', sign(plus, 17.75, 17.75, .95)),
   watch('minus', 'kurangi waktu subtract shorten duration potong durasi', sign(minus, 17.75, 17.75, .95)),
@@ -166,7 +167,7 @@ export default [
     timer + crown + 'M18 7.75L20 5.75' + lap, [timerFill + lapCut, ...crownFill, diagonal(18, 7.75, 20, 5.75, 1.125)],
     { light: timer, dark: lapCut, darkStroke: crown + 'M18 7.75L20 5.75' }),
   time('digital-clock', 'jam digital display digits numbers time angka tampilan waktu',
-    panel + digits, r(1.5, 4.25, 21, 15.5, 4.625) + timeCode, { light: panel, dark: timeCode }, colon),
+    panel, r(1.5, 4.25, 21, 15.5, 4.625) + timeCode, { light: panel, dark: timeCode }, timeCode),
   time('hourglass-end', 'waktu habis hourglass timeout elapsed expired sand jam pasir kedaluwarsa selesai',
     glass + 'M6.5 15.5Q12 13.75 17.5 15.5', elapsed, { light: glass, dark: sand }),
   time('sundial', 'jam matahari sundial sun shadow time ancient bayangan surya waktu',
@@ -199,6 +200,6 @@ export default [
     mute + grip + slash, [muted, gripFill, v(21.5, 9, 4), diagonal(3, 3, 21, 21, 1.125)],
     { light: muted, lightStroke: grip, darkStroke: slash + 'M21 10V12' }),
   alert('megaphone-plus', 'tambah pengumuman add announcement new broadcast bullhorn siaran baru pengeras suara',
-    handle + grip + cone + announce, [hornBase, gripFill, coneFill, announceFill],
+    handle + grip + coneLine + announce, [hornBase, gripFill, coneFill, announceFill],
     { light: [handle, gripFill], dark: cone, darkStroke: announce }),
 ];

@@ -18,17 +18,28 @@ const elbow = 'M7 10.75V15Q7 17 9 17H13';
 const thumb = r(6, 9, 8, 6, 3);
 const vertical = r(9, 10, 6, 8, 3);
 
-// A swipe starts at the contact ring. Rotate only the arrow to preserve its rounded tip.
+// Rotate the same gesture about its point of contact. The outline reaches
+// the ring centerline. The shaded arrow stops along the 4-unit outer arc.
+const swipeHead = 'L11.81 -1.22L9.07 -4.03C7.85 -5.25 9.55 -6.95 10.77 -5.73' +
+  'L15.65 -.85Q16.51 0 15.65 .85L10.77 5.73C9.55 6.95 7.85 5.25 9.07 4.03L11.81 1.22';
+const swipeLine = 'M3.25 0L14.8 0M9.92 -4.88L14.8 0L9.92 4.88';
+const swipeFill = 'M2.6 -1.22' + swipeHead + 'L2.6 1.22C.89 1.22 .89 -1.22 2.6 -1.22Z';
+const swipeAccent = 'M3.81 -1.22' + swipeHead + 'L3.81 1.22Q4.2 0 3.81 -1.22Z';
 function swipe(id, terms, x, y, angle) {
-  const [line, fill] = sign(arrow, (12 - x) * .45 + 12, (12 - y) * .45 + 12, 1.22, angle);
+  const [line, fill] = sign([swipeLine, swipeFill], x, y, 1, angle);
+  const [accent] = sign([swipeAccent], x, y, 1, angle);
+  const dot = c(x, y, 4);
   return nav('swipe-' + id, terms + ' finger gesture slide jari usap sentuh',
-    c(x, y, 3.25) + line, [c(x, y, 4), fill], { light: c(x, y, 3.5), darkStroke: line });
+    c(x, y, 3.25) + line, [dot, fill], { light: dot, dark: accent });
 }
 const finger = 'M8.25 14V7.5a1.875 1.875 0 0 1 3.75 0V11L17.25 12Q20 12.5 19.5 15.5L19 18.5Q18.5 21.5 15.5 21.5H11Q9 21.5 7.5 19.75L4 15.5C2 13 4.5 11 6.5 12.5Z';
 const press = 'M5 8.5a5.25 5.25 0 1 1 10.35-1.25';
-const pulse = 'M2.25 7.5Q2.5 3.5 5.5 2M14.75 2Q17.75 3.5 18 7.5';
-const pulseFill = 'M1.25 7.5Q1.5 3 5 1.2a1 1 0 0 1 1 1.7Q3.5 4.25 3.25 7.5a1 1 0 0 1-2 0Z' +
-  'M19 7.5Q18.75 3 15.25 1.2a1 1 0 0 0-1 1.7Q16.75 4.25 17 7.5a1 1 0 0 0 2 0Z';
+// Two concentric waves, centered on the fingertip at x = 10.125.
+const ripple = 'M5 7.75A5.125 5.125 0 0 1 15.25 7.75';
+const rippleFill = 'M4 7.75A6.125 6.125 0 0 1 16.25 7.75a1 1 0 0 1-2 0A4.125 4.125 0 0 0 6 7.75a1 1 0 0 1-2 0Z';
+const pulse = 'M1.5 7.75A8.625 8.625 0 0 1 3.696 2M16.554 2A8.625 8.625 0 0 1 18.75 7.75';
+const pulseFill = 'M.5 7.75A9.625 9.625 0 0 1 2.951 1.333a1 1 0 0 1 1.49 1.334A7.625 7.625 0 0 0 2.5 7.75a1 1 0 0 1-2 0Z' +
+  'M19.75 7.75A9.625 9.625 0 0 0 17.299 1.333a1 1 0 0 0-1.49 1.334A7.625 7.625 0 0 1 17.75 7.75a1 1 0 0 0 2 0Z';
 const arc = 'M4 8.5a6.25 6.25 0 1 1 12.3-1.25a1 1 0 0 1-2 0a4.25 4.25 0 1 0-8.3 1a1 1 0 0 1-2 .25Z';
 const time = c(17.75, 6, 4);
 const hands = 'M17.75 4.5V6L19.25 7';
@@ -70,7 +81,7 @@ export default [
   nav('tap', 'ketuk sekali touch click finger hand gesture sentuh jari tangan tekan',
     finger + press, [finger, arc], { lightStroke: press, dark: finger }),
   nav('double-tap', 'ketuk dua kali double click touch gesture sentuh jari tekan',
-    finger + press + pulse, [finger, arc, pulseFill], { lightStroke: press + pulse, dark: finger }),
+    finger + ripple + pulse, [finger, rippleFill, pulseFill], { light: [rippleFill, pulseFill], dark: finger }),
   nav('tap-and-hold', 'ketuk dan tahan long press touch gesture tekan lama sentuh',
     finger + time + hands, [finger, c(17.75, 6, 4.5) + 'M17 4.5a.75 .75 0 0 1 1.5 0V5.6L19.65 6.4a.8 .8 0 0 1-.9 1.3L17 6.5Z'],
     { light: finger, darkStroke: time + hands }),

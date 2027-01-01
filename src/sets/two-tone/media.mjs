@@ -93,7 +93,7 @@ function files({ id, outline, tone, solid, ink }) {
   if (id.startsWith('cloud-')) return { light: solidPuff, dark: ink, darkStroke: rim ? [rim, ...details] : [] };
 }
 
-function weather({ id, outline, tone, ink }) {
+function weather({ id, outline, solid, tone, ink }) {
   const lines = contours(outline);
   const [body, ...details] = lines;
   switch (id) {
@@ -102,7 +102,7 @@ function weather({ id, outline, tone, ink }) {
       // Close the sun and moon against the top of the cloud.
       return {
         light: body,
-        dark: details[0] + 'Q10.4 9.4 9.5 12.45Q8.2 12.45 7.2 13.1Z',
+        dark: details[0] + 'Q10.4 9.4 9.5 12.45Q8.2 12.45 7.2 13.1Z' + ink,
         darkStroke: details.slice(1),
       };
     case 'sun-rain':
@@ -137,7 +137,6 @@ function weather({ id, outline, tone, ink }) {
     case 'droplet':
     case 'humidity':
     case 'barometer':
-    case 'thermometer':
     case 'icicles':
       return { light: body, dark: ink, darkStroke: details };
     case 'high-tide':
@@ -147,10 +146,10 @@ function weather({ id, outline, tone, ink }) {
         darkStroke: details,
       };
     case 'half-moon':
-      // The same two craters as full-moon sit beside the curved shadow.
+      // Keep the craters on the lit half to distinguish this phase from contrast.
       return {
         light: body,
-        dark: ['M12 2.25A9.75 9.75 0 0 1 12 21.75A2.25 9.75 0 0 0 12 2.25Z', c(9, 9, 2.25), c(11, 16, 1.3)],
+        dark: ['M12 2.25A9.75 9.75 0 0 1 12 21.75Z', c(7.25, 9.5, 1.875), c(9, 15.5, 1.125)],
       };
     case 'solar-eclipse':
       return { light: body, dark: tone, darkStroke: details.slice(1) };
@@ -179,12 +178,14 @@ function weather({ id, outline, tone, ink }) {
       return { light: body + 'Z', dark: tone, darkStroke: details.slice(1) };
     case 'umbrella':
       return { light: body, dark: contours(tone)[1], darkStroke: details.slice(0, 2) };
+    case 'thermometer':
     case 'temperature-high':
     case 'temperature-low':
+      // Use the same single mercury shape as the cutout, keeping marks and arrows adjustable.
       return {
         light: body,
-        dark: c(9, 16.5, 2.2),
-        darkStroke: details.filter((d) => !d.endsWith('Z')),
+        dark: contours(solid[0])[1],
+        darkStroke: id === 'thermometer' ? details.slice(0, 3) : details.slice(-3),
       };
     case 'snowflake':
       return {

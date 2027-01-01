@@ -3,6 +3,9 @@ import { screen, screenFill } from './device-forms.mjs';
 import { sign } from './controls-parts.mjs';
 import { diagonal, h, v } from './studio-common.mjs';
 
+export const innerBand = 'M5.05 10.6Q12 4.4 18.95 10.6a1.4 1.4 0 0 1-1.9 2.06Q12 8.2 6.95 12.66a1.4 1.4 0 0 1-1.9-2.06Z';
+export const baseBand = 'M8.3 14.25Q12 11.1 15.7 14.25a1.3 1.3 0 0 1-1.7 1.97Q12 14.55 10 16.22a1.3 1.3 0 0 1-1.7-1.97Z';
+
 const device = (id, ...parts) => layeredIcon(id, 'connectivity', ...parts);
 
 // Short heads leave room for a pair of arrows, even at the widest stroke.
@@ -17,7 +20,8 @@ const wings = 'M10 8L3.5 12Q2.75 12.5 2.75 13.5V14.25Q2.75 15.25 3.75 15L10 13.5
   'M14 8L20.5 12Q21.25 12.5 21.25 13.5V14.25Q21.25 15.25 20.25 15L14 13.5';
 const body = 'M10 8V5.75C10 1.25 14 1.25 14 5.75V8M10 13.5V17L8.25 19Q7 20.75 8.75 20.75H15.25Q17 20.75 15.75 19L14 17V13.5';
 const plane = wings + body;
-const planeFill = 'M9.625 7.75V5.5C9.625 .5 14.375 .5 14.375 5.5V7.75L21.25 12Q22.25 12.65 22.25 14.15V14.75Q22.25 16.25 20.75 15.875L14.375 14.25V17L16.5 19.5Q18 21.5 15.5 21.5H8.5Q6 21.5 7.5 19.5L9.625 17V14.25L3.25 15.875Q1.75 16.25 1.75 14.75V14.15Q1.75 12.65 2.75 12Z';
+const nose = 'M9.625 7.75V5.5C9.625 .5 14.375 .5 14.375 5.5';
+const planeFill = nose + 'V7.75L21.25 12Q22.25 12.65 22.25 14.15V14.75Q22.25 16.25 20.75 15.875L14.375 14.25V17L16.5 19.5Q18 21.5 15.5 21.5H8.5Q6 21.5 7.5 19.5L9.625 17V14.25L3.25 15.875Q1.75 16.25 1.75 14.75V14.15Q1.75 12.65 2.75 12Z';
 
 const chip = r(5, 5, 14, 14, 3.75);
 const pins = [9.5, 14.5].map(x => 'M' + x + ' 2.5V5M' + x + ' 19V21.5M2.5 ' + x + 'H5M19 ' + x + 'H21.5').join('');
@@ -100,7 +104,7 @@ export const hardware = [
     phone + up + down, r(2.75, 1.75, 18.5, 20.5, 5.25) + upFill + downFill,
     { light: phone, darkStroke: up + down }),
   device('airplane-mode', 'flight plane offline airplane mode pesawat penerbangan luring',
-    plane, planeFill, { light: planeFill, dark: r(9.75, 2.25, 4.5, 17.5, 2.25) }),
+    plane, planeFill, { light: planeFill, dark: nose + 'V17.375a2.375 2.375 0 0 1-4.75 0Z' }),
   device('esim', 'electronic embedded sim chip cellular phone kartu digital elektronik seluler ponsel',
     chip + pins, [r(4.125, 4.125, 15.75, 15.75, 4.5) + letter, pinsFill],
     { light: chip, dark: letter, darkStroke: pins }, letter),

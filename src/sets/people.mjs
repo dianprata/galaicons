@@ -1,4 +1,5 @@
 import { c, r, icon, layeredIcon } from '../draw.mjs';
+import { innerBand, baseBand } from './connections-parts.mjs';
 import {
   screen, screenFill, shield, shieldFill, laptop, laptopFill, laptopBase, laptopBaseFill,
   handsetFrame, handsetFrameFill, speakerSlot,
@@ -144,7 +145,7 @@ export default [
     r(2.5, 5, 19, 14, 4.25)),
   icon('keyboard', 'system', 'typing input text keys shortcuts papan ketik tombol pintasan mengetik',
     r(2.5, 4.5, 19, 15, 4.25) + 'M8.5 15.25Q12 17.25 15.5 15.25',
-    r(1.5, 3.5, 21, 17, 5.25) + keys + r(8, 15, 8, 2, 1),
+    r(1.5, 3.5, 21, 17, 5.25) + keys + 'M9 14.375Q12 16.125 15 14.375a1 1 0 0 1 1 1.75Q12 18.375 8 16.125a1 1 0 0 1 1-1.75Z',
     r(2.5, 4.5, 19, 15, 4.25), keys),
   icon('mouse', 'system', 'cursor scroll click computer device tetikus klik gulir kursor komputer',
     mouse + 'M12 6.5V10',
@@ -152,7 +153,8 @@ export default [
     'M5.25 10Q5.25 2.75 12 2.75T18.75 10V11Q12 14.5 5.25 11Z'),
   icon('wifi', 'system', 'wireless network signal internet connection hotspot jaringan nirkabel sinyal koneksi',
     'M3 8Q12 -0.1 21 8M6 11.5Q12 6.1 18 11.5M9 15Q12 12.3 15 15',
-    'M2.25 7Q12 -1.64 21.75 7Q22.5 7.8 21.8 8.6L21.1 9.35Q20.5 10 19.65 9.3Q12 2.82 4.35 9.3Q3.5 10 2.9 9.35L2.2 8.6Q1.5 7.8 2.25 7ZM6.2 11.45Q12 6.27 17.8 11.45Q18.6 12.1 17.9 13L17.2 13.8Q16.6 14.5 15.8 13.85Q12 10.72 8.2 13.85Q7.4 14.5 6.8 13.8L6.1 13Q5.4 12.1 6.2 11.45ZM9.8 16.05Q12 14.11 14.2 16.05Q15 16.75 14.25 17.6L12.8 19.4Q12 20.4 11.2 19.4L9.75 17.6Q9 16.75 9.8 16.05Z',
+    'M2.125 6.875Q12 -1.875 21.875 6.875A1.4 1.4 0 0 1 20 8.95Q12 2 4 8.95A1.4 1.4 0 0 1 2.125 6.875Z' +
+      innerBand + baseBand + c(12, 19.25, 1.9),
     'M3.85 7.33Q12 1.17 20.15 7.33Q21 8 20.28 8.84L12.72 17.66Q12 18.5 11.28 17.66L3.72 8.84Q3 8 3.85 7.33Z', c(12, 18.5, 1.375)),
   icon('bluetooth', 'system', 'wireless connect pairing transmission headset sambung nirkabel pasangkan perangkat',
     'M6.5 7.5L16.65 15.8Q17.5 16.5 16.65 17.2L12.95 20.22Q12 21 12 19.77V4.23Q12 3 12.95 3.78L16.65 6.8Q17.5 7.5 16.65 8.2L6.5 16.5',

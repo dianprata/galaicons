@@ -10,7 +10,8 @@ function calendar(id, words, path) {
     ...calendarFrame('', path, path));
 }
 const stamp = (symbol, size, angle = 0) => sign([symbol], 12, 16.25, size, angle)[0];
-const week = [7.5, 10.5, 13.5, 16.5].map(x => v(x, 14.25, 4.25, 1.75)).join('');
+// Keep the four stems away from shared pixel boundaries at 16 px.
+const week = [6.75, 10.125, 13.875, 17.25].map(x => v(x, 14.25, 4.25, 1.75)).join('');
 const month = dots([14.875, 17.75].flatMap(y => [8, 12, 16].map(x => [x, y])), 1);
 const remind = (id, words, ...art) =>
   icon('bell-' + id, 'notifications', 'notification reminder alert notifikasi lonceng pengingat ' + words, ...bellFrame(...art));
@@ -22,7 +23,8 @@ const [chime, chimeFill, shade] = bellFrame(ring);
 
 const elapsed = 'M12 2.75A9.25 9.25 0 1 1 2.75 12';
 const ticks = [[3.5, 8.5], [5.5, 5.5], [8.5, 3.5]];
-const sector = 'M12 2.75A9.25 9.25 0 1 1 2.75 12H12Z';
+const sector = 'M12 1.75A10.25 10.25 0 1 1 1.75 12Q1.75 11 3 11H11V3Q11 1.75 12 1.75Z';
+const tickFill = dots(ticks, 1.25);
 const rush = 'M7 5.375a9 9 0 1 1 0 13.25';
 const speed = 'M3 9.75H7M3 14.25H6';
 const fastHand = 'M12.75 7.75V11Q12.75 12 13.75 12.5L16 13.75';
@@ -44,8 +46,8 @@ export default [
     rush + speed + fastHand, [fastFace, ...fastLines],
     { light: fastFace, dark: fastLines }),
   layeredIcon('timer', 'datetime', 'countdown duration interval time penghitung mundur pewaktu durasi jam',
-    elapsed + 'M12 2.75V12H2.75', 'M12 1.75A10.25 10.25 0 1 1 1.75 12Q1.75 11 3 11H11V3Q11 1.75 12 1.75Z' + dots(ticks, 1.25),
-    { light: c(12, 12, 9.25), dark: sector }, dots(ticks, 1)),
+    elapsed + 'M12 2.75V12H2.75', sector + tickFill,
+    { light: tickFill, dark: sector }, dots(ticks, 1)),
   remind('x', 'disable dismiss mute off matikan senyap tutup', ...sign(plus, 12, 10, .82, 45)),
   icon('bell-ring', 'notifications', 'notification sound ringing active lonceng notifikasi berdering bunyi aktif',
     chime, [...chimeFill, ringFill], shade),

@@ -52,8 +52,11 @@ const claspFill = 'M18.5 7.25L16.5 5.75Q14 3.75 11.75 6L9 8.75C7.5 10.25 9.25 12
 
 const screen = 'M3.75 3.5H20.25V12Q20.25 15 17.25 15.5Q12 16.5 6.75 15.5Q3.75 15 3.75 12Z';
 const rail = 'M2.75 3.5H21.25';
+const railFill = h(1.75, 3.5, 20.5);
 const stand = 'M12 16V18.5M7.5 21L12 18.5L16.5 21';
-const standFill = 'M10.75 15.5H13.25V18L17 20C18.4 20.75 17.3 22.75 15.9 22L12 20L8.1 22C6.7 22.75 5.6 20.75 7 20L10.75 18Z';
+const feet = 'V18L17 20C18.4 20.75 17.3 22.75 15.9 22L12 20L8.1 22C6.7 22.75 5.6 20.75 7 20L10.75 18Z';
+const standFill = 'M10.75 15.5H13.25' + feet;
+const exposedStand = 'M10.75 15.972Q12 16.028 13.25 15.972' + feet;
 const trend = 'M7.5 11.5L10.25 8.75L13 11L16.75 7.25';
 const trendFill = 'M6.75 10.75L9.5 8Q10.25 7.25 11 7.9L13 9.5L16 6.5a1.06 1.06 0 0 1 1.5 1.5L13.75 11.75Q13 12.5 12.25 11.85L10.25 10.25L8.25 12.25a1.06 1.06 0 0 1-1.5-1.5Z';
 
@@ -98,8 +101,8 @@ export default [
     [v(2.875, 6.5, 9, 2.375), v(21.125, 6.5, 9, 2.375), claspFill, palmFill],
     { light: claspFill, dark: [palmFill, v(2.875, 6.5, 9, 2.375), v(21.125, 6.5, 9, 2.375)] }),
   work('presentation', 'meeting slide screen pitch report presentasi rapat layar laporan',
-    screen + rail + stand + trend, [screen + trendFill, h(1.75, 3.5, 20.5), standFill],
-    { light: screen, darkStroke: rail + stand + trend }),
+    screen + rail + stand + trend, [screen + trendFill, railFill, standFill],
+    { light: screen, dark: [railFill, exposedStand], darkStroke: trend }),
   work('contract', 'kontrak sign document agreement legal terms dokumen perjanjian tanda tangan syarat',
     document + writing + nib + 'M17 12.75L20 15.75',
     [page + h(6.5, 7.5, 7.5, 2) + h(6.5, 11.75, 4.75, 2), nib],

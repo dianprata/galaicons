@@ -128,8 +128,8 @@ export default [
     { light: tintedDots.slice(0, 5).join(''), dark: tintedDots.slice(5).join('') }, smallDots),
   ui('progress-bar', 'loading indicator status meter kemajuan progres memuat bilah proses',
     progress + 'M6.5 12H12.5',
-    progressFill + 'M14.5 9H17A3 3 0 0 1 17 15H14.5Q15.5 12 14.5 9Z',
-    { light: progressFill, dark: 'M7 6.75H13Q14.5 12 13 17.25H7A5.25 5.25 0 0 1 7 6.75Z' }),
+    progressFill + 'M13 9H17A3 3 0 0 1 17 15H13Q13.8 12 13 9Z',
+    { light: progressFill, dark: 'M7 6.75H12.75Q14.05 12 12.75 17.25H7A5.25 5.25 0 0 1 7 6.75Z' }),
   ui('hourglass', 'jam pasir timer time waiting pending delay menunggu waktu tunda',
     glass + 'M6 7.5Q12 9.5 18 7.5M8 18.25Q12 13.75 16 18.25',
     glassFill +

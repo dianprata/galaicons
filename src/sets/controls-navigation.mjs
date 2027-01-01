@@ -59,7 +59,7 @@ const resize = (id, words, d) => {
     d,
   );
   const [u, v] = shift(chevron, 5.5, 0.89, d + 180);
-  const [s, f] = shift(minus, 0, 1.9, d);
+  const [s, f] = shift(minus, 0, 1.3, d);
   return nav('move-' + id, words, a + u + s, [b, v, f], a + 'Z' + u + 'Z');
 };
 const sort = (id, words, d) => {

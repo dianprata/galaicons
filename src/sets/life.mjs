@@ -35,6 +35,8 @@ const shield = 'M13.07 3.13Q16.03 4.76 19.27 5.32Q20.5 5.5 20.5 6.75V11C20.5 16.
 const medicalPin = 'M11.03 20.66C7.72 17.78 4 14.14 4 10.5A8 8 0 0 1 20 10.5C20 14.14 16.28 17.78 12.97 20.66Q12 21.5 11.03 20.66Z';
 const folder = 'M2.5 7.84Q2.5 4 6.34 4H9L12 7H17.55Q21.5 7 21.5 10.95V16.05Q21.5 20 17.55 20H6.45Q2.5 20 2.5 16.05Z';
 const rx = 'M8.5 14V7.75Q8.5 6.5 9.75 6.5H12A2.5 2.5 0 0 1 12 11.5H8.5M11 11.5L16 17M16 12L11 17';
+// Keep a clear counter in every tablet as the frame gets heavier.
+const tabletRims = row([6.625,12,17.375], y=>row([8.5,15.5], x=>c(x,y,2.25)+c(x,y,1.0625)));
 const blister = row([6.5,12,17.5], y=>c(9,y,1.625)+c(15,y,1.625));
 const mortar = 'M4.25 10H19.75Q21 10 20.8 11.19Q19.38 18 12 18Q4.62 18 3.2 11.19Q3 10 4.25 10Z';
 const blood = 'M11.14 3.68C8.76 6.71 4.5 10.74 4.5 14A7.5 7.5 0 0 0 19.5 14C19.5 10.74 15.24 6.71 12.86 3.68Q12 2.5 11.14 3.68Z';
@@ -72,7 +74,7 @@ const care = [
     c(12,12,9.1)+'M5.565 18.435L18.435 5.565',
     'M4.2 18.26A10 10 0 0 1 18.26 4.2ZM5.74 19.8A10 10 0 0 0 19.8 5.74Z',
     'M4.929 19.071A10 10 0 0 1 19.071 4.929Z'),
-  health('blister-pack','medicine tablets pills pack kemasan obat strip pil',lungsPlate+blister,r(3.5,2,17,20,4.25)+blister,lungsPlate+blister),
+  health('blister-pack','medicine tablets pills pack kemasan obat strip pil',lungsPlate,r(3.5,2,17,20,4.25)+blister,lungsPlate+blister,tabletRims),
   health('pharmacy','mortar pestle pharmacy herbal medicine apotek obat alu lumpang',
     mortar+'M2 10H22M7.5 20.5H16.5M10 10L16 3.5A2.12 2.12 0 0 1 19 6.5L15.5 10',
     ['M3.25 10H20.75Q22 10 21.81 11.2Q20.34 18.5 12 18.5Q3.66 18.5 2.19 11.2Q2 10 3.25 10Z',h(1.5,10,21),h(6.5,21,11),bar(11,10,17.5,5,4)],mortar),
@@ -425,6 +427,7 @@ const board = 'M4.03 18.77C4.51 8.94 10.84 3 20.27 2.53Q21.5 2.5 21.47 3.73C21 1
 const goggles = 'M3.75 9H8Q10.5 9 10.5 12V13A4 4 0 0 1 2.5 13V10.25Q2.5 9 3.75 9ZM20.25 9H16Q13.5 9 13.5 12V13A4 4 0 0 0 21.5 13V10.25Q21.5 9 20.25 9Z';
 const skiPair = 'M3.25 18.5L7.5 5Q8.5 2.25 11 2.5Q12.75 2.5 12 4.5L7.5 20Q7 21.75 5.5 21.25L4 20.75Q2.75 20.25 3.25 18.5ZM11.5 18.5L15.75 5Q16.75 2.25 19.25 2.5Q21 2.5 20.25 4.5L15.75 20Q15.25 21.75 13.75 21.25L12.25 20.75Q11 20.25 11.5 18.5Z';
 const stick = 'M20.48 4.3L15 18Q14.11 21.16 11 21H4Q2.5 21 2.5 18.5Q2.5 16 4 16H9.75Q11 16 11.49 14.85L16.01 4.15Q16.5 3 17.75 3H19.6Q21 3 20.48 4.3Z';
+const laces = 'M8.15 14.65L9.3 13.5L8.4 12.6A.85 .85 0 0 1 9.6 11.4L10.5 12.3L12.3 10.5L11.4 9.6A.85 .85 0 0 1 12.6 8.4L13.5 9.3L14.65 8.15A.85 .85 0 0 1 15.85 9.35L14.7 10.5L15.6 11.4A.85 .85 0 0 1 14.4 12.6L13.5 11.7L11.7 13.5L12.6 14.4A.85 .85 0 0 1 11.4 15.6L10.5 14.7L9.35 15.85A.85 .85 0 0 1 8.15 14.65Z';
 const rugby = 'M3.5 20.5C-0.17 9.5 9.5 -0.17 20.5 3.5C24.17 14.5 14.5 24.17 3.5 20.5Z';
 const goal = 'M3 17.75V7.25Q3 6 4.25 6H16.75Q18 6 18 7.25V17.75Q18 19 16.75 19H4.25Q3 19 3 17.75ZM17.69 6.31L21.5 10V17.75Q21.5 19 20.25 19H16.75';
 const score = r(2.5,5,19,14,3.25);
@@ -501,7 +504,7 @@ const games = [
     [stick,r(2,8,8,4,2)],stick),
   sport('american-football','football rugby ball sport bola rugbi amerika',
     rugby+'M9 15L15 9M9 12L12 15M12 9L15 12M2.74 14.74L9.26 21.26M14.74 2.74L21.26 9.26',
-    [rugby+bar(9,15,15,9,2.4)+bar(4.5,15,9,19.5)+bar(15,4.5,19.5,9)],rugby),
+    [rugby+laces+bar(4.5,15,9,19.5)+bar(15,4.5,19.5,9)],rugby),
   sport('goal','net goal football soccer field jaring gawang sepak bola lapangan',
     goal+'M3 10H18M3 14.5H18M8 6V19M13 6V19',
     [r(2,5,17,15,2.75)+row([4,9,14],x=>r(x,7,3,4,.5)+r(x,13,3,5,.5)),'M18.87 6.09L22 10V18.75Q22 20 20.75 20H19.25Q18 20 18 18.75V6.4Q18 5 18.87 6.09Z'],r(3,6,15,13)),

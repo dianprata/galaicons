@@ -44,8 +44,8 @@ const panel = r(2.5, 4, 19, 16, 4.25),
   display = r(1.75, 3.25, 20.5, 17.5, 5);
 const movie = (id, terms, outline, holes, shade = panel) =>
   media(id, 'video player screen pemutar layar ' + terms, panel + outline, display + holes, shade);
-const point = 'M12 21.25Q10.25 21.25 9.75 18.5L9 14.5Q8.5 11.75 10 12Q12 12.75 14 12Q15.5 11.75 15 14.5L14.25 18.5Q13.75 21.25 12 21.25Z';
-const sound = 'M6.5 19a9 9 0 1 1 11 0M6.5 14a5.75 5.75 0 1 1 11 0';
+const point = 'M12 21.25Q10.25 21.25 9.75 18.5L9 14.5Q8.5 12.125 10 12.375Q12 13.125 14 12.375Q15.5 12.125 15 14.5L14.25 18.5Q13.75 21.25 12 21.25Z';
+const sound = 'M6.5 17.75a9 9 0 1 1 11 0M6.5 13a6 6 0 1 1 11 0';
 const shot = (name, terms, path, hole, ink = '') =>
   media('camera-' + name, 'photo capture kamera foto ' + terms, camera + path, camera + hole, camera, ink);
 const speaker = r(5, 2.5, 14, 19, 4.25);
@@ -159,7 +159,7 @@ export default [
   media(
     'film-reel',
     'cinema movie roll bioskop gulungan film',
-    disc + dots(eyes, 2) + 'M12 21.75H22',
+    disc + dots(eyes, 1.75) + 'M12 21.75H22',
     [c(12, 12, 10.5) + dots(eyes, 2.5) + c(12, 12, 1.625), h(11, 21, 12, 2)],
     disc + dots(eyes, 2),
     c(12, 12, 1.375),
@@ -185,11 +185,11 @@ export default [
     sound + point,
     [
       point,
-      c(12, 8.25, 2.5),
-      'M6 19.75a10 10 0 1 1 12 0l-1.25-1.5a8 8 0 1 0-9.5 0ZM5.5 14.25a6.9 6.9 0 1 1 13 0l-2-.7a4.8 4.8 0 1 0-9 0Z',
+      c(12, 8.75, 1.875),
+      'M5.89 18.54a10 10 0 1 1 12.22 0l-1.22-1.58a8 8 0 1 0-9.78 0ZM5.58 13.4a7 7 0 1 1 12.84 0l-1.84-.8a5 5 0 1 0-9.16 0Z',
     ],
     point,
-    c(12, 8.25, 2),
+    c(12, 8.75, 1.75),
   ),
   shot(
     'plus',

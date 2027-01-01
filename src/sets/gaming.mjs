@@ -135,7 +135,7 @@ export default [
     spirit, spirit + eyes, { light: spirit, dark: eyes }, eyes),
   game('health-bar', 'life hit points lives energy hp status nyawa energi kesehatan hati',
     life + gauge + 'M13.5 16.5V21M16 6H21M16 10H19',
-    [life, r(2, 15.75, 12, 6, 3), r(15.5, 15.75, 6.5, 6, 3), h(15, 6, 7), h(15, 10, 5)],
+    [life, gauge + 'M13.5 17.25H18.75A1.5 1.5 0 0 1 18.75 20.25H13.5Q14.25 18.75 13.5 17.25Z', h(15, 6, 7), h(15, 10, 5)],
     { light: gauge, dark: life + r(3, 16.5, 10.5, 4.5, 2.25), darkStroke: 'M16 6H21M16 10H19' }),
   ...electronics,
 ];

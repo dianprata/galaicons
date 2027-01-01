@@ -1,7 +1,7 @@
 import { c, layeredIcon, r } from '../draw.mjs';
 import { plus, sign, tick, warning } from './controls-parts.mjs';
 import { diagonal, dots, v } from './studio-common.mjs';
-import { hardware } from './connections-parts.mjs';
+import { hardware, innerBand, baseBand } from './connections-parts.mjs';
 
 const connect = (id, ...art) => layeredIcon(id, 'connectivity', ...art);
 const wifi = (id, keywords, ...art) => connect('wifi-' + id,
@@ -15,8 +15,6 @@ const base = 'M9 15Q12 12.3 15 15';
 const seed = c(12, 18.5, 1.375);
 const outerDots = [[3, 8], [7.5, 4.95], [12, 3.95], [16.5, 4.95], [21, 8]];
 const innerDots = [[6, 11.5], [10, 9.1], [14, 9.1], [18, 11.5]];
-const innerBand = 'M5.05 10.6Q12 4.4 18.95 10.6a1.4 1.4 0 0 1-1.9 2.06Q12 8.2 6.95 12.66a1.4 1.4 0 0 1-1.9-2.06Z';
-const baseBand = 'M8.3 14.25Q12 11.1 15.7 14.25a1.3 1.3 0 0 1-1.7 1.97Q12 14.55 10 16.22a1.3 1.3 0 0 1-1.7-1.97Z';
 function reception(id, words, medium) {
   const dim = medium ? outerDots : outerDots.concat(innerDots);
   const lines = (medium ? inner : '') + base;

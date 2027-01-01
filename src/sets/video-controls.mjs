@@ -43,7 +43,7 @@ const turn = ['M-8 -6Q-6 -8 0 -8L5.5 -8M3 -10L5.5 -8L3 -6',
 const [loopTop, loopTopFill] = sign(turn, 12, 11.75);
 const [loopBottom, loopBottomFill] = sign(turn, 12, 12.25, 1, 180);
 const letters = 'M5.25 15L7.5 9.5Q8 8.25 8.5 9.5L10.75 15M6.25 13.25H9.75' +
-  'M14 15V9H16.5C19 9 19 12 16.5 12H14M16.5 12C19.75 12 19.75 15 16.5 15Z';
+  'M14 15V9H16.5C19 9 19 12 16.5 12C19.75 12 19.75 15 16.5 15ZM14 12H16.5';
 const lettersFill = 'M4.3 14.65L6.5 9.25Q8 6.1 9.5 9.25L11.7 14.65A1 1 0 0 1 9.8 15.35L9.4 14.25H6.6L6.2 15.35A1 1 0 0 1 4.3 14.65ZM7.2 12.5H8.8L8 10.4Z' +
   'M13 9Q13 8 14 8H16.5C19.25 8 20 10.5 18.75 11.8C20.5 13.25 19.5 16 16.5 16H14Q13 16 13 15ZM15 9.75V11.1H16.4C17.8 11.1 17.8 9.75 16.4 9.75ZM15 12.8V14.25H16.5C18.15 14.25 18.15 12.8 16.5 12.8Z';
 const autoTrack = r(2.25, 5.5, 19.5, 13, 6.5);
@@ -149,7 +149,7 @@ export default [
     later + laterPlay + laterClock, [laterBody + laterPlay, laterClockFill],
     { light: laterBody, dark: laterPlay + laterClockFill }),
   media('watch-history', 'riwayat tontonan recent watched replay video activity pernah ditonton aktivitas',
-    history + historyPlay, [historyFill, triangle(4.875, 6.75, .775, 135), triangle(12.25, 12, 1.125)],
+    history + historyPlay, [historyFill, triangle(4.375, 6.875, .59, 135), triangle(12.25, 12, 1.125)],
     { lightStroke: history, dark: historyPlay }),
   transfer(false, 'unduh video download save offline simpan'),
   transfer(true, 'unggah video upload share publish bagikan terbitkan'),

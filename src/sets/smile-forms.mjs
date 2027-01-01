@@ -21,13 +21,18 @@ export function bellFrame(stroke = '', cut = '', ink = '') {
   return [bell + 'M9.25 20.4Q12 23 14.75 20.4' + stroke, [bell + cut, clapper], bell, ink];
 }
 
-const calendarTop = 'M3 9.25V9a4 4 0 0 1 4-4H17a4 4 0 0 1 4 4v.25Q12 13.5 3 9.25Z';
-const calendar = r(3, 5, 18, 16, 4) + 'M7.5 2.8V7M16.5 2.8V7M3 9.25Q12 13.5 21 9.25';
-const sheet = r(2.1, 4.1, 19.8, 17.8, 4.9) +
-  'M5.6 9Q12 11.8 18.4 9C19.7 8.45 20.4 10.25 19.2 10.8Q12 14 4.8 10.8C3.6 10.25 4.3 8.45 5.6 9Z';
+// Lift the divider for the yearly grid without changing the sheet or binding.
+const calendar = r(3, 5, 18, 16, 4) + 'M7.5 2.8V7M16.5 2.8V7';
+const sheet = r(2.1, 4.1, 19.8, 17.8, 4.9);
 const pins = [r(6.25, 1.9, 2.5, 5.25, 1.25), r(15.25, 1.9, 2.5, 5.25, 1.25)];
-export function calendarFrame(stroke, cut, ink = '') {
-  return [calendar + stroke, [sheet + cut, ...pins], calendarTop, ink];
+export function calendarFrame(stroke, cut, ink = '', yearly = false) {
+  const curve = yearly ? 'Q12 11.5 ' : 'Q12 13.5 ';
+  const divider = 'M3 9.25' + curve + '21 9.25';
+  const header = 'M3 9.25V9a4 4 0 0 1 4-4H17a4 4 0 0 1 4 4v.25' + curve + '3 9.25Z';
+  const seam = yearly
+    ? 'M5.4 8.25Q12 9.6 18.6 8.25C19.9 8 20.3 9.9 19 10.2Q12 11.6 5 10.2C3.7 9.9 4.1 8 5.4 8.25Z'
+    : 'M5.6 9Q12 11.8 18.4 9C19.7 8.45 20.4 10.25 19.2 10.8Q12 14 4.8 10.8C3.6 10.25 4.3 8.45 5.6 9Z';
+  return [calendar + divider + stroke, [sheet + seam + cut, ...pins], header, ink];
 }
 
 // These marks fit the narrow band between the smiling seam and the base.

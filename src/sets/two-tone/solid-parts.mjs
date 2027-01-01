@@ -8,7 +8,7 @@ const bodyFirst = new Set(`
   apartment church mosque factory desk table-lamp sink shuttlecock bowling
   boxing-glove hockey-stick palm-tree bonsai mushroom lotus island hills
   waterfall dog bee snail turtle
-  delivery-scooter binoculars ring-light image-resize tap-and-hold
+  delivery-scooter binoculars image-resize tap-and-hold
   user-clock user-shield user-message user-lock user-star user-crown user-tag user-pin user-mail
   contract-lock wifi-lock list-filter prompt-play prompt-history scan-eye scan-target
   repository tea-bag pear peach orange-slice highlighter fountain-pen glue telescope
@@ -54,6 +54,10 @@ export default function solidParts({ id, solid }) {
     case 'dragonfly':
     case 'megaphone-off':
       return { light: solid.slice(0, 2), dark: solid.slice(2) };
+    case 'usb-c': // The cable sits behind the connector housing.
+    case 'ring-light':
+      // The ring covers the top of its stand along the exact Solid curve.
+      return { light: solid.slice(2), dark: solid.slice(0, 2) };
     case 'cable': {
       const [wire, left, right, tip, plug] = solid;
       return { light: [wire, tip, plug], dark: [left, right] };
@@ -68,7 +72,6 @@ export default function solidParts({ id, solid }) {
     case 'users-chat':
     case 'users-heart':
     case 'lighthouse':
-    case 'usb-c':
     case 'drill':
     case 'skyscraper': {
       const [first, body, ...rest] = solid;
